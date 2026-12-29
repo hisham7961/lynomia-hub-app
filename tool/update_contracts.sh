@@ -22,7 +22,9 @@ cp "$BACKEND/docs/mobile-readiness/mobile-capabilities.json" "$ROOT/contracts/mo
 SCHEMA_VERSION="$(python3 -c "import json;print(json.load(open('$ROOT/contracts/mobile-capabilities.json'))['schema_version'])")"
 
 if [ -n "$HOST" ]; then
-  curl -fsS "$HOST/api/mobile/v1/openapi.json" -o "$ROOT/contracts/mobile-openapi.json"
+  curl -fsS "$HOST/api/mobile/v1/openapi.json" \
+    | sed "s#$HOST#https://hub.lynomia.com#g" \
+    | python3 -m json.tool --no-ensure-ascii > "$ROOT/contracts/mobile-openapi.json"
   echo "✔ mobile-openapi.json حُدِّثت من $HOST"
 fi
 

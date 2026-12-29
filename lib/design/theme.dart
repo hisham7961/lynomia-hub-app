@@ -7,17 +7,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'tokens.dart';
+import 'tokens.g.dart' show TypeScale;
 
 /// رموز الخادم التعبيرية (📁 ✅ …) تُرسم أيقونات خطية كما بالويب.
-const kFontFallback = ['LynomiaEmoji'];
-const kDisplayFont = 'Alexandria';
+const kFontFallback = ['Alexandria', 'LynomiaEmoji'];
+
+/// Geist للاتيني والأرقام، وما غاب عنه (العربية) يأتي من Alexandria.
+const kFont = 'Geist';
 
 /// تراخيص الخطوط والأيقونات في شاشة التراخيص الأصيلة.
 void registerLynomiaLicenses() {
   LicenseRegistry.addLicense(() async* {
     for (final (pkg, file) in const [
       ('Alexandria (font)', 'alexandria.LICENSE'),
-      ('IBM Plex Sans Arabic (font)', 'plex.LICENSE'),
+      ('Geist (font)', 'geist.LICENSE'),
       ('Lucide (icons)', 'lucide.LICENSE'),
     ]) {
       yield LicenseEntryWithLineBreaks([
@@ -29,24 +32,23 @@ void registerLynomiaLicenses() {
 
 ThemeData lynTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
-  final c = dark ? LynColors.dark : LynColors.light;
-  final onBrand = dark ? const Color(0xFF06231C) : Colors.white;
+  final c = dark ? LynColors.darkColors : LynColors.light;
 
   final scheme = ColorScheme(
     brightness: brightness,
     primary: c.brand,
-    onPrimary: onBrand,
-    primaryContainer: c.brandSoft,
+    onPrimary: c.onBrand,
+    primaryContainer: c.up,
     onPrimaryContainer: c.ink,
     secondary: c.inkSoft,
     onSecondary: c.card,
-    secondaryContainer: c.brandSoft,
+    secondaryContainer: c.up,
     onSecondaryContainer: c.ink,
     tertiary: c.hot,
-    onTertiary: const Color(0xFF241800),
+    onTertiary: c.onHot,
     error: c.bad,
-    onError: dark ? const Color(0xFF2A0D08) : Colors.white,
-    errorContainer: c.badBg,
+    onError: dark ? Colors.black : Colors.white,
+    errorContainer: c.bg(Tone.bad),
     onErrorContainer: c.bad,
     surface: c.ground,
     onSurface: c.ink,
@@ -54,8 +56,8 @@ ThemeData lynTheme(Brightness brightness) {
     surfaceContainerLowest: c.card,
     surfaceContainerLow: c.card,
     surfaceContainer: c.card,
-    surfaceContainerHigh: c.card,
-    surfaceContainerHighest: c.line,
+    surfaceContainerHigh: c.up,
+    surfaceContainerHighest: c.up,
     outline: c.lineStrong,
     outlineVariant: c.line,
     inverseSurface: c.ink,
@@ -65,7 +67,7 @@ ThemeData lynTheme(Brightness brightness) {
 
   TextStyle body(double size, FontWeight w, {double h = 1.55, Color? color}) =>
       TextStyle(
-        fontFamily: 'PlexArabic',
+        fontFamily: kFont,
         fontFamilyFallback: kFontFallback,
         fontSize: size,
         fontWeight: w,
@@ -73,7 +75,7 @@ ThemeData lynTheme(Brightness brightness) {
         color: color ?? c.ink,
       );
   TextStyle head(double size, {double h = 1.35}) => TextStyle(
-    fontFamily: kDisplayFont,
+    fontFamily: kFont,
     fontFamilyFallback: kFontFallback,
     fontSize: size,
     fontWeight: FontWeight.w600,
@@ -81,24 +83,24 @@ ThemeData lynTheme(Brightness brightness) {
     color: c.ink,
   );
 
+  // السلم من design/tokens.json: 12 · 13 · 15 · 17 · 21 · 30 · 46 — لا نص دون 12.
   final text = TextTheme(
-    displaySmall: head(34, h: 1.15),
-    headlineMedium: head(26, h: 1.25),
-    headlineSmall: head(22, h: 1.3),
-    titleLarge: head(19),
-    titleMedium: head(15.5),
-    titleSmall: body(14, FontWeight.w600),
-    bodyLarge: body(16, FontWeight.w400),
-    bodyMedium: body(14.5, FontWeight.w400),
-    bodySmall: body(12.5, FontWeight.w400, color: c.inkSoft),
-    labelLarge: body(14.5, FontWeight.w600, h: 1.3),
-    labelMedium: body(12.5, FontWeight.w500, h: 1.3),
-    labelSmall: body(11.5, FontWeight.w500, h: 1.3, color: c.inkSoft),
+    displayMedium: head(TypeScale.s6, h: 1.1),
+    displaySmall: head(36, h: 1.15),
+    headlineMedium: head(TypeScale.s5, h: 1.2),
+    headlineSmall: head(24, h: 1.3),
+    titleLarge: head(TypeScale.s4),
+    titleMedium: head(TypeScale.s3),
+    titleSmall: body(TypeScale.s2, FontWeight.w600),
+    bodyLarge: body(16, FontWeight.w400, h: 1.7),
+    bodyMedium: body(TypeScale.s2, FontWeight.w400),
+    bodySmall: body(TypeScale.s1, FontWeight.w400, color: c.inkSoft),
+    labelLarge: body(TypeScale.s2, FontWeight.w600, h: 1.3),
+    labelMedium: body(TypeScale.s1, FontWeight.w500, h: 1.3),
+    labelSmall: body(TypeScale.s0, FontWeight.w500, h: 1.35, color: c.ink3),
   );
 
-  final shape = RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(Radii.m),
-  );
+  const pill = StadiumBorder();
   OutlineInputBorder field(Color color, [double w = 1]) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(Radii.m),
     borderSide: BorderSide(color: color, width: w),
@@ -109,7 +111,7 @@ ThemeData lynTheme(Brightness brightness) {
     brightness: brightness,
     colorScheme: scheme,
     scaffoldBackgroundColor: c.ground,
-    fontFamily: 'PlexArabic',
+    fontFamily: kFont,
     fontFamilyFallback: kFontFallback,
     textTheme: text,
     extensions: [c],
@@ -135,8 +137,7 @@ ThemeData lynTheme(Brightness brightness) {
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Radii.l),
-        side: BorderSide(color: c.line),
+        borderRadius: BorderRadius.circular(Corner.tile),
       ),
     ),
     listTileTheme: ListTileThemeData(
@@ -148,14 +149,16 @@ ThemeData lynTheme(Brightness brightness) {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 48),
-        shape: shape,
+        padding: const EdgeInsets.symmetric(horizontal: 22),
+        shape: pill,
         textStyle: text.labelLarge,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(64, 48),
-        shape: shape,
+        padding: const EdgeInsets.symmetric(horizontal: 22),
+        shape: pill,
         foregroundColor: c.ink,
         side: BorderSide(color: c.lineStrong),
         textStyle: text.labelLarge,
@@ -164,19 +167,20 @@ ThemeData lynTheme(Brightness brightness) {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         minimumSize: const Size(48, 44),
-        shape: shape,
+        shape: pill,
         textStyle: text.labelLarge,
       ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: c.brand,
-      foregroundColor: onBrand,
-      elevation: 2,
-      shape: shape,
+      foregroundColor: c.onBrand,
+      elevation: 0,
+      highlightElevation: 0,
+      shape: pill,
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: c.card,
+      fillColor: c.up,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       border: field(c.lineStrong),
       enabledBorder: field(c.lineStrong),
@@ -190,9 +194,11 @@ ThemeData lynTheme(Brightness brightness) {
     ),
     chipTheme: ChipThemeData(
       backgroundColor: c.card,
-      selectedColor: c.brandSoft,
-      side: BorderSide(color: c.lineStrong),
+      selectedColor: c.brand,
+      side: BorderSide.none,
       labelStyle: text.labelMedium,
+      secondaryLabelStyle: text.labelMedium!.copyWith(color: c.onBrand),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
       shape: const StadiumBorder(),
       showCheckmark: false,
     ),
@@ -200,7 +206,7 @@ ThemeData lynTheme(Brightness brightness) {
       style: ButtonStyle(
         textStyle: WidgetStatePropertyAll(text.labelMedium),
         side: WidgetStatePropertyAll(BorderSide(color: c.lineStrong)),
-        shape: WidgetStatePropertyAll(shape),
+        shape: WidgetStatePropertyAll(pill),
       ),
     ),
     tabBarTheme: TabBarThemeData(
@@ -213,34 +219,36 @@ ThemeData lynTheme(Brightness brightness) {
       dividerColor: c.line,
       tabAlignment: TabAlignment.start,
       indicator: UnderlineTabIndicator(
-        borderSide: BorderSide(color: c.hot, width: 3),
+        borderSide: BorderSide(color: c.brand, width: 3),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(3)),
       ),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: c.card,
+      backgroundColor: c.float,
       surfaceTintColor: Colors.transparent,
       titleTextStyle: text.titleLarge,
       contentTextStyle: text.bodyMedium,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Radii.l),
+        borderRadius: BorderRadius.circular(Corner.tile),
       ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: c.card,
+      backgroundColor: c.float,
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
       dragHandleColor: c.lineStrong,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.l)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(Corner.tile)),
       ),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: c.ink,
-      contentTextStyle: text.bodyMedium!.copyWith(color: c.card),
+      contentTextStyle: text.bodyMedium!.copyWith(color: c.ground),
       actionTextColor: c.hot,
-      shape: shape,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.m),
+      ),
     ),
     badgeTheme: BadgeThemeData(
       backgroundColor: c.bad,
@@ -249,7 +257,7 @@ ThemeData lynTheme(Brightness brightness) {
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: c.brand,
-      linearTrackColor: c.line,
+      linearTrackColor: c.body,
     ),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {

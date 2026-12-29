@@ -10,6 +10,7 @@ import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/art.dart';
 import '../../design/icons.dart';
+import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../home/home_screen.dart';
@@ -65,24 +66,8 @@ class _MyWorkScreenState extends State<MyWorkScreen> {
             await reload();
           }
 
-          return LynList(
-            children: [
-              _Shortcuts([
-                (
-                  LynIcons.stamp,
-                  l.myWorkApprovals,
-                  h.approvalsCount,
-                  () => go('/approvals'),
-                ),
-                (LynIcons.clock, l.workdayTitle, 0, () => go('/workday')),
-                (LynIcons.calendarDays, l.agendaTitle, 0, () => go('/agenda')),
-                (
-                  LynIcons.messageCircle,
-                  l.myWorkMessages,
-                  w.dm,
-                  () => go('/messages'),
-                ),
-              ]),
+          return TwoPane(
+            first: [
               SectionHead(
                 l.homeTurn,
                 count: w.data.ops?.o('inbox').i('total') ?? h.approvalsCount,
@@ -99,29 +84,63 @@ class _MyWorkScreenState extends State<MyWorkScreen> {
                 const SizedBox(height: Gap.s),
               ],
               if (shown.isEmpty)
-                Panel(
-                  child: EmptyView(
-                    message: l.homeClear,
-                    hint: l.homeClearHint,
-                    art: ArtKind.clear,
-                  ),
+                EmptyView(
+                  message: l.homeClear,
+                  hint: l.homeClearHint,
+                  art: ArtKind.clear,
                 )
               else
-                Panel.rows([
-                  for (final i in shown) InboxRow(item: i, onDone: reload),
-                ]),
+                for (final i in shown) InboxRow(item: i, onDone: reload),
+            ],
+            second: [
+              const SizedBox(height: Gap.l),
+              AutoGrid(
+                min: 150,
+                children: [
+                  _Door(
+                    LynIcons.stamp,
+                    l.myWorkApprovals,
+                    Hue.violet,
+                    h.approvalsCount,
+                    () => go('/approvals'),
+                  ),
+                  _Door(
+                    LynIcons.clock,
+                    l.workdayTitle,
+                    Hue.aqua,
+                    0,
+                    () => go('/workday'),
+                  ),
+                  _Door(
+                    LynIcons.calendarDays,
+                    l.agendaTitle,
+                    Hue.azure,
+                    0,
+                    () => go('/agenda'),
+                  ),
+                  _Door(
+                    LynIcons.messageCircle,
+                    l.myWorkMessages,
+                    Hue.orchid,
+                    w.dm,
+                    () => go('/messages'),
+                  ),
+                ],
+              ),
               if (tasks.isNotEmpty) ...[
                 SectionHead(l.myWorkTasks, count: h.myWorkCount),
-                Panel.rows([
-                  for (final t in tasks)
-                    LynRow(
-                      icon: LynIcons.listChecks,
-                      title: t.name,
-                      subtitle: t.due,
-                      status: t.status,
-                      onTap: () => go(t.target.routePath),
-                    ),
-                ]),
+                for (final t in tasks)
+                  LynRow(
+                    icon: LynIcons.listChecks,
+                    hue: Hue.aqua,
+                    title: t.name,
+                    subtitle: switch (DateTime.tryParse(t.due ?? '')) {
+                      final DateTime d => context.date(d),
+                      _ => null,
+                    },
+                    status: t.status,
+                    onTap: () => go(t.target.routePath),
+                  ),
               ],
             ],
           );
@@ -131,50 +150,39 @@ class _MyWorkScreenState extends State<MyWorkScreen> {
   }
 }
 
-/// أربعة مداخل متصلة — أيقونة فوق اسمها، والعدد حين ينتظر شيء.
-class _Shortcuts extends StatelessWidget {
-  const _Shortcuts(this.items);
+/// باب بلون عالمه — العدد كبير حين ينتظر فيه شيء.
+class _Door extends StatelessWidget {
+  const _Door(this.icon, this.label, this.hue, this.count, this.onTap);
 
-  final List<(IconData, String, int, VoidCallback)> items;
+  final IconData icon;
+  final String label;
+  final Hue hue;
+  final int count;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Panel(
-    padding: EdgeInsets.zero,
-    child: IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (i, (icon, label, count, onTap)) in items.indexed) ...[
-            if (i > 0) const VerticalDivider(width: 1),
-            Expanded(
-              child: InkWell(
-                onTap: onTap,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: Gap.m,
-                    horizontal: Gap.xs,
-                  ),
-                  child: Column(
-                    children: [
-                      Badge(
-                        isLabelVisible: count > 0,
-                        label: Text('$count'),
-                        child: Icon(icon, color: context.lyn.brand),
-                      ),
-                      const SizedBox(height: Gap.s),
-                      Text(
-                        label,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        style: context.text.labelMedium,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(Corner.tile),
+    onTap: onTap,
+    child: HueHero(
+      hue: hue,
+      padding: const EdgeInsets.all(Gap.l),
+      child: SizedBox(
+        height: 74,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 24, color: context.lyn.hue(hue).on),
+                const Spacer(),
+                if (count > 0) HueText('$count', context.text.headlineSmall),
+              ],
             ),
+            HueText(label, context.text.titleSmall, lines: 1),
           ],
-        ],
+        ),
       ),
     ),
   );

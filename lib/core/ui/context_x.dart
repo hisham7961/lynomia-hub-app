@@ -14,6 +14,8 @@ extension ContextX on BuildContext {
 
   String day(DateTime d) => intl.DateFormat.MMMEd(_loc).format(d);
   String date(DateTime d) => intl.DateFormat.yMMMd(_loc).format(d);
+  String month(DateTime d) => intl.DateFormat.yMMMM(_loc).format(d);
+  String weekday(DateTime d) => intl.DateFormat.E(_loc).format(d);
   String clock(DateTime d) => intl.DateFormat.jm(_loc).format(d);
 
   /// «قبل ٥ د» ثم التاريخ بعد أسبوع.

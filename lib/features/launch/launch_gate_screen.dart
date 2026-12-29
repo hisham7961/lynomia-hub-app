@@ -24,7 +24,7 @@ class LaunchGateScreen extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: context.lyn.petrol,
+      backgroundColor: Colors.black,
       body: ListenableBuilder(
         listenable: launch,
         builder: (context, _) => Center(
@@ -39,7 +39,7 @@ class LaunchGateScreen extends StatelessWidget {
                   Text(
                     l.launchPreparing,
                     style: context.text.bodyMedium!.copyWith(
-                      color: context.lyn.onPetrolSoft,
+                      color: const Color(0xFFB9BBC4),
                     ),
                   ),
                 ],

@@ -1603,7 +1603,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filesDeleted => 'File deleted';
 
   @override
-  String get filesOpenFailed => 'This device cannot open the file';
+  String get filesOpenFailed => 'Could not save the file';
 
   @override
   String get filesScanPending => 'Scanning';
@@ -1678,4 +1678,412 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webOpen => 'Opens in the browser';
+
+  @override
+  String get flowsFailed14 => 'failed in 14 days';
+
+  @override
+  String get securityScoreShort => 'out of 100';
+
+  @override
+  String get securityBad => 'need a fix';
+
+  @override
+  String get securityWarn => 'to watch';
+
+  @override
+  String get securityOk => 'in order';
+
+  @override
+  String agendaCount(int n) {
+    return '$n entries';
+  }
+
+  @override
+  String get filesSaved => 'File saved';
+
+  @override
+  String get messageYou => 'You';
+
+  @override
+  String inventoryProgress(int n, int m) {
+    return '$n of $m found';
+  }
+
+  @override
+  String get inventoryLive => 'Open session';
+
+  @override
+  String get inventoryItems => 'Session assets';
+
+  @override
+  String get inventoryScans => 'Latest scans';
+
+  @override
+  String get inventoryEnterCode => 'Enter code by hand';
+
+  @override
+  String get inventoryClosed => 'Closed';
+
+  @override
+  String get inventoryDone => 'Session reconciled';
+
+  @override
+  String get askIncomplete => 'Partial answer: some sources were incomplete';
+
+  @override
+  String askRows(int n) {
+    return '$n records';
+  }
+
+  @override
+  String get askHidden => 'Hidden because your access changed';
+
+  @override
+  String get savedOpen => 'Open in place';
+
+  @override
+  String get channelsRooms => 'Rooms';
+
+  @override
+  String get channelsGroups => 'Groups';
+
+  @override
+  String get channelsUnfavorite => 'Unpin';
+
+  @override
+  String get agendaPrevMonth => 'Previous month';
+
+  @override
+  String get agendaNextMonth => 'Next month';
+
+  @override
+  String get agendaOverflow => 'More entries exist than shown here';
+
+  @override
+  String get reportsTotal => 'Submitted';
+
+  @override
+  String get reportsPendingState => 'Awaiting review';
+
+  @override
+  String get reportsAcceptedState => 'Accepted';
+
+  @override
+  String get reportsReviseState => 'Needs changes';
+
+  @override
+  String get portalOpenTickets => 'My requests';
+
+  @override
+  String get scannerTorch => 'Torch';
+
+  @override
+  String get listAsFace => 'By nature';
+
+  @override
+  String get listAsRows => 'Rows';
+
+  @override
+  String get listEnd => 'That is everything';
+
+  @override
+  String get faceWhen => 'If';
+
+  @override
+  String get faceThen => 'Then';
+
+  @override
+  String get faceTo => 'To';
+
+  @override
+  String get faceLow => 'At reorder level';
+
+  @override
+  String get faceNoDate => 'No date';
+
+  @override
+  String faceOf(String total) {
+    return 'of $total';
+  }
+
+  @override
+  String get recordAbout => 'Details';
+
+  @override
+  String get recordLinks => 'Linked to';
+
+  @override
+  String get filesOpen => 'Open file';
+
+  @override
+  String get commentsWriteFirst => 'Start the discussion on this record';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get leaveDecide => 'Leave decision';
+
+  @override
+  String get leaveNoTurn => 'This decision is not yours';
+
+  @override
+  String get quoteSent => 'Quote sent';
+
+  @override
+  String get quoteEscalated => 'Above the sending limit; passed for approval';
+
+  @override
+  String get quoteAccepted => 'Acceptance recorded';
+
+  @override
+  String get purchaseReceived => 'Receipt recorded';
+
+  @override
+  String custodyHeld(String name) {
+    return 'Held by $name';
+  }
+
+  @override
+  String get formNothing => 'No changes to save';
+
+  @override
+  String get formSecretKeep => 'Leave empty to keep the current value';
+
+  @override
+  String formFix(int n) {
+    return 'Check $n fields before saving';
+  }
+
+  @override
+  String get fieldTagsHint => 'Type a tag, then press enter';
+
+  @override
+  String get fieldPick => 'Choose';
+
+  @override
+  String get fieldClear => 'Clear value';
+
+  @override
+  String get approvalStampOk => 'Approved';
+
+  @override
+  String get approvalStampNo => 'Rejected';
+
+  @override
+  String get approvalReason => 'Reason';
+
+  @override
+  String get approvalDue => 'Needed by';
+
+  @override
+  String get approvalNote => 'Decision note (optional)';
+
+  @override
+  String get approvalEditOp => 'Edits the record once approved';
+
+  @override
+  String get approvalDeleteOp => 'Deletes the record once approved';
+
+  @override
+  String approvalAbout(String type) {
+    return '$type request';
+  }
+
+  @override
+  String get notifNeedsYou => 'Need an action from you';
+
+  @override
+  String get notifNew => 'Unread';
+
+  @override
+  String get notifEarlier => 'Earlier';
+
+  @override
+  String get notifAll => 'All';
+
+  @override
+  String notifUnread(int n) {
+    return 'Unread ($n)';
+  }
+
+  @override
+  String get notifMute => 'Mute this kind';
+
+  @override
+  String notifMuted(String name) {
+    return 'Muted: $name';
+  }
+
+  @override
+  String get notifMarkRead => 'Mark as read';
+
+  @override
+  String get notifPrefs => 'What reaches you';
+
+  @override
+  String get notifPrefsHint =>
+      'Muted kinds do not arrive; the records stay where they are.';
+
+  @override
+  String get notifNoTarget => 'For your information; no record to open';
+
+  @override
+  String get notifClear => 'Nothing new';
+
+  @override
+  String get workNow => 'Soonest';
+
+  @override
+  String get accountAppearance => 'Appearance and language';
+
+  @override
+  String get accountTools => 'Tools';
+
+  @override
+  String get accountLeave => 'Sign out';
+
+  @override
+  String get accountRole => 'Role';
+
+  @override
+  String get sessionsThis => 'This device';
+
+  @override
+  String sessionsActiveNote(String when) {
+    return 'Last used $when';
+  }
+
+  @override
+  String get sessionsEnd => 'End';
+
+  @override
+  String get sessionsEndBody => 'That device is signed out at once.';
+
+  @override
+  String get sessionsUnknown => 'Unidentified device';
+
+  @override
+  String get membersActive => 'Have access';
+
+  @override
+  String get membersInvited => 'Pending invitations';
+
+  @override
+  String get membersSuspended => 'Access withdrawn';
+
+  @override
+  String get membersEmpty => 'This client has no members yet';
+
+  @override
+  String get trackingIntro => 'Your location is shared only during a session';
+
+  @override
+  String get trackingIntroBody =>
+      'You start it and you end it; the indicator stays visible while it runs.';
+
+  @override
+  String get trackingPending => 'Waiting to send';
+
+  @override
+  String get trackingSentLabel => 'Points sent';
+
+  @override
+  String trackingSince(String time) {
+    return 'Started $time';
+  }
+
+  @override
+  String get activationStepCode => 'Code';
+
+  @override
+  String get activationStepPassword => 'Password';
+
+  @override
+  String get activationStepDone => 'Sign in';
+
+  @override
+  String get portalDelivery => 'Project delivery';
+
+  @override
+  String get portalDueInvoices => 'Invoices due';
+
+  @override
+  String portalLaunch(String date) {
+    return 'Launch $date';
+  }
+
+  @override
+  String portalLaunched(String date) {
+    return 'Launched $date';
+  }
+
+  @override
+  String get portalUnpaid => 'Remaining';
+
+  @override
+  String get portalPaidAll => 'Paid in full';
+
+  @override
+  String portalInvoiceDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get portalInvoicesEmpty => 'No invoices yet';
+
+  @override
+  String get portalProjectsEmpty => 'No projects yet';
+
+  @override
+  String get portalDocsEmpty => 'No documents shared with you yet';
+
+  @override
+  String get portalChatsEmpty => 'No conversations yet';
+
+  @override
+  String portalValid(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String portalExpired(String date) {
+    return 'Expired $date';
+  }
+
+  @override
+  String get ticketsOpen => 'Open';
+
+  @override
+  String get ticketsClosed => 'Closed';
+
+  @override
+  String get ticketsProject => 'Project';
+
+  @override
+  String get ticketsNoProject => 'No project';
+
+  @override
+  String get ticketsClient => 'Organisation';
+
+  @override
+  String get ticketsOpenExisting => 'Open the existing request';
+
+  @override
+  String searchOpenIn(String name) {
+    return 'In $name';
+  }
+
+  @override
+  String get searchGo => 'Go to';
+
+  @override
+  String get searchCreate => 'Create';
+
+  @override
+  String get ticketsReplies => 'Replies';
 }

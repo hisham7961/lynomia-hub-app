@@ -4,7 +4,10 @@
 /// والتطبيق يعرضه كما هو — لا بيانات مختلقة عند خلاء الخادم.
 library;
 
+import 'package:uuid/uuid.dart';
+
 import '../../core/api/api_client.dart';
+import '../../core/api/json.dart';
 import 'portal_models.dart';
 
 class PortalRepository {
@@ -61,6 +64,46 @@ class PortalRepository {
           .toList(),
     );
   }
+
+  /// `{tickets[], projects[], clients[], priorities[]}` — ومعها خيارات الطلب
+  /// الجديد كما يحسبها الخادم للعضوية.
+  Future<J> tickets() async => J(await api.getData('portal/tickets'));
+
+  Future<J> ticket(String id) async =>
+      J(await api.getData('portal/tickets/$id'));
+
+  /// التوأم المفتوح يعود `409 CONFLICT` بـ`details.reason=duplicate_ticket`
+  /// ما لم يُؤكَّد [force].
+  Future<J> openTicket({
+    required String subject,
+    required String body,
+    required String priority,
+    String? project,
+    String? client,
+    bool force = false,
+    required String idempotencyKey,
+  }) async => J(
+    await api.sendData(
+      'POST',
+      'portal/tickets',
+      body: {
+        'subject': subject,
+        'body': body,
+        'priority': priority,
+        'project': ?project,
+        'client': ?client,
+        if (force) 'force': true,
+      },
+      idempotencyKey: idempotencyKey,
+    ),
+  );
+
+  Future<void> replyTicket(String id, String body) => api.sendData(
+    'POST',
+    'portal/tickets/$id/reply',
+    body: {'body': body},
+    idempotencyKey: const Uuid().v4(),
+  );
 
   Future<List<T>> _list<T>(
     String path,

@@ -1,9 +1,9 @@
-/// الرئيسية (§47) — تجيب سؤالاً واحداً أولاً: ما الذي ينتظرني؟ ثم حال الأتمتة
-/// والأرقام. كل رقم ورسم من `ops/overview` و`home` — ولا قسم لمن لا يملكه.
+/// الرئيسية (§47) — تجيب سؤالاً واحداً أولاً: ما الذي ينتظرني؟ لوح الإشارة
+/// وحده بلونها، وبعده الأقرب موعداً على خط، ثم حال الأتمتة والأرقام. كل رقم
+/// من `ops/overview` و`home` — ولا قسم لمن لا يملكه.
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/json.dart';
@@ -11,9 +11,11 @@ import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/art.dart';
 import '../../design/icons.dart';
+import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/viz.dart';
 import '../../design/widgets.dart';
+import '../modules/faces.g.dart';
 import '../shell/app_shell.dart';
 import 'home_repository.dart';
 
@@ -30,111 +32,30 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-    value: SystemUiOverlayStyle.light,
-    child: Scaffold(
-      body: LoadView<HomeData>(
-        load: () => fetchHome(context),
-        builder: (context, d, reload) => LynList(
-          padding: const EdgeInsets.only(bottom: Gap.xxl),
+  Widget build(BuildContext context) {
+    final name = context.hub.account.user?.name ?? '';
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: Gap.l,
+        title: Row(
           children: [
-            _Header(data: d),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Gap.l),
-              child: _Body(data: d, reload: reload),
+            const LynMark(size: 30),
+            const SizedBox(width: Gap.s),
+            Flexible(
+              child: Text(
+                context.l.homeGreeting(name.split(' ').first),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: context.text.titleMedium,
+              ),
             ),
           ],
         ),
+        actions: shellHeaderActions(context),
       ),
-    ),
-  );
-}
-
-class _Header extends StatelessWidget {
-  const _Header({required this.data});
-
-  final HomeData data;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.lyn;
-    final l = context.l;
-    final name = context.hub.account.user?.name ?? '';
-    final inbox = data.ops?.o('inbox');
-    final total =
-        inbox?.i('total') ?? data.home.myWorkCount + data.home.approvalsCount;
-    final late = inbox?.i('late') ?? 0;
-    return Container(
-      color: c.petrol,
-      padding: EdgeInsets.fromLTRB(
-        Gap.l,
-        MediaQuery.paddingOf(context).top + Gap.xs,
-        Gap.s,
-        Gap.xl,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const LynMark(size: 30, onDark: true),
-              const SizedBox(width: Gap.s),
-              Expanded(
-                child: Text(
-                  l.homeGreeting(name.split(' ').first),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.text.titleMedium!.copyWith(color: c.onPetrol),
-                ),
-              ),
-              ...shellHeaderActions(context, color: c.onPetrol),
-            ],
-          ),
-          const SizedBox(height: Gap.l),
-          if (total == 0) ...[
-            Text(
-              l.homeClear,
-              style: context.text.headlineSmall!.copyWith(color: c.onPetrol),
-            ),
-            Text(
-              l.homeClearHint,
-              style: context.text.bodySmall!.copyWith(color: c.onPetrolSoft),
-            ),
-          ] else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                CountUp(
-                  total,
-                  style: context.text.displayMedium!.copyWith(
-                    color: c.hot,
-                    height: 1,
-                  ),
-                ),
-                const SizedBox(width: Gap.m),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.homeTurn,
-                        style: context.text.titleLarge!.copyWith(
-                          color: c.onPetrol,
-                        ),
-                      ),
-                      if (late > 0)
-                        Text(
-                          l.homeLateCount(late),
-                          style: context.text.bodySmall!.copyWith(
-                            color: c.onPetrolSoft,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-        ],
+      body: LoadView<HomeData>(
+        load: () => fetchHome(context),
+        builder: (context, d, reload) => _Body(data: d, reload: reload),
       ),
     );
   }
@@ -165,126 +86,296 @@ class _Body extends StatelessWidget {
     ];
     final due = fresh([...h.attention, ...h.due]);
     final work = fresh(h.myWork);
-    final auto = ops != null && ops.has('automation')
-        ? ops.o('automation')
-        : null;
+    final projects = fresh(h.projects);
     final counts = ops?.l('counts') ?? const <J>[];
     final statuses = ops?.l('tasks_by_status') ?? const <J>[];
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (inbox.isNotEmpty) ...[
-          const SizedBox(height: Gap.l),
-          Panel.rows([
-            for (final i in inbox.take(6)) InboxRow(item: i, onDone: reload),
-          ]),
-          if ((ops?.o('inbox').i('total') ?? 0) > 6)
-            TextButton(
-              onPressed: () => context.go('/mywork'),
-              child: Text(l.actionShowAll),
-            ),
-        ] else if (h.approvalsCount > 0) ...[
-          const SizedBox(height: Gap.l),
-          Panel.rows([
-            LynRow(
-              icon: LynIcons.stamp,
-              tone: Tone.warn,
-              title: l.homeApprovalsPending,
-              trailing: CountUp(h.approvalsCount),
-              onTap: () => _open(context, '/approvals'),
-            ),
-          ]),
-        ],
-        if (auto != null) ...[
-          SectionHead(
-            l.homeAutomation,
-            action: l.flowsTitle,
-            onAction: () => _open(context, '/ops/flows'),
+    final first = <Widget>[
+      _Turn(data: data, open: (p) => _open(context, p)),
+      if (inbox.length > 1) ...[
+        const SizedBox(height: Gap.s),
+        for (final i in inbox.skip(1).take(4))
+          InboxRow(item: i, onDone: reload),
+        if ((ops?.o('inbox').i('total') ?? 0) > 5)
+          TextButton(
+            onPressed: () => context.go('/mywork'),
+            child: Text(l.actionShowAll),
           ),
-          _Automation(auto),
-        ],
-        if (counts.isNotEmpty) ...[
-          SectionHead(l.homeNumbers),
-          KpiStrip([
-            for (final k in counts)
-              Kpi(
-                k.str('label'),
-                k.i('count'),
-                note: k.i('new_this_week') > 0
-                    ? '+${l.homeNewWeek(k.i('new_this_week'))}'
-                    : null,
-                onTap: () => context.push('/m/${k.str('module')}'),
-              ),
-          ]),
-        ],
-        if (statuses.any((s) => s.i('value') > 0)) ...[
-          SectionHead(
-            l.homeTasksByStatus,
-            action: l.actionShowAll,
-            onAction: () => context.push('/m/tasks'),
-          ),
-          Panel(
-            child: SplitBar([
-              for (final s in statuses) (s.str('label'), s.i('value')),
-            ]),
-          ),
-        ],
-        if (due.isNotEmpty) _items(context, l.homeDue, due),
-        if (work.isNotEmpty) _items(context, l.homeMyTasks, work),
-        if (h.projects.isNotEmpty)
-          _items(context, l.homeProjects, fresh(h.projects)),
-        if (h.recent.isNotEmpty) ...[
-          SectionHead(
-            l.homeRecent,
-            action: l.actionShowAll,
-            onAction: (ops?.o('access').b('activity') ?? false)
-                ? () => context.push('/ops/activity')
-                : null,
-          ),
-          Panel.rows([
-            for (final a in h.recent.take(6))
-              LynRow(
-                leading: LynAvatar(a.who ?? '', size: 34),
-                title: [
-                  a.action,
-                  a.name,
-                ].where((s) => (s ?? '').isNotEmpty).join(': '),
-                subtitle: [
-                  a.who,
-                  a.when,
-                ].where((s) => (s ?? '').isNotEmpty).join(' · '),
-                onTap: a.target == null
-                    ? null
-                    : () => _open(context, a.target!.routePath),
-              ),
-          ]),
-        ],
       ],
-    );
+      if (due.isNotEmpty) ...[
+        SectionHead(l.homeDue),
+        _DueLine(due.take(6).toList(), open: (p) => _open(context, p)),
+      ],
+      if (work.isNotEmpty) _items(context, l.homeMyTasks, work),
+    ];
+    final second = <Widget>[
+      if (ops != null && ops.has('automation')) ...[
+        SectionHead(
+          l.homeAutomation,
+          action: l.flowsTitle,
+          onAction: () => _open(context, '/ops/flows'),
+        ),
+        _Automation(ops.o('automation')),
+      ],
+      if (statuses.any((s) => s.i('value') > 0)) ...[
+        SectionHead(
+          l.homeTasksByStatus,
+          action: l.actionShowAll,
+          onAction: () => context.push('/m/tasks'),
+        ),
+        Panel(
+          child: SplitBar([
+            for (final s in statuses) (s.str('label'), s.i('value')),
+          ]),
+        ),
+      ],
+      if (counts.isNotEmpty) ...[
+        SectionHead(l.homeNumbers),
+        KpiStrip([
+          for (final k in counts)
+            Kpi(
+              k.str('label'),
+              k.i('count'),
+              note: k.i('new_this_week') > 0
+                  ? '+${l.homeNewWeek(k.i('new_this_week'))}'
+                  : null,
+              onTap: () => context.push('/m/${k.str('module')}'),
+            ),
+        ]),
+      ],
+      if (projects.isNotEmpty) _items(context, l.homeProjects, projects),
+      if (h.recent.isNotEmpty) ...[
+        SectionHead(
+          l.homeRecent,
+          action: l.actionShowAll,
+          onAction: (ops?.o('access').b('activity') ?? false)
+              ? () => context.push('/ops/activity')
+              : null,
+        ),
+        for (final a in h.recent.take(6))
+          LynRow(
+            leading: LynAvatar(a.who ?? '', size: 34),
+            title: [
+              a.action,
+              a.name,
+            ].where((s) => (s ?? '').isNotEmpty).join(': '),
+            subtitle: [
+              a.who,
+              a.when,
+            ].where((s) => (s ?? '').isNotEmpty).join(' · '),
+            onTap: a.target == null
+                ? null
+                : () => _open(context, a.target!.routePath),
+          ),
+      ],
+    ];
+    return TwoPane(first: first, second: second);
   }
 
   Widget _items(BuildContext context, String title, List<HomeItem> items) =>
-      items.isEmpty
-      ? const SizedBox.shrink()
-      : Column(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionHead(title),
+          Panel.rows([
+            for (final i in items)
+              LynRow(
+                title: i.name,
+                subtitle: [
+                  i.label,
+                  i.field,
+                  i.due,
+                ].where((s) => (s ?? '').isNotEmpty).join(' · '),
+                status: i.status,
+                onTap: () => _open(context, i.target.routePath),
+              ),
+          ]),
+        ],
+      );
+}
+
+/// لوح الإشارة: العدد، وأول ما ينتظر بسببه وزر فتحه — أو هدوء صادق.
+class _Turn extends StatelessWidget {
+  const _Turn({required this.data, required this.open});
+
+  final HomeData data;
+  final Future<void> Function(String) open;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final c = context.lyn;
+    final inbox = data.ops?.o('inbox');
+    final total = inbox?.i('total') ?? data.home.approvalsCount;
+    final late = inbox?.i('late') ?? 0;
+    final top = inbox?.l('items').firstOrNull;
+    if (total == 0) {
+      return Panel(
+        child: Row(
           children: [
-            SectionHead(title),
-            Panel.rows([
-              for (final i in items)
-                LynRow(
-                  title: i.name,
-                  subtitle: [
-                    i.label,
-                    i.field,
-                    i.due,
-                  ].where((s) => (s ?? '').isNotEmpty).join(' · '),
-                  status: i.status,
-                  onTap: () => _open(context, i.target.routePath),
-                ),
-            ]),
+            const LynArt(ArtKind.clear, width: 110),
+            const SizedBox(width: Gap.l),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.homeClear, style: context.text.titleLarge),
+                  Text(l.homeClearHint, style: context.text.bodySmall),
+                ],
+              ),
+            ),
           ],
-        );
+        ),
+      );
+    }
+    final path = top == null ? '/approvals' : inboxPath(top);
+    return SignalBlock(
+      onTap: path == null ? null : () => open(path),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              CountUp(
+                total,
+                style: context.text.displayLarge!.copyWith(
+                  color: c.onHot,
+                  height: 1,
+                ),
+              ),
+              const SizedBox(width: Gap.l),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    HueText(l.homeTurn, context.text.titleLarge),
+                    if (late > 0)
+                      HueText(l.homeLateCount(late), context.text.bodyMedium),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Gap.xl),
+          if (top != null) ...[
+            HueText(top.str('title'), context.text.titleLarge, lines: 2),
+            HueText(
+              [
+                top.str('label'),
+                top.str('why'),
+                if (top.m['days'] case final num d) context.days(d.toInt()),
+              ].where((s) => s.isNotEmpty).join(' · '),
+              context.text.bodySmall,
+            ),
+          ] else
+            HueText(l.homeApprovalsPending, context.text.titleLarge),
+          if (path != null) ...[
+            const SizedBox(height: Gap.l),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: c.onHot,
+                  foregroundColor: c.hot,
+                ),
+                onPressed: () => open(path),
+                child: Text(l.actionOpen),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// المستحق على خط: نقطة لكل موعد، والمتأخر بنقطة ممتلئة مرجانية.
+class _DueLine extends StatelessWidget {
+  const _DueLine(this.items, {required this.open});
+
+  final List<HomeItem> items;
+  final Future<void> Function(String) open;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.lyn;
+    return Column(
+      children: [
+        for (final (n, i) in items.indexed)
+          InkWell(
+            borderRadius: BorderRadius.circular(Radii.m),
+            onTap: () => open(i.target.routePath),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    width: 30,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Positioned(
+                          top: n == 0 ? 28 : 0,
+                          bottom: n == items.length - 1 ? 28 : 0,
+                          child: Container(width: 2, color: c.lineStrong),
+                        ),
+                        Lamp(
+                          on: (i.days ?? 0) < 0,
+                          hue: (i.days ?? 0) < 0
+                              ? Hue.coral
+                              : kModuleHues[i.target.module] ?? Hue.aqua,
+                          size: 14,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: Gap.s),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Gap.m),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            i.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.text.titleSmall,
+                          ),
+                          Text(
+                            [
+                              i.label,
+                              i.field,
+                            ].where((s) => (s ?? '').isNotEmpty).join(' · '),
+                            style: context.text.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Center(
+                    child: Text(
+                      i.days == null ? i.due ?? '' : context.days(i.days!),
+                      style: context.text.labelMedium!.copyWith(
+                        color: (i.days ?? 0) < 0 ? c.bad : null,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// وجهة بند «الدور عليك».
+String? inboxPath(J item) {
+  final t = item.target();
+  if (t == null) return null;
+  return t.module == 'approvals' ? '/approvals/${t.id}' : t.routePath;
 }
 
 /// بند «الدور عليك» — السبب ظاهر، والتأخر كلمة لا لون فقط.
@@ -294,29 +385,30 @@ class InboxRow extends StatelessWidget {
   final J item;
   final Future<void> Function() onDone;
 
-  static IconData iconOf(String kind) => switch (kind) {
-    'approval' => LynIcons.stamp,
-    'sign' => LynIcons.pencil,
-    'policy' || 'kb' => LynIcons.fileText,
-    'request' => LynIcons.inbox,
-    'leave' || 'meeting' => LynIcons.calendarDays,
-    'task' => LynIcons.listChecks,
-    'decision' => LynIcons.gitBranch,
-    'ticket' => LynIcons.lifeBuoy,
-    'ack' => LynIcons.packageCheck,
-    'obligation' => LynIcons.handshake,
-    'compliance' => LynIcons.shieldCheck,
-    _ => LynIcons.circleDot,
+  static (IconData, Hue) lookOf(String kind) => switch (kind) {
+    'approval' => (LynIcons.stamp, Hue.violet),
+    'sign' => (LynIcons.pencil, Hue.violet),
+    'policy' || 'kb' => (LynIcons.fileText, Hue.graphite),
+    'request' => (LynIcons.inbox, Hue.violet),
+    'leave' => (LynIcons.calendarDays, Hue.orchid),
+    'meeting' => (LynIcons.calendarDays, Hue.sky),
+    'task' => (LynIcons.listChecks, Hue.aqua),
+    'decision' => (LynIcons.gitBranch, Hue.violet),
+    'ticket' => (LynIcons.lifeBuoy, Hue.sky),
+    'ack' => (LynIcons.packageCheck, Hue.amber),
+    'obligation' => (LynIcons.handshake, Hue.petrol),
+    'compliance' => (LynIcons.shieldCheck, Hue.teal),
+    _ => (LynIcons.circleDot, Hue.graphite),
   };
 
   @override
   Widget build(BuildContext context) {
     final days = item.m['days'];
-    final late = days is num && days < 0;
-    final target = item.target();
+    final (icon, hue) = lookOf(item.str('kind'));
+    final path = inboxPath(item);
     return LynRow(
-      icon: iconOf(item.str('kind')),
-      tone: late ? Tone.bad : Tone.neutral,
+      icon: icon,
+      hue: days is num && days < 0 ? Hue.coral : hue,
       title: item.str('title'),
       titleLines: 2,
       subtitle: [
@@ -324,14 +416,10 @@ class InboxRow extends StatelessWidget {
         item.str('why'),
         if (days is num) context.days(days.toInt()),
       ].where((s) => s.isNotEmpty).join(' · '),
-      onTap: target == null
+      onTap: path == null
           ? null
           : () async {
-              await context.push(
-                target.module == 'approvals'
-                    ? '/approvals/${target.id}'
-                    : target.routePath,
-              );
+              await context.push(path);
               await onDone();
             },
     );
@@ -347,17 +435,21 @@ class _Automation extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final failed = a.i('failed');
+    List<int> ints(String k) => [
+      for (final v in a.m[k] as List? ?? const []) (v as num).round(),
+    ];
     return Panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Text(
-                l.homeAutomationRuns(a.i('total')),
-                style: context.text.titleMedium,
+              Expanded(
+                child: Text(
+                  l.homeAutomationRuns(a.i('total')),
+                  style: context.text.titleMedium,
+                ),
               ),
-              const Spacer(),
               if (failed > 0)
                 StatusPill(l.homeAutomationFailed(failed), tone: Tone.bad),
             ],
@@ -365,14 +457,8 @@ class _Automation extends StatelessWidget {
           const SizedBox(height: Gap.m),
           DailyBars(
             labels: a.strings('labels'),
-            ok: [
-              for (final v in a.m['ok'] as List? ?? const [])
-                (v as num).round(),
-            ],
-            bad: [
-              for (final v in a.m['bad'] as List? ?? const [])
-                (v as num).round(),
-            ],
+            ok: ints('ok'),
+            bad: ints('bad'),
             caption: (d, ok, bad) => l.dayRuns(d, ok, bad),
           ),
         ],

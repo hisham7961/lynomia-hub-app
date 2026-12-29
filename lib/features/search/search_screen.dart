@@ -8,12 +8,17 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/json.dart';
+import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/art.dart';
 import '../../design/icons.dart';
+import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../modules/faces.g.dart';
+import '../modules/module_schema.dart';
+import 'message_path.dart';
 import 'search_repository.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -99,12 +104,12 @@ class _SearchScreenState extends State<SearchScreen> {
           onChanged: _onQueryChanged,
         ),
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(52),
+          preferredSize: const Size.fromHeight(60),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.s),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: FilterChips<bool>(
+              child: Segmented<bool>(
                 items: [(false, l.searchRecords), (true, l.searchMessages)],
                 value: _messages,
                 onChanged: (v) {
@@ -131,16 +136,9 @@ class _SearchScreenState extends State<SearchScreen> {
     }
     final hits = _hits;
     final found = _found;
-    if (hits == null && found == null) {
-      return EmptyView(
-        message: _controller.text.trim().length == 1
-            ? l.searchMinChars
-            : l.searchIntro,
-        hint: l.searchIntroHint,
-        art: ArtKind.search,
-      );
-    }
-    if ((hits ?? found!).isEmpty) {
+    if (hits == null && found == null) return _start(context);
+    final commands = _commands(context, _controller.text);
+    if ((hits ?? found!).isEmpty && commands.isEmpty) {
       return EmptyView(
         message: l.searchNoResults,
         hint: l.searchTryOther,
@@ -158,42 +156,120 @@ class _SearchScreenState extends State<SearchScreen> {
                 titleLines: 2,
                 subtitle:
                     '${m.str('author')} · ${context.ago(m.at('created_at'))}',
-                onTap: m.target() == null
-                    ? null
-                    : () => context.push(messagePath(m)),
+                onTap: switch (messagePath(m.o('target'))) {
+                  final String path => () => context.push(path),
+                  _ => null,
+                },
               ),
           ]),
         ],
       );
     }
-    // النتائج مجمّعة بوحدتها — العنوان مرة لا على كل سطر.
+    // النتائج مجمّعة بوحدتها — العنوان مرة لا على كل سطر، والأوامر قبلها.
     final groups = <String, List<SearchHit>>{};
     for (final h in hits!) {
       (groups[h.label] ??= []).add(h);
     }
     return LynList(
       children: [
+        if (commands.isNotEmpty) ...[
+          SectionHead(l.searchGo),
+          _chips(context, commands),
+        ],
         for (final g in groups.entries) ...[
           SectionHead(g.key, count: g.value.length),
-          Panel.rows([
-            for (final h in g.value)
-              LynRow(
-                title: h.name,
-                onTap: () => context.push(h.target.routePath),
-              ),
-          ]),
+          for (final h in g.value)
+            LynRow(
+              icon: LynIcons.file,
+              hue: kModuleHues[h.target.module] ?? Hue.graphite,
+              title: h.name,
+              onTap: () => context.push(h.target.routePath),
+            ),
         ],
       ],
     );
   }
-}
 
-/// وجهة رسالة: خيط مباشر، قناة، أو تبويب سجلها.
-String messagePath(J m) {
-  final t = m.target()!;
-  return switch (t.module) {
-    'dm' || 'messages' => '/messages/${t.id}',
-    'channel' || 'conversations' => '/channels/${t.id}',
-    _ => t.routePath,
-  };
+  /// قبل الكتابة: لوحة أوامر لا صفحة فارغة — إنشاء، وانتقال، من صلاحياته.
+  Widget _start(BuildContext context) {
+    final l = context.l;
+    final all = _commands(context, null);
+    return LynList(
+      children: [
+        Text(
+          _controller.text.trim().length == 1
+              ? l.searchMinChars
+              : l.searchIntroHint,
+          style: context.text.bodySmall,
+        ),
+        if (_create.isNotEmpty) ...[
+          SectionHead(l.searchCreate),
+          _chips(context, _create),
+        ],
+        SectionHead(l.searchGo),
+        _chips(context, all),
+      ],
+    );
+  }
+
+  Widget _chips(BuildContext context, List<(IconData, String, String)> items) =>
+      Wrap(
+        spacing: Gap.s,
+        runSpacing: Gap.s,
+        children: [
+          for (final (icon, label, path) in items)
+            LinkChip(label, icon: icon, onTap: () => context.push(path)),
+        ],
+      );
+
+  List<(IconData, String, String)> _create = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCreate();
+  }
+
+  /// ما يملك المستخدم إنشاءه — من المخطط الخادمي وحده.
+  Future<void> _loadCreate() async {
+    try {
+      final s = await context.hub.modules.schema();
+      if (!mounted) return;
+      setState(() {
+        _create = [
+          for (final k in const [
+            'tasks',
+            'issues',
+            'meetings',
+            'leaves',
+            'fin',
+          ])
+            if (s.modules[k] case final ModuleSchema m when m.can.a)
+              (LynIcons.plus, m.label, '/m/$k/new'),
+        ];
+      });
+    } on ApiException {
+      // الأوامر إضافة — البحث يعمل بلاها.
+    } on NetworkException {
+      // كذلك.
+    }
+  }
+
+  List<(IconData, String, String)> _commands(BuildContext context, String? q) {
+    final l = context.l;
+    final needle = q?.trim() ?? '';
+    return [
+      for (final c in [
+        (LynIcons.stamp, l.approvalsTitle, '/approvals'),
+        (LynIcons.clock, l.workdayTitle, '/workday'),
+        (LynIcons.notebookPen, l.reportsTitle, '/reports'),
+        (LynIcons.calendarDays, l.agendaTitle, '/agenda'),
+        (LynIcons.messageCircle, l.messagesTitle, '/messages'),
+        (LynIcons.scanLine, l.scannerTitle, '/scanner'),
+        (LynIcons.package, l.custodyTitle, '/custody'),
+        (LynIcons.bookmark, l.savedTitle, '/saved'),
+      ])
+        if (q == null || c.$2.contains(needle)) c,
+    ];
+  }
 }

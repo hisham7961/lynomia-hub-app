@@ -3047,7 +3047,7 @@ abstract class AppLocalizations {
   /// No description provided for @filesOpenFailed.
   ///
   /// In ar, this message translates to:
-  /// **'تعذر فتح الملف على هذا الجهاز'**
+  /// **'تعذر حفظ الملف'**
   String get filesOpenFailed;
 
   /// No description provided for @filesScanPending.
@@ -3181,6 +3181,750 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'يُفتح في المتصفح'**
   String get webOpen;
+
+  /// No description provided for @flowsFailed14.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشلت في 14 يوماً'**
+  String get flowsFailed14;
+
+  /// No description provided for @securityScoreShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'من 100'**
+  String get securityScoreShort;
+
+  /// No description provided for @securityBad.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج إصلاحاً'**
+  String get securityBad;
+
+  /// No description provided for @securityWarn.
+  ///
+  /// In ar, this message translates to:
+  /// **'للمتابعة'**
+  String get securityWarn;
+
+  /// No description provided for @securityOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'سليمة'**
+  String get securityOk;
+
+  /// No description provided for @agendaCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} موعد'**
+  String agendaCount(int n);
+
+  /// No description provided for @filesSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ الملف'**
+  String get filesSaved;
+
+  /// No description provided for @messageYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت'**
+  String get messageYou;
+
+  /// No description provided for @inventoryProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُثر على {n} من {m}'**
+  String inventoryProgress(int n, int m);
+
+  /// No description provided for @inventoryLive.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة مفتوحة'**
+  String get inventoryLive;
+
+  /// No description provided for @inventoryItems.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصول الجلسة'**
+  String get inventoryItems;
+
+  /// No description provided for @inventoryScans.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر المسحات'**
+  String get inventoryScans;
+
+  /// No description provided for @inventoryEnterCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الرمز يدوياً'**
+  String get inventoryEnterCode;
+
+  /// No description provided for @inventoryClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلقة'**
+  String get inventoryClosed;
+
+  /// No description provided for @inventoryDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'طُوبقت الجلسة'**
+  String get inventoryDone;
+
+  /// No description provided for @askIncomplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة جزئية: بعض المصادر لم يكتمل'**
+  String get askIncomplete;
+
+  /// No description provided for @askRows.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} سجل'**
+  String askRows(int n);
+
+  /// No description provided for @askHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُخفيت هذه الإجابة لتغير صلاحياتك'**
+  String get askHidden;
+
+  /// No description provided for @savedOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح في مكانها'**
+  String get savedOpen;
+
+  /// No description provided for @channelsRooms.
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرف'**
+  String get channelsRooms;
+
+  /// No description provided for @channelsGroups.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموعات'**
+  String get channelsGroups;
+
+  /// No description provided for @channelsUnfavorite.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التثبيت'**
+  String get channelsUnfavorite;
+
+  /// No description provided for @agendaPrevMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر السابق'**
+  String get agendaPrevMonth;
+
+  /// No description provided for @agendaNextMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر التالي'**
+  String get agendaNextMonth;
+
+  /// No description provided for @agendaOverflow.
+  ///
+  /// In ar, this message translates to:
+  /// **'في هذا الشهر أكثر مما يُعرض هنا؛ ضيّق المدى من الويب'**
+  String get agendaOverflow;
+
+  /// No description provided for @reportsTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسل'**
+  String get reportsTotal;
+
+  /// No description provided for @reportsPendingState.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار المراجعة'**
+  String get reportsPendingState;
+
+  /// No description provided for @reportsAcceptedState.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبول'**
+  String get reportsAcceptedState;
+
+  /// No description provided for @reportsReviseState.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج تعديلاً'**
+  String get reportsReviseState;
+
+  /// No description provided for @portalOpenTickets.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get portalOpenTickets;
+
+  /// No description provided for @scannerTorch.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصباح'**
+  String get scannerTorch;
+
+  /// No description provided for @listAsFace.
+  ///
+  /// In ar, this message translates to:
+  /// **'بهيئتها'**
+  String get listAsFace;
+
+  /// No description provided for @listAsRows.
+  ///
+  /// In ar, this message translates to:
+  /// **'سطور'**
+  String get listAsRows;
+
+  /// No description provided for @listEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا كل شيء'**
+  String get listEnd;
+
+  /// No description provided for @faceWhen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا'**
+  String get faceWhen;
+
+  /// No description provided for @faceThen.
+  ///
+  /// In ar, this message translates to:
+  /// **'فإن'**
+  String get faceThen;
+
+  /// No description provided for @faceTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى'**
+  String get faceTo;
+
+  /// No description provided for @faceLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلغ حد إعادة الطلب'**
+  String get faceLow;
+
+  /// No description provided for @faceNoDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا تاريخ'**
+  String get faceNoDate;
+
+  /// No description provided for @faceOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {total}'**
+  String faceOf(String total);
+
+  /// No description provided for @recordAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات'**
+  String get recordAbout;
+
+  /// No description provided for @recordLinks.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبط بـ'**
+  String get recordLinks;
+
+  /// No description provided for @filesOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الملف'**
+  String get filesOpen;
+
+  /// No description provided for @commentsWriteFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ النقاش على هذا السجل'**
+  String get commentsWriteFirst;
+
+  /// No description provided for @yes.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا'**
+  String get no;
+
+  /// No description provided for @leaveDecide.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرار الإجازة'**
+  String get leaveDecide;
+
+  /// No description provided for @leaveNoTurn.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرار ليس لك في هذه الإجازة'**
+  String get leaveNoTurn;
+
+  /// No description provided for @quoteSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسل العرض'**
+  String get quoteSent;
+
+  /// No description provided for @quoteEscalated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاوز حد الإرسال فأُحيل للاعتماد'**
+  String get quoteEscalated;
+
+  /// No description provided for @quoteAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجل قبول العرض'**
+  String get quoteAccepted;
+
+  /// No description provided for @purchaseReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجل الاستلام'**
+  String get purchaseReceived;
+
+  /// No description provided for @custodyHeld.
+  ///
+  /// In ar, this message translates to:
+  /// **'العهدة لدى {name}'**
+  String custodyHeld(String name);
+
+  /// No description provided for @formNothing.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تغييرات للحفظ'**
+  String get formNothing;
+
+  /// No description provided for @formSecretKeep.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتركه فارغاً لإبقاء القيمة الحالية'**
+  String get formSecretKeep;
+
+  /// No description provided for @formFix.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع {n} حقول قبل الحفظ'**
+  String formFix(int n);
+
+  /// No description provided for @fieldTagsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الوسم ثم اضغط إدخال'**
+  String get fieldTagsHint;
+
+  /// No description provided for @fieldPick.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر'**
+  String get fieldPick;
+
+  /// No description provided for @fieldClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح القيمة'**
+  String get fieldClear;
+
+  /// No description provided for @approvalStampOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمد'**
+  String get approvalStampOk;
+
+  /// No description provided for @approvalStampNo.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوض'**
+  String get approvalStampNo;
+
+  /// No description provided for @approvalReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبب'**
+  String get approvalReason;
+
+  /// No description provided for @approvalDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب قبل'**
+  String get approvalDue;
+
+  /// No description provided for @approvalNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة القرار (اختياري)'**
+  String get approvalNote;
+
+  /// No description provided for @approvalEditOp.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعدّل السجل عند الاعتماد'**
+  String get approvalEditOp;
+
+  /// No description provided for @approvalDeleteOp.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحذف السجل عند الاعتماد'**
+  String get approvalDeleteOp;
+
+  /// No description provided for @approvalAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب {type}'**
+  String approvalAbout(String type);
+
+  /// No description provided for @notifNeedsYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتظر فعلاً منك'**
+  String get notifNeedsYou;
+
+  /// No description provided for @notifNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مقروءة'**
+  String get notifNew;
+
+  /// No description provided for @notifEarlier.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبقت'**
+  String get notifEarlier;
+
+  /// No description provided for @notifAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get notifAll;
+
+  /// No description provided for @notifUnread.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير المقروء ({n})'**
+  String notifUnread(int n);
+
+  /// No description provided for @notifMute.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتم هذا النوع'**
+  String get notifMute;
+
+  /// No description provided for @notifMuted.
+  ///
+  /// In ar, this message translates to:
+  /// **'كُتم: {name}'**
+  String notifMuted(String name);
+
+  /// No description provided for @notifMarkRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليم مقروءاً'**
+  String get notifMarkRead;
+
+  /// No description provided for @notifPrefs.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي يصلك'**
+  String get notifPrefs;
+
+  /// No description provided for @notifPrefsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتوم لا يصل، ويبقى السجل في مكانه.'**
+  String get notifPrefsHint;
+
+  /// No description provided for @notifNoTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار للعلم، لا سجل يُفتح له'**
+  String get notifNoTarget;
+
+  /// No description provided for @notifClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا جديد'**
+  String get notifClear;
+
+  /// No description provided for @workNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقرب'**
+  String get workNow;
+
+  /// No description provided for @accountAppearance.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر واللغة'**
+  String get accountAppearance;
+
+  /// No description provided for @accountTools.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوات'**
+  String get accountTools;
+
+  /// No description provided for @accountLeave.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخروج'**
+  String get accountLeave;
+
+  /// No description provided for @accountRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور'**
+  String get accountRole;
+
+  /// No description provided for @sessionsThis.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الجهاز'**
+  String get sessionsThis;
+
+  /// No description provided for @sessionsActiveNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر استخدام {when}'**
+  String sessionsActiveNote(String when);
+
+  /// No description provided for @sessionsEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء'**
+  String get sessionsEnd;
+
+  /// No description provided for @sessionsEndBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يخرج هذا الجهاز من الحساب فوراً.'**
+  String get sessionsEndBody;
+
+  /// No description provided for @sessionsUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'جهاز غير معرّف'**
+  String get sessionsUnknown;
+
+  /// No description provided for @membersActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'لهم وصول'**
+  String get membersActive;
+
+  /// No description provided for @membersInvited.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعوات لم تُفعّل'**
+  String get membersInvited;
+
+  /// No description provided for @membersSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصولهم مسحوب'**
+  String get membersSuspended;
+
+  /// No description provided for @membersEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أعضاء لهذا العميل بعد'**
+  String get membersEmpty;
+
+  /// No description provided for @trackingIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقعك يُشارك أثناء الجلسة فقط'**
+  String get trackingIntro;
+
+  /// No description provided for @trackingIntroBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبدأها أنت وتنهيها أنت، والمؤشر ظاهر ما دامت تعمل.'**
+  String get trackingIntroBody;
+
+  /// No description provided for @trackingPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الإرسال'**
+  String get trackingPending;
+
+  /// No description provided for @trackingSentLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط أُرسلت'**
+  String get trackingSentLabel;
+
+  /// No description provided for @trackingSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأت {time}'**
+  String trackingSince(String time);
+
+  /// No description provided for @activationStepCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز'**
+  String get activationStepCode;
+
+  /// No description provided for @activationStepPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get activationStepPassword;
+
+  /// No description provided for @activationStepDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدخول'**
+  String get activationStepDone;
+
+  /// No description provided for @portalDelivery.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسليم المشاريع'**
+  String get portalDelivery;
+
+  /// No description provided for @portalDueInvoices.
+  ///
+  /// In ar, this message translates to:
+  /// **'فواتير مستحقة'**
+  String get portalDueInvoices;
+
+  /// No description provided for @portalLaunch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإطلاق {date}'**
+  String portalLaunch(String date);
+
+  /// No description provided for @portalLaunched.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُطلق {date}'**
+  String portalLaunched(String date);
+
+  /// No description provided for @portalUnpaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتبقي'**
+  String get portalUnpaid;
+
+  /// No description provided for @portalPaidAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدفوعة بالكامل'**
+  String get portalPaidAll;
+
+  /// No description provided for @portalInvoiceDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'تستحق {date}'**
+  String portalInvoiceDue(String date);
+
+  /// No description provided for @portalInvoicesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا فواتير بعد'**
+  String get portalInvoicesEmpty;
+
+  /// No description provided for @portalProjectsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مشاريع بعد'**
+  String get portalProjectsEmpty;
+
+  /// No description provided for @portalDocsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُشارك معك وثائق بعد'**
+  String get portalDocsEmpty;
+
+  /// No description provided for @portalChatsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا محادثات بعد'**
+  String get portalChatsEmpty;
+
+  /// No description provided for @portalValid.
+  ///
+  /// In ar, this message translates to:
+  /// **'سارية حتى {date}'**
+  String portalValid(String date);
+
+  /// No description provided for @portalExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت {date}'**
+  String portalExpired(String date);
+
+  /// No description provided for @ticketsOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوحة'**
+  String get ticketsOpen;
+
+  /// No description provided for @ticketsClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُغلقت'**
+  String get ticketsClosed;
+
+  /// No description provided for @ticketsProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع'**
+  String get ticketsProject;
+
+  /// No description provided for @ticketsNoProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مشروع'**
+  String get ticketsNoProject;
+
+  /// No description provided for @ticketsClient.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجهة'**
+  String get ticketsClient;
+
+  /// No description provided for @ticketsOpenExisting.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الطلب القائم'**
+  String get ticketsOpenExisting;
+
+  /// No description provided for @searchOpenIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'في {name}'**
+  String searchOpenIn(String name);
+
+  /// No description provided for @searchGo.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتقل إلى'**
+  String get searchGo;
+
+  /// No description provided for @searchCreate.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ'**
+  String get searchCreate;
+
+  /// No description provided for @ticketsReplies.
+  ///
+  /// In ar, this message translates to:
+  /// **'الردود'**
+  String get ticketsReplies;
 }
 
 class _AppLocalizationsDelegate

@@ -1,110 +1,112 @@
-/// رموز نظام تصميم Lynomia (LDS) على الجوال — القيم نفسها في `public/css/app.css`
-/// بالويب، فاللون والدلالة واحدان على السطحين. الشاشات تستهلك ولا تعرّف.
+/// رموز نظام التصميم على الجوال — القيم مولَّدة من `design/tokens.json` بالويب
+/// (`tokens.g.dart`)، فاللون والدلالة واحدان على السطحين. الشاشات تستهلك ولا تعرّف.
 library;
 
 import 'package:flutter/material.dart';
+
+import 'tokens.g.dart';
+
+export 'tokens.g.dart' show Hue, HueTokens, Corner;
 
 /// دلالة الحالة — لا لون بلا معنى.
 enum Tone { neutral, brand, ok, warn, bad, info }
 
 @immutable
 class LynColors extends ThemeExtension<LynColors> {
-  const LynColors({
-    required this.brand,
-    required this.brandSoft,
-    required this.hot,
+  const LynColors._({
+    required this.dark,
     required this.ground,
     required this.card,
+    required this.up,
+    required this.float,
     required this.line,
     required this.lineStrong,
+    required this.body,
     required this.ink,
     required this.inkSoft,
-    required this.petrol,
-    required this.petrolRaised,
-    required this.onPetrol,
-    required this.onPetrolSoft,
+    required this.ink3,
+    required this.brand,
+    required this.onBrand,
+    required this.signalInk,
     required this.ok,
-    required this.okBg,
-    required this.bad,
-    required this.badBg,
     required this.warn,
-    required this.warnBg,
-    required this.info,
-    required this.infoBg,
-    required this.series,
+    required this.bad,
+    required this.scrim,
+    required this.hues,
   });
 
-  static const light = LynColors(
-    brand: Color(0xFF0E7C66),
-    brandSoft: Color(0xFFDDEFE9),
-    hot: Color(0xFFE2A336),
-    ground: Color(0xFFF1F4F3),
-    card: Color(0xFFFFFFFF),
-    line: Color(0xFFDCE4E1),
-    lineStrong: Color(0xFFC3CFCB),
-    ink: Color(0xFF10231F),
-    inkSoft: Color(0xFF566863),
-    petrol: Color(0xFF0B1F1B),
-    petrolRaised: Color(0xFF15302A),
-    onPetrol: Color(0xFFFFFFFF),
-    onPetrolSoft: Color(0xFFA9BDB7),
-    ok: Color(0xFF157347),
-    okBg: Color(0xFFDFF2E7),
-    bad: Color(0xFFB3372B),
-    badBg: Color(0xFFFBE7E3),
-    warn: Color(0xFF8A5A06),
-    warnBg: Color(0xFFFBF0D5),
-    info: Color(0xFF1F5F9E),
-    infoBg: Color(0xFFE1ECF7),
-    series: _series,
+  static const light = LynColors._(
+    dark: false,
+    ground: LightTokens.page,
+    card: LightTokens.tile,
+    up: LightTokens.up,
+    float: LightTokens.float,
+    line: LightTokens.line,
+    lineStrong: LightTokens.edge,
+    body: LightTokens.body,
+    ink: LightTokens.text,
+    inkSoft: LightTokens.text2,
+    ink3: LightTokens.text3,
+    brand: LightTokens.bone,
+    onBrand: LightTokens.onBone,
+    signalInk: LightTokens.signalInk,
+    ok: LightTokens.good,
+    warn: LightTokens.watch,
+    bad: LightTokens.critical,
+    scrim: LightTokens.scrim,
+    hues: kLightHues,
   );
 
-  static const dark = LynColors(
-    brand: Color(0xFF2FB79A),
-    brandSoft: Color(0xFF12352B),
-    hot: Color(0xFFE2A336),
-    ground: Color(0xFF0A1412),
-    card: Color(0xFF101E1B),
-    line: Color(0xFF20332E),
-    lineStrong: Color(0xFF32483F),
-    ink: Color(0xFFE4EEEA),
-    inkSoft: Color(0xFF93A7A0),
-    petrol: Color(0xFF07110F),
-    petrolRaised: Color(0xFF122723),
-    onPetrol: Color(0xFFFFFFFF),
-    onPetrolSoft: Color(0xFF93A7A0),
-    ok: Color(0xFF5BD79B),
-    okBg: Color(0xFF103323),
-    bad: Color(0xFFF08A7A),
-    badBg: Color(0xFF3A1A15),
-    warn: Color(0xFFEFC04B),
-    warnBg: Color(0xFF382C0E),
-    info: Color(0xFF7FB5EA),
-    infoBg: Color(0xFF142C44),
-    series: _series,
+  static const darkColors = LynColors._(
+    dark: true,
+    ground: DarkTokens.page,
+    card: DarkTokens.tile,
+    up: DarkTokens.up,
+    float: DarkTokens.float,
+    line: DarkTokens.line,
+    lineStrong: DarkTokens.edge,
+    body: DarkTokens.body,
+    ink: DarkTokens.text,
+    inkSoft: DarkTokens.text2,
+    ink3: DarkTokens.text3,
+    brand: DarkTokens.bone,
+    onBrand: DarkTokens.onBone,
+    signalInk: DarkTokens.signalInk,
+    ok: DarkTokens.good,
+    warn: DarkTokens.watch,
+    bad: DarkTokens.critical,
+    scrim: DarkTokens.scrim,
+    hues: kDarkHues,
   );
 
-  static const _series = [
-    Color(0xFF0E7C66),
-    Color(0xFFE2A336),
-    Color(0xFF3F6FB0),
-    Color(0xFFC4553F),
-    Color(0xFF7A62B3),
-    Color(0xFF6B8F3A),
-  ];
+  final bool dark;
 
-  final Color brand, brandSoft;
+  /// الأرض، البلاطة، وما ارتفع عليها، وما يطفو فوق الصفحة.
+  final Color ground, card, up, float;
 
-  /// الزعفران: «أنت هنا» و«الدور عليك» وحدهما — لا يُستعمل زينة.
-  final Color hot;
-  final Color ground, card, line, lineStrong, ink, inkSoft;
-  final Color petrol, petrolRaised, onPetrol, onPetrolSoft;
-  final Color ok, okBg, bad, badBg, warn, warnBg, info, infoBg;
-  final List<Color> series;
+  /// `line` فاصل صفوف، و`lineStrong` حد حقل (3:1)، و`body` ملء علامة ساكنة.
+  final Color line, lineStrong, body;
+  final Color ink, inkSoft, ink3;
+
+  /// «العظم»: أسود على الفاتح وأبيض على الداكن — الفعل الرئيس والمختار.
+  final Color brand, onBrand;
+  final Color signalInk, ok, warn, bad, scrim;
+  final Map<Hue, HueTokens> hues;
+
+  /// الإشارة: «الآن» و«الدور عليك» وحدهما — لا تُستعمل زينة.
+  Color get hot => LightTokens.signal;
+  Color get onHot => LightTokens.onSignal;
+  Color get info => hue(Hue.azure).ink;
+
+  HueTokens hue(Hue h) => hues[h]!;
+
+  /// صبغة باهتة فوق البلاطة، يُقرأ عليها حبر الصبغة نفسها.
+  Color wash(Hue h) =>
+      Color.alphaBlend(hue(h).mark.withValues(alpha: dark ? .2 : .13), card);
 
   Color fg(Tone t) => switch (t) {
     Tone.neutral => inkSoft,
-    Tone.brand => brand,
+    Tone.brand => ink,
     Tone.ok => ok,
     Tone.warn => warn,
     Tone.bad => bad,
@@ -112,12 +114,8 @@ class LynColors extends ThemeExtension<LynColors> {
   };
 
   Color bg(Tone t) => switch (t) {
-    Tone.neutral => line,
-    Tone.brand => brandSoft,
-    Tone.ok => okBg,
-    Tone.warn => warnBg,
-    Tone.bad => badBg,
-    Tone.info => infoBg,
+    Tone.neutral || Tone.brand => up,
+    _ => Color.alphaBlend(fg(t).withValues(alpha: dark ? .16 : .1), card),
   };
 
   @override
@@ -134,14 +132,14 @@ abstract final class Gap {
 }
 
 abstract final class Radii {
-  static const double s = 8, m = 12, l = 18;
+  static const double s = Corner.small, m = 16, l = Corner.inner;
 }
 
 /// مدد الحركة ومنحناها — لا مدة مرتجلة في شاشة.
 abstract final class Motion {
-  static const fast = Duration(milliseconds: 140);
-  static const base = Duration(milliseconds: 240);
-  static const slow = Duration(milliseconds: 520);
+  static const fast = TimeTokens.quick;
+  static const base = TimeTokens.base;
+  static const slow = TimeTokens.slow;
   static const curve = Cubic(.2, .7, .3, 1);
 
   /// «تقليل الحركة» في النظام يصفّر المدة — الحالة النهائية تظهر فوراً.
@@ -192,3 +190,38 @@ Tone toneKey(String? k) => switch (k) {
   'info' => Tone.info,
   _ => Tone.neutral,
 };
+
+/// صبغة الحالة من كلمتها كما بالويب (`StatusHue`): الانتظار بنفسجي، والجاري
+/// مائي، وما يعمل فيروزي، والمتأخر مرجاني. اللون لا يأتي وحده أبداً.
+Hue statusHue(String? status) {
+  final s = status ?? '';
+  for (final (hue, words) in kStatusWords) {
+    if (words.any(s.contains)) return hue;
+  }
+  return switch (toneOf(s)) {
+    Tone.ok => Hue.teal,
+    Tone.bad => Hue.coral,
+    Tone.warn => Hue.amber,
+    Tone.info => Hue.azure,
+    _ => Hue.graphite,
+  };
+}
+
+/// صبغة الدلالة — لرسم العلامات والأيقونات لا للنص.
+Hue toneHue(Tone t) => switch (t) {
+  Tone.ok => Hue.teal,
+  Tone.warn => Hue.amber,
+  Tone.bad => Hue.coral,
+  Tone.info => Hue.azure,
+  _ => Hue.graphite,
+};
+
+/// صبغة ثابتة لاسم (شخص، شركة) — لا تتغير بين الشاشات والتشغيلات.
+Hue nameHue(String name) {
+  const hues = [
+    Hue.orchid, Hue.teal, Hue.azure, Hue.coral, Hue.violet, Hue.amber, //
+    Hue.sky, Hue.petrol,
+  ];
+  return hues[name.runes.fold(7, (a, r) => (a * 31 + r) & 0xffffff) %
+      hues.length];
+}

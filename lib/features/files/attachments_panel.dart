@@ -1,8 +1,6 @@
 /// لوحة مرفقات السجل (§67 §68 §69) — رفع مقطّع بتقدم/إلغاء/إعادة من الكاميرا
 /// أو مكتبة الصور أو المستندات، وعرض حقول file/img بقيمها.
-///
-/// ملاحظة عقدية: لا نقطة جوال تسرد مرفقات سجل قائمة — المعروض هنا حقول
-/// file/img من السجل وما رُفع في هذه الجلسة (موثق في docs/backend-change-requests.md).
+/// والقائمة من `GET attachments` — وكل ملف يحمل ما يملكه المستخدم عليه.
 library;
 
 import 'dart:io';
@@ -12,18 +10,21 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
-import '../../design/icons.dart';
-
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../app/di/app_scope.dart';
+import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../modules/module_repository.dart';
 import '../modules/module_schema.dart';
-import '../records/field_display.dart';
-import 'file_repository.dart';
+import 'file_opener.dart';
 
 class AttachmentsPanel extends StatefulWidget {
   const AttachmentsPanel({
@@ -44,7 +45,7 @@ class AttachmentsPanel extends StatefulWidget {
 }
 
 class _AttachmentsPanelState extends State<AttachmentsPanel> {
-  final List<AttachmentInfo> _uploaded = [];
+  final _view = GlobalKey<LoadViewState<List<J>>>();
   _UploadJob? _job;
 
   Future<void> _pickAndUpload(_PickSource source) async {
@@ -118,16 +119,15 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
         await raf.close();
       }
       // الإتمام idempotent — المفتاح ثابت لهذه الرفعة (§58).
-      final attachments = await c.files.completeUpload(
+      await c.files.completeUpload(
         session.token,
         parts: index,
         idempotencyKey: job.completeKey,
       );
       if (!mounted) return;
-      setState(() {
-        _uploaded.addAll(attachments);
-        _job = null;
-      });
+      setState(() => _job = null);
+      await _view.currentState?.reload();
+      if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l.filesUploadDone)));
     } on Object catch (e) {
@@ -162,99 +162,200 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final fileFields = widget.schema.fields
-        .where((f) => f.type == 'file' || f.type == 'img')
-        .toList();
-    final hasAny =
-        fileFields.any((f) {
-          final v = widget.record[f.key];
-          return v != null && v.toString().isNotEmpty;
-        }) ||
-        _uploaded.isNotEmpty;
+  Widget build(BuildContext context) => Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(Gap.l, Gap.m, Gap.l, 0),
+        child: _job == null ? _sources(context) : _progress(context, _job!),
+      ),
+      Expanded(
+        child: LoadView<List<J>>(
+          key: _view,
+          load: () =>
+              context.hub.files.forRecord(widget.module, widget.recordId),
+          emptyWhen: (f) => f.isEmpty,
+          emptyMessage: context.l.filesEmpty,
+          builder: (context, files, reload) => LynList(
+            children: [
+              AutoGrid(
+                children: [
+                  for (final f in files) _FileCard(f, onChanged: reload),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
 
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Wrap(
-          spacing: 8,
+  Widget _sources(BuildContext context) {
+    final l = context.l;
+    Widget source(IconData icon, String label, _PickSource s) => Expanded(
+      child: Panel(
+        padding: const EdgeInsets.symmetric(vertical: Gap.m, horizontal: 6),
+        onTap: () => _pickAndUpload(s),
+        child: Column(
           children: [
-            ActionChip(
-              avatar: const Icon(LynIcons.camera, size: 18),
-              label: Text(l.filesCamera),
-              onPressed: () => _pickAndUpload(_PickSource.camera),
-            ),
-            ActionChip(
-              avatar: const Icon(LynIcons.image, size: 18),
-              label: Text(l.filesGallery),
-              onPressed: () => _pickAndUpload(_PickSource.gallery),
-            ),
-            ActionChip(
-              avatar: const Icon(LynIcons.folder, size: 18),
-              label: Text(l.filesDocument),
-              onPressed: () => _pickAndUpload(_PickSource.document),
+            Icon(icon, size: 22),
+            const SizedBox(height: Gap.xs),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.labelMedium,
             ),
           ],
         ),
-        if (_job != null)
-          Card(
-            margin: const EdgeInsets.only(top: 12),
-            child: ListTile(
-              leading: const Icon(LynIcons.upload),
-              title: Text(
-                _job!.name,
+      ),
+    );
+    return Row(
+      children: [
+        source(LynIcons.camera, l.filesCamera, _PickSource.camera),
+        const SizedBox(width: Gap.s),
+        source(LynIcons.image, l.filesGallery, _PickSource.gallery),
+        const SizedBox(width: Gap.s),
+        source(LynIcons.folder, l.filesDocument, _PickSource.document),
+      ],
+    );
+  }
+
+  Widget _progress(BuildContext context, _UploadJob job) => Panel(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            const Icon(LynIcons.upload, size: 18),
+            const SizedBox(width: Gap.s),
+            Expanded(
+              child: Text(
+                job.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
+                style: context.text.titleSmall,
               ),
-              subtitle: _job!.failed
-                  ? Text(l.filesUploadFailed)
-                  : LinearProgressIndicator(value: _job!.progress),
-              trailing: IconButton(
-                icon: const Icon(LynIcons.close),
-                tooltip: l.actionCancel,
-                onPressed: () => setState(() {
-                  _job!.cancelled = true;
-                  _job = null;
-                }),
+            ),
+            IconButton(
+              icon: const Icon(LynIcons.close, size: 18),
+              tooltip: context.l.actionCancel,
+              onPressed: () => setState(() {
+                job.cancelled = true;
+                _job = null;
+              }),
+            ),
+          ],
+        ),
+        Text(
+          job.failed
+              ? context.l.filesUploadFailed
+              : context.l.filesUploading('${(job.progress * 100).round()}'),
+          style: context.text.bodySmall,
+        ),
+        const SizedBox(height: Gap.s),
+        Meter(job.progress, hue: job.failed ? Hue.coral : Hue.aqua),
+      ],
+    ),
+  );
+}
+
+/// ملف: امتداده وجهه، وحال فحصه ظاهر — والمصاب لا يُفتح.
+class _FileCard extends StatelessWidget {
+  const _FileCard(this.f, {required this.onChanged});
+
+  final J f;
+  final Future<void> Function() onChanged;
+
+  static String _size(int b) => b >= 1048576
+      ? '${(b / 1048576).toStringAsFixed(1)} MB'
+      : '${(b / 1024).ceil()} KB';
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final name = f.str('original_name');
+    final can = f.o('can');
+    final av = f.str('av_status');
+    final infected = av == 'infected';
+    final ext = name.contains('.') ? name.split('.').last.toUpperCase() : '';
+    return Panel(
+      onTap: can.b('download') && !infected
+          ? () => openBytes(
+              context,
+              name: name,
+              load: () => context.hub.files.download(f.str('id')),
+            )
+          : null,
+      padding: const EdgeInsets.all(Gap.m),
+      child: Row(
+        children: [
+          Container(
+            width: 52,
+            height: 62,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: context.lyn.wash(infected ? Hue.coral : nameHue(ext)),
+              borderRadius: BorderRadius.circular(Corner.small),
+            ),
+            child: Text(
+              ext.length > 4 ? ext.substring(0, 4) : ext,
+              textDirection: TextDirection.ltr,
+              style: context.text.labelMedium!.copyWith(
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
-        const SizedBox(height: 12),
-        if (!hasAny)
-          Padding(
-            padding: const EdgeInsets.only(top: 32),
-            child: EmptyView(message: l.filesEmpty),
-          )
-        else ...[
-          for (final f in fileFields)
-            if (widget.record[f.key] != null &&
-                widget.record[f.key].toString().isNotEmpty)
-              Card(
-                margin: const EdgeInsets.only(bottom: 8),
-                child: ListTile(
-                  title: Text(f.label),
-                  subtitle: FieldValueView(
-                    field: f,
-                    value: widget.record[f.key],
-                  ),
-                ),
-              ),
-          for (final a in _uploaded)
-            Card(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                leading: const Icon(LynIcons.paperclip),
-                title: Text(
-                  a.name,
-                  maxLines: 1,
+          const SizedBox(width: Gap.m),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
+                  style: context.text.titleSmall,
                 ),
-                subtitle: a.size == null ? null : Text('${a.size} B'),
-              ),
+                Text(
+                  [
+                    f.str('kind_label'),
+                    if (f.has('size')) _size(f.i('size')),
+                    context.ago(f.at('created_at')),
+                  ].where((s) => s.isNotEmpty).join(' · '),
+                  style: context.text.bodySmall,
+                ),
+                if (infected)
+                  StatusPill(l.filesInfected, tone: Tone.bad)
+                else if (av == 'pending')
+                  StatusPill(l.filesScanPending, tone: Tone.warn),
+              ],
+            ),
+          ),
+          if (can.b('delete'))
+            IconButton(
+              tooltip: l.filesDelete,
+              icon: const Icon(LynIcons.trash2, size: 18),
+              onPressed: () async {
+                if (await lynConfirm(
+                      context,
+                      title: l.filesDelete,
+                      body: l.filesDeleteBody,
+                      action: l.actionDelete,
+                      cancel: l.actionCancel,
+                      danger: true,
+                    ) &&
+                    context.mounted &&
+                    await lynRun(
+                      context,
+                      () => context.hub.files.delete(f.str('id')),
+                      done: l.filesDeleted,
+                    )) {
+                  await onChanged();
+                }
+              },
             ),
         ],
-      ],
+      ),
     );
   }
 }

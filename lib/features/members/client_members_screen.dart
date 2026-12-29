@@ -5,13 +5,14 @@ library;
 
 import 'package:flutter/material.dart';
 
-import '../../design/icons.dart';
-
 import 'package:uuid/uuid.dart';
 
-import '../../app/di/app_scope.dart';
 import '../../core/ui/async_view.dart';
-import '../../core/ui/step_up_flow.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'client_members_repository.dart';
 
@@ -46,37 +47,15 @@ class ClientMembersScreen extends StatefulWidget {
 }
 
 class _ClientMembersScreenState extends State<ClientMembersScreen> {
-  List<ClientMember>? _members;
-  Object? _error;
-  bool _loading = true;
+  final _view = GlobalKey<LoadViewState<List<ClientMember>>>();
 
-  ClientMembersRepository get _repo => AppScope.of(context).clientMembers;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      final members = await _repo.list(widget.clientId);
-      if (mounted) setState(() => _members = members);
-    } on Object catch (e) {
-      if (mounted) setState(() => _error = e);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
+  ClientMembersRepository get _repo => context.hub.clientMembers;
 
   Future<void> _invite() async {
     final result =
-        await showDialog<({String email, String? name, String role})>(
+        await showModalBottomSheet<({String email, String? name, String role})>(
           context: context,
+          isScrollControlled: true,
           builder: (ctx) => const _InviteDialog(),
         );
     if (result == null || !mounted) return;
@@ -89,24 +68,35 @@ class _ClientMembersScreenState extends State<ClientMembersScreen> {
         role: result.role,
         idempotencyKey: opKey,
       ),
-      successMessage: AppLocalizations.of(context)!.membersInviteSent,
+      successMessage: context.l.membersInviteSent,
     );
   }
 
   Future<void> _changeRole(ClientMember m) async {
-    final l = AppLocalizations.of(context)!;
-    final role = await showDialog<String>(
+    final l = context.l;
+    final role = await showModalBottomSheet<String>(
       context: context,
-      builder: (ctx) => SimpleDialog(
-        title: Text(l.membersChangeRole),
-        children: clientMemberRoles
-            .map(
-              (r) => SimpleDialogOption(
-                onPressed: () => Navigator.of(ctx).pop(r),
-                child: Text(roleLabel(l, r)),
-              ),
-            )
-            .toList(),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.l),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.membersChangeRole, style: ctx.text.titleLarge),
+              const SizedBox(height: Gap.s),
+              for (final r in clientMemberRoles)
+                LynRow(
+                  title: roleLabel(l, r),
+                  strong: r == m.role,
+                  trailing: r == m.role
+                      ? const Icon(LynIcons.check, size: 18)
+                      : null,
+                  onTap: () => Navigator.of(ctx).pop(r),
+                ),
+            ],
+          ),
+        ),
       ),
     );
     if (role == null || role == m.role || !mounted) return;
@@ -120,25 +110,18 @@ class _ClientMembersScreenState extends State<ClientMembersScreen> {
   }
 
   Future<void> _revoke(ClientMember m) async {
-    final l = AppLocalizations.of(context)!;
-    final sure = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.membersRevoke),
-        content: Text(l.membersRevokeConfirm),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(l.actionCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(l.actionConfirm),
-          ),
-        ],
-      ),
-    );
-    if (sure != true || !mounted) return;
+    final l = context.l;
+    if (!await lynConfirm(
+          context,
+          title: l.membersRevoke,
+          body: l.membersRevokeConfirm,
+          action: l.membersRevoke,
+          cancel: l.actionCancel,
+          danger: true,
+        ) ||
+        !mounted) {
+      return;
+    }
     await _run(
       () => _repo.revoke(clientId: widget.clientId, membershipId: m.id),
     );
@@ -149,87 +132,116 @@ class _ClientMembersScreenState extends State<ClientMembersScreen> {
     Future<ClientMember> Function() op, {
     String? successMessage,
   }) async {
-    try {
-      await runWithStepUp(context, op);
-      if (!mounted) return;
-      if (successMessage != null) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(successMessage)));
-      }
-      await _load();
-    } on Object catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(describeError(context, e))));
+    if (await lynRun(context, op, done: successMessage)) {
+      await _view.currentState?.reload();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.clientName?.isNotEmpty ?? false
-              ? '${l.membersTitle} — ${widget.clientName}'
-              : l.membersTitle,
-        ),
-      ),
+      appBar: AppBar(title: Text(l.membersTitle)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _invite,
         icon: const Icon(LynIcons.userPlus),
         label: Text(l.membersInvite),
       ),
-      body: AsyncView<List<ClientMember>>(
-        loading: _loading,
-        error: _error,
-        value: _members,
-        onRetry: _load,
+      body: LoadView<List<ClientMember>>(
+        key: _view,
+        load: () => _repo.list(widget.clientId),
         emptyWhen: (m) => m.isEmpty,
-        builder: (context, members) => RefreshIndicator(
-          onRefresh: _load,
-          child: ListView.separated(
-            padding: const EdgeInsets.all(8),
-            itemCount: members.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (context, i) {
-              final m = members[i];
-              return ListTile(
-                leading: CircleAvatar(
-                  child: Text(m.userName.isNotEmpty ? m.userName[0] : '؟'),
-                ),
-                title: Text(m.userName.isNotEmpty ? m.userName : m.userEmail),
-                subtitle: Text(
-                  [
-                    m.userEmail,
-                    '${roleLabel(l, m.role)} · ${statusLabel(l, m.status)} · '
-                        '${m.activated ? l.membersActivatedYes : l.membersActivatedNo}',
-                  ].join('\n'),
-                ),
-                isThreeLine: true,
-                trailing: m.status == 'suspended'
-                    ? null
-                    : PopupMenuButton<String>(
-                        onSelected: (action) => switch (action) {
-                          'role' => _changeRole(m),
-                          'revoke' => _revoke(m),
-                          _ => null,
-                        },
-                        itemBuilder: (ctx) => [
-                          PopupMenuItem(
-                            value: 'role',
-                            child: Text(l.membersChangeRole),
-                          ),
-                          PopupMenuItem(
-                            value: 'revoke',
-                            child: Text(l.membersRevoke),
-                          ),
-                        ],
-                      ),
-              );
-            },
+        emptyMessage: l.membersEmpty,
+        builder: (context, members, _) {
+          List<ClientMember> of(String s) => [
+            for (final m in members)
+              if (m.status == s) m,
+          ];
+          return LynList(
+            padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, 96),
+            children: [
+              if (widget.clientName?.isNotEmpty ?? false)
+                Text(widget.clientName!, style: context.text.headlineSmall),
+              // الوصول هو الخبر: من يدخل، من لم يفعّل، ومن سُحب وصوله.
+              for (final (status, title) in [
+                ('active', l.membersActive),
+                ('invited', l.membersInvited),
+                ('suspended', l.membersSuspended),
+              ])
+                if (of(status) case final list when list.isNotEmpty) ...[
+                  SectionHead(title, count: list.length),
+                  AutoGrid(children: [for (final m in list) _member(m)]),
+                ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _member(ClientMember m) {
+    final l = context.l;
+    final on = m.status == 'active';
+    return Panel(
+      padding: const EdgeInsets.all(Gap.m),
+      child: Row(
+        children: [
+          Opacity(
+            opacity: m.status == 'suspended' ? .5 : 1,
+            child: LynAvatar(
+              m.userName.isNotEmpty ? m.userName : m.userEmail,
+              size: 52,
+            ),
           ),
-        ),
+          const SizedBox(width: Gap.m),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  m.userName.isNotEmpty ? m.userName : m.userEmail,
+                  style: context.text.titleSmall,
+                ),
+                Text(
+                  m.userEmail,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.bodySmall,
+                ),
+                const SizedBox(height: Gap.xs),
+                Row(
+                  children: [
+                    Lamp(on: on && m.activated),
+                    const SizedBox(width: Gap.s),
+                    Expanded(
+                      child: Text(
+                        '${roleLabel(l, m.role)} · '
+                        '${m.activated ? l.membersActivatedYes : l.membersActivatedNo}',
+                        style: context.text.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          if (m.status != 'suspended')
+            PopupMenuButton<VoidCallback>(
+              tooltip: l.recordMore,
+              icon: const Icon(LynIcons.ellipsisVertical, size: 20),
+              onSelected: (run) => run(),
+              itemBuilder: (ctx) => [
+                PopupMenuItem(
+                  value: () => _changeRole(m),
+                  child: Text(l.membersChangeRole),
+                ),
+                PopupMenuItem(
+                  value: () => _revoke(m),
+                  child: Text(l.membersRevoke),
+                ),
+              ],
+            ),
+        ],
       ),
     );
   }
@@ -257,61 +269,74 @@ class _InviteDialogState extends State<_InviteDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    return AlertDialog(
-      title: Text(l.membersInvite),
-      content: Form(
-        key: _form,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextFormField(
-              controller: _email,
-              decoration: InputDecoration(labelText: l.membersEmail),
-              keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.email],
-              validator: (v) =>
-                  (v == null || !v.contains('@')) ? l.loginInvalidEmail : null,
+    final l = context.l;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        Gap.l,
+        0,
+        Gap.l,
+        Gap.l + MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: SafeArea(
+        child: Form(
+          key: _form,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l.membersInvite, style: context.text.titleLarge),
+                const SizedBox(height: Gap.l),
+                TextFormField(
+                  controller: _email,
+                  autofocus: true,
+                  textDirection: TextDirection.ltr,
+                  decoration: InputDecoration(labelText: l.membersEmail),
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email],
+                  validator: (v) => (v == null || !v.contains('@'))
+                      ? l.loginInvalidEmail
+                      : null,
+                ),
+                const SizedBox(height: Gap.m),
+                TextFormField(
+                  controller: _name,
+                  decoration: InputDecoration(labelText: l.membersNameOptional),
+                ),
+                const SizedBox(height: Gap.l),
+                Text(l.membersRole, style: context.text.bodySmall),
+                const SizedBox(height: Gap.s),
+                Wrap(
+                  spacing: Gap.s,
+                  runSpacing: Gap.s,
+                  children: [
+                    for (final r in clientMemberRoles)
+                      ChoiceChip(
+                        label: Text(roleLabel(l, r)),
+                        selected: _role == r,
+                        onSelected: (_) => setState(() => _role = r),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: Gap.xl),
+                FilledButton(
+                  onPressed: () {
+                    if (!(_form.currentState?.validate() ?? false)) return;
+                    Navigator.of(context).pop((
+                      email: _email.text.trim(),
+                      name: _name.text.trim().isEmpty
+                          ? null
+                          : _name.text.trim(),
+                      role: _role,
+                    ));
+                  },
+                  child: Text(l.membersInvite),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-            TextFormField(
-              controller: _name,
-              decoration: InputDecoration(labelText: l.membersNameOptional),
-            ),
-            const SizedBox(height: 8),
-            DropdownButtonFormField<String>(
-              initialValue: _role,
-              decoration: InputDecoration(labelText: l.membersRole),
-              items: clientMemberRoles
-                  .map(
-                    (r) => DropdownMenuItem(
-                      value: r,
-                      child: Text(roleLabel(l, r)),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (v) => setState(() => _role = v ?? _role),
-            ),
-          ],
+          ),
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l.actionCancel),
-        ),
-        FilledButton(
-          onPressed: () {
-            if (!(_form.currentState?.validate() ?? false)) return;
-            Navigator.of(context).pop((
-              email: _email.text.trim(),
-              name: _name.text.trim().isEmpty ? null : _name.text.trim(),
-              role: _role,
-            ));
-          },
-          child: Text(l.actionSend),
-        ),
-      ],
     );
   }
 }

@@ -1,5 +1,5 @@
-/// الغلاف المصادق (§16 §129) — خمس وجهات على خيط واحد، وعقدة زعفرانية تقول
-/// «أنت هنا». وصول سريع للماسح والرسائل والإشعارات من الرأس.
+/// الغلاف المصادق (§16 §129) — خمس وجهات على خيط واحد، ومحطة بلون الإشارة
+/// تقول «أنت هنا». وصول سريع للماسح والرسائل والإشعارات من الرأس.
 library;
 
 import 'package:flutter/material.dart';
@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/di/app_scope.dart';
 import '../../core/ui/context_x.dart';
+import '../../design/art.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 
@@ -59,26 +60,41 @@ class ShellFrame extends StatelessWidget {
   final List<NavItem> Function() items;
   final Listenable listenable;
 
+  void _go(int i) {
+    HapticFeedback.selectionClick();
+    shell.goBranch(i, initialLocation: i == shell.currentIndex);
+  }
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Column(
+  Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 840;
+    final nav = ListenableBuilder(
+      listenable: listenable,
+      builder: (context, _) => TrackNav(
+        items: items(),
+        current: shell.currentIndex,
+        onTap: _go,
+        vertical: wide,
+      ),
+    );
+    final body = Column(
       children: [
         const _OfflineStrip(),
         Expanded(child: shell),
       ],
-    ),
-    bottomNavigationBar: ListenableBuilder(
-      listenable: listenable,
-      builder: (context, _) => ThreadNavBar(
-        items: items(),
-        current: shell.currentIndex,
-        onTap: (i) {
-          HapticFeedback.selectionClick();
-          shell.goBranch(i, initialLocation: i == shell.currentIndex);
-        },
-      ),
-    ),
-  );
+    );
+    return Scaffold(
+      body: wide
+          ? Row(
+              children: [
+                nav,
+                Expanded(child: body),
+              ],
+            )
+          : body,
+      bottomNavigationBar: wide ? null : nav,
+    );
+  }
 }
 
 class _OfflineStrip extends StatelessWidget {
@@ -95,7 +111,7 @@ class _OfflineStrip extends StatelessWidget {
         child: connectivity.online
             ? const SizedBox(width: double.infinity)
             : Material(
-                color: context.lyn.warnBg,
+                color: context.lyn.bg(Tone.warn),
                 child: SafeArea(
                   bottom: false,
                   child: Padding(
@@ -123,70 +139,69 @@ class _OfflineStrip extends StatelessWidget {
   }
 }
 
-/// شريط التنقل: خيط واحد تنزلق عليه عقدة الموضع الحالي.
-class ThreadNavBar extends StatelessWidget {
-  const ThreadNavBar({
+/// مسار التنقل: لوح أسود في الوضعين، ومحطة الموضع الحالي بلون الإشارة.
+/// أفقي عائم على الهاتف، وعمود جانبي على اللوحي.
+class TrackNav extends StatelessWidget {
+  const TrackNav({
     super.key,
     required this.items,
     required this.current,
     required this.onTap,
+    this.vertical = false,
   });
 
   final List<NavItem> items;
   final int current;
   final ValueChanged<int> onTap;
+  final bool vertical;
+
+  static const _off = Color(0xFFB9BBC4);
 
   @override
   Widget build(BuildContext context) {
     final c = context.lyn;
-    return Material(
-      color: c.card,
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              height: 7,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  PositionedDirectional(
-                    start: 0,
-                    end: 0,
-                    top: 0,
-                    child: Container(height: 1, color: c.lineStrong),
-                  ),
-                  AnimatedAlign(
-                    duration: Motion.of(context, Motion.base),
-                    curve: Motion.curve,
-                    alignment: AlignmentDirectional(
-                      (current + .5) / items.length * 2 - 1,
-                      -1,
-                    ),
-                    child: Transform.translate(
-                      offset: const Offset(0, -4),
-                      child: Container(
-                        width: 9,
-                        height: 9,
-                        decoration: BoxDecoration(
-                          color: c.hot,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: c.card, width: 1.5),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+    final black = c.dark ? c.card : const Color(0xFF0B0B0D);
+    if (vertical) {
+      return SafeArea(
+        child: Container(
+          width: 104,
+          margin: const EdgeInsets.all(Gap.m),
+          decoration: BoxDecoration(
+            color: black,
+            borderRadius: BorderRadius.circular(Corner.tile),
+          ),
+          child: Column(
+            children: [
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: Gap.xl),
+                child: LynMark(size: 40, onDark: true),
               ),
-            ),
-            Row(
-              children: [
-                for (var i = 0; i < items.length; i++)
-                  Expanded(child: _tab(context, c, i)),
-              ],
-            ),
-          ],
+              for (var i = 0; i < items.length; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Gap.xs),
+                  child: _tab(context, c, i),
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.only(bottom: Gap.m),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Gap.m, Gap.xs, Gap.m, 0),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: black,
+            borderRadius: BorderRadius.circular(34),
+          ),
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(child: _tab(context, c, i)),
+            ],
+          ),
         ),
       ),
     );
@@ -195,22 +210,32 @@ class ThreadNavBar extends StatelessWidget {
   Widget _tab(BuildContext context, LynColors c, int i) {
     final on = i == current;
     final it = items[i];
-    final color = on ? c.ink : c.inkSoft;
     return Semantics(
       button: true,
       selected: on,
       child: InkResponse(
         onTap: () => onTap(i),
-        radius: 44,
+        radius: 40,
         child: SizedBox(
-          height: 56,
+          height: 68,
+          width: double.infinity,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Badge(
                 isLabelVisible: it.badge > 0,
                 label: Text(it.badge > 99 ? '99+' : '${it.badge}'),
-                child: Icon(it.icon, size: 22, color: on ? c.brand : color),
+                child: AnimatedContainer(
+                  duration: Motion.of(context, Motion.base),
+                  curve: Motion.curve,
+                  width: on ? 46 : 34,
+                  height: 32,
+                  decoration: ShapeDecoration(
+                    color: on ? c.hot : Colors.transparent,
+                    shape: const StadiumBorder(),
+                  ),
+                  child: Icon(it.icon, size: 20, color: on ? c.onHot : _off),
+                ),
               ),
               const SizedBox(height: 3),
               Text(
@@ -218,10 +243,10 @@ class ThreadNavBar extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textScaler: MediaQuery.textScalerOf(context)
-                    .clamp(maxScaleFactor: 1.3),
+                    .clamp(maxScaleFactor: 1.2),
                 style: context.text.labelSmall!.copyWith(
-                  color: color,
-                  fontWeight: on ? FontWeight.w700 : FontWeight.w500,
+                  color: on ? Colors.white : _off,
+                  fontWeight: on ? FontWeight.w600 : FontWeight.w500,
                 ),
               ),
             ],

@@ -8,26 +8,37 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/activation/activation_screen.dart';
 import '../../features/approvals/approvals_screen.dart';
+import '../../features/ask/ask_screen.dart';
 import '../../features/auth/login_screen.dart';
+import '../../features/channels/channel_screens.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/inventory/inventory_screens.dart';
 import '../../features/launch/launch_gate_screen.dart';
 import '../../features/members/client_members_screen.dart';
 import '../../features/messages/messages_screens.dart';
 import '../../features/modules/module_list_screen.dart';
 import '../../features/my_work/my_work_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
+import '../../features/ops/flow_screens.dart';
+import '../../features/ops/ops_screens.dart';
 import '../../features/portal/client_home_screen.dart';
 import '../../features/portal/client_shell.dart';
 import '../../features/portal/portal_screens.dart';
+import '../../features/portal/ticket_screens.dart';
 import '../../features/profile/account_screen.dart';
 import '../../features/profile/diagnostics_screen.dart';
 import '../../features/profile/sessions_screen.dart';
 import '../../features/records/record_form_screen.dart';
 import '../../features/records/record_screen.dart';
+import '../../features/saved/saved_screen.dart';
 import '../../features/scanner/scanner_screen.dart';
 import '../../features/search/search_screen.dart';
 import '../../features/shell/app_shell.dart';
 import '../../features/tracking/tracking_screen.dart';
+import '../../features/workday/agenda_screen.dart';
+import '../../features/workday/custody_screen.dart';
+import '../../features/workday/reports_screen.dart';
+import '../../features/workday/workday_screen.dart';
 import '../../features/workspaces/domains_screen.dart';
 import '../bootstrap/launch_controller.dart';
 import '../di/app_scope.dart';
@@ -237,6 +248,17 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
         ),
       ],
     ),
+    GoRoute(
+      path: '/portal/tickets',
+      builder: (context, state) => const TicketsScreen(),
+      routes: [
+        GoRoute(
+          path: ':id',
+          builder: (context, state) =>
+              TicketScreen(id: state.pathParameters['id']!),
+        ),
+      ],
+    ),
     // تفعيل حساب العميل (§13) — رابط عميق عام يسبق الدخول.
     GoRoute(
       path: '/activate/:token',
@@ -280,6 +302,7 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
       builder: (context, state) => RecordScreen(
         module: state.pathParameters['module']!,
         id: state.pathParameters['id']!,
+        tab: state.uri.queryParameters['tab'],
       ),
       routes: [
         GoRoute(
@@ -316,6 +339,79 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           path: ':id',
           builder: (context, state) =>
               ApprovalDetailScreen(id: state.pathParameters['id']!),
+        ),
+      ],
+    ),
+    // مراكز التشغيل ويوم العمل (§48 §49) — كل شاشة على نقطة خادمية قائمة.
+    GoRoute(
+      path: '/ops/flows',
+      builder: (context, state) => const FlowsScreen(),
+      routes: [
+        GoRoute(
+          path: ':id',
+          builder: (context, state) =>
+              FlowScreen(id: state.pathParameters['id']!),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/activity',
+      builder: (context, state) => const ActivityScreen(),
+    ),
+    GoRoute(path: '/ops/team', builder: (context, state) => const TeamScreen()),
+    GoRoute(path: '/ops/kpis', builder: (context, state) => const KpisScreen()),
+    GoRoute(
+      path: '/ops/integrations',
+      builder: (context, state) => const IntegrationsScreen(),
+    ),
+    GoRoute(
+      path: '/ops/security',
+      builder: (context, state) => const SecurityScreen(),
+    ),
+    GoRoute(
+      path: '/workday',
+      builder: (context, state) => const WorkdayScreen(),
+    ),
+    GoRoute(
+      path: '/reports',
+      builder: (context, state) => const ReportsScreen(),
+    ),
+    GoRoute(
+      path: '/custody',
+      builder: (context, state) => const CustodyScreen(),
+    ),
+    GoRoute(path: '/saved', builder: (context, state) => const SavedScreen()),
+    GoRoute(
+      path: '/agenda',
+      builder: (context, state) =>
+          AgendaScreen(alerts: state.uri.queryParameters['view'] == 'alerts'),
+    ),
+    GoRoute(
+      path: '/inventory',
+      builder: (context, state) => const InventoryScreen(),
+      routes: [
+        GoRoute(
+          path: ':id',
+          builder: (context, state) =>
+              InventorySessionScreen(id: state.pathParameters['id']!),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ask',
+      builder: (context, state) =>
+          AskScreen(question: state.uri.queryParameters['q']),
+    ),
+    GoRoute(
+      path: '/channels',
+      builder: (context, state) => const ChannelDirectoryScreen(),
+      routes: [
+        GoRoute(
+          path: ':id',
+          builder: (context, state) => ChannelScreen(
+            id: state.pathParameters['id']!,
+            name: state.uri.queryParameters['name'] ?? '',
+          ),
         ),
       ],
     ),

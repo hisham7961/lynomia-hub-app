@@ -32,11 +32,21 @@ class RecordData {
 
   Object? operator [](String key) => fields[key];
 
+  /// اسم السجل: أول نص غير فارغ، ثم مرجع محلول أو خيار أو تاريخ يميزه (إجازة:
+  /// «إجازة مرضية»). المعرف آخر ملجأ.
   String display(ModuleSchema schema) {
-    final f = schema.displayField;
-    final v = f == null ? null : fields[f.key];
-    final s = v?.toString() ?? '';
-    return s.isEmpty ? id : s;
+    for (final types in const [
+      ['text'],
+      ['ref', 'sel', 'date', 'dt'],
+    ]) {
+      for (final f in schema.fields) {
+        if (!types.contains(f.type)) continue;
+        final v = fields[f.key]?.toString() ?? '';
+        final shown = f.type == 'ref' ? refName(f.key, v) ?? '' : v;
+        if (shown.isNotEmpty) return shown;
+      }
+    }
+    return id;
   }
 }
 

@@ -48,7 +48,7 @@ class _ArtPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     final base = pen(c.lineStrong), accent = pen(c.brand);
-    final soft = Paint()..color = c.brandSoft;
+    final soft = Paint()..color = c.body;
 
     void line(double x1, double y1, double x2, double y2) =>
         canvas.drawLine(Offset(x1, y1), Offset(x2, y2), base);

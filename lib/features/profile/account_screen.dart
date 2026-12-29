@@ -4,14 +4,15 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../design/icons.dart';
-
 import 'package:go_router/go_router.dart';
 
 import '../../app/app.dart';
-import '../../app/di/app_scope.dart';
 import '../../core/push/push_registrar.dart';
-import '../../l10n/app_localizations.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
 import '../launch/bootstrap_repository.dart';
 import '../shell/app_shell.dart';
 
@@ -33,7 +34,7 @@ class _AccountScreenState extends State<AccountScreen> {
   }
 
   Future<void> _loadBiometricPref() async {
-    final c = AppScope.of(context);
+    final c = context.hub;
     final enabled = await c.biometricPref.enabled;
     final available = await c.biometricGate.available;
     if (mounted) {
@@ -45,8 +46,8 @@ class _AccountScreenState extends State<AccountScreen> {
   }
 
   Future<void> _pickContext({required bool company}) async {
-    final l = AppLocalizations.of(context)!;
-    final c = AppScope.of(context);
+    final l = context.l;
+    final c = context.hub;
     final dim = company
         ? c.account.bootstrap?.companies
         : c.account.bootstrap?.clients;
@@ -84,31 +85,25 @@ class _AccountScreenState extends State<AccountScreen> {
   }
 
   Future<void> _logout({required bool everywhere}) async {
-    final l = AppLocalizations.of(context)!;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        content: Text(everywhere ? l.confirmLogoutAll : l.confirmLogout),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.actionCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(everywhere ? l.actionLogoutAll : l.actionLogout),
-          ),
-        ],
-      ),
-    );
-    if (ok != true || !mounted) return;
-    await AppScope.of(context).signOut(everywhere: everywhere);
+    final l = context.l;
+    if (!await lynConfirm(
+          context,
+          title: everywhere ? l.actionLogoutAll : l.actionLogout,
+          body: everywhere ? l.confirmLogoutAll : l.confirmLogout,
+          action: everywhere ? l.actionLogoutAll : l.actionLogout,
+          cancel: l.actionCancel,
+          danger: true,
+        ) ||
+        !mounted) {
+      return;
+    }
+    await context.hub.signOut(everywhere: everywhere);
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final c = AppScope.of(context);
+    final l = context.l;
+    final c = context.hub;
     final account = c.account;
     // نمط الحساب يقود العرض: لا سياق شركات ولا أدوات داخلية لحساب العميل،
     // ومسارات القشرة (الجلسات/التشخيص) تتبع قشرته (§10 §12).
@@ -125,195 +120,133 @@ class _AccountScreenState extends State<AccountScreen> {
         builder: (context, _) {
           final user = account.user;
           final bootstrap = account.bootstrap;
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              // الهوية
-              Card(
-                margin: const EdgeInsets.only(bottom: 16),
-                child: ListTile(
-                  leading: CircleAvatar(
-                    child: Text(
-                      user?.name.isNotEmpty == true
-                          ? user!.name.characters.first
-                          : '؟',
+          return TwoPane(
+            first: [
+              // الهوية بطاقة شخص لا سطر إعداد.
+              HueHero(
+                hue: nameHue(user?.name ?? ''),
+                child: Row(
+                  children: [
+                    LynAvatar(user?.name ?? '', size: 76),
+                    const SizedBox(width: Gap.l),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          HueText(
+                            user?.name ?? '',
+                            context.text.headlineSmall,
+                            lines: 2,
+                          ),
+                          if (user?.role != null)
+                            HueText(user!.role!, context.text.titleSmall),
+                          HueText(
+                            user?.email ?? '',
+                            context.text.bodySmall,
+                            lines: 1,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  title: Text(user?.name ?? ''),
-                  subtitle: Text(
-                    [
-                      user?.email ?? '',
-                      if (user?.role != null) user!.role!,
-                    ].where((s) => s.isNotEmpty).join(' · '),
-                  ),
+                  ],
                 ),
               ),
-
               // سياق العرض (§42) — مفهوم داخلي؛ نطاق العميل عضويته الخادمية.
               if (!isClient) ...[
-                Text(
-                  l.accountContext,
-                  style: Theme.of(context).textTheme.titleMedium,
+                SectionHead(l.accountContext),
+                LynRow(
+                  icon: LynIcons.building2,
+                  hue: Hue.petrol,
+                  title: c.viewContext.companyName ?? l.accountContextAll,
+                  subtitle: l.accountContextCompany,
+                  onTap: () => _pickContext(company: true),
                 ),
-                const SizedBox(height: 8),
-                Card(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  child: Column(
-                    children: [
-                      ListTile(
-                        leading: const Icon(LynIcons.building2),
-                        title: Text(l.accountContextCompany),
-                        subtitle: Text(
-                          c.viewContext.companyName ?? l.accountContextAll,
-                        ),
-                        trailing: const Icon(LynIcons.chevronDown),
-                        onTap: () => _pickContext(company: true),
-                      ),
-                      if (_hasClients(bootstrap))
-                        ListTile(
-                          leading: const Icon(LynIcons.handshake),
-                          title: Text(l.accountContextClient),
-                          subtitle: Text(
-                            c.viewContext.clientName ?? l.accountContextAll,
-                          ),
-                          trailing: const Icon(LynIcons.chevronDown),
-                          onTap: () => _pickContext(company: false),
-                        ),
-                    ],
+                if (_hasClients(bootstrap))
+                  LynRow(
+                    icon: LynIcons.handshake,
+                    hue: Hue.petrol,
+                    title: c.viewContext.clientName ?? l.accountContextAll,
+                    subtitle: l.accountContextClient,
+                    onTap: () => _pickContext(company: false),
                   ),
-                ),
               ],
-
+              // المظهر واللغة (تفضيل محلي §79).
+              SectionHead(l.accountAppearance),
+              Segmented<ThemeMode>(
+                items: [
+                  (ThemeMode.system, l.accountThemeSystem),
+                  (ThemeMode.light, l.accountThemeLight),
+                  (ThemeMode.dark, l.accountThemeDark),
+                ],
+                icons: const {
+                  ThemeMode.system: LynIcons.sunMoon,
+                  ThemeMode.light: LynIcons.sun,
+                  ThemeMode.dark: LynIcons.moon,
+                },
+                value: _currentThemeMode(context),
+                onChanged: context.setAppThemeMode,
+              ),
+              const SizedBox(height: Gap.m),
+              Segmented<String>(
+                items: const [('ar', 'العربية'), ('en', 'English')],
+                value: Localizations.localeOf(context).languageCode,
+                onChanged: (v) => context.setAppLocale(Locale(v)),
+              ),
+            ],
+            second: [
               // الأمان والجلسات (§39 §40)
-              Text(
-                l.accountSecurity,
-                style: Theme.of(context).textTheme.titleMedium,
+              SectionHead(l.accountSecurity),
+              LynRow(
+                icon: LynIcons.smartphone,
+                title: l.accountSessions,
+                onTap: () => context.go('$accountBase/sessions'),
               ),
-              const SizedBox(height: 8),
-              Card(
-                margin: const EdgeInsets.only(bottom: 16),
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: const Icon(LynIcons.monitor),
-                      title: Text(l.accountSessions),
-                      trailing: const Icon(LynIcons.chevronRight),
-                      onTap: () => context.go('$accountBase/sessions'),
-                    ),
-                    if (_biometricAvailable)
-                      SwitchListTile(
-                        secondary: const Icon(LynIcons.fingerprint),
-                        title: Text(l.biometricPrefTitle),
-                        subtitle: Text(l.biometricPrefSubtitle),
-                        value: _biometricEnabled,
-                        onChanged: (v) async {
-                          await c.biometricPref.setEnabled(v);
-                          setState(() => _biometricEnabled = v);
-                        },
-                      ),
-                    ListTile(
-                      leading: const Icon(LynIcons.bell),
-                      title: Text(l.accountPushStatus),
-                      subtitle: Text(
-                        c.push.status == PushSetupStatus.registered
-                            ? l.pushRegistered
-                            : l.pushNotConfigured,
-                      ),
-                    ),
-                  ],
+              if (_biometricAvailable)
+                SwitchListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: Gap.m),
+                  secondary: const IconTile(icon: LynIcons.fingerprint),
+                  title: Text(l.biometricPrefTitle),
+                  subtitle: Text(l.biometricPrefSubtitle),
+                  value: _biometricEnabled,
+                  onChanged: (v) async {
+                    await c.biometricPref.setEnabled(v);
+                    if (mounted) setState(() => _biometricEnabled = v);
+                  },
                 ),
+              LynRow(
+                icon: LynIcons.bell,
+                title: l.accountPushStatus,
+                subtitle: c.push.status == PushSetupStatus.registered
+                    ? l.pushRegistered
+                    : l.pushNotConfigured,
               ),
-
-              // المظهر واللغة (تفضيل محلي §79)
-              Card(
-                margin: const EdgeInsets.only(bottom: 16),
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: const Icon(LynIcons.languages),
-                      title: Text(l.accountLanguage),
-                      trailing: SegmentedButton<String>(
-                        segments: const [
-                          ButtonSegment(value: 'ar', label: Text('عربي')),
-                          ButtonSegment(value: 'en', label: Text('EN')),
-                        ],
-                        selected: {
-                          Localizations.localeOf(context).languageCode,
-                        },
-                        onSelectionChanged: (s) =>
-                            context.setAppLocale(Locale(s.first)),
-                      ),
-                    ),
-                    ListTile(
-                      leading: const Icon(LynIcons.sunMoon),
-                      title: Text(l.accountTheme),
-                      trailing: SegmentedButton<ThemeMode>(
-                        segments: [
-                          ButtonSegment(
-                            value: ThemeMode.system,
-                            icon: const Icon(LynIcons.sunMoon, size: 18),
-                            tooltip: l.accountThemeSystem,
-                          ),
-                          ButtonSegment(
-                            value: ThemeMode.light,
-                            icon: const Icon(LynIcons.sun, size: 18),
-                            tooltip: l.accountThemeLight,
-                          ),
-                          ButtonSegment(
-                            value: ThemeMode.dark,
-                            icon: const Icon(LynIcons.moon, size: 18),
-                            tooltip: l.accountThemeDark,
-                          ),
-                        ],
-                        selected: {_currentThemeMode(context)},
-                        onSelectionChanged: (s) =>
-                            context.setAppThemeMode(s.first),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // أدوات — التتبع قدرة ميدانية داخلية (خارج قائمة العميل البيضاء).
-              if (!isClient || kDebugMode)
-                Card(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  child: Column(
-                    children: [
-                      if (!isClient)
-                        ListTile(
-                          leading: const Icon(LynIcons.mapPin),
-                          title: Text(l.trackingTitle),
-                          trailing: const Icon(LynIcons.chevronRight),
-                          onTap: () => context.push('/tracking'),
-                        ),
-                      if (kDebugMode)
-                        ListTile(
-                          leading: const Icon(LynIcons.bug),
-                          title: Text(l.diagnosticsTitle),
-                          trailing: const Icon(LynIcons.chevronRight),
-                          onTap: () => context.go('$accountBase/diagnostics'),
-                        ),
-                    ],
+              // التتبع قدرة ميدانية داخلية (خارج قائمة العميل البيضاء).
+              if (!isClient || kDebugMode) ...[
+                SectionHead(l.accountTools),
+                if (!isClient)
+                  LynRow(
+                    icon: LynIcons.mapPin,
+                    title: l.trackingTitle,
+                    onTap: () => context.push('/tracking'),
                   ),
-                ),
-
+                if (kDebugMode)
+                  LynRow(
+                    icon: LynIcons.bug,
+                    title: l.diagnosticsTitle,
+                    onTap: () => context.go('$accountBase/diagnostics'),
+                  ),
+              ],
               // الخروج (§39)
-              Card(
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: const Icon(LynIcons.logOut),
-                      title: Text(l.actionLogout),
-                      onTap: () => _logout(everywhere: false),
-                    ),
-                    ListTile(
-                      leading: const Icon(LynIcons.smartphone),
-                      title: Text(l.actionLogoutAll),
-                      onTap: () => _logout(everywhere: true),
-                    ),
-                  ],
-                ),
+              SectionHead(l.accountLeave),
+              OutlinedButton.icon(
+                onPressed: () => _logout(everywhere: false),
+                icon: const Icon(LynIcons.logOut, size: 18),
+                label: Text(l.actionLogout),
+              ),
+              const SizedBox(height: Gap.s),
+              TextButton(
+                onPressed: () => _logout(everywhere: true),
+                child: Text(l.actionLogoutAll),
               ),
             ],
           );

@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:uuid/uuid.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/api/json.dart';
 
 class UploadSession {
   const UploadSession({
@@ -131,4 +132,14 @@ class FileRepository {
     );
     return Uint8List.fromList(resp.bodyBytes ?? const []);
   }
+
+  /// مرفقات السجل كما يراها الطالب، ومع كل ملف ما يملكه عليه.
+  Future<List<J>> forRecord(String module, String recordId) async => J(
+    await api.getData(
+      'attachments',
+      query: {'module': module, 'record_id': recordId},
+    ),
+  ).l('files');
+
+  Future<void> delete(String id) => api.sendData('DELETE', 'attachments/$id');
 }

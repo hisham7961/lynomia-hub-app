@@ -11,8 +11,10 @@ import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/icons.dart';
+import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../modules/faces.g.dart';
 import '../shell/app_shell.dart';
 import 'ia_models.dart';
 
@@ -71,14 +73,13 @@ class _DomainsScreenState extends State<DomainsScreen> {
         (LynIcons.activity, l.activityTitle, l.activityAbout, '/ops/activity'),
     ];
     final tools = [
-      if (account.flag('can_ask'))
-        (LynIcons.sparkles, l.askTitle, l.askAbout, '/ask'),
-      (LynIcons.clock, l.workdayTitle, l.workdayAbout, '/workday'),
-      (LynIcons.notebookPen, l.reportsTitle, l.reportsAbout, '/reports'),
-      (LynIcons.calendarDays, l.agendaTitle, l.agendaAbout, '/agenda'),
-      (LynIcons.package, l.custodyTitle, l.custodyAbout, '/custody'),
-      (LynIcons.scanLine, l.inventoryTitle, l.inventoryAbout, '/inventory'),
-      (LynIcons.bookmark, l.savedTitle, l.savedAbout, '/saved'),
+      if (account.flag('can_ask')) (LynIcons.sparkles, l.askTitle, '/ask'),
+      (LynIcons.clock, l.workdayTitle, '/workday'),
+      (LynIcons.notebookPen, l.reportsTitle, '/reports'),
+      (LynIcons.calendarDays, l.agendaTitle, '/agenda'),
+      (LynIcons.package, l.custodyTitle, '/custody'),
+      (LynIcons.scanLine, l.inventoryTitle, '/inventory'),
+      (LynIcons.bookmark, l.savedTitle, '/saved'),
     ];
 
     return Scaffold(
@@ -96,46 +97,95 @@ class _DomainsScreenState extends State<DomainsScreen> {
           child: LynList(
             children: [
               if (account.ia.domains.isEmpty)
-                const Panel(child: EmptyView())
+                const EmptyView()
               else
-                Panel.rows([
-                  for (final d in account.ia.domains)
-                    LynRow(
-                      glyph: d.icon ?? '📁',
-                      title: d.label,
-                      subtitle: l.domainItems(
-                        d.sections.fold(0, (n, s) => n + s.destinations.length),
-                      ),
-                      onTap: () => context.go('/domains/${d.key}'),
-                    ),
-                ]),
+                AutoGrid(
+                  min: 158,
+                  children: [
+                    for (final (i, d) in account.ia.domains.indexed)
+                      _DomainBlock(d, hue: domainHue(d, i)),
+                  ],
+                ),
               if (centers.isNotEmpty) ...[
                 SectionHead(l.centersTitle),
-                _links(context, centers, Tone.brand),
+                AutoGrid(
+                  min: 300,
+                  gap: 0,
+                  children: [
+                    for (final (icon, title, about, path) in centers)
+                      LynRow(
+                        icon: icon,
+                        hue: Hue.teal,
+                        title: title,
+                        subtitle: about,
+                        onTap: () => context.push(path),
+                      ),
+                  ],
+                ),
               ],
               SectionHead(l.toolsTitle),
-              _links(context, tools, Tone.neutral),
+              Wrap(
+                spacing: Gap.s,
+                runSpacing: Gap.s,
+                children: [
+                  for (final (icon, title, path) in tools)
+                    LinkChip(
+                      title,
+                      icon: icon,
+                      onTap: () => context.push(path),
+                    ),
+                ],
+              ),
             ],
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _links(
-    BuildContext context,
-    List<(IconData, String, String, String)> items,
-    Tone tone,
-  ) => Panel.rows([
-    for (final (icon, title, about, path) in items)
-      LynRow(
-        icon: icon,
-        tone: tone,
-        title: title,
-        subtitle: about,
-        onTap: () => context.push(path),
+/// لون المجال من وحدته الأولى — فتبقى العائلة بلونها أينما ظهرت.
+Hue domainHue(IaDomain d, int i) {
+  for (final s in d.sections) {
+    for (final x in s.destinations) {
+      if (kModuleHues[x.module] case final Hue h) return h;
+    }
+  }
+  return Hue.values[i % Hue.values.length];
+}
+
+class _DomainBlock extends StatelessWidget {
+  const _DomainBlock(this.d, {required this.hue});
+
+  final IaDomain d;
+  final Hue hue;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(Corner.tile),
+    onTap: () => context.go('/domains/${d.key}'),
+    child: HueHero(
+      hue: hue,
+      padding: const EdgeInsets.all(Gap.l),
+      child: SizedBox(
+        height: 128,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            LynGlyph(d.icon ?? '📁', size: 30, color: context.lyn.hue(hue).on),
+            const Spacer(),
+            HueText(d.label, context.text.titleMedium, lines: 2),
+            HueText(
+              context.l.domainItems(
+                d.sections.fold(0, (n, s) => n + s.destinations.length),
+              ),
+              context.text.bodySmall,
+            ),
+          ],
+        ),
       ),
-  ]);
+    ),
+  );
 }
 
 class DomainDetailScreen extends StatelessWidget {
@@ -158,12 +208,40 @@ class DomainDetailScreen extends StatelessWidget {
               ? const EmptyView()
               : LynList(
                   children: [
+                    HueHero(
+                      hue: domainHue(domain, 0),
+                      child: Row(
+                        children: [
+                          LynGlyph(
+                            domain.icon ?? '📁',
+                            size: 44,
+                            color: context.lyn.hue(domainHue(domain, 0)).on,
+                          ),
+                          const SizedBox(width: Gap.l),
+                          Expanded(
+                            child: HueText(
+                              context.l.domainItems(
+                                domain.sections.fold(
+                                  0,
+                                  (n, s) => n + s.destinations.length,
+                                ),
+                              ),
+                              context.text.headlineSmall,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                     for (final section in domain.sections) ...[
                       SectionHead(section.label),
-                      Panel.rows([
-                        for (final dest in _ordered(section.destinations))
-                          DestinationTile(destination: dest),
-                      ]),
+                      AutoGrid(
+                        min: 300,
+                        gap: 0,
+                        children: [
+                          for (final dest in _ordered(section.destinations))
+                            DestinationTile(destination: dest),
+                        ],
+                      ),
                     ],
                   ],
                 ),
@@ -214,6 +292,8 @@ class DestinationTile extends StatelessWidget {
     final native = _native[destination.route];
     final web = native == null && destination.mobile == MobileFit.webOnly;
     return LynRow(
+      icon: LynIcons.circleDot,
+      hue: kModuleHues[destination.module] ?? Hue.graphite,
       title: destination.label,
       subtitle: web ? context.l.webOnlyDestination : null,
       trailing: web

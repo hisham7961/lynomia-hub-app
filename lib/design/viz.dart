@@ -18,7 +18,6 @@ class DailyBars extends StatefulWidget {
     required this.ok,
     required this.bad,
     required this.caption,
-    this.onDark = false,
   });
 
   final List<String> labels;
@@ -26,7 +25,6 @@ class DailyBars extends StatefulWidget {
 
   /// يصوغ وصف اليوم المختار: (اليوم، نجاح، فشل).
   final String Function(String day, int ok, int bad) caption;
-  final bool onDark;
 
   @override
   State<DailyBars> createState() => _DailyBarsState();
@@ -50,8 +48,7 @@ class _DailyBarsState extends State<DailyBars> {
     );
 
     void pick(double dx, double width) {
-      var i = (dx / width * n).floor().clamp(0, n - 1);
-      if (Directionality.of(context) == TextDirection.rtl) i = n - 1 - i;
+      final i = (dx / width * n).floor().clamp(0, n - 1);
       if (i != _sel) {
         HapticFeedback.selectionClick();
         setState(() => _sel = i);
@@ -67,12 +64,7 @@ class _DailyBarsState extends State<DailyBars> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              cap,
-              style: context.text.bodySmall!.copyWith(
-                color: widget.onDark ? c.onPetrolSoft : null,
-              ),
-            ),
+            Text(cap, style: context.text.bodySmall),
             const SizedBox(height: Gap.s),
             LayoutBuilder(
               builder: (context, box) => GestureDetector(
@@ -86,7 +78,9 @@ class _DailyBarsState extends State<DailyBars> {
                     tween: Tween(begin: 0, end: 1),
                     duration: Motion.of(context, Motion.slow),
                     curve: Motion.curve,
+                    // الزمن من اليسار إلى اليمين في كل لغة، كما بالويب.
                     builder: (context, t, _) => Row(
+                      textDirection: TextDirection.ltr,
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         for (var i = 0; i < n; i++)
@@ -114,8 +108,8 @@ class _DailyBarsState extends State<DailyBars> {
     final h = 80.0 * t;
     final ok = widget.ok[i] / max * h, bad = widget.bad[i] / max * h;
     final dim = i == sel ? 1.0 : .55;
-    final okColor = widget.onDark ? const Color(0xFF2FB79A) : c.brand;
-    final badColor = widget.onDark ? const Color(0xFFF08A7A) : c.bad;
+    final okColor = c.hue(Hue.teal).mark;
+    final badColor = c.hue(Hue.coral).mark;
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
@@ -131,7 +125,7 @@ class _DailyBarsState extends State<DailyBars> {
         Container(
           height: math.max(ok, 2),
           decoration: BoxDecoration(
-            color: (widget.ok[i] == 0 ? c.lineStrong : okColor).withValues(
+            color: (widget.ok[i] == 0 ? c.body : okColor).withValues(
               alpha: dim,
             ),
             borderRadius: BorderRadius.circular(3),
@@ -169,9 +163,8 @@ class SparkLine extends StatelessWidget {
           values,
           target,
           context.lyn.fg(tone),
-          context.lyn.hot,
+          context.lyn.lineStrong,
           t,
-          Directionality.of(context) == TextDirection.rtl,
         ),
       ),
     ),
@@ -179,13 +172,12 @@ class SparkLine extends StatelessWidget {
 }
 
 class _SparkPainter extends CustomPainter {
-  _SparkPainter(this.v, this.target, this.color, this.hot, this.t, this.rtl);
+  _SparkPainter(this.v, this.target, this.color, this.hot, this.t);
 
   final List<double> v;
   final double? target;
   final Color color, hot;
   final double t;
-  final bool rtl;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -194,10 +186,7 @@ class _SparkPainter extends CustomPainter {
     final lo = all.reduce(math.min), hi = all.reduce(math.max);
     final span = hi - lo == 0 ? 1 : hi - lo;
     double y(double x) => size.height - 4 - (x - lo) / span * (size.height - 8);
-    double x(int i) {
-      final p = i / (v.length - 1) * (size.width - 8) + 4;
-      return rtl ? size.width - p : p;
-    }
+    double x(int i) => i / (v.length - 1) * (size.width - 8) + 4;
 
     if (target != null) {
       final paint = Paint()
@@ -248,7 +237,7 @@ class SplitBar extends StatelessWidget {
     final c = context.lyn;
     final live = parts.where((p) => p.$2 > 0).toList();
     if (live.isEmpty) return const SizedBox.shrink();
-    Color color(int i) => i < c.series.length ? c.series[i] : c.lineStrong;
+    Color color(int i) => c.hue(statusHue(live[i].$1)).mark;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -362,9 +351,7 @@ class ThreadView extends StatelessWidget {
                       children: [
                         _dot(context, c, nodes[i]),
                         if (i < nodes.length - 1)
-                          Expanded(
-                            child: Container(width: 2, color: c.lineStrong),
-                          ),
+                          Expanded(child: Container(width: 2, color: c.body)),
                       ],
                     ),
                   ),
@@ -400,7 +387,7 @@ class ThreadView extends StatelessWidget {
   Widget _dot(BuildContext context, LynColors c, ThreadNode n) {
     final color = n.current
         ? c.hot
-        : (n.tone == Tone.neutral ? c.ground : c.bg(n.tone));
+        : (n.tone == Tone.neutral ? c.up : c.bg(n.tone));
     return Container(
       width: 32,
       height: 32,
@@ -411,7 +398,7 @@ class ThreadView extends StatelessWidget {
         border: Border.all(
           color: n.current
               ? c.hot
-              : (n.tone == Tone.neutral ? c.lineStrong : c.fg(n.tone)),
+              : (n.tone == Tone.neutral ? c.body : c.fg(n.tone)),
           width: 1.5,
         ),
       ),
@@ -419,7 +406,7 @@ class ThreadView extends StatelessWidget {
         n.icon ?? LynIcons.circle,
         size: n.icon == null ? 8 : 15,
         color: n.current
-            ? const Color(0xFF241800)
+            ? c.onHot
             : (n.tone == Tone.neutral ? c.ink : c.fg(n.tone)),
       ),
     );
@@ -450,8 +437,8 @@ class RunPulse extends StatelessWidget {
               margin: const EdgeInsetsDirectional.only(end: 3),
               decoration: BoxDecoration(
                 color: switch (s) {
-                  'ok' => c.brand,
-                  'partial' => c.hot,
+                  'ok' => c.hue(Hue.teal).mark,
+                  'partial' => c.hue(Hue.amber).mark,
                   _ => c.bad,
                 },
                 borderRadius: BorderRadius.circular(2),
@@ -489,7 +476,7 @@ class ScoreArc extends StatelessWidget {
           builder: (context, t, _) => SizedBox.square(
             dimension: size,
             child: CustomPaint(
-              painter: _ArcPainter(t, c.fg(tone), c.line),
+              painter: _ArcPainter(t, c.fg(tone), c.body),
               child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,

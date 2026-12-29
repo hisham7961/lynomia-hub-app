@@ -57,21 +57,26 @@ flutter:
   generate: true
   assets:
     - assets/fonts/alexandria.LICENSE
-    - assets/fonts/plex.LICENSE
+    - assets/fonts/geist.LICENSE
     - assets/fonts/lucide.LICENSE
-  # خطوط نظام التصميم — OFL (Alexandria · IBM Plex Sans Arabic) وISC (Lucide)
+  # خطوط نظام التصميم — OFL (Geist للاتيني والأرقام · Alexandria للعربي) وISC (Lucide)
   fonts:
-    - family: PlexArabic
+    - family: Geist
       fonts:
-        - asset: assets/fonts/PlexArabic-400.ttf
-        - asset: assets/fonts/PlexArabic-500.ttf
+        - asset: assets/fonts/Geist-400.ttf
+          weight: 400
+        - asset: assets/fonts/Geist-500.ttf
           weight: 500
-        - asset: assets/fonts/PlexArabic-600.ttf
+        - asset: assets/fonts/Geist-600.ttf
           weight: 600
-        - asset: assets/fonts/PlexArabic-700.ttf
+        - asset: assets/fonts/Geist-700.ttf
           weight: 700
     - family: Alexandria
       fonts:
+        - asset: assets/fonts/Alexandria-400.ttf
+          weight: 400
+        - asset: assets/fonts/Alexandria-500.ttf
+          weight: 500
         - asset: assets/fonts/Alexandria-600.ttf
           weight: 600
         - asset: assets/fonts/Alexandria-700.ttf

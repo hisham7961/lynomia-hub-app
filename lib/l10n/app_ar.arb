@@ -801,7 +801,7 @@
   "filesDelete": "حذف الملف",
   "filesDeleteBody": "يُحذف من السجل ولا يمكن تنزيله بعدها.",
   "filesDeleted": "حُذف الملف",
-  "filesOpenFailed": "تعذر فتح الملف على هذا الجهاز",
+  "filesOpenFailed": "تعذر حفظ الملف",
   "filesScanPending": "قيد الفحص",
   "filesInfected": "محجوب: ملف مصاب",
   "ticketsTitle": "طلبات الدعم",
@@ -851,5 +851,251 @@
       }
     }
   },
-  "webOpen": "يُفتح في المتصفح"
+  "webOpen": "يُفتح في المتصفح",
+  "flowsFailed14": "فشلت في 14 يوماً",
+  "securityScoreShort": "من 100",
+  "securityBad": "تحتاج إصلاحاً",
+  "securityWarn": "للمتابعة",
+  "securityOk": "سليمة",
+  "agendaCount": "{n} موعد",
+  "@agendaCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filesSaved": "حُفظ الملف",
+  "messageYou": "أنت",
+  "inventoryProgress": "عُثر على {n} من {m}",
+  "@inventoryProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryLive": "جلسة مفتوحة",
+  "inventoryItems": "أصول الجلسة",
+  "inventoryScans": "آخر المسحات",
+  "inventoryEnterCode": "أدخل الرمز يدوياً",
+  "inventoryClosed": "مغلقة",
+  "inventoryDone": "طُوبقت الجلسة",
+  "askIncomplete": "إجابة جزئية: بعض المصادر لم يكتمل",
+  "askRows": "{n} سجل",
+  "@askRows": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "askHidden": "أُخفيت هذه الإجابة لتغير صلاحياتك",
+  "savedOpen": "فتح في مكانها",
+  "channelsRooms": "الغرف",
+  "channelsGroups": "المجموعات",
+  "channelsUnfavorite": "إلغاء التثبيت",
+  "agendaPrevMonth": "الشهر السابق",
+  "agendaNextMonth": "الشهر التالي",
+  "agendaOverflow": "في هذا الشهر أكثر مما يُعرض هنا؛ ضيّق المدى من الويب",
+  "reportsTotal": "أُرسل",
+  "reportsPendingState": "بانتظار المراجعة",
+  "reportsAcceptedState": "مقبول",
+  "reportsReviseState": "يحتاج تعديلاً",
+  "portalOpenTickets": "طلباتي",
+  "scannerTorch": "المصباح",
+  "listAsFace": "بهيئتها",
+  "listAsRows": "سطور",
+  "listEnd": "هذا كل شيء",
+  "faceWhen": "إذا",
+  "faceThen": "فإن",
+  "faceTo": "إلى",
+  "faceLow": "بلغ حد إعادة الطلب",
+  "faceNoDate": "بلا تاريخ",
+  "faceOf": "من {total}",
+  "@faceOf": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "recordAbout": "البيانات",
+  "recordLinks": "مرتبط بـ",
+  "filesOpen": "فتح الملف",
+  "commentsWriteFirst": "ابدأ النقاش على هذا السجل",
+  "yes": "نعم",
+  "no": "لا",
+  "leaveDecide": "قرار الإجازة",
+  "leaveNoTurn": "القرار ليس لك في هذه الإجازة",
+  "quoteSent": "أُرسل العرض",
+  "quoteEscalated": "تجاوز حد الإرسال فأُحيل للاعتماد",
+  "quoteAccepted": "سُجل قبول العرض",
+  "purchaseReceived": "سُجل الاستلام",
+  "custodyHeld": "العهدة لدى {name}",
+  "@custodyHeld": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formNothing": "لا تغييرات للحفظ",
+  "formSecretKeep": "اتركه فارغاً لإبقاء القيمة الحالية",
+  "formFix": "راجع {n} حقول قبل الحفظ",
+  "@formFix": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldTagsHint": "اكتب الوسم ثم اضغط إدخال",
+  "fieldPick": "اختر",
+  "fieldClear": "مسح القيمة",
+  "approvalStampOk": "معتمد",
+  "approvalStampNo": "مرفوض",
+  "approvalReason": "السبب",
+  "approvalDue": "مطلوب قبل",
+  "approvalNote": "ملاحظة القرار (اختياري)",
+  "approvalEditOp": "يعدّل السجل عند الاعتماد",
+  "approvalDeleteOp": "يحذف السجل عند الاعتماد",
+  "approvalAbout": "طلب {type}",
+  "@approvalAbout": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNeedsYou": "تنتظر فعلاً منك",
+  "notifNew": "غير مقروءة",
+  "notifEarlier": "سبقت",
+  "notifAll": "الكل",
+  "notifUnread": "غير المقروء ({n})",
+  "@notifUnread": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifMute": "كتم هذا النوع",
+  "notifMuted": "كُتم: {name}",
+  "@notifMuted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMarkRead": "تعليم مقروءاً",
+  "notifPrefs": "ما الذي يصلك",
+  "notifPrefsHint": "المكتوم لا يصل، ويبقى السجل في مكانه.",
+  "notifNoTarget": "إشعار للعلم، لا سجل يُفتح له",
+  "notifClear": "لا جديد",
+  "workNow": "الأقرب",
+  "accountAppearance": "المظهر واللغة",
+  "accountTools": "أدوات",
+  "accountLeave": "الخروج",
+  "accountRole": "الدور",
+  "sessionsThis": "هذا الجهاز",
+  "sessionsActiveNote": "آخر استخدام {when}",
+  "@sessionsActiveNote": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsEnd": "إنهاء",
+  "sessionsEndBody": "يخرج هذا الجهاز من الحساب فوراً.",
+  "sessionsUnknown": "جهاز غير معرّف",
+  "membersActive": "لهم وصول",
+  "membersInvited": "دعوات لم تُفعّل",
+  "membersSuspended": "وصولهم مسحوب",
+  "membersEmpty": "لا أعضاء لهذا العميل بعد",
+  "trackingIntro": "موقعك يُشارك أثناء الجلسة فقط",
+  "trackingIntroBody": "تبدأها أنت وتنهيها أنت، والمؤشر ظاهر ما دامت تعمل.",
+  "trackingPending": "بانتظار الإرسال",
+  "trackingSentLabel": "نقاط أُرسلت",
+  "trackingSince": "بدأت {time}",
+  "@trackingSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "activationStepCode": "الرمز",
+  "activationStepPassword": "كلمة المرور",
+  "activationStepDone": "الدخول",
+  "portalDelivery": "تسليم المشاريع",
+  "portalDueInvoices": "فواتير مستحقة",
+  "portalLaunch": "الإطلاق {date}",
+  "@portalLaunch": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portalLaunched": "أُطلق {date}",
+  "@portalLaunched": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portalUnpaid": "المتبقي",
+  "portalPaidAll": "مدفوعة بالكامل",
+  "portalInvoiceDue": "تستحق {date}",
+  "@portalInvoiceDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portalInvoicesEmpty": "لا فواتير بعد",
+  "portalProjectsEmpty": "لا مشاريع بعد",
+  "portalDocsEmpty": "لم تُشارك معك وثائق بعد",
+  "portalChatsEmpty": "لا محادثات بعد",
+  "portalValid": "سارية حتى {date}",
+  "@portalValid": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portalExpired": "انتهت {date}",
+  "@portalExpired": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketsOpen": "مفتوحة",
+  "ticketsClosed": "أُغلقت",
+  "ticketsProject": "المشروع",
+  "ticketsNoProject": "بلا مشروع",
+  "ticketsClient": "الجهة",
+  "ticketsOpenExisting": "فتح الطلب القائم",
+  "searchOpenIn": "في {name}",
+  "@searchOpenIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchGo": "انتقل إلى",
+  "searchCreate": "أنشئ",
+  "ticketsReplies": "الردود"
 }

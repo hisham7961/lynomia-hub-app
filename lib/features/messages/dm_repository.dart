@@ -2,9 +2,12 @@
 /// (لا thread_key من العميل، ولا استعلام عن محادثات الغير).
 library;
 
+import 'dart:typed_data';
+
 import 'package:uuid/uuid.dart';
 
 import '../../core/api/api_client.dart';
+import '../comments/comment_repository.dart' show CommentReaction;
 
 class DmThread {
   const DmThread({
@@ -45,6 +48,9 @@ class DmMessage {
     this.deleted = false,
     this.hasAttachment = false,
     this.read = false,
+    this.edited = false,
+    this.reactions = const [],
+    this.attachmentName,
     this.createdAt,
   });
 
@@ -55,6 +61,12 @@ class DmMessage {
     deleted: j['deleted'] == true,
     hasAttachment: j['has_attachment'] == true,
     read: j['read'] == true,
+    edited: j['edited'] == true,
+    reactions: (j['reactions'] as List? ?? const [])
+        .whereType<Map>()
+        .map((e) => CommentReaction.fromJson(e.cast<String, dynamic>()))
+        .toList(),
+    attachmentName: (j['attachment'] as Map?)?['name']?.toString(),
     createdAt: DateTime.tryParse(j['created_at']?.toString() ?? ''),
   );
 
@@ -63,7 +75,9 @@ class DmMessage {
   final String? body;
   final bool deleted;
   final bool hasAttachment;
-  final bool read;
+  final bool read, edited;
+  final List<CommentReaction> reactions;
+  final String? attachmentName;
   final DateTime? createdAt;
 }
 
@@ -113,4 +127,23 @@ class DmRepository {
               as num?)
           ?.toInt() ??
       0;
+
+  Future<void> edit(String id, String body) =>
+      api.sendData('PATCH', 'dm/messages/$id', body: {'body': body});
+
+  Future<void> retract(String id) => api.sendData('DELETE', 'dm/messages/$id');
+
+  Future<void> react(String id, String emoji) =>
+      api.sendData('POST', 'dm/messages/$id/react', body: {'emoji': emoji});
+
+  Future<Uint8List> attachment(String id) async => Uint8List.fromList(
+    (await api.send(
+          ApiRequest(
+            'GET',
+            'dm/messages/$id/attachment',
+            timeout: const Duration(minutes: 3),
+          ),
+        )).bodyBytes ??
+        const [],
+  );
 }

@@ -7,14 +7,19 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../core/ui/context_x.dart';
 import '../../design/icons.dart';
-
-import '../../app/di/app_scope.dart';
-import '../../core/ui/async_view.dart';
+import '../../design/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../modules/module_repository.dart';
 import '../modules/module_schema.dart';
 import 'field_display.dart';
+import 'ref_picker.dart';
+
+/// حقل لا يعلنه `Form` بنفسه (تاريخ، رقائق، مرجع) تغيّر بيد المستخدم.
+class FieldTouched extends Notification {
+  const FieldTouched();
+}
 
 class FieldEditor extends StatelessWidget {
   const FieldEditor({
@@ -23,12 +28,18 @@ class FieldEditor extends StatelessWidget {
     required this.initialValue,
     required this.onSaved,
     this.serverError,
+    this.record,
+    this.creating = true,
   });
 
   final FieldSpec field;
   final Object? initialValue;
   final void Function(Object?) onSaved;
   final String? serverError;
+
+  /// السجل المفتوح للتعديل — منه أسماء المراجع المختارة.
+  final RecordData? record;
+  final bool creating;
 
   @override
   Widget build(BuildContext context) {
@@ -42,13 +53,17 @@ class FieldEditor extends StatelessWidget {
             child: const Icon(LynIcons.lock, size: 18),
           ),
         ),
-        child: FieldValueView(field: field, value: initialValue),
+        child: FieldValueView(
+          field: field,
+          value: initialValue,
+          record: record,
+        ),
       );
     }
 
     switch (field.type) {
       case 'ta':
-        return _text(context, maxLines: 4);
+        return _text(context, maxLines: 10);
       case 'num':
         return _text(
           context,
@@ -110,6 +125,7 @@ class FieldEditor extends StatelessWidget {
       case 'ref':
         return _RefEditor(
           field: field,
+          record: record,
           initialValue: initialValue,
           onSaved: onSaved,
           decoration: _decoration(context),
@@ -120,7 +136,11 @@ class FieldEditor extends StatelessWidget {
         return InputDecorator(
           decoration: _decoration(context)
               .copyWith(helperText: l.fieldAttachmentViaTab),
-          child: FieldValueView(field: field, value: initialValue),
+          child: FieldValueView(
+            field: field,
+            value: initialValue,
+            record: record,
+          ),
         );
       default: // text وأي نوع مجهول مستقبلي — محرر نصي آمن (§93)
         return _text(context);
@@ -129,9 +149,12 @@ class FieldEditor extends StatelessWidget {
 
   InputDecoration _decoration(BuildContext context) => InputDecoration(
     labelText: field.label + (field.required ? ' *' : ''),
-    helperText: field.hint,
+    helperText: field.type == 'sec' && !creating
+        ? context.l.formSecretKeep
+        : field.hint,
+    helperMaxLines: 3,
     errorText: serverError,
-    border: const OutlineInputBorder(),
+    errorMaxLines: 3,
   );
 
   Widget _text(
@@ -143,13 +166,17 @@ class FieldEditor extends StatelessWidget {
   }) {
     final l = AppLocalizations.of(context)!;
     return TextFormField(
-      initialValue: initialValue?.toString() ?? '',
+      initialValue: obscure ? '' : initialValue?.toString() ?? '',
       maxLines: obscure ? 1 : maxLines,
+      minLines: obscure || maxLines == 1 ? null : 3,
       obscureText: obscure,
       keyboardType: keyboardType,
       textDirection: ltr ? TextDirection.ltr : null,
       decoration: _decoration(context),
-      validator: (v) => field.required && (v == null || v.trim().isEmpty)
+      validator: (v) =>
+          field.required &&
+              (creating || !obscure) &&
+              (v == null || v.trim().isEmpty)
           ? l.fieldRequired(field.label)
           : null,
       onSaved: (v) => onSaved(v?.trim() ?? ''),
@@ -227,7 +254,9 @@ class _DateEditorState extends State<_DateEditor> {
         );
       }
     }
+    if (!mounted) return;
     setState(() => _value = result);
+    const FieldTouched().dispatch(context);
   }
 
   @override
@@ -254,28 +283,28 @@ class _DateEditorState extends State<_DateEditor> {
         child: InputDecorator(
           decoration: widget.decoration.copyWith(
             errorText: widget.decoration.errorText ?? state.errorText,
-            suffixIcon: const Icon(LynIcons.calendarDays),
+            suffixIcon: _value == null || widget.field.required
+                ? const Icon(LynIcons.calendarDays)
+                : IconButton(
+                    tooltip: l.fieldClear,
+                    icon: const Icon(LynIcons.close, size: 18),
+                    onPressed: () {
+                      setState(() => _value = null);
+                      const FieldTouched().dispatch(context);
+                    },
+                  ),
           ),
           child: Text(
             _value == null
                 ? l.fieldPickDate
-                : FieldValueViewText.format(context, _value!, widget.withTime),
-            textDirection: TextDirection.ltr,
+                : widget.withTime
+                ? '${context.date(_value!.toLocal())} · '
+                      '${context.clock(_value!.toLocal())}'
+                : context.date(_value!),
           ),
         ),
       ),
     );
-  }
-}
-
-/// تنسيق تاريخ للعرض داخل المحرر.
-abstract final class FieldValueViewText {
-  static String format(BuildContext context, DateTime value, bool withTime) {
-    final d = value.toLocal();
-    final date =
-        '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-    if (!withTime) return date;
-    return '$date ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
   }
 }
 
@@ -323,15 +352,17 @@ class _MultiSelectEditorState extends State<_MultiSelectEditor> {
           errorText: widget.decoration.errorText ?? state.errorText,
         ),
         child: Wrap(
-          spacing: 6,
-          runSpacing: 6,
+          spacing: Gap.s,
+          runSpacing: Gap.s,
           children: [
             for (final o in widget.field.options ?? const <String>[])
               FilterChip(
                 label: Text(o),
                 selected: _selected.contains(o),
-                onSelected: (on) =>
-                    setState(() => on ? _selected.add(o) : _selected.remove(o)),
+                onSelected: (on) {
+                  setState(() => on ? _selected.add(o) : _selected.remove(o));
+                  const FieldTouched().dispatch(context);
+                },
               ),
           ],
         ),
@@ -387,11 +418,15 @@ class _TagsEditorState extends State<_TagsEditor> {
       if (!_tags.contains(t)) _tags.add(t);
       _input.clear();
     });
+    const FieldTouched().dispatch(context);
   }
 
   @override
   Widget build(BuildContext context) => FormField<List<String>>(
-    onSaved: (_) => widget.onSaved(_tags),
+    onSaved: (_) {
+      _add(_input.text); // وسم كُتب ولم يُضغط له إدخال لا يضيع
+      widget.onSaved(_tags);
+    },
     builder: (state) => InputDecorator(
       decoration: widget.decoration,
       child: Column(
@@ -410,9 +445,13 @@ class _TagsEditorState extends State<_TagsEditor> {
           ),
           TextField(
             controller: _input,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               isDense: true,
+              filled: false,
+              hintText: context.l.fieldTagsHint,
               border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
             ),
             onSubmitted: _add,
           ),
@@ -422,15 +461,17 @@ class _TagsEditorState extends State<_TagsEditor> {
   );
 }
 
-/// منتقي مرجع خادمي (§19): يبحث في وحدة `ref` عبر المحرك العام ويخزن المعرف.
+/// منتقي مرجع خادمي (§19): خيارات يحسبها الخادم للمستخدم، ويُخزن المعرف.
 class _RefEditor extends StatefulWidget {
   const _RefEditor({
     required this.field,
     required this.initialValue,
     required this.onSaved,
     required this.decoration,
+    this.record,
   });
 
+  final RecordData? record;
   final FieldSpec field;
   final Object? initialValue;
   final void Function(Object?) onSaved;
@@ -452,16 +493,20 @@ class _RefEditorState extends State<_RefEditor> {
         : (init?.toString().isNotEmpty ?? false)
         ? [init.toString()]
         : <String>[];
-    _selected = [for (final id in ids) (id: id, name: id)];
+    // اسم لم يحله الخادم يُقال بصدق — المعرّف لا يُعرض اسماً.
+    _selected = [
+      for (final id in ids)
+        (id: id, name: widget.record?.refName(widget.field.key, id) ?? ''),
+    ];
   }
 
   Future<void> _pick() async {
-    final picked = await showModalBottomSheet<({String id, String name})>(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) => _RefPickerSheet(refModule: widget.field.ref!),
+    final picked = await pickRef(
+      context,
+      ref: widget.field.ref!,
+      title: widget.field.label,
     );
-    if (picked == null) return;
+    if (picked == null || !mounted) return;
     setState(() {
       if (widget.field.multi) {
         if (!_selected.any((s) => s.id == picked.id)) _selected.add(picked);
@@ -469,6 +514,7 @@ class _RefEditorState extends State<_RefEditor> {
         _selected = [picked];
       }
     });
+    const FieldTouched().dispatch(context);
   }
 
   @override
@@ -491,14 +537,14 @@ class _RefEditorState extends State<_RefEditor> {
             suffixIcon: const Icon(LynIcons.search),
           ),
           child: _selected.isEmpty
-              ? Text(l.fieldPickReference(widget.field.ref ?? ''))
+              ? Text(l.fieldPick, style: context.text.bodyLarge)
               : Wrap(
                   spacing: 6,
                   runSpacing: 6,
                   children: [
                     for (final s in _selected)
                       InputChip(
-                        label: Text(s.name),
+                        label: Text(s.name.isEmpty ? l.recordNotFound : s.name),
                         onDeleted: () => setState(
                           () => _selected.removeWhere((x) => x.id == s.id),
                         ),
@@ -506,101 +552,6 @@ class _RefEditorState extends State<_RefEditor> {
                   ],
                 ),
         ),
-      ),
-    );
-  }
-}
-
-class _RefPickerSheet extends StatefulWidget {
-  const _RefPickerSheet({required this.refModule});
-
-  final String refModule;
-
-  @override
-  State<_RefPickerSheet> createState() => _RefPickerSheetState();
-}
-
-class _RefPickerSheetState extends State<_RefPickerSheet> {
-  List<RecordData> _records = const [];
-  ModuleSchema? _schema;
-  bool _loading = true;
-  Object? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _search('');
-  }
-
-  Future<void> _search(String q) async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    final c = AppScope.of(context);
-    try {
-      final snapshot = await c.modules.schema();
-      final page = await c.modules.list(widget.refModule, q: q.trim(), per: 30);
-      if (!mounted) return;
-      setState(() {
-        _schema = snapshot.modules[widget.refModule];
-        _records = page.items;
-        _loading = false;
-      });
-    } on Object catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _error = e;
-        _loading = false;
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.7,
-      builder: (context, scroll) => Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              autofocus: true,
-              decoration: InputDecoration(
-                hintText: l.moduleSearchHint(
-                  _schema?.label ?? widget.refModule,
-                ),
-                prefixIcon: const Icon(LynIcons.search),
-                border: const OutlineInputBorder(),
-                isDense: true,
-              ),
-              onSubmitted: _search,
-            ),
-          ),
-          Expanded(
-            child: _loading
-                ? const Center(child: CircularProgressIndicator())
-                : _error != null
-                ? ErrorView(error: _error!, onRetry: () => _search(''))
-                : _records.isEmpty
-                ? const EmptyView()
-                : ListView.builder(
-                    controller: scroll,
-                    itemCount: _records.length,
-                    itemBuilder: (context, i) {
-                      final r = _records[i];
-                      final name = _schema == null ? r.id : r.display(_schema!);
-                      return ListTile(
-                        title: Text(name),
-                        onTap: () =>
-                            Navigator.pop(context, (id: r.id, name: name)),
-                      );
-                    },
-                  ),
-          ),
-        ],
       ),
     );
   }

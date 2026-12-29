@@ -11,7 +11,7 @@ import 'tokens.dart';
 /// عرض محتوى مقيد على الأجهزة اللوحية — لا أسطر بعرض الشاشة.
 const double kReadable = 760;
 
-/// قائمة شاشة قياسية: حشوة واحدة، عرض مقروء، وتتابع ظهور هادئ.
+/// قائمة شاشة قياسية: حشوة واحدة وعرض مقروء على اللوحي.
 class LynList extends StatelessWidget {
   const LynList({
     super.key,
@@ -38,7 +38,7 @@ class LynList extends StatelessWidget {
   }
 }
 
-/// لوح — سطح محدود بحد شعري، بلا ظل.
+/// بلاطة — سطح ممتلئ على الأرض، بلا حد ولا ظل.
 class Panel extends StatelessWidget {
   const Panel({
     super.key,
@@ -51,11 +51,11 @@ class Panel extends StatelessWidget {
   /// لوح أسطر: فواصل شعرية بين الأبناء بلا حشوة.
   factory Panel.rows(List<Widget> rows, {Key? key}) => Panel(
     key: key,
-    padding: EdgeInsets.zero,
+    padding: const EdgeInsets.symmetric(vertical: 4),
     child: Column(
       children: [
         for (var i = 0; i < rows.length; i++) ...[
-          if (i > 0) const Divider(),
+          if (i > 0) const Divider(indent: 14, endIndent: 14),
           rows[i],
         ],
       ],
@@ -110,30 +110,45 @@ class SectionHead extends StatelessWidget {
   );
 }
 
-/// حالة — كلمة على خلفية دلالتها، ومعها نقطة فلا يعتمد المعنى على اللون.
+/// حالة — نقطة بصبغتها وكلمة بحبرها، فلا يعتمد المعنى على اللون وحده.
 class StatusPill extends StatelessWidget {
-  const StatusPill(this.label, {super.key, this.tone});
+  const StatusPill(this.label, {super.key, this.tone, this.hue});
 
   final String label;
   final Tone? tone;
+  final Hue? hue;
 
   @override
   Widget build(BuildContext context) {
-    final t = tone ?? toneOf(label);
     final c = context.lyn;
+    final h = hue ?? (tone == null ? statusHue(label) : toneHue(tone!));
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-      decoration: BoxDecoration(
-        color: c.bg(t),
-        borderRadius: BorderRadius.circular(20),
+      padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 10, 4),
+      decoration: ShapeDecoration(
+        color: c.wash(h),
+        shape: const StadiumBorder(),
       ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: context.text.labelMedium!.copyWith(
-          color: t == Tone.neutral ? c.ink : c.fg(t),
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(
+              color: c.hue(h).mark,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.labelMedium!.copyWith(color: c.hue(h).ink),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -154,6 +169,7 @@ class LynRow extends StatelessWidget {
     this.onTap,
     this.titleLines = 1,
     this.strong = false,
+    this.hue,
   });
 
   final String title;
@@ -169,6 +185,7 @@ class LynRow extends StatelessWidget {
   final VoidCallback? onTap;
   final int titleLines;
   final bool strong;
+  final Hue? hue;
 
   @override
   Widget build(BuildContext context) {
@@ -177,7 +194,7 @@ class LynRow extends StatelessWidget {
         leading ??
         (icon == null && glyph == null
             ? null
-            : IconTile(icon: icon, glyph: glyph, tone: tone));
+            : IconTile(icon: icon, glyph: glyph, tone: tone, hue: hue));
     return InkWell(
       onTap: onTap,
       child: ConstrainedBox(
@@ -222,7 +239,7 @@ class LynRow extends StatelessWidget {
               ],
               if (onTap != null && trailing == null) ...[
                 const SizedBox(width: Gap.xs),
-                Icon(LynIcons.chevronRight, size: 18, color: c.lineStrong),
+                Icon(LynIcons.chevronRight, size: 18, color: c.ink3),
               ],
             ],
           ),
@@ -238,26 +255,37 @@ class IconTile extends StatelessWidget {
     this.icon,
     this.glyph,
     this.tone = Tone.neutral,
-    this.size = 38,
+    this.hue,
+    this.solid = false,
+    this.size = 40,
   });
 
   final IconData? icon;
   final String? glyph;
   final Tone tone;
+  final Hue? hue;
+
+  /// كتلة ممتلئة بالصبغة — للرؤوس لا للصفوف.
+  final bool solid;
   final double size;
 
   @override
   Widget build(BuildContext context) {
     final c = context.lyn;
-    final fg = tone == Tone.neutral ? c.ink : c.fg(tone);
+    final h = hue ?? (tone == Tone.neutral ? null : toneHue(tone));
+    final t = h == null ? null : c.hue(h);
+    final fg = t == null ? c.ink : (solid ? t.on : t.ink);
     return ExcludeSemantics(
       child: Container(
         width: size,
         height: size,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: tone == Tone.neutral ? c.ground : c.bg(tone),
-          borderRadius: BorderRadius.circular(Radii.m),
+          color: t == null ? c.up : (solid ? null : c.wash(h!)),
+          gradient: t != null && solid
+              ? LinearGradient(colors: [t.blockA, t.blockB])
+              : null,
+          borderRadius: BorderRadius.circular(size * .32),
         ),
         child: icon != null
             ? Icon(icon, size: size * .5, color: fg)
@@ -304,7 +332,7 @@ class LynAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.lyn;
-    final hue = c.series[name.hashCode.abs() % c.series.length];
+    final t = c.hue(nameHue(name));
     return ExcludeSemantics(
       child: Stack(
         clipBehavior: Clip.none,
@@ -314,8 +342,12 @@ class LynAvatar extends StatelessWidget {
             height: size,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: Color.alphaBlend(hue.withValues(alpha: .2), c.card),
-              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [t.blockA, t.blockB],
+              ),
+              borderRadius: BorderRadius.circular(size * .36),
             ),
             child: Text(
               initial(name),
@@ -325,7 +357,7 @@ class LynAvatar extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 fontSize: size * .4,
                 height: 1.1,
-                color: c.ink,
+                color: t.on,
               ),
             ),
           ),
@@ -460,8 +492,10 @@ class FilterChips<T> extends StatelessWidget {
     required this.items,
     required this.value,
     required this.onChanged,
+    this.padding = EdgeInsets.zero,
   });
 
+  final EdgeInsets padding;
   final List<(T, String)> items;
   final T value;
   final ValueChanged<T> onChanged;
@@ -469,6 +503,7 @@ class FilterChips<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
+    padding: padding,
     child: Row(
       children: [
         for (final (v, label) in items)
@@ -634,7 +669,7 @@ void lynToast(
               child: Icon(
                 error ? LynIcons.circleAlert : LynIcons.circleCheck,
                 size: 20,
-                color: error ? c.hot : c.brandSoft,
+                color: c.hot,
               ),
             ),
             const SizedBox(width: Gap.m),

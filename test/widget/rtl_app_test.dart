@@ -82,6 +82,9 @@ void wireAuthenticatedRoutes(TestHarness h) {
     'record': 't1',
     'comments': <dynamic>[],
   });
+  h.transport.onData('GET prefs', {
+    'notify': {'mute': <String>[], 'muteable': <Map<String, dynamic>>[]},
+  });
   h.transport.onData('GET tasks/t1/actions', {
     'module': 'tasks',
     'id': 't1',

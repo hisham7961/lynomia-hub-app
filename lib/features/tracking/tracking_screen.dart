@@ -6,14 +6,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../design/icons.dart';
-
 import 'package:geolocator/geolocator.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../app/di/app_scope.dart';
 import '../../core/ui/async_view.dart';
-import '../../l10n/app_localizations.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
 import 'tracking_repository.dart';
 
 class TrackingScreen extends StatefulWidget {
@@ -32,6 +33,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
   Timer? _flushTimer;
   int _sent = 0;
   int _seq = 0;
+  DateTime? _since;
 
   bool get active => _sessionId != null;
 
@@ -45,9 +47,9 @@ class _TrackingScreenState extends State<TrackingScreen> {
   }
 
   Future<void> _start() async {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     setState(() => _busy = true);
-    final c = AppScope.of(context);
+    final c = context.hub;
     try {
       var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
@@ -56,9 +58,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
       if (permission == LocationPermission.denied ||
           permission == LocationPermission.deniedForever) {
         if (mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l.trackingPermissionDenied)));
+          lynToast(context, l.trackingPermissionDenied, error: true);
         }
         return;
       }
@@ -66,6 +66,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
       if (!mounted) return;
       setState(() {
         _sessionId = sessionId;
+        _since = DateTime.now();
         _sent = 0;
         _seq = 0;
       });
@@ -81,8 +82,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
       );
     } on Object catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(describeError(context, e))));
+        lynToast(context, describeError(context, e), error: true);
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -110,8 +110,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
     // مفتاح ثابت للدفعة — فشل الإرسال يعيد الدفعة نفسها بلا مضاعفة (§58).
     final key = const Uuid().v4();
     try {
-      await AppScope.of(context).tracking
-          .sendPoints(id, batch, idempotencyKey: key);
+      await context.hub.tracking.sendPoints(id, batch, idempotencyKey: key);
       _pending.removeRange(0, batch.length);
       _sent += batch.length;
       if (mounted) setState(() {});
@@ -123,7 +122,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
   Future<void> _end() async {
     final id = _sessionId;
     if (id == null) return;
-    final tracking = AppScope.of(context).tracking;
+    final tracking = context.hub.tracking;
     setState(() => _busy = true);
     await _positions?.cancel();
     _flushTimer?.cancel();
@@ -132,8 +131,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
       await tracking.end(id);
     } on Object catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(describeError(context, e))));
+        lynToast(context, describeError(context, e), error: true);
       }
     } finally {
       if (mounted) {
@@ -148,57 +146,99 @@ class _TrackingScreenState extends State<TrackingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     return Scaffold(
       appBar: AppBar(title: Text(l.trackingTitle)),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (!active) ...[
-              // موافقة صريحة قبل أي بدء (§71).
-              CheckboxListTile(
+      body: LynList(
+        children: [
+          if (active) ...[
+            // الجلسة ظاهرة دائماً أثناء نشاطها (§71 §72) — لوح كامل لا سطر.
+            HueHero(
+              hue: Hue.sky,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Lamp(on: true, hue: Hue.sky, size: 14),
+                      const SizedBox(width: Gap.s),
+                      Expanded(
+                        child: HueText(
+                          l.trackingActive,
+                          context.text.titleMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: Gap.xl),
+                  HueText('$_sent', context.text.displayLarge),
+                  HueText(l.trackingSentLabel, context.text.titleSmall),
+                  const SizedBox(height: Gap.l),
+                  HueText(
+                    [
+                      if (_since != null)
+                        l.trackingSince(context.clock(_since!)),
+                      '${l.trackingPending}: ${_pending.length}',
+                    ].join(' · '),
+                    context.text.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: Gap.l),
+            FilledButton.icon(
+              onPressed: _busy ? null : _end,
+              icon: const Icon(LynIcons.pause),
+              label: Text(l.trackingEnd),
+            ),
+          ] else ...[
+            const SizedBox(height: Gap.xl),
+            Center(
+              child: Container(
+                width: 132,
+                height: 132,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: context.lyn.wash(Hue.sky),
+                ),
+                child: Icon(
+                  LynIcons.mapPin,
+                  size: 56,
+                  color: context.lyn.hue(Hue.sky).ink,
+                ),
+              ),
+            ),
+            const SizedBox(height: Gap.xl),
+            Text(
+              l.trackingIntro,
+              textAlign: TextAlign.center,
+              style: context.text.headlineSmall,
+            ),
+            const SizedBox(height: Gap.s),
+            Text(
+              l.trackingIntroBody,
+              textAlign: TextAlign.center,
+              style: context.text.bodyMedium,
+            ),
+            const SizedBox(height: Gap.xl),
+            // موافقة صريحة قبل أي بدء (§71).
+            Panel(
+              padding: const EdgeInsets.symmetric(horizontal: Gap.s),
+              child: CheckboxListTile(
                 value: _consented,
                 onChanged: (v) => setState(() => _consented = v ?? false),
                 title: Text(l.trackingConsent),
                 controlAffinity: ListTileControlAffinity.leading,
               ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: _consented && !_busy ? _start : null,
-                icon: const Icon(LynIcons.play),
-                label: Text(l.trackingStart),
-              ),
-            ] else ...[
-              // الجلسة ظاهرة دائماً أثناء نشاطها (§71 §72).
-              Card(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      const Icon(LynIcons.mapPin, size: 40),
-                      const SizedBox(height: 8),
-                      Text(
-                        l.trackingActive,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(l.trackingPointsSent(_sent)),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-              FilledButton.tonalIcon(
-                onPressed: _busy ? null : _end,
-                icon: const Icon(LynIcons.pause),
-                label: Text(l.trackingEnd),
-              ),
-            ],
+            ),
+            const SizedBox(height: Gap.l),
+            FilledButton.icon(
+              onPressed: _consented && !_busy ? _start : null,
+              icon: const Icon(LynIcons.play),
+              label: Text(l.trackingStart),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }

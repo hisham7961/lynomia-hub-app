@@ -1590,7 +1590,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filesDeleted => 'حُذف الملف';
 
   @override
-  String get filesOpenFailed => 'تعذر فتح الملف على هذا الجهاز';
+  String get filesOpenFailed => 'تعذر حفظ الملف';
 
   @override
   String get filesScanPending => 'قيد الفحص';
@@ -1665,4 +1665,412 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get webOpen => 'يُفتح في المتصفح';
+
+  @override
+  String get flowsFailed14 => 'فشلت في 14 يوماً';
+
+  @override
+  String get securityScoreShort => 'من 100';
+
+  @override
+  String get securityBad => 'تحتاج إصلاحاً';
+
+  @override
+  String get securityWarn => 'للمتابعة';
+
+  @override
+  String get securityOk => 'سليمة';
+
+  @override
+  String agendaCount(int n) {
+    return '$n موعد';
+  }
+
+  @override
+  String get filesSaved => 'حُفظ الملف';
+
+  @override
+  String get messageYou => 'أنت';
+
+  @override
+  String inventoryProgress(int n, int m) {
+    return 'عُثر على $n من $m';
+  }
+
+  @override
+  String get inventoryLive => 'جلسة مفتوحة';
+
+  @override
+  String get inventoryItems => 'أصول الجلسة';
+
+  @override
+  String get inventoryScans => 'آخر المسحات';
+
+  @override
+  String get inventoryEnterCode => 'أدخل الرمز يدوياً';
+
+  @override
+  String get inventoryClosed => 'مغلقة';
+
+  @override
+  String get inventoryDone => 'طُوبقت الجلسة';
+
+  @override
+  String get askIncomplete => 'إجابة جزئية: بعض المصادر لم يكتمل';
+
+  @override
+  String askRows(int n) {
+    return '$n سجل';
+  }
+
+  @override
+  String get askHidden => 'أُخفيت هذه الإجابة لتغير صلاحياتك';
+
+  @override
+  String get savedOpen => 'فتح في مكانها';
+
+  @override
+  String get channelsRooms => 'الغرف';
+
+  @override
+  String get channelsGroups => 'المجموعات';
+
+  @override
+  String get channelsUnfavorite => 'إلغاء التثبيت';
+
+  @override
+  String get agendaPrevMonth => 'الشهر السابق';
+
+  @override
+  String get agendaNextMonth => 'الشهر التالي';
+
+  @override
+  String get agendaOverflow =>
+      'في هذا الشهر أكثر مما يُعرض هنا؛ ضيّق المدى من الويب';
+
+  @override
+  String get reportsTotal => 'أُرسل';
+
+  @override
+  String get reportsPendingState => 'بانتظار المراجعة';
+
+  @override
+  String get reportsAcceptedState => 'مقبول';
+
+  @override
+  String get reportsReviseState => 'يحتاج تعديلاً';
+
+  @override
+  String get portalOpenTickets => 'طلباتي';
+
+  @override
+  String get scannerTorch => 'المصباح';
+
+  @override
+  String get listAsFace => 'بهيئتها';
+
+  @override
+  String get listAsRows => 'سطور';
+
+  @override
+  String get listEnd => 'هذا كل شيء';
+
+  @override
+  String get faceWhen => 'إذا';
+
+  @override
+  String get faceThen => 'فإن';
+
+  @override
+  String get faceTo => 'إلى';
+
+  @override
+  String get faceLow => 'بلغ حد إعادة الطلب';
+
+  @override
+  String get faceNoDate => 'بلا تاريخ';
+
+  @override
+  String faceOf(String total) {
+    return 'من $total';
+  }
+
+  @override
+  String get recordAbout => 'البيانات';
+
+  @override
+  String get recordLinks => 'مرتبط بـ';
+
+  @override
+  String get filesOpen => 'فتح الملف';
+
+  @override
+  String get commentsWriteFirst => 'ابدأ النقاش على هذا السجل';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
+
+  @override
+  String get leaveDecide => 'قرار الإجازة';
+
+  @override
+  String get leaveNoTurn => 'القرار ليس لك في هذه الإجازة';
+
+  @override
+  String get quoteSent => 'أُرسل العرض';
+
+  @override
+  String get quoteEscalated => 'تجاوز حد الإرسال فأُحيل للاعتماد';
+
+  @override
+  String get quoteAccepted => 'سُجل قبول العرض';
+
+  @override
+  String get purchaseReceived => 'سُجل الاستلام';
+
+  @override
+  String custodyHeld(String name) {
+    return 'العهدة لدى $name';
+  }
+
+  @override
+  String get formNothing => 'لا تغييرات للحفظ';
+
+  @override
+  String get formSecretKeep => 'اتركه فارغاً لإبقاء القيمة الحالية';
+
+  @override
+  String formFix(int n) {
+    return 'راجع $n حقول قبل الحفظ';
+  }
+
+  @override
+  String get fieldTagsHint => 'اكتب الوسم ثم اضغط إدخال';
+
+  @override
+  String get fieldPick => 'اختر';
+
+  @override
+  String get fieldClear => 'مسح القيمة';
+
+  @override
+  String get approvalStampOk => 'معتمد';
+
+  @override
+  String get approvalStampNo => 'مرفوض';
+
+  @override
+  String get approvalReason => 'السبب';
+
+  @override
+  String get approvalDue => 'مطلوب قبل';
+
+  @override
+  String get approvalNote => 'ملاحظة القرار (اختياري)';
+
+  @override
+  String get approvalEditOp => 'يعدّل السجل عند الاعتماد';
+
+  @override
+  String get approvalDeleteOp => 'يحذف السجل عند الاعتماد';
+
+  @override
+  String approvalAbout(String type) {
+    return 'طلب $type';
+  }
+
+  @override
+  String get notifNeedsYou => 'تنتظر فعلاً منك';
+
+  @override
+  String get notifNew => 'غير مقروءة';
+
+  @override
+  String get notifEarlier => 'سبقت';
+
+  @override
+  String get notifAll => 'الكل';
+
+  @override
+  String notifUnread(int n) {
+    return 'غير المقروء ($n)';
+  }
+
+  @override
+  String get notifMute => 'كتم هذا النوع';
+
+  @override
+  String notifMuted(String name) {
+    return 'كُتم: $name';
+  }
+
+  @override
+  String get notifMarkRead => 'تعليم مقروءاً';
+
+  @override
+  String get notifPrefs => 'ما الذي يصلك';
+
+  @override
+  String get notifPrefsHint => 'المكتوم لا يصل، ويبقى السجل في مكانه.';
+
+  @override
+  String get notifNoTarget => 'إشعار للعلم، لا سجل يُفتح له';
+
+  @override
+  String get notifClear => 'لا جديد';
+
+  @override
+  String get workNow => 'الأقرب';
+
+  @override
+  String get accountAppearance => 'المظهر واللغة';
+
+  @override
+  String get accountTools => 'أدوات';
+
+  @override
+  String get accountLeave => 'الخروج';
+
+  @override
+  String get accountRole => 'الدور';
+
+  @override
+  String get sessionsThis => 'هذا الجهاز';
+
+  @override
+  String sessionsActiveNote(String when) {
+    return 'آخر استخدام $when';
+  }
+
+  @override
+  String get sessionsEnd => 'إنهاء';
+
+  @override
+  String get sessionsEndBody => 'يخرج هذا الجهاز من الحساب فوراً.';
+
+  @override
+  String get sessionsUnknown => 'جهاز غير معرّف';
+
+  @override
+  String get membersActive => 'لهم وصول';
+
+  @override
+  String get membersInvited => 'دعوات لم تُفعّل';
+
+  @override
+  String get membersSuspended => 'وصولهم مسحوب';
+
+  @override
+  String get membersEmpty => 'لا أعضاء لهذا العميل بعد';
+
+  @override
+  String get trackingIntro => 'موقعك يُشارك أثناء الجلسة فقط';
+
+  @override
+  String get trackingIntroBody =>
+      'تبدأها أنت وتنهيها أنت، والمؤشر ظاهر ما دامت تعمل.';
+
+  @override
+  String get trackingPending => 'بانتظار الإرسال';
+
+  @override
+  String get trackingSentLabel => 'نقاط أُرسلت';
+
+  @override
+  String trackingSince(String time) {
+    return 'بدأت $time';
+  }
+
+  @override
+  String get activationStepCode => 'الرمز';
+
+  @override
+  String get activationStepPassword => 'كلمة المرور';
+
+  @override
+  String get activationStepDone => 'الدخول';
+
+  @override
+  String get portalDelivery => 'تسليم المشاريع';
+
+  @override
+  String get portalDueInvoices => 'فواتير مستحقة';
+
+  @override
+  String portalLaunch(String date) {
+    return 'الإطلاق $date';
+  }
+
+  @override
+  String portalLaunched(String date) {
+    return 'أُطلق $date';
+  }
+
+  @override
+  String get portalUnpaid => 'المتبقي';
+
+  @override
+  String get portalPaidAll => 'مدفوعة بالكامل';
+
+  @override
+  String portalInvoiceDue(String date) {
+    return 'تستحق $date';
+  }
+
+  @override
+  String get portalInvoicesEmpty => 'لا فواتير بعد';
+
+  @override
+  String get portalProjectsEmpty => 'لا مشاريع بعد';
+
+  @override
+  String get portalDocsEmpty => 'لم تُشارك معك وثائق بعد';
+
+  @override
+  String get portalChatsEmpty => 'لا محادثات بعد';
+
+  @override
+  String portalValid(String date) {
+    return 'سارية حتى $date';
+  }
+
+  @override
+  String portalExpired(String date) {
+    return 'انتهت $date';
+  }
+
+  @override
+  String get ticketsOpen => 'مفتوحة';
+
+  @override
+  String get ticketsClosed => 'أُغلقت';
+
+  @override
+  String get ticketsProject => 'المشروع';
+
+  @override
+  String get ticketsNoProject => 'بلا مشروع';
+
+  @override
+  String get ticketsClient => 'الجهة';
+
+  @override
+  String get ticketsOpenExisting => 'فتح الطلب القائم';
+
+  @override
+  String searchOpenIn(String name) {
+    return 'في $name';
+  }
+
+  @override
+  String get searchGo => 'انتقل إلى';
+
+  @override
+  String get searchCreate => 'أنشئ';
+
+  @override
+  String get ticketsReplies => 'الردود';
 }

@@ -106,132 +106,143 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final mfa = _challenge != null;
-    final c = context.lyn;
     return Scaffold(
-      backgroundColor: c.petrol,
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(Gap.l),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Form(
-                key: _form,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: LynMark(size: 64, onDark: true),
-                    ),
-                    const SizedBox(height: Gap.l),
-                    Text(
-                      mfa ? l.mfaTitle : l.loginTitle,
-                      style: context.text.headlineSmall!.copyWith(
-                        color: c.onPetrol,
-                      ),
-                    ),
-                    Text(
-                      mfa ? l.mfaHint : l.loginSubtitle,
-                      style: context.text.bodyMedium!.copyWith(
-                        color: c.onPetrolSoft,
-                      ),
-                    ),
-                    const SizedBox(height: Gap.xl),
-                    Panel(
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (widget.justActivated && !mfa) ...[
-                            NoticeBar(
-                              l.activationDone,
-                              tone: Tone.ok,
-                              icon: LynIcons.circleCheck,
-                            ),
+      backgroundColor: Colors.black,
+      body: LayoutBuilder(
+        builder: (context, box) {
+          // لوحي/عرضي: الهوية بجانب النموذج؛ هاتف: فوقه.
+          final wide = box.maxWidth >= 840;
+          final intro = Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const LynMark(size: 64, onDark: true),
+              const SizedBox(height: Gap.l),
+              Text(
+                mfa ? l.mfaTitle : l.loginTitle,
+                style: context.text.headlineMedium!.copyWith(
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: Gap.xs),
+              Text(
+                mfa ? l.mfaHint : l.loginSubtitle,
+                style: context.text.bodyLarge!.copyWith(
+                  color: const Color(0xFFB9BBC4),
+                ),
+              ),
+            ],
+          );
+          final form = _fields(context, l, mfa);
+          return SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(Gap.xl),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: wide ? 960 : 440),
+                  child: wide
+                      ? Row(
+                          children: [
+                            Expanded(child: intro),
+                            const SizedBox(width: Gap.xxl),
+                            Expanded(child: form),
                           ],
-                          if (!mfa) ...[
-                            TextFormField(
-                              controller: _email,
-                              keyboardType: TextInputType.emailAddress,
-                              textDirection: TextDirection.ltr,
-                              autofillHints: const [AutofillHints.email],
-                              decoration: InputDecoration(
-                                labelText: l.loginEmail,
-                              ),
-                              validator: (v) {
-                                if (v == null || v.trim().isEmpty) {
-                                  return l.loginRequired;
-                                }
-                                if (!v.contains('@')) {
-                                  return l.loginInvalidEmail;
-                                }
-                                return null;
-                              },
-                            ),
-                            const SizedBox(height: 12),
-                            TextFormField(
-                              controller: _password,
-                              obscureText: !_visible,
-                              autofillHints: const [AutofillHints.password],
-                              decoration: InputDecoration(
-                                labelText: l.loginPassword,
-                                suffixIcon: IconButton(
-                                  tooltip: l.loginShowPassword,
-                                  isSelected: _visible,
-                                  icon: const Icon(LynIcons.eye),
-                                  onPressed: () =>
-                                      setState(() => _visible = !_visible),
-                                ),
-                              ),
-                              validator: (v) => (v == null || v.isEmpty)
-                                  ? l.loginRequired
-                                  : null,
-                              onFieldSubmitted: (_) => _submit(),
-                            ),
-                          ] else ...[
-                            TextFormField(
-                              controller: _code,
-                              autofocus: true,
-                              keyboardType: TextInputType.number,
-                              textDirection: TextDirection.ltr,
-                              textAlign: TextAlign.center,
-                              autofillHints: const [AutofillHints.oneTimeCode],
-                              decoration: InputDecoration(labelText: l.mfaCode),
-                              onFieldSubmitted: (_) => _submit(),
-                            ),
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            intro,
+                            const SizedBox(height: Gap.xl),
+                            form,
                           ],
-                          if (_error != null) ...[
-                            const SizedBox(height: Gap.m),
-                            NoticeBar(
-                              _error!,
-                              tone: Tone.bad,
-                              icon: LynIcons.circleAlert,
-                            ),
-                          ],
-                          const SizedBox(height: 24),
-                          FilledButton(
-                            onPressed: _busy ? null : _submit,
-                            child: _busy
-                                ? const SizedBox(
-                                    height: 20,
-                                    width: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(mfa ? l.actionConfirm : l.actionLogin),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                        ),
                 ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
+
+  Widget _fields(BuildContext context, AppLocalizations l, bool mfa) => Form(
+    key: _form,
+    child: Panel(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (widget.justActivated && !mfa) ...[
+            NoticeBar(
+              l.activationDone,
+              tone: Tone.ok,
+              icon: LynIcons.circleCheck,
+            ),
+          ],
+          if (!mfa) ...[
+            TextFormField(
+              controller: _email,
+              keyboardType: TextInputType.emailAddress,
+              textDirection: TextDirection.ltr,
+              autofillHints: const [AutofillHints.email],
+              decoration: InputDecoration(labelText: l.loginEmail),
+              validator: (v) {
+                if (v == null || v.trim().isEmpty) {
+                  return l.loginRequired;
+                }
+                if (!v.contains('@')) {
+                  return l.loginInvalidEmail;
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _password,
+              obscureText: !_visible,
+              autofillHints: const [AutofillHints.password],
+              decoration: InputDecoration(
+                labelText: l.loginPassword,
+                suffixIcon: IconButton(
+                  tooltip: l.loginShowPassword,
+                  isSelected: _visible,
+                  icon: const Icon(LynIcons.eye),
+                  onPressed: () => setState(() => _visible = !_visible),
+                ),
+              ),
+              validator: (v) =>
+                  (v == null || v.isEmpty) ? l.loginRequired : null,
+              onFieldSubmitted: (_) => _submit(),
+            ),
+          ] else ...[
+            TextFormField(
+              controller: _code,
+              autofocus: true,
+              keyboardType: TextInputType.number,
+              textDirection: TextDirection.ltr,
+              textAlign: TextAlign.center,
+              autofillHints: const [AutofillHints.oneTimeCode],
+              decoration: InputDecoration(labelText: l.mfaCode),
+              onFieldSubmitted: (_) => _submit(),
+            ),
+          ],
+          if (_error != null) ...[
+            const SizedBox(height: Gap.m),
+            NoticeBar(_error!, tone: Tone.bad, icon: LynIcons.circleAlert),
+          ],
+          const SizedBox(height: 24),
+          FilledButton(
+            onPressed: _busy ? null : _submit,
+            child: _busy
+                ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(mfa ? l.actionConfirm : l.actionLogin),
+          ),
+        ],
+      ),
+    ),
+  );
 }

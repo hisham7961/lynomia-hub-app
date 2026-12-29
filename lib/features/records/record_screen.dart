@@ -1,29 +1,42 @@
-/// شاشة السجل القابلة لإعادة الاستخدام (§21) — نظرة/حقول، إجراءات، تعليقات،
-/// مرفقات. التبويبات على قدرات الخلفية الفعلية، لا اختراع.
+/// شاشة السجل (§21) — رأس بلون عائلته يقول ما هو وأين وصل، ثم متنه بتركيب
+/// بياناته: محطاته، أرقامه، مدته، روابطه، نصوصه. التبويبات على قدرات الخلفية
+/// الفعلية: حقول، إجراءات، تعليقات، مرفقات.
 library;
 
 import 'package:flutter/material.dart';
-
-import '../../design/icons.dart';
-
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/di/app_scope.dart';
+import '../../core/api/json.dart';
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
+import '../../core/ui/context_x.dart';
 import '../../core/ui/step_up_flow.dart';
-import '../../l10n/app_localizations.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
 import '../comments/comments_panel.dart';
 import '../files/attachments_panel.dart';
+import '../modules/faces.g.dart';
 import '../modules/module_repository.dart';
 import '../modules/module_schema.dart';
+import '../modules/record_view.dart';
 import 'field_display.dart';
+import 'record_extras.dart';
 
 class RecordScreen extends StatefulWidget {
-  const RecordScreen({super.key, required this.module, required this.id});
+  const RecordScreen({
+    super.key,
+    required this.module,
+    required this.id,
+    this.tab,
+  });
 
-  final String module;
-  final String id;
+  final String module, id;
+
+  /// تبويب البدء من رابط (`comments`).
+  final String? tab;
 
   @override
   State<RecordScreen> createState() => _RecordScreenState();
@@ -34,7 +47,6 @@ class _RecordScreenState extends State<RecordScreen> {
   RecordData? _record;
   ActionsEnvelope? _actions;
   Object? _error;
-  bool _loading = true;
 
   @override
   void initState() {
@@ -43,11 +55,8 @@ class _RecordScreenState extends State<RecordScreen> {
   }
 
   Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    final c = AppScope.of(context);
+    setState(() => _error = null);
+    final c = context.hub;
     try {
       final snapshot = await c.modules.schema();
       final record = await c.modules.show(widget.module, widget.id);
@@ -62,81 +71,44 @@ class _RecordScreenState extends State<RecordScreen> {
         _schema = snapshot.modules[widget.module];
         _record = record;
         _actions = actions;
-        _loading = false;
       });
     } on Object catch (e) {
       if (!mounted) return;
-      setState(() {
-        _error = e;
-        _loading = false;
-      });
+      // فشل التحديث لا يمحو سجلاً معروضاً — يُقال ويبقى.
+      if (_record != null) {
+        lynToast(context, describeError(context, e), error: true);
+      }
+      setState(() => _error = e);
     }
   }
 
-  Future<void> _runAction(ActionSpec spec) async {
-    final l = AppLocalizations.of(context)!;
-    final c = AppScope.of(context);
-
-    // تمييز الإجراء (§56): هدام ⇒ تأكيد؛ محمي ⇒ إعلام بالتصفيف.
-    if (spec.destructive || spec.requiresApproval) {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(spec.label),
-          content: Text(
-            spec.requiresApproval
-                ? l.actionNeedsApproval
-                : l.actionDestructiveConfirm,
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(l.actionCancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(l.actionConfirm),
-            ),
-          ],
-        ),
-      );
-      if (ok != true) return;
-    }
-
-    Map<String, dynamic> input = const {};
-    if (spec.needs.contains('version')) {
-      final version = await _promptText(
-        l.recordVersionConflictReload,
-        number: true,
-      );
-      if (version == null) return;
-      input = {'version': int.tryParse(version) ?? 0};
-    }
-
-    if (!mounted) return;
+  Future<void> _guarded(Future<void> Function() op, String done) async {
     try {
       // التصعيد يعالج STEP_UP_REQUIRED ويعيد مرة (§41).
-      await runWithStepUp(
-        context,
-        () => c.modules.runAction(widget.module, widget.id, spec, input: input),
-      );
+      await runWithStepUp(context, op);
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.actionDone)));
-      await _load();
+      lynToast(context, done);
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.code == ApiErrorCode.approvalRequired) {
         _showApprovalQueued(e);
-        return;
+      } else {
+        lynToast(context, describeError(context, e), error: true);
       }
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(describeError(context, e))));
+      return;
+    } on NetworkException catch (e) {
+      if (mounted) lynToast(context, describeError(context, e), error: true);
+      return;
+    }
+    if (done == context.l.recordDeleted) {
+      context.pop();
+    } else {
+      await _load();
     }
   }
 
   void _showApprovalQueued(ApiException e) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     final target = e.approvalTarget;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -151,256 +123,602 @@ class _RecordScreenState extends State<RecordScreen> {
     );
   }
 
-  Future<void> _delete() async {
-    final l = AppLocalizations.of(context)!;
-    final c = AppScope.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        content: Text(l.recordDeleteConfirm),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.actionCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l.actionDelete),
-          ),
-        ],
-      ),
+  Future<void> _runAction(ActionSpec spec) async {
+    final l = context.l;
+    // نسخة تُستعاد تُختار من السجل نفسه لا برقم يُكتب.
+    if (spec.needs.contains('version')) {
+      final version = await showVersions(context, widget.module, widget.id);
+      if (version == null || !mounted) return;
+      return _guarded(
+        () => context.hub.modules.runAction(
+          widget.module,
+          widget.id,
+          spec,
+          input: {'version': version},
+        ),
+        l.actionDone,
+      );
+    }
+    // تمييز الإجراء (§56): هدام ⇒ تأكيد؛ محمي ⇒ إعلام بالتصفيف.
+    if ((spec.destructive || spec.requiresApproval) &&
+        !await lynConfirm(
+          context,
+          title: spec.label,
+          body: spec.requiresApproval
+              ? l.actionNeedsApproval
+              : l.actionDestructiveConfirm,
+          action: l.actionConfirm,
+          cancel: l.actionCancel,
+        )) {
+      return;
+    }
+    if (!mounted) return;
+    HapticFeedback.lightImpact();
+    await _guarded(
+      () => context.hub.modules.runAction(widget.module, widget.id, spec),
+      l.actionDone,
     );
-    if (ok != true || !mounted) return;
-    try {
-      await c.modules.destroy(
+  }
+
+  Future<void> _delete() async {
+    final l = context.l;
+    if (!await lynConfirm(
+          context,
+          title: l.actionDelete,
+          body: l.recordDeleteConfirm,
+          action: l.actionDelete,
+          cancel: l.actionCancel,
+          danger: true,
+        ) ||
+        !mounted) {
+      return;
+    }
+    await _guarded(
+      () => context.hub.modules.destroy(
         widget.module,
         widget.id,
         ifMatchVersion: _record?.version,
-      );
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.recordDeleted)));
-      context.pop();
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      if (e.code == ApiErrorCode.approvalRequired) {
-        _showApprovalQueued(e);
-        return;
-      }
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(describeError(context, e))));
-    }
-  }
-
-  Future<String?> _promptText(String title, {bool number = false}) {
-    final controller = TextEditingController();
-    return showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          keyboardType: number ? TextInputType.number : null,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(AppLocalizations.of(context)!.actionCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, controller.text),
-            child: Text(AppLocalizations.of(context)!.actionConfirm),
-          ),
-        ],
       ),
+      l.recordDeleted,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     final schema = _schema;
     final record = _record;
 
-    if (_loading) {
+    if (record == null || schema == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const Center(child: CircularProgressIndicator()),
-      );
-    }
-    if (_error != null || record == null || schema == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(widget.module)),
-        body: ErrorView(
-          error:
-              _error ??
-              ApiException(
-                code: ApiErrorCode.resourceNotFound,
-                httpStatus: 404,
-                message: l.recordNotFound,
+        body: _error == null && record == null
+            ? const SkeletonList()
+            : ErrorView(
+                error:
+                    _error ??
+                    ApiException(
+                      code: ApiErrorCode.resourceNotFound,
+                      httpStatus: 404,
+                      message: l.recordNotFound,
+                    ),
+                onRetry: _load,
               ),
-          onRetry: _load,
-        ),
       );
     }
 
-    final hasActions = (_actions?.actions.isNotEmpty ?? false);
+    final v = RecordView(widget.module, schema, record);
+    final hasActions = (_actions?.actions.isNotEmpty ?? false) || hasExtras(v);
     final tabs = [
-      Tab(text: l.recordFields),
-      if (hasActions) Tab(text: l.recordActions),
-      Tab(text: l.recordComments),
-      Tab(text: l.recordAttachments),
+      l.recordFields,
+      if (hasActions) l.recordActions,
+      l.recordComments,
+      l.recordAttachments,
     ];
 
     return DefaultTabController(
       length: tabs.length,
+      initialIndex: widget.tab == 'comments' ? tabs.length - 2 : 0,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(
-            record.display(schema),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+          title: Text(schema.label),
           actions: [
-            // إدارة أعضاء العميل (§15) — على سجل العميل لمن يملك تعديله؛
-            // الخادم يعيد الفحص (clients:e + hub_scope) في كل نقطة.
-            if (widget.module == 'clients' && schema.can.e)
-              IconButton(
-                tooltip: l.membersTitle,
-                icon: const Icon(LynIcons.users),
-                onPressed: () => context.push(
-                  Uri(
-                    path: '/clients/${widget.id}/members',
-                    queryParameters: {'name': record.display(schema)},
-                  ).toString(),
-                ),
-              ),
             if (schema.can.e)
               IconButton(
                 tooltip: l.actionEdit,
                 icon: const Icon(LynIcons.pencil),
                 onPressed: () async {
                   await context.push('/r/${widget.module}/${widget.id}/edit');
-                  _load();
+                  await _load();
                 },
               ),
-            if (schema.can.d)
-              IconButton(
-                tooltip: l.actionDelete,
-                icon: const Icon(LynIcons.trash2),
-                onPressed: _delete,
-              ),
-          ],
-          bottom: TabBar(tabs: tabs, isScrollable: true),
-        ),
-        body: TabBarView(
-          children: [
-            _FieldsTab(schema: schema, record: record, actions: _actions),
-            if (hasActions) _ActionsTab(envelope: _actions!, onRun: _runAction),
-            CommentsPanel(module: widget.module, recordId: widget.id),
-            AttachmentsPanel(
-              module: widget.module,
-              recordId: widget.id,
-              schema: schema,
-              record: record,
+            PopupMenuButton<VoidCallback>(
+              tooltip: l.recordMore,
+              icon: const Icon(LynIcons.ellipsisVertical),
+              onSelected: (run) => run(),
+              itemBuilder: (_) => [
+                // إدارة أعضاء العميل (§15) — لمن يملك تعديله؛ والخادم يعيد
+                // الفحص (clients:e + hub_scope) في كل نقطة.
+                if (widget.module == 'clients' && schema.can.e)
+                  _menu(
+                    LynIcons.users,
+                    l.membersTitle,
+                    () => context.push(
+                      Uri(
+                        path: '/clients/${widget.id}/members',
+                        queryParameters: {'name': v.title},
+                      ).toString(),
+                    ),
+                  ),
+                _menu(
+                  LynIcons.history,
+                  l.recordHistory,
+                  () => showVersions(context, widget.module, widget.id),
+                ),
+                if (schema.can.d)
+                  _menu(LynIcons.trash2, l.actionDelete, _delete),
+              ],
             ),
           ],
         ),
+        body: NestedScrollView(
+          headerSliverBuilder: (context, _) => [
+            SliverToBoxAdapter(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1100),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(Gap.l, Gap.xs, Gap.l, 0),
+                    child: _Hero(v, trashed: _actions?.trashed ?? false),
+                  ),
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: TabBar(
+                isScrollable: true,
+                tabAlignment: TabAlignment.center,
+                tabs: [for (final t in tabs) Tab(text: t)],
+              ),
+            ),
+          ],
+          body: TabBarView(
+            children: [
+              _FieldsTab(v),
+              if (hasActions)
+                _ActionsTab(
+                  v: v,
+                  envelope: _actions,
+                  onRun: _runAction,
+                  onChanged: _load,
+                ),
+              CommentsPanel(module: widget.module, recordId: widget.id),
+              AttachmentsPanel(
+                module: widget.module,
+                recordId: widget.id,
+                schema: schema,
+                record: record,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  PopupMenuItem<VoidCallback> _menu(IconData i, String t, VoidCallback run) =>
+      PopupMenuItem(
+        value: run,
+        child: Row(
+          children: [
+            Icon(i, size: 18),
+            const SizedBox(width: Gap.m),
+            Text(t),
+          ],
+        ),
+      );
+}
+
+/// رأس السجل: ما هو، بحاله، وأهم رقم فيه — وصاحب الملف الشخصي بصورته.
+class _Hero extends StatelessWidget {
+  const _Hero(this.v, {required this.trashed});
+
+  final RecordView v;
+  final bool trashed;
+
+  @override
+  Widget build(BuildContext context) {
+    final person = v.face == Face.people;
+    final sub = [
+      ?v.text(context, person ? 'sub' : 'kind'),
+      ?v.text(context, person ? 'grp' : 'no'),
+      if (trashed) context.l.recordDeleted,
+    ].join(' · ');
+    final amount = v.money('amt');
+    return HueHero(
+      hue: v.hue,
+      child: Row(
+        children: [
+          if (person) ...[
+            LynAvatar(v.title, size: 76),
+            const SizedBox(width: Gap.l),
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (sub.isNotEmpty) HueText(sub, context.text.bodySmall),
+                HueText(v.title, context.text.headlineSmall, lines: 4),
+                if (amount != null) ...[
+                  const SizedBox(height: Gap.s),
+                  HueText(amount, context.text.headlineMedium),
+                ],
+                if (v.status != null) ...[
+                  const SizedBox(height: Gap.m),
+                  _OnBlockPill(v.status!),
+                ],
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _FieldsTab extends StatelessWidget {
-  const _FieldsTab({required this.schema, required this.record, this.actions});
+class _OnBlockPill extends StatelessWidget {
+  const _OnBlockPill(this.label);
 
-  final ModuleSchema schema;
-  final RecordData record;
-  final ActionsEnvelope? actions;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: ShapeDecoration(
+      color: context.lyn.card,
+      shape: const StadiumBorder(),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: context.lyn.ink),
+        child: StatusPill(label),
+      ),
+    ),
+  );
+}
+
+class _FieldsTab extends StatefulWidget {
+  const _FieldsTab(this.v);
+
+  final RecordView v;
+
+  @override
+  State<_FieldsTab> createState() => _FieldsTabState();
+}
+
+class _FieldsTabState extends State<_FieldsTab>
+    with AutomaticKeepAliveClientMixin {
+  bool _empty = false;
+
+  @override
+  bool get wantKeepAlive => true;
+
+  static bool _blank(Object? v) =>
+      v == null || v == '' || v is List && v.isEmpty;
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        if (actions?.status?.isNotEmpty ?? false)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Wrap(
-              spacing: 8,
-              children: [
-                Chip(label: Text(actions!.status!)),
-                if (actions!.trashed) Chip(label: Text(l.recordDeleted)),
-              ],
+    super.build(context);
+    final l = context.l;
+    final v = widget.v;
+    final s = v.schema!;
+    final filled = [
+      for (final f in s.fields)
+        if (!_blank(v.rec[f.key])) f,
+    ];
+    final empty = [
+      for (final f in s.fields)
+        if (_blank(v.rec[f.key])) f,
+    ];
+    List<FieldSpec> of(String t) => [
+      for (final f in filled)
+        if (f.type == t) f,
+    ];
+
+    final stage = v.stage;
+    final stages = stage?.options ?? const <String>[];
+    final at = stages.indexOf(v.status ?? '');
+    final nums = of('num');
+    final from = v.date('from'), to = v.date('to');
+    final bools = of('bool'), refs = of('ref'), prose = of('ta');
+    // ما رُسم بهيئته لا يتكرر في قائمة البيانات.
+    final drawn = {
+      ...[...nums, ...bools, ...refs, ...prose].map((f) => f.key),
+      if (at >= 0) stage!.key,
+      if (from != null && to != null) ...[
+        v.field('from')!.key,
+        v.field('to')!.key,
+      ],
+    };
+    final rest = [
+      for (final f in filled)
+        if (!drawn.contains(f.key) && v.rec[f.key].toString() != v.title) f,
+    ];
+
+    final first = <Widget>[
+      if (at >= 0 && stages.length > 1) ...[
+        SectionHead(l.recordStage),
+        Panel(
+          child: Stations(stages, current: at, hue: v.hue),
+        ),
+      ],
+      if (from != null && to != null) ...[
+        const SizedBox(height: Gap.m),
+        Panel(
+          child: DateLine(
+            from: from,
+            to: to,
+            fromLabel: context.date(from),
+            toLabel: context.date(to),
+            note: context.days(
+              DateUtils.dateOnly(to)
+                  .difference(DateUtils.dateOnly(DateTime.now()))
+                  .inDays,
             ),
+            hue: v.hue,
           ),
-        Card(
-          margin: EdgeInsets.zero,
+        ),
+      ],
+      if (nums.isNotEmpty) ...[
+        const SizedBox(height: Gap.m),
+        AutoGrid(
+          min: 140,
+          children: [
+            for (final f in nums)
+              Panel(
+                child: Fact(
+                  groupNum(v.rec[f.key].toString(), trim: true),
+                  f.label,
+                  big: true,
+                ),
+              ),
+          ],
+        ),
+      ],
+      for (final f in prose) ...[
+        SectionHead(f.label),
+        SelectableText(
+          v.rec[f.key].toString(),
+          style: context.text.bodyLarge!.copyWith(height: 1.8),
+        ),
+      ],
+    ];
+    final second = <Widget>[
+      if (refs.isNotEmpty) ...[
+        SectionHead(l.recordLinks),
+        for (final f in refs) _line(context, f),
+      ],
+      if (rest.isNotEmpty || bools.isNotEmpty) ...[
+        SectionHead(l.recordAbout),
+        Panel(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Gap.l,
+            vertical: Gap.s,
+          ),
           child: Column(
             children: [
-              for (final f in schema.fields)
-                ListTile(
-                  dense: true,
-                  title: Text(
-                    f.label,
-                    style: Theme.of(context).textTheme.bodySmall,
+              for (final f in rest) _line(context, f),
+              for (final f in bools) _line(context, f),
+            ],
+          ),
+        ),
+      ],
+      if (empty.isNotEmpty) ...[
+        const SizedBox(height: Gap.m),
+        TextButton.icon(
+          onPressed: () => setState(() => _empty = !_empty),
+          icon: Icon(_empty ? LynIcons.minus : LynIcons.plus, size: 16),
+          label: Text(l.recordEmptyFields(empty.length)),
+        ),
+        if (_empty)
+          Text(
+            [for (final f in empty) f.label].join(' · '),
+            textAlign: TextAlign.center,
+            style: context.text.bodySmall,
+          ),
+      ],
+    ];
+    return TwoPane(first: first, second: second);
+  }
+
+  Widget _line(BuildContext context, FieldSpec f) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 10),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 116,
+          child: Text(f.label, style: context.text.bodySmall),
+        ),
+        const SizedBox(width: Gap.m),
+        Expanded(
+          child: DefaultTextStyle.merge(
+            style: context.text.bodyMedium!.copyWith(
+              color: context.lyn.ink,
+              fontWeight: FontWeight.w500,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FieldValueView(
+                field: f,
+                value: widget.v.rec[f.key],
+                record: widget.v.rec,
+              ),
+            ),
+          ),
+        ),
+        if (f.readonly)
+          Tooltip(
+            message: context.l.fieldReadOnly,
+            child: Icon(LynIcons.lock, size: 14, color: context.lyn.ink3),
+          ),
+      ],
+    ),
+  );
+}
+
+/// الإجراءات: أفعال الأعمال أولاً، ثم انتقالات المرحلة محطاتٍ تُختار.
+class _ActionsTab extends StatelessWidget {
+  const _ActionsTab({
+    required this.v,
+    required this.envelope,
+    required this.onRun,
+    required this.onChanged,
+  });
+
+  final RecordView v;
+  final ActionsEnvelope? envelope;
+  final Future<void> Function(ActionSpec) onRun;
+  final Future<void> Function() onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final all = envelope?.actions ?? const <ActionSpec>[];
+    final moves = [
+      for (final a in all)
+        if (a.to != null) a,
+    ];
+    final others = [
+      for (final a in all)
+        if (a.to == null) a,
+    ];
+    return LynList(
+      children: [
+        RecordExtras(v: v, onChanged: onChanged),
+        if (moves.isNotEmpty) ...[
+          SectionHead(l.recordNext),
+          if (v.status != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Gap.s),
+              child: Row(
+                children: [
+                  const Icon(LynIcons.circleDot, size: 20),
+                  const SizedBox(width: Gap.m),
+                  Text(v.status!, style: context.text.titleMedium),
+                ],
+              ),
+            ),
+          for (final a in moves)
+            Semantics(
+              button: true,
+              label: a.label,
+              excludeSemantics: true,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(Radii.m),
+                onTap: () => onRun(a),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  child: Row(
+                    children: [
+                      Icon(
+                        LynIcons.circle,
+                        size: 20,
+                        color: context.lyn.hue(statusHue(a.to!)).mark,
+                      ),
+                      const SizedBox(width: Gap.m),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(a.to!, style: context.text.titleSmall),
+                            if (a.requiresApproval)
+                              Text(
+                                l.actionNeedsApproval,
+                                style: context.text.bodySmall,
+                              ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        LynIcons.arrowRight,
+                        size: 18,
+                        color: context.lyn.ink3,
+                      ),
+                    ],
                   ),
-                  subtitle: Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: DefaultTextStyle.merge(
-                      style: Theme.of(context).textTheme.bodyMedium,
-                      child: FieldValueView(field: f, value: record[f.key]),
-                    ),
-                  ),
-                  trailing: f.readonly
-                      ? Tooltip(
-                          message: l.fieldReadOnly,
-                          child: const Icon(LynIcons.lock, size: 16),
+                ),
+              ),
+            ),
+        ],
+        if (others.isNotEmpty) ...[
+          const SizedBox(height: Gap.l),
+          for (final a in others)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Gap.s),
+              child: OutlinedButton.icon(
+                onPressed: () => onRun(a),
+                icon: Icon(switch (a.action) {
+                  'restore' => LynIcons.archiveRestore,
+                  'restore-version' => LynIcons.history,
+                  'ack' => LynIcons.packageCheck,
+                  _ => LynIcons.gitBranch,
+                }, size: 18),
+                label: Text(a.label),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+/// سجل النسخ — يعيد رقم النسخة المختارة للاستعادة، أو `null`.
+Future<int?> showVersions(BuildContext context, String module, String id) =>
+    showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => SizedBox(
+        height: MediaQuery.sizeOf(ctx).height * .75,
+        child: LoadView<J>(
+          load: () => context.hub.extras.versions(module, id),
+          emptyWhen: (d) => d.l('versions').isEmpty,
+          builder: (ctx, d, _) => LynList(
+            children: [
+              Text(ctx.l.recordHistory, style: ctx.text.titleLarge),
+              const SizedBox(height: Gap.m),
+              for (final x in d.l('versions'))
+                LynRow(
+                  leading: LynAvatar(x.str('by'), size: 36),
+                  title: ctx.l.recordVersion(x.i('version')),
+                  subtitle: [
+                    if (x.strings('changed').isNotEmpty)
+                      ctx.l.recordChanged(x.strings('changed').join('، ')),
+                    ctx.ago(x.at('at')),
+                  ].join(' · '),
+                  trailing: x.b('current')
+                      ? StatusPill(ctx.l.recordVersionCurrent, tone: Tone.ok)
+                      : x.b('restorable')
+                      ? IconButton(
+                          tooltip: ctx.l.recordRestoreVersion,
+                          icon: const Icon(LynIcons.archiveRestore, size: 18),
+                          onPressed: () async {
+                            if (await lynConfirm(
+                                  ctx,
+                                  title: ctx.l.recordRestoreVersion,
+                                  body: ctx.l.recordRestoreBody,
+                                  action: ctx.l.recordRestoreVersion,
+                                  cancel: ctx.l.actionCancel,
+                                ) &&
+                                ctx.mounted) {
+                              Navigator.pop(ctx, x.i('version'));
+                            }
+                          },
                         )
                       : null,
                 ),
             ],
           ),
         ),
-      ],
+      ),
     );
-  }
-}
-
-class _ActionsTab extends StatelessWidget {
-  const _ActionsTab({required this.envelope, required this.onRun});
-
-  final ActionsEnvelope envelope;
-  final Future<void> Function(ActionSpec) onRun;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    if (envelope.actions.isEmpty) {
-      return EmptyView(message: l.actionsEmpty);
-    }
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        for (final a in envelope.actions)
-          Card(
-            margin: const EdgeInsets.only(bottom: 8),
-            child: ListTile(
-              leading: Icon(switch (a.action) {
-                'restore' => LynIcons.archiveRestore,
-                'restore-version' => LynIcons.history,
-                'ack' => LynIcons.clipboardList,
-                _ => LynIcons.gitBranch,
-              }),
-              title: Text(a.label),
-              subtitle: a.requiresApproval ? Text(l.actionNeedsApproval) : null,
-              trailing: const Icon(LynIcons.chevronRight),
-              onTap: () => onRun(a),
-            ),
-          ),
-      ],
-    );
-  }
-}

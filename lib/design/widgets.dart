@@ -99,18 +99,10 @@ class SectionHead extends StatelessWidget {
         Expanded(
           child: Semantics(
             header: true,
-            child: Text.rich(
-              TextSpan(
-                text: title,
-                children: [
-                  if (count != null)
-                    TextSpan(text: '  $count', style: context.text.bodySmall),
-                ],
-              ),
-              style: context.text.titleMedium,
-            ),
+            child: Text(title, style: context.text.titleMedium),
           ),
         ),
+        if (count != null) Text('$count', style: context.text.bodySmall),
         if (onAction != null)
           TextButton(onPressed: onAction, child: Text(action!)),
       ],

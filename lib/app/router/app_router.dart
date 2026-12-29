@@ -6,6 +6,8 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/ui/async_view.dart';
+import '../../core/ui/context_x.dart';
 import '../../features/activation/activation_screen.dart';
 import '../../features/approvals/approvals_screen.dart';
 import '../../features/ask/ask_screen.dart';
@@ -46,6 +48,14 @@ import '../di/app_scope.dart';
 GoRouter buildRouter(AppContainer c) => GoRouter(
   initialLocation: '/launch',
   refreshListenable: Listenable.merge([c.launch, c.session, c.account]),
+  errorBuilder: (context, _) => Scaffold(
+    appBar: AppBar(),
+    body: EmptyView(
+      message: context.l.errNotFound,
+      action: context.l.navHome,
+      onAction: () => context.go('/home'),
+    ),
+  ),
   redirect: (context, state) {
     final path = state.uri.path;
     final launchState = c.launch.state;

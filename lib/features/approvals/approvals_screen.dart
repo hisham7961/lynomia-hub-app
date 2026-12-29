@@ -22,7 +22,7 @@ import 'approval_repository.dart';
 
 String? _money(ApprovalCard a) => a.amount == null
     ? null
-    : '${groupNum(a.amount!, trim: true)} ${a.currency ?? ''}'.trim();
+    : '${groupNum(a.amount!)} ${a.currency ?? ''}'.trim();
 
 int? _daysTo(String? due) {
   final d = DateTime.tryParse(due ?? '');

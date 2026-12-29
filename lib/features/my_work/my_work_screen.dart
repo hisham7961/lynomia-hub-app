@@ -66,8 +66,43 @@ class _MyWorkScreenState extends State<MyWorkScreen> {
             await reload();
           }
 
+          final wide = MediaQuery.sizeOf(context).width >= 840;
+          final doors = AutoGrid(
+            min: 150,
+            children: [
+              _Door(
+                LynIcons.stamp,
+                l.myWorkApprovals,
+                Hue.violet,
+                h.approvalsCount,
+                () => go('/approvals'),
+              ),
+              _Door(
+                LynIcons.clock,
+                l.workdayTitle,
+                Hue.aqua,
+                0,
+                () => go('/workday'),
+              ),
+              _Door(
+                LynIcons.calendarDays,
+                l.agendaTitle,
+                Hue.azure,
+                0,
+                () => go('/agenda'),
+              ),
+              _Door(
+                LynIcons.messageCircle,
+                l.myWorkMessages,
+                Hue.orchid,
+                w.dm,
+                () => go('/messages'),
+              ),
+            ],
+          );
           return TwoPane(
             first: [
+              if (!wide) doors,
               SectionHead(
                 l.homeTurn,
                 count: w.data.ops?.o('inbox').i('total') ?? h.approvalsCount,
@@ -93,40 +128,7 @@ class _MyWorkScreenState extends State<MyWorkScreen> {
                 for (final i in shown) InboxRow(item: i, onDone: reload),
             ],
             second: [
-              const SizedBox(height: Gap.l),
-              AutoGrid(
-                min: 150,
-                children: [
-                  _Door(
-                    LynIcons.stamp,
-                    l.myWorkApprovals,
-                    Hue.violet,
-                    h.approvalsCount,
-                    () => go('/approvals'),
-                  ),
-                  _Door(
-                    LynIcons.clock,
-                    l.workdayTitle,
-                    Hue.aqua,
-                    0,
-                    () => go('/workday'),
-                  ),
-                  _Door(
-                    LynIcons.calendarDays,
-                    l.agendaTitle,
-                    Hue.azure,
-                    0,
-                    () => go('/agenda'),
-                  ),
-                  _Door(
-                    LynIcons.messageCircle,
-                    l.myWorkMessages,
-                    Hue.orchid,
-                    w.dm,
-                    () => go('/messages'),
-                  ),
-                ],
-              ),
+              if (wide) doors,
               if (tasks.isNotEmpty) ...[
                 SectionHead(l.myWorkTasks, count: h.myWorkCount),
                 for (final t in tasks)

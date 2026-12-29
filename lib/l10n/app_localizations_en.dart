@@ -2086,4 +2086,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticketsReplies => 'Replies';
+
+  @override
+  String dateEnded(int n) {
+    return 'Ended $n days ago';
+  }
 }

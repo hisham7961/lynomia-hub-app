@@ -97,12 +97,21 @@ class DmRepository {
     );
   }
 
-  Future<List<DmMessage>> messages(String otherUserId) async {
+  Future<List<DmMessage>> messages(String otherUserId) async =>
+      (await open(otherUserId)).messages;
+
+  /// الخيط واسم صاحبه كما يعرفه الخادم — الرابط العميق يصل بالمعرّف وحده.
+  Future<({String name, List<DmMessage> messages})> open(
+    String otherUserId,
+  ) async {
     final data = await api.getData('dm/threads/$otherUserId/messages');
-    return (data['messages'] as List? ?? const [])
-        .whereType<Map>()
-        .map((e) => DmMessage.fromJson(e.cast<String, dynamic>()))
-        .toList();
+    return (
+      name: (data['user'] as Map?)?['name']?.toString() ?? '',
+      messages: (data['messages'] as List? ?? const [])
+          .whereType<Map>()
+          .map((e) => DmMessage.fromJson(e.cast<String, dynamic>()))
+          .toList(),
+    );
   }
 
   /// الإرسال قابل لإعادة المحاولة ⇒ مفتاح idempotency للرسالة الواحدة (§58).

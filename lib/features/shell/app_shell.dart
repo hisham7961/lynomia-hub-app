@@ -11,6 +11,7 @@ import '../../core/ui/context_x.dart';
 import '../../design/art.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
+import '../../design/widgets.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
@@ -105,9 +106,7 @@ class _OfflineStrip extends StatelessWidget {
     final connectivity = context.hub.connectivity;
     return ListenableBuilder(
       listenable: connectivity,
-      builder: (context, _) => AnimatedSize(
-        duration: Motion.of(context, Motion.base),
-        curve: Motion.curve,
+      builder: (context, _) => LynResize(
         child: connectivity.online
             ? const SizedBox(width: double.infinity)
             : Material(

@@ -5,6 +5,7 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../core/auth/session_manager.dart';
 import '../design/theme.dart';
@@ -39,6 +40,8 @@ class _LynomiaAppState extends State<LynomiaApp> {
   void initState() {
     super.initState();
     registerLynomiaLicenses();
+    // أرقام التواريخ كأرقام المبالغ والأعداد — خانة واحدة في الشاشة كلها.
+    DateFormat.useNativeDigitsByDefaultFor('ar', false);
     widget.container.launch.start();
     _restorePrefs();
     if (widget.listenAppLinks) _wireDeepLinks();

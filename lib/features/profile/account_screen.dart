@@ -178,11 +178,6 @@ class _AccountScreenState extends State<AccountScreen> {
                   (ThemeMode.light, l.accountThemeLight),
                   (ThemeMode.dark, l.accountThemeDark),
                 ],
-                icons: const {
-                  ThemeMode.system: LynIcons.sunMoon,
-                  ThemeMode.light: LynIcons.sun,
-                  ThemeMode.dark: LynIcons.moon,
-                },
                 value: _currentThemeMode(context),
                 onChanged: context.setAppThemeMode,
               ),

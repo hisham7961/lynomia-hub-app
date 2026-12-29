@@ -3925,6 +3925,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الردود'**
   String get ticketsReplies;
+
+  /// No description provided for @dateEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت قبل {n} يوم'**
+  String dateEnded(int n);
 }
 
 class _AppLocalizationsDelegate

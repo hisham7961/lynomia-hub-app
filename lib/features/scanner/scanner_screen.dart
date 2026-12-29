@@ -171,13 +171,25 @@ class _FramePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 5
       ..strokeCap = StrokeCap.round;
-    for (final m in (Path()..addRRect(box)).computeMetrics()) {
-      // أربع زوايا: نصف كل ضلع المجاور لها متروك مفتوحاً.
-      final q = m.length / 4, arm = q * .3;
-      for (var i = 0; i < 4; i++) {
-        final at = i * q - arm / 2 + (box.trRadiusX / 2);
-        canvas.drawPath(m.extractPath(at < 0 ? 0 : at, at + arm), pen);
-      }
+    // الزاوية العليا اليسرى تُرسم مرة وتُعكس في الأربع.
+    final r = box.trRadiusX, arm = side * .12;
+    final corner = Path()
+      ..moveTo(0, r + arm)
+      ..lineTo(0, r)
+      ..arcToPoint(Offset(r, 0), radius: Radius.circular(r))
+      ..lineTo(r + arm, 0);
+    for (final (x, y, sx, sy) in [
+      (box.left, box.top, 1.0, 1.0),
+      (box.right, box.top, -1.0, 1.0),
+      (box.left, box.bottom, 1.0, -1.0),
+      (box.right, box.bottom, -1.0, -1.0),
+    ]) {
+      canvas
+        ..save()
+        ..translate(x, y)
+        ..scale(sx, sy)
+        ..drawPath(corner, pen)
+        ..restore();
     }
   }
 

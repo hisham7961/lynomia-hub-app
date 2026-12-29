@@ -707,5 +707,6 @@
   "searchOpenIn": "In {name}",
   "searchGo": "Go to",
   "searchCreate": "Create",
-  "ticketsReplies": "Replies"
+  "ticketsReplies": "Replies",
+  "dateEnded": "Ended {n} days ago"
 }

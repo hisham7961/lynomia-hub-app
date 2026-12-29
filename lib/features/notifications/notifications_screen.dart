@@ -384,10 +384,7 @@ class _Tile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AnimatedSize(
-                        duration: Motion.of(context, Motion.base),
-                        curve: Motion.curve,
-                        alignment: AlignmentDirectional.topStart,
+                      LynResize(
                         child: Text(
                           n.text ?? n.kind,
                           maxLines: open ? 20 : 2,

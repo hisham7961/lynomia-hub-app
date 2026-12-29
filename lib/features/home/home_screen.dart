@@ -261,11 +261,13 @@ class _Turn extends StatelessWidget {
           if (top != null) ...[
             HueText(top.str('title'), context.text.titleLarge, lines: 2),
             HueText(
-              [
-                top.str('label'),
-                top.str('why'),
-                if (top.m['days'] case final num d) context.days(d.toInt()),
-              ].where((s) => s.isNotEmpty).join(' · '),
+              isolateParts(
+                [
+                  top.str('label'),
+                  top.str('why'),
+                  if (top.m['days'] case final num d) context.days(d.toInt()),
+                ].where((s) => s.isNotEmpty).join(' · '),
+              ),
               context.text.bodySmall,
             ),
           ] else

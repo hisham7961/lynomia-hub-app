@@ -246,14 +246,8 @@ class FaceItem extends StatelessWidget {
     );
   }
 
-  Widget _dates(BuildContext context, DateTime from, DateTime to) => DateLine(
-    from: from,
-    to: to,
-    fromLabel: context.date(from),
-    toLabel: context.date(to),
-    note: context.days(_daysTo(to)),
-    hue: v.hue,
-  );
+  Widget _dates(BuildContext context, DateTime from, DateTime to) =>
+      spanLine(context, v, from, to);
 
   static int _daysTo(DateTime d) =>
       DateUtils.dateOnly(d)
@@ -882,7 +876,7 @@ class FaceItem extends StatelessWidget {
         child: Row(
           children: [
             Lamp(
-              on: tone == Tone.ok || v.yes('two'),
+              on: statusHue(v.status) == Hue.teal || v.yes('two'),
               hue: tone == Tone.bad ? Hue.coral : Hue.teal,
               size: 14,
             ),
@@ -953,7 +947,7 @@ class FaceItem extends StatelessWidget {
                   style: _t(context).labelLarge!
                       .copyWith(color: context.lyn.hue(Hue.amber).ink),
                 ),
-              _title(context),
+              if (v.text(context, 'code') != v.title) _title(context),
               _facts(context, ['kind', 'sub', 'who', 'ref']),
               if (v.status != null) ...[
                 const SizedBox(height: Gap.s),
@@ -1265,5 +1259,35 @@ class _Matrix extends StatelessWidget {
           ),
       ],
     ),
+  );
+}
+
+/// مدة السجل على خط. عمل لم يُنجز بعد موعده متأخر، أما إجازة أو عقد مضى
+/// فمدة انتهت؛ وتاريخان معكوسان في البيانات يُكتبان ولا يُرسمان.
+Widget spanLine(
+  BuildContext context,
+  RecordView v,
+  DateTime from,
+  DateTime to,
+) {
+  if (to.isBefore(from)) {
+    return Text(
+      '${v.field('from')!.label}: ${context.date(from)} · '
+      '${v.field('to')!.label}: ${context.date(to)}',
+      style: context.text.bodySmall,
+    );
+  }
+  final days = DateUtils.dateOnly(to)
+      .difference(DateUtils.dateOnly(DateTime.now()))
+      .inDays;
+  final work = v.face == Face.route || v.face == Face.work;
+  return DateLine(
+    from: from,
+    to: to,
+    fromLabel: context.date(from),
+    toLabel: context.date(to),
+    note: days < 0 && !work ? context.l.dateEnded(-days) : context.days(days),
+    late: work,
+    hue: v.hue,
   );
 }

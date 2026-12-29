@@ -155,6 +155,11 @@ class StatusPill extends StatelessWidget {
 }
 
 /// سطر قائمة — أيقونة أو حرف، عنوان، سياق، حالة، وسهم حيث توجد وجهة.
+/// أجزاء «أ · ب · ج» كل في اتجاهه — فلا تخلط العربية أرقام جارتها الإنجليزية.
+String isolateParts(String s) => s.contains(' · ')
+    ? s.split(' · ').map((p) => '\u2068$p\u2069').join(' · ')
+    : s;
+
 class LynRow extends StatelessWidget {
   const LynRow({
     super.key,
@@ -218,7 +223,7 @@ class LynRow extends StatelessWidget {
                     ),
                     if (subtitle?.isNotEmpty ?? false)
                       Text(
-                        subtitle!,
+                        isolateParts(subtitle!),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.bodySmall,
@@ -763,4 +768,21 @@ Future<String?> lynPrompt(
       ),
     ),
   );
+}
+
+/// تغير الحجم بحركة — وبلا حركة يتغير فوراً دون متحرك أصلاً.
+class LynResize extends StatelessWidget {
+  const LynResize({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.disableAnimationsOf(context)
+      ? child
+      : AnimatedSize(
+          duration: Motion.base,
+          curve: Motion.curve,
+          alignment: AlignmentDirectional.topStart,
+          child: child,
+        );
 }

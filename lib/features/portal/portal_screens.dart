@@ -18,9 +18,14 @@ import '../messages/chat_kit.dart';
 import '../modules/record_view.dart' show groupNum;
 import 'portal_models.dart';
 
-String portalMoney(Decimal? amount, String? currency) => amount == null
-    ? ''
-    : '${groupNum('$amount', trim: true)} ${currency ?? ''}'.trim();
+/// بمنازل المبلغ كما بثّها الخادم (الدينار ثلاث) — لا تُسقط أصفاره.
+String portalMoney(PortalInvoice i, Decimal? amount) {
+  if (amount == null) return '';
+  final dot = (i.total ?? '').indexOf('.');
+  final scale = dot < 0 ? 0 : i.total!.length - dot - 1;
+  final n = amount.scale > scale ? '$amount' : amount.toStringAsFixed(scale);
+  return '${groupNum(n)} ${i.currency ?? ''}'.trim();
+}
 
 /// المتبقي بحساب عشري دقيق مما بثّه الخادم — أو `null` حين لا إجمالي.
 Decimal? invoiceLeft(PortalInvoice i) {
@@ -417,7 +422,7 @@ class PortalInvoicesScreen extends StatelessWidget {
                     title: i.docNo ?? i.kind ?? '',
                     subtitle: [
                       ?_day(context, i.date),
-                      portalMoney(Decimal.tryParse(i.total ?? ''), i.currency),
+                      portalMoney(i, Decimal.tryParse(i.total ?? '')),
                     ].where((s) => s.isNotEmpty).join(' · '),
                     status: i.state,
                     onTap: () => context.push('/portal/invoices/${i.id}'),
@@ -450,7 +455,7 @@ class _Invoice extends StatelessWidget {
           Text([?i.kind, ?i.docNo].join(' · '), style: context.text.bodySmall),
           const SizedBox(height: Gap.s),
           Text(
-            portalMoney(invoiceLeft(i), i.currency),
+            portalMoney(i, invoiceLeft(i)),
             style: context.text.headlineMedium,
           ),
           Text(l.portalUnpaid, style: context.text.bodySmall),
@@ -499,7 +504,7 @@ class PortalInvoiceScreen extends StatelessWidget {
                     const SizedBox(height: Gap.xl),
                     if (total != null) ...[
                       Text(
-                        portalMoney(settled ? total : left, i.currency),
+                        portalMoney(i, settled ? total : left),
                         style: context.text.displaySmall,
                       ),
                       Text(
@@ -516,8 +521,8 @@ class PortalInvoiceScreen extends StatelessWidget {
                       const SizedBox(height: Gap.xl),
                     ],
                     _Facts([
-                      (l.invoiceTotal, portalMoney(total, i.currency)),
-                      (l.invoicePaid, portalMoney(paid, i.currency)),
+                      (l.invoiceTotal, portalMoney(i, total)),
+                      (l.invoicePaid, portalMoney(i, paid)),
                       (l.invoiceState, i.state),
                       (l.invoiceDate, _day(context, i.date)),
                       (l.invoiceDue, _day(context, i.due)),

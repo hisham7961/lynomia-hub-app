@@ -196,6 +196,7 @@ class DmChatScreen extends StatefulWidget {
 }
 
 class _DmChatScreenState extends State<DmChatScreen> {
+  late String _name = widget.otherName;
   List<DmMessage>? _messages;
   Object? _error;
   Timer? _tick;
@@ -217,9 +218,10 @@ class _DmChatScreenState extends State<DmChatScreen> {
   Future<void> _load() async {
     final c = context.hub;
     try {
-      final msgs = await c.dm.messages(widget.otherUserId);
+      final (:name, messages: msgs) = await c.dm.open(widget.otherUserId);
       if (!mounted) return;
       setState(() {
+        if (name.isNotEmpty) _name = name;
         _messages = msgs;
         _error = null;
       });
@@ -292,14 +294,10 @@ class _DmChatScreenState extends State<DmChatScreen> {
         titleSpacing: 0,
         title: Row(
           children: [
-            LynAvatar(widget.otherName, size: 36),
+            LynAvatar(_name, size: 36),
             const SizedBox(width: Gap.m),
             Flexible(
-              child: Text(
-                widget.otherName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              child: Text(_name, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
           ],
         ),

@@ -416,8 +416,11 @@ class DateLine extends StatelessWidget {
     this.note,
     this.hue = Hue.azure,
     this.now,
+    this.late = true,
   });
 
+  /// انقضاؤها تأخر يُلوَّن — أم مجرد مدة انتهت؟
+  final bool late;
   final DateTime from, to;
   final String fromLabel, toLabel;
   final String? note;
@@ -430,7 +433,7 @@ class DateLine extends StatelessWidget {
     final total = math.max(1, to.difference(from).inMinutes);
     final t = ((now ?? DateTime.now()).difference(from).inMinutes / total)
         .clamp(0.0, 1.0);
-    final over = t >= 1;
+    final over = t >= 1 && late;
     final mark = over ? c.hue(Hue.coral).mark : c.hue(hue).mark;
     return Semantics(
       label: [fromLabel, toLabel, ?note].join('، '),

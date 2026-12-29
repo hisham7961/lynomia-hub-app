@@ -18,6 +18,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../comments/comments_panel.dart';
 import '../files/attachments_panel.dart';
+import '../modules/faces.dart';
 import '../modules/faces.g.dart';
 import '../modules/module_repository.dart';
 import '../modules/module_schema.dart';
@@ -379,9 +380,18 @@ class _OnBlockPill extends StatelessWidget {
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-      child: DefaultTextStyle.merge(
-        style: TextStyle(color: context.lyn.ink),
-        child: StatusPill(label),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Lamp(on: true, hue: statusHue(label), size: 9),
+          const SizedBox(width: Gap.s),
+          Flexible(
+            child: Text(
+              label,
+              style: context.text.labelLarge!.copyWith(color: context.lyn.ink),
+            ),
+          ),
+        ],
       ),
     ),
   );
@@ -427,14 +437,32 @@ class _FieldsTabState extends State<_FieldsTab>
 
     final stage = v.stage;
     final stages = stage?.options ?? const <String>[];
-    final at = stages.indexOf(v.status ?? '');
-    final nums = of('num');
+    // حال الشيء (متاح/صيانة، على رأس العمل) ليست مساراً يُسار فيه.
+    const states = {
+      Face.people,
+      Face.rack,
+      Face.shelf,
+      Face.key,
+      Face.tag,
+      Face.sim,
+      Face.bank,
+      Face.dial,
+      Face.price,
+    };
+    final at = states.contains(v.face) ? -1 : stages.indexOf(v.status ?? '');
+    // المبلغ في رأس السجل — لا يُعاد هنا.
+    final amount = v.money('amt') == null ? null : v.field('amt')?.key;
+    final nums = [
+      for (final f in of('num'))
+        if (f.key != amount) f,
+    ];
     final from = v.date('from'), to = v.date('to');
     final bools = of('bool'), refs = of('ref'), prose = of('ta');
     // ما رُسم بهيئته لا يتكرر في قائمة البيانات.
     final drawn = {
+      ?amount,
       ...[...nums, ...bools, ...refs, ...prose].map((f) => f.key),
-      if (at >= 0) stage!.key,
+      ?stage?.key, // حاله في الرأس
       if (from != null && to != null) ...[
         v.field('from')!.key,
         v.field('to')!.key,
@@ -454,35 +482,19 @@ class _FieldsTabState extends State<_FieldsTab>
       ],
       if (from != null && to != null) ...[
         const SizedBox(height: Gap.m),
-        Panel(
-          child: DateLine(
-            from: from,
-            to: to,
-            fromLabel: context.date(from),
-            toLabel: context.date(to),
-            note: context.days(
-              DateUtils.dateOnly(to)
-                  .difference(DateUtils.dateOnly(DateTime.now()))
-                  .inDays,
-            ),
-            hue: v.hue,
-          ),
-        ),
+        Panel(child: spanLine(context, v, from, to)),
       ],
       if (nums.isNotEmpty) ...[
         const SizedBox(height: Gap.m),
-        AutoGrid(
-          min: 140,
-          children: [
+        Panel(
+          child: Facts([
             for (final f in nums)
-              Panel(
-                child: Fact(
-                  groupNum(v.rec[f.key].toString(), trim: true),
-                  f.label,
-                  big: true,
-                ),
+              Fact(
+                groupNum(v.rec[f.key].toString(), trim: true),
+                f.label,
+                big: true,
               ),
-          ],
+          ]),
         ),
       ],
       for (final f in prose) ...[

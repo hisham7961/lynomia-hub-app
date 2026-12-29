@@ -2073,4 +2073,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ticketsReplies => 'الردود';
+
+  @override
+  String dateEnded(int n) {
+    return 'انتهت قبل $n يوم';
+  }
 }

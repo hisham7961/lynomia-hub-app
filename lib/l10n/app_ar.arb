@@ -1097,5 +1097,13 @@
   },
   "searchGo": "انتقل إلى",
   "searchCreate": "أنشئ",
-  "ticketsReplies": "الردود"
+  "ticketsReplies": "الردود",
+  "dateEnded": "انتهت قبل {n} يوم",
+  "@dateEnded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

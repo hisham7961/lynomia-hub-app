@@ -58,10 +58,7 @@ class ClientHomeScreen extends StatelessWidget {
                       HueText(
                         [
                           due.first.docNo ?? '',
-                          portalMoney(
-                            invoiceLeft(due.first),
-                            due.first.currency,
-                          ),
+                          portalMoney(due.first, invoiceLeft(due.first)),
                         ].where((s) => s.isNotEmpty).join(' · '),
                         context.text.titleMedium,
                       ),

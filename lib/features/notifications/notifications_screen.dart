@@ -3,6 +3,9 @@
 library;
 
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../app/di/app_scope.dart';
@@ -120,11 +123,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         actions: [
           IconButton(
             tooltip: l.notificationsUnreadOnly,
-            icon: Icon(
-              _unreadOnly
-                  ? Icons.mark_email_unread
-                  : Icons.mark_email_unread_outlined,
-            ),
+            icon: Icon(_unreadOnly ? LynIcons.filter : LynIcons.filter),
             onPressed: () {
               setState(() => _unreadOnly = !_unreadOnly);
               _load();
@@ -132,7 +131,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           ),
           IconButton(
             tooltip: l.notificationsMarkAllRead,
-            icon: const Icon(Icons.done_all),
+            icon: const Icon(LynIcons.checkCheck),
             onPressed: _unread == 0 ? null : _markAll,
           ),
         ],
@@ -144,10 +143,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             return ErrorView(error: _error!, onRetry: _load);
           }
           if (_items.isEmpty) {
-            return EmptyView(
-              message: l.notificationsEmpty,
-              icon: Icons.notifications_none,
-            );
+            return EmptyView(message: l.notificationsEmpty);
           }
           return RefreshIndicator(
             onRefresh: () => _load(),
@@ -164,9 +160,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 final n = _items[i];
                 return ListTile(
                   leading: Icon(
-                    n.read
-                        ? Icons.notifications_none
-                        : Icons.notifications_active,
+                    n.read ? LynIcons.bell : LynIcons.bell,
                     color: n.read
                         ? Theme.of(context).colorScheme.outline
                         : Theme.of(context).colorScheme.primary,
@@ -187,7 +181,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         ),
                   trailing: n.target == null
                       ? null
-                      : const Icon(Icons.chevron_right),
+                      : const Icon(LynIcons.chevronRight),
                   onTap: () => _open(n),
                 );
               },

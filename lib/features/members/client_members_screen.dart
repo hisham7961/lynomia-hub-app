@@ -4,6 +4,9 @@
 library;
 
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:uuid/uuid.dart';
 
 import '../../app/di/app_scope.dart';
@@ -174,7 +177,7 @@ class _ClientMembersScreenState extends State<ClientMembersScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _invite,
-        icon: const Icon(Icons.person_add_alt),
+        icon: const Icon(LynIcons.userPlus),
         label: Text(l.membersInvite),
       ),
       body: AsyncView<List<ClientMember>>(

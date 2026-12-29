@@ -5,6 +5,9 @@ library;
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:intl/intl.dart' as intl;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -27,7 +30,9 @@ class FieldValueView extends StatelessWidget {
     switch (field.type) {
       case 'bool':
         return Icon(
-          v == true || v == 1 || v == '1' ? Icons.check_circle : Icons.cancel,
+          v == true || v == 1 || v == '1'
+              ? LynIcons.circleCheck
+              : LynIcons.circleX,
           size: 20,
           color: v == true || v == 1 || v == '1'
               ? Colors.green
@@ -90,7 +95,7 @@ class FieldValueView extends StatelessWidget {
             const SizedBox(width: 8),
             Tooltip(
               message: l.fieldSecretMasked,
-              child: const Icon(Icons.lock_outline, size: 16),
+              child: const Icon(LynIcons.lock, size: 16),
             ),
           ],
         );
@@ -101,7 +106,7 @@ class FieldValueView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              field.type == 'img' ? Icons.image_outlined : Icons.attach_file,
+              field.type == 'img' ? LynIcons.image : LynIcons.paperclip,
               size: 18,
             ),
             const SizedBox(width: 6),

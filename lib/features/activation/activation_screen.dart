@@ -7,6 +7,9 @@
 library;
 
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../app/di/app_scope.dart';
@@ -122,7 +125,7 @@ class _ActivationScreenState extends State<ActivationScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.hourglass_disabled, size: 40),
+                      const Icon(LynIcons.timer, size: 40),
                       const SizedBox(height: 12),
                       Text(l.activationExpired, textAlign: TextAlign.center),
                     ],

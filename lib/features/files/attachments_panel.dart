@@ -11,6 +11,9 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
 
@@ -178,17 +181,17 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
           spacing: 8,
           children: [
             ActionChip(
-              avatar: const Icon(Icons.photo_camera_outlined, size: 18),
+              avatar: const Icon(LynIcons.camera, size: 18),
               label: Text(l.filesCamera),
               onPressed: () => _pickAndUpload(_PickSource.camera),
             ),
             ActionChip(
-              avatar: const Icon(Icons.photo_library_outlined, size: 18),
+              avatar: const Icon(LynIcons.image, size: 18),
               label: Text(l.filesGallery),
               onPressed: () => _pickAndUpload(_PickSource.gallery),
             ),
             ActionChip(
-              avatar: const Icon(Icons.folder_outlined, size: 18),
+              avatar: const Icon(LynIcons.folder, size: 18),
               label: Text(l.filesDocument),
               onPressed: () => _pickAndUpload(_PickSource.document),
             ),
@@ -198,7 +201,7 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
           Card(
             margin: const EdgeInsets.only(top: 12),
             child: ListTile(
-              leading: const Icon(Icons.upload_file),
+              leading: const Icon(LynIcons.upload),
               title: Text(
                 _job!.name,
                 maxLines: 1,
@@ -208,7 +211,7 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
                   ? Text(l.filesUploadFailed)
                   : LinearProgressIndicator(value: _job!.progress),
               trailing: IconButton(
-                icon: const Icon(Icons.close),
+                icon: const Icon(LynIcons.close),
                 tooltip: l.actionCancel,
                 onPressed: () => setState(() {
                   _job!.cancelled = true;
@@ -221,7 +224,7 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
         if (!hasAny)
           Padding(
             padding: const EdgeInsets.only(top: 32),
-            child: EmptyView(message: l.filesEmpty, icon: Icons.attach_file),
+            child: EmptyView(message: l.filesEmpty),
           )
         else ...[
           for (final f in fileFields)
@@ -241,7 +244,7 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
             Card(
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: const Icon(Icons.attach_file),
+                leading: const Icon(LynIcons.paperclip),
                 title: Text(
                   a.name,
                   maxLines: 1,

@@ -3,6 +3,9 @@
 library;
 
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../app/di/app_scope.dart';
@@ -265,7 +268,7 @@ class _RecordScreenState extends State<RecordScreen> {
             if (widget.module == 'clients' && schema.can.e)
               IconButton(
                 tooltip: l.membersTitle,
-                icon: const Icon(Icons.group_outlined),
+                icon: const Icon(LynIcons.users),
                 onPressed: () => context.push(
                   Uri(
                     path: '/clients/${widget.id}/members',
@@ -276,7 +279,7 @@ class _RecordScreenState extends State<RecordScreen> {
             if (schema.can.e)
               IconButton(
                 tooltip: l.actionEdit,
-                icon: const Icon(Icons.edit_outlined),
+                icon: const Icon(LynIcons.pencil),
                 onPressed: () async {
                   await context.push('/r/${widget.module}/${widget.id}/edit');
                   _load();
@@ -285,7 +288,7 @@ class _RecordScreenState extends State<RecordScreen> {
             if (schema.can.d)
               IconButton(
                 tooltip: l.actionDelete,
-                icon: const Icon(Icons.delete_outline),
+                icon: const Icon(LynIcons.trash2),
                 onPressed: _delete,
               ),
           ],
@@ -354,7 +357,7 @@ class _FieldsTab extends StatelessWidget {
                   trailing: f.readonly
                       ? Tooltip(
                           message: l.fieldReadOnly,
-                          child: const Icon(Icons.lock_outline, size: 16),
+                          child: const Icon(LynIcons.lock, size: 16),
                         )
                       : null,
                 ),
@@ -386,14 +389,14 @@ class _ActionsTab extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 8),
             child: ListTile(
               leading: Icon(switch (a.action) {
-                'restore' => Icons.restore_from_trash,
-                'restore-version' => Icons.history,
-                'ack' => Icons.fact_check_outlined,
-                _ => Icons.swap_horiz,
+                'restore' => LynIcons.archiveRestore,
+                'restore-version' => LynIcons.history,
+                'ack' => LynIcons.clipboardList,
+                _ => LynIcons.gitBranch,
               }),
               title: Text(a.label),
               subtitle: a.requiresApproval ? Text(l.actionNeedsApproval) : null,
-              trailing: const Icon(Icons.chevron_right),
+              trailing: const Icon(LynIcons.chevronRight),
               onTap: () => onRun(a),
             ),
           ),

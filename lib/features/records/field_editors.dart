@@ -7,6 +7,8 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../design/icons.dart';
+
 import '../../app/di/app_scope.dart';
 import '../../core/ui/async_view.dart';
 import '../../l10n/app_localizations.dart';
@@ -37,7 +39,7 @@ class FieldEditor extends StatelessWidget {
         decoration: _decoration(context).copyWith(
           suffixIcon: Tooltip(
             message: l.fieldReadOnly,
-            child: const Icon(Icons.lock_outline, size: 18),
+            child: const Icon(LynIcons.lock, size: 18),
           ),
         ),
         child: FieldValueView(field: field, value: initialValue),
@@ -252,7 +254,7 @@ class _DateEditorState extends State<_DateEditor> {
         child: InputDecorator(
           decoration: widget.decoration.copyWith(
             errorText: widget.decoration.errorText ?? state.errorText,
-            suffixIcon: const Icon(Icons.event),
+            suffixIcon: const Icon(LynIcons.calendarDays),
           ),
           child: Text(
             _value == null
@@ -486,7 +488,7 @@ class _RefEditorState extends State<_RefEditor> {
         child: InputDecorator(
           decoration: widget.decoration.copyWith(
             errorText: widget.decoration.errorText ?? state.errorText,
-            suffixIcon: const Icon(Icons.manage_search),
+            suffixIcon: const Icon(LynIcons.search),
           ),
           child: _selected.isEmpty
               ? Text(l.fieldPickReference(widget.field.ref ?? ''))
@@ -570,7 +572,7 @@ class _RefPickerSheetState extends State<_RefPickerSheet> {
                 hintText: l.moduleSearchHint(
                   _schema?.label ?? widget.refModule,
                 ),
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(LynIcons.search),
                 border: const OutlineInputBorder(),
                 isDense: true,
               ),

@@ -36,6 +36,12 @@ import '../../features/modules/module_repository.dart';
 import '../../features/notifications/notification_repository.dart';
 import '../../features/portal/portal_repository.dart';
 import '../../features/profile/prefs_repository.dart';
+import '../../features/ops/ops_repository.dart';
+import '../../features/workday/work_repository.dart';
+import '../../features/channels/channel_repository.dart';
+import '../../features/ask/ask_repository.dart';
+import '../../features/inventory/inventory_repository.dart';
+import '../../features/records/record_extras_repository.dart';
 import '../../features/scanner/identity_repository.dart';
 import '../../features/search/search_repository.dart';
 import '../../features/tracking/tracking_repository.dart';
@@ -77,6 +83,12 @@ class AppContainer {
     identity = IdentityRepository(api);
     tracking = TrackingRepository(api);
     serverPrefs = PrefsRepository(api);
+    ops = OpsRepository(api);
+    work = WorkRepository(api);
+    channels = ChannelRepository(api);
+    ask = AskRepository(api);
+    inventory = InventoryRepository(api);
+    extras = RecordExtrasRepository(api);
     push = PushRegistrar(api: api, provider: const NotConfiguredPushProvider());
     account = AccountState(
       bootstrapRepo: bootstrap,
@@ -221,6 +233,12 @@ class AppContainer {
   late final IdentityRepository identity;
   late final TrackingRepository tracking;
   late final PrefsRepository serverPrefs;
+  late final OpsRepository ops;
+  late final WorkRepository work;
+  late final ChannelRepository channels;
+  late final AskRepository ask;
+  late final InventoryRepository inventory;
+  late final RecordExtrasRepository extras;
   late final PushRegistrar push;
   late final AccountState account;
   late final SyncEngine sync;

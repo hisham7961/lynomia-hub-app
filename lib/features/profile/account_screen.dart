@@ -3,6 +3,9 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../app/app.dart';
@@ -57,13 +60,13 @@ class _AccountScreenState extends State<AccountScreen> {
           children: [
             ListTile(
               title: Text(l.accountContextAll),
-              leading: const Icon(Icons.all_inclusive),
+              leading: const Icon(LynIcons.boxes),
               onTap: () => Navigator.pop(ctx, (id: null, name: null)),
             ),
             for (final item in dim.items)
               ListTile(
                 title: Text(item.name),
-                leading: const Icon(Icons.business_outlined),
+                leading: const Icon(LynIcons.building2),
                 selected: item.id == dim.active,
                 onTap: () => Navigator.pop(ctx, (id: item.id, name: item.name)),
               ),
@@ -158,22 +161,22 @@ class _AccountScreenState extends State<AccountScreen> {
                   child: Column(
                     children: [
                       ListTile(
-                        leading: const Icon(Icons.business_outlined),
+                        leading: const Icon(LynIcons.building2),
                         title: Text(l.accountContextCompany),
                         subtitle: Text(
                           c.viewContext.companyName ?? l.accountContextAll,
                         ),
-                        trailing: const Icon(Icons.unfold_more),
+                        trailing: const Icon(LynIcons.chevronDown),
                         onTap: () => _pickContext(company: true),
                       ),
                       if (_hasClients(bootstrap))
                         ListTile(
-                          leading: const Icon(Icons.handshake_outlined),
+                          leading: const Icon(LynIcons.handshake),
                           title: Text(l.accountContextClient),
                           subtitle: Text(
                             c.viewContext.clientName ?? l.accountContextAll,
                           ),
-                          trailing: const Icon(Icons.unfold_more),
+                          trailing: const Icon(LynIcons.chevronDown),
                           onTap: () => _pickContext(company: false),
                         ),
                     ],
@@ -192,14 +195,14 @@ class _AccountScreenState extends State<AccountScreen> {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.devices_outlined),
+                      leading: const Icon(LynIcons.monitor),
                       title: Text(l.accountSessions),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: const Icon(LynIcons.chevronRight),
                       onTap: () => context.go('$accountBase/sessions'),
                     ),
                     if (_biometricAvailable)
                       SwitchListTile(
-                        secondary: const Icon(Icons.fingerprint),
+                        secondary: const Icon(LynIcons.fingerprint),
                         title: Text(l.biometricPrefTitle),
                         subtitle: Text(l.biometricPrefSubtitle),
                         value: _biometricEnabled,
@@ -209,7 +212,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         },
                       ),
                     ListTile(
-                      leading: const Icon(Icons.notifications_outlined),
+                      leading: const Icon(LynIcons.bell),
                       title: Text(l.accountPushStatus),
                       subtitle: Text(
                         c.push.status == PushSetupStatus.registered
@@ -227,7 +230,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.language),
+                      leading: const Icon(LynIcons.languages),
                       title: Text(l.accountLanguage),
                       trailing: SegmentedButton<String>(
                         segments: const [
@@ -242,23 +245,23 @@ class _AccountScreenState extends State<AccountScreen> {
                       ),
                     ),
                     ListTile(
-                      leading: const Icon(Icons.brightness_6_outlined),
+                      leading: const Icon(LynIcons.sunMoon),
                       title: Text(l.accountTheme),
                       trailing: SegmentedButton<ThemeMode>(
                         segments: [
                           ButtonSegment(
                             value: ThemeMode.system,
-                            icon: const Icon(Icons.brightness_auto, size: 18),
+                            icon: const Icon(LynIcons.sunMoon, size: 18),
                             tooltip: l.accountThemeSystem,
                           ),
                           ButtonSegment(
                             value: ThemeMode.light,
-                            icon: const Icon(Icons.light_mode, size: 18),
+                            icon: const Icon(LynIcons.sun, size: 18),
                             tooltip: l.accountThemeLight,
                           ),
                           ButtonSegment(
                             value: ThemeMode.dark,
-                            icon: const Icon(Icons.dark_mode, size: 18),
+                            icon: const Icon(LynIcons.moon, size: 18),
                             tooltip: l.accountThemeDark,
                           ),
                         ],
@@ -279,16 +282,16 @@ class _AccountScreenState extends State<AccountScreen> {
                     children: [
                       if (!isClient)
                         ListTile(
-                          leading: const Icon(Icons.location_on_outlined),
+                          leading: const Icon(LynIcons.mapPin),
                           title: Text(l.trackingTitle),
-                          trailing: const Icon(Icons.chevron_right),
+                          trailing: const Icon(LynIcons.chevronRight),
                           onTap: () => context.push('/tracking'),
                         ),
                       if (kDebugMode)
                         ListTile(
-                          leading: const Icon(Icons.bug_report_outlined),
+                          leading: const Icon(LynIcons.bug),
                           title: Text(l.diagnosticsTitle),
-                          trailing: const Icon(Icons.chevron_right),
+                          trailing: const Icon(LynIcons.chevronRight),
                           onTap: () => context.go('$accountBase/diagnostics'),
                         ),
                     ],
@@ -300,12 +303,12 @@ class _AccountScreenState extends State<AccountScreen> {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.logout),
+                      leading: const Icon(LynIcons.logOut),
                       title: Text(l.actionLogout),
                       onTap: () => _logout(everywhere: false),
                     ),
                     ListTile(
-                      leading: const Icon(Icons.phonelink_erase),
+                      leading: const Icon(LynIcons.smartphone),
                       title: Text(l.actionLogoutAll),
                       onTap: () => _logout(everywhere: true),
                     ),

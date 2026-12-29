@@ -2,6 +2,9 @@
 library;
 
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../app/di/app_scope.dart';
@@ -221,7 +224,7 @@ class _DmChatScreenState extends State<DmChatScreen> {
                           if (m.hasAttachment)
                             const Padding(
                               padding: EdgeInsets.only(top: 2),
-                              child: Icon(Icons.attach_file, size: 14),
+                              child: Icon(LynIcons.paperclip, size: 14),
                             ),
                         ],
                       ),
@@ -260,7 +263,7 @@ class _DmChatScreenState extends State<DmChatScreen> {
                             height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Icon(Icons.send),
+                        : const Icon(LynIcons.send),
                     onPressed: _sending ? null : _send,
                     tooltip: l.actionSend,
                   ),

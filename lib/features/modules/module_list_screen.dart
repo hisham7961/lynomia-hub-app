@@ -3,6 +3,9 @@
 library;
 
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../app/di/app_scope.dart';
@@ -123,7 +126,7 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
         actions: [
           if (schema != null && schema.fields.isNotEmpty)
             PopupMenuButton<String>(
-              icon: const Icon(Icons.sort),
+              icon: const Icon(LynIcons.arrowUpDown),
               tooltip: l.moduleSort,
               onSelected: (key) {
                 setState(() => _sort = key == _sort ? '-$key' : key);
@@ -143,7 +146,7 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
               controller: _searchController,
               decoration: InputDecoration(
                 hintText: l.moduleSearchHint(title),
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(LynIcons.search),
                 isDense: true,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(24),
@@ -159,7 +162,7 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
           ? FloatingActionButton(
               tooltip: l.actionCreate,
               onPressed: () => context.push('/m/${widget.module}/new'),
-              child: const Icon(Icons.add),
+              child: const Icon(LynIcons.plus),
             )
           : null,
       body: _body(l),
@@ -177,7 +180,7 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
         children: [
           MaterialBanner(
             content: Text(l.stateOfflineCached),
-            leading: const Icon(Icons.cloud_off),
+            leading: const Icon(LynIcons.cloudOff),
             actions: [TextButton(onPressed: _load, child: Text(l.actionRetry))],
           ),
           Expanded(
@@ -251,7 +254,7 @@ class _RecordTile extends StatelessWidget {
     return ListTile(
       title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: (subtitle?.isNotEmpty ?? false) ? Text(subtitle!) : null,
-      trailing: const Icon(Icons.chevron_right),
+      trailing: const Icon(LynIcons.chevronRight),
       onTap: () => context.push('/r/$module/${record.id}'),
     );
   }

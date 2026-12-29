@@ -3,8 +3,13 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../design/art.dart';
+import '../../design/icons.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../errors/api_exception.dart';
+import 'step_up_flow.dart';
 
 /// ترجمة خطأ إلى نص عرض — التفريع على `code` حصراً (§31)، مع إظهار رسالة
 /// الخادم العربية حيث تكون أدق، و`request_id` للتفاصيل التقنية.
@@ -33,6 +38,16 @@ String describeError(BuildContext context, Object error) {
   };
 }
 
+/// رسم الحالة الصادق لكل خطأ: انقطاع ≠ منع ≠ عطل.
+ArtKind _artOf(Object error) => switch (error) {
+  NetworkException() => ArtKind.offline,
+  ApiException(
+    code: ApiErrorCode.forbidden || ApiErrorCode.insufficientScope,
+  ) =>
+    ArtKind.locked,
+  _ => ArtKind.broken,
+};
+
 class ErrorView extends StatelessWidget {
   const ErrorView({super.key, required this.error, this.onRetry});
 
@@ -46,27 +61,32 @@ class ErrorView extends StatelessWidget {
         ? (error as ApiException).requestId
         : null;
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(Gap.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, size: 40),
-            const SizedBox(height: 12),
-            Text(describeError(context, error), textAlign: TextAlign.center),
+            LynArt(_artOf(error)),
+            const SizedBox(height: Gap.l),
+            Text(
+              describeError(context, error),
+              textAlign: TextAlign.center,
+              style: context.text.titleSmall,
+            ),
             if (requestId != null) ...[
-              const SizedBox(height: 8),
-              Text(
+              const SizedBox(height: Gap.s),
+              SelectableText(
                 l.errRequestId(requestId),
-                style: Theme.of(context).textTheme.bodySmall,
+                style: context.text.bodySmall,
                 textDirection: TextDirection.ltr,
+                textAlign: TextAlign.center,
               ),
             ],
             if (onRetry != null) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: Gap.l),
               FilledButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh),
+                icon: const Icon(LynIcons.refreshCw, size: 18),
                 label: Text(l.actionRetry),
               ),
             ],
@@ -78,20 +98,49 @@ class ErrorView extends StatelessWidget {
 }
 
 class EmptyView extends StatelessWidget {
-  const EmptyView({super.key, this.message, this.icon = Icons.inbox_outlined});
+  const EmptyView({
+    super.key,
+    this.message,
+    this.hint,
+    this.art = ArtKind.empty,
+    this.action,
+    this.onAction,
+  });
 
   final String? message;
-  final IconData icon;
+  final String? hint;
+  final ArtKind art;
+  final String? action;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 40, color: Theme.of(context).colorScheme.outline),
-        const SizedBox(height: 12),
-        Text(message ?? AppLocalizations.of(context)!.stateEmpty),
-      ],
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(Gap.xl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          LynArt(art),
+          const SizedBox(height: Gap.l),
+          Text(
+            message ?? AppLocalizations.of(context)!.stateEmpty,
+            textAlign: TextAlign.center,
+            style: context.text.titleSmall,
+          ),
+          if (hint != null) ...[
+            const SizedBox(height: Gap.xs),
+            Text(
+              hint!,
+              textAlign: TextAlign.center,
+              style: context.text.bodySmall,
+            ),
+          ],
+          if (onAction != null) ...[
+            const SizedBox(height: Gap.l),
+            FilledButton(onPressed: onAction, child: Text(action!)),
+          ],
+        ],
+      ),
     ),
   );
 }
@@ -107,6 +156,7 @@ class AsyncView<T> extends StatelessWidget {
     this.onRetry,
     this.emptyWhen,
     this.emptyMessage,
+    this.emptyArt = ArtKind.empty,
   });
 
   final bool loading;
@@ -116,18 +166,143 @@ class AsyncView<T> extends StatelessWidget {
   final VoidCallback? onRetry;
   final bool Function(T)? emptyWhen;
   final String? emptyMessage;
+  final ArtKind emptyArt;
 
   @override
   Widget build(BuildContext context) {
     final v = value;
     if (v != null) {
       if (emptyWhen?.call(v) ?? false) {
-        return EmptyView(message: emptyMessage);
+        return EmptyView(message: emptyMessage, art: emptyArt);
       }
       return builder(context, v);
     }
-    if (loading) return const Center(child: CircularProgressIndicator());
+    if (loading) return const SkeletonList();
     if (error != null) return ErrorView(error: error!, onRetry: onRetry);
-    return EmptyView(message: emptyMessage);
+    return EmptyView(message: emptyMessage, art: emptyArt);
+  }
+}
+
+/// محمّل شاشة كامل: هيكل أول مرة، سحب للتحديث، وعند فشل التحديث **يبقى ما
+/// كان معروضاً** مع لافتة صادقة بوقته — الشبكة الضعيفة لا تفرّغ الشاشة.
+class LoadView<T> extends StatefulWidget {
+  const LoadView({
+    super.key,
+    required this.load,
+    required this.builder,
+    this.emptyWhen,
+    this.emptyMessage,
+    this.emptyHint,
+    this.emptyArt = ArtKind.empty,
+  });
+
+  final Future<T> Function() load;
+
+  /// يبني قائمة قابلة للتمرير (غالباً [LynList]) — السحب للتحديث حولها.
+  final Widget Function(BuildContext, T, Future<void> Function() reload)
+  builder;
+  final bool Function(T)? emptyWhen;
+  final String? emptyMessage;
+  final String? emptyHint;
+  final ArtKind emptyArt;
+
+  @override
+  State<LoadView<T>> createState() => LoadViewState<T>();
+}
+
+class LoadViewState<T> extends State<LoadView<T>> {
+  T? _value;
+  bool _has = false;
+  Object? _error;
+  DateTime? _at;
+  int _gen = 0; // يُسقط الرد البائت حين تتغير المرشحات أثناء الطلب
+
+  @override
+  void initState() {
+    super.initState();
+    reload();
+  }
+
+  Future<void> reload() async {
+    final gen = ++_gen;
+    if (_error != null) setState(() => _error = null);
+    try {
+      final v = await widget.load();
+      if (!mounted || gen != _gen) return;
+      setState(() {
+        _value = v;
+        _has = true;
+        _at = DateTime.now();
+      });
+    } on Object catch (e) {
+      if (mounted && gen == _gen) setState(() => _error = e);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_has) {
+      return _error == null
+          ? const SkeletonList()
+          : ErrorView(error: _error!, onRetry: reload);
+    }
+    final l = AppLocalizations.of(context)!;
+    final v = _value as T;
+    final Widget body;
+    if (widget.emptyWhen?.call(v) ?? false) {
+      body = LayoutBuilder(
+        builder: (context, box) => SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight),
+            child: EmptyView(
+              message: widget.emptyMessage,
+              hint: widget.emptyHint,
+              art: widget.emptyArt,
+            ),
+          ),
+        ),
+      );
+    } else {
+      body = widget.builder(context, v, reload);
+    }
+    return Column(
+      children: [
+        if (_error != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, 0),
+            child: NoticeBar(
+              '${describeError(context, _error!)} · '
+              '${l.stateLastSynced(TimeOfDay.fromDateTime(_at!).format(context))}',
+              icon: LynIcons.cloudOff,
+              action: l.actionRetry,
+              onAction: reload,
+            ),
+          ),
+        Expanded(
+          child: RefreshIndicator(onRefresh: reload, child: body),
+        ),
+      ],
+    );
+  }
+}
+
+/// ينفّذ فعلاً خادمياً ويقول نتيجته: لمسة نجاح، أو سبب الفشل مقروءاً.
+/// يعيد `true` عند النجاح. التصعيد (`STEP_UP_REQUIRED`) يُعالج هنا مرة.
+Future<bool> lynRun(
+  BuildContext context,
+  Future<void> Function() op, {
+  String? done,
+}) async {
+  try {
+    await runWithStepUp(context, op);
+    if (context.mounted && done != null) lynToast(context, done);
+    return true;
+  } on Object catch (e) {
+    if (e is! ApiException && e is! NetworkException) rethrow;
+    if (context.mounted) {
+      lynToast(context, describeError(context, e), error: true);
+    }
+    return false;
   }
 }

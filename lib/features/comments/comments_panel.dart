@@ -4,6 +4,8 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../design/icons.dart';
+
 import '../../app/di/app_scope.dart';
 import '../../core/ui/async_view.dart';
 import '../../l10n/app_localizations.dart';
@@ -140,7 +142,7 @@ class _CommentsPanelState extends State<CommentsPanel> {
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.close, size: 16),
+                        icon: const Icon(LynIcons.close, size: 16),
                         onPressed: () => setState(() {
                           _replyTo = null;
                           _replyToName = null;
@@ -172,7 +174,7 @@ class _CommentsPanelState extends State<CommentsPanel> {
                               height: 16,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Icon(Icons.send),
+                          : const Icon(LynIcons.send),
                       onPressed: _posting ? null : _post,
                       tooltip: l.actionSend,
                     ),
@@ -227,7 +229,7 @@ class _CommentTile extends StatelessWidget {
                 if (comment.pinned)
                   Tooltip(
                     message: l.commentPinned,
-                    child: const Icon(Icons.push_pin, size: 14),
+                    child: const Icon(LynIcons.pin, size: 14),
                   ),
                 if (comment.internal)
                   Padding(
@@ -241,7 +243,7 @@ class _CommentTile extends StatelessWidget {
                 if (comment.resolved)
                   Tooltip(
                     message: l.commentResolved,
-                    child: const Icon(Icons.check_circle_outline, size: 14),
+                    child: const Icon(LynIcons.circleCheck, size: 14),
                   ),
               ],
             ),
@@ -251,7 +253,7 @@ class _CommentTile extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Icon(
-                  Icons.attach_file,
+                  LynIcons.paperclip,
                   size: 14,
                   color: theme.colorScheme.outline,
                 ),

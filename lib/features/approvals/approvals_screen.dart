@@ -4,6 +4,9 @@ library;
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -82,7 +85,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
                       if (a.due != null) a.due!,
                     ].join(' · '),
                   ),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const Icon(LynIcons.chevronRight),
                   onTap: () async {
                     await context.push('/approvals/${a.id}');
                     _load();
@@ -235,7 +238,7 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
             const SizedBox(height: 12),
             if (card.amount != null)
               ListTile(
-                leading: const Icon(Icons.payments_outlined),
+                leading: const Icon(LynIcons.wallet),
                 title: Text(
                   '${Decimal.tryParse(card.amount!) ?? card.amount} ${card.currency ?? ''}',
                   textDirection: TextDirection.ltr,
@@ -243,17 +246,17 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
               ),
             if (card.reason != null && card.reason!.isNotEmpty)
               ListTile(
-                leading: const Icon(Icons.notes),
+                leading: const Icon(LynIcons.notebookPen),
                 title: Text(card.reason!),
               ),
             if (card.due != null)
               ListTile(
-                leading: const Icon(Icons.event),
+                leading: const Icon(LynIcons.calendarDays),
                 title: Text(card.due!),
               ),
             if (card.target != null)
               ListTile(
-                leading: const Icon(Icons.open_in_new),
+                leading: const Icon(LynIcons.externalLink),
                 title: Text(l.approvalOpenTarget),
                 onTap: () => context.push(card.target!.routePath),
               ),
@@ -264,7 +267,7 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
                   Expanded(
                     child: FilledButton.icon(
                       onPressed: _deciding ? null : () => _decide(true),
-                      icon: const Icon(Icons.check),
+                      icon: const Icon(LynIcons.check),
                       label: Text(l.actionApprove),
                     ),
                   ),
@@ -272,7 +275,7 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: _deciding ? null : () => _decide(false),
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(LynIcons.close),
                       label: Text(l.actionReject),
                     ),
                   ),

@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/auth/session_manager.dart';
+import '../design/theme.dart';
 import '../l10n/app_localizations.dart';
 import 'di/app_scope.dart';
 import 'router/app_router.dart';
@@ -31,10 +32,13 @@ class _LynomiaAppState extends State<LynomiaApp> {
   late final GoRouter _router = buildRouter(widget.container);
   Locale _locale = const Locale('ar');
   ThemeMode _themeMode = ThemeMode.system;
+  static final _light = lynTheme(Brightness.light);
+  static final _dark = lynTheme(Brightness.dark);
 
   @override
   void initState() {
     super.initState();
+    registerLynomiaLicenses();
     widget.container.launch.start();
     _restorePrefs();
     if (widget.listenAppLinks) _wireDeepLinks();
@@ -112,17 +116,10 @@ class _LynomiaAppState extends State<LynomiaApp> {
           GlobalCupertinoLocalizations.delegate,
         ],
         themeMode: _themeMode,
-        theme: _theme(Brightness.light),
-        darkTheme: _theme(Brightness.dark),
+        theme: _light,
+        darkTheme: _dark,
       ),
     ),
-  );
-
-  ThemeData _theme(Brightness brightness) => ThemeData(
-    useMaterial3: true,
-    brightness: brightness,
-    colorSchemeSeed: const Color(0xFF0F5E59),
-    visualDensity: VisualDensity.standard,
   );
 }
 

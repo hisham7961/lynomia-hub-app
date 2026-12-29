@@ -5,6 +5,9 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:geolocator/geolocator.dart';
 import 'package:uuid/uuid.dart';
 
@@ -164,7 +167,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
               const SizedBox(height: 16),
               FilledButton.icon(
                 onPressed: _consented && !_busy ? _start : null,
-                icon: const Icon(Icons.play_arrow),
+                icon: const Icon(LynIcons.play),
                 label: Text(l.trackingStart),
               ),
             ] else ...[
@@ -175,7 +178,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      const Icon(Icons.location_on, size: 40),
+                      const Icon(LynIcons.mapPin, size: 40),
                       const SizedBox(height: 8),
                       Text(
                         l.trackingActive,
@@ -190,7 +193,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
               const SizedBox(height: 24),
               FilledButton.tonalIcon(
                 onPressed: _busy ? null : _end,
-                icon: const Icon(Icons.stop),
+                icon: const Icon(LynIcons.pause),
                 label: Text(l.trackingEnd),
               ),
             ],

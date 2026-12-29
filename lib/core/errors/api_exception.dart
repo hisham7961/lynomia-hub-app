@@ -72,16 +72,16 @@ class ApiException implements Exception {
   /// الكود الخام كما ورد (يفيد حين يكون [code] == unknown).
   final String? rawCode;
 
-  /// أخطاء 422 لكل حقل: `details.errors = {field: [msgs]}` (شكل Laravel).
+  /// أخطاء 422 لكل حقل — الخادم يرسلها `details = {field: [msgs]}` مباشرة،
+  /// ويُقبل الشكل المتداخل `details.errors` أيضاً.
   Map<String, List<String>> get fieldErrors {
-    final errs = details['errors'];
-    if (errs is! Map) return const {};
-    return errs.map(
-      (k, v) => MapEntry(
-        k.toString(),
-        v is List ? v.map((e) => e.toString()).toList() : [v.toString()],
-      ),
-    );
+    final nested = details['errors'];
+    final errs = nested is Map ? nested : details;
+    return {
+      for (final e in errs.entries)
+        if (e.value is List)
+          e.key.toString(): [for (final m in e.value as List) m.toString()],
+    };
   }
 
   /// تعارض النسخة: `details = {current_version, your_version}`.

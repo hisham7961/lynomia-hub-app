@@ -55,3 +55,30 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/fonts/alexandria.LICENSE
+    - assets/fonts/plex.LICENSE
+    - assets/fonts/lucide.LICENSE
+  # خطوط نظام التصميم — OFL (Alexandria · IBM Plex Sans Arabic) وISC (Lucide)
+  fonts:
+    - family: PlexArabic
+      fonts:
+        - asset: assets/fonts/PlexArabic-400.ttf
+        - asset: assets/fonts/PlexArabic-500.ttf
+          weight: 500
+        - asset: assets/fonts/PlexArabic-600.ttf
+          weight: 600
+        - asset: assets/fonts/PlexArabic-700.ttf
+          weight: 700
+    - family: Alexandria
+      fonts:
+        - asset: assets/fonts/Alexandria-600.ttf
+          weight: 600
+        - asset: assets/fonts/Alexandria-700.ttf
+          weight: 700
+    - family: LynomiaIcons
+      fonts:
+        - asset: assets/fonts/LynomiaIcons.ttf
+    - family: LynomiaEmoji
+      fonts:
+        - asset: assets/fonts/LynomiaEmoji.ttf

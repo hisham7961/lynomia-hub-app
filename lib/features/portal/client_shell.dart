@@ -6,6 +6,9 @@
 library;
 
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../app/di/app_scope.dart';
@@ -37,7 +40,7 @@ class ClientShell extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.cloud_off, size: 16),
+                            const Icon(LynIcons.cloudOff, size: 16),
                             const SizedBox(width: 8),
                             Text(
                               l.stateOffline,
@@ -58,28 +61,28 @@ class ClientShell extends StatelessWidget {
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: [
           NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home),
+            icon: const Icon(LynIcons.house),
+            selectedIcon: const Icon(LynIcons.house),
             label: l.navHome,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.rocket_launch_outlined),
-            selectedIcon: const Icon(Icons.rocket_launch),
+            icon: const Icon(LynIcons.rocket),
+            selectedIcon: const Icon(LynIcons.rocket),
             label: l.portalProjects,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.receipt_long_outlined),
-            selectedIcon: const Icon(Icons.receipt_long),
+            icon: const Icon(LynIcons.receiptText),
+            selectedIcon: const Icon(LynIcons.receiptText),
             label: l.portalInvoices,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.forum_outlined),
-            selectedIcon: const Icon(Icons.forum),
+            icon: const Icon(LynIcons.messageCircle),
+            selectedIcon: const Icon(LynIcons.messageCircle),
             label: l.portalConversations,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: const Icon(Icons.person),
+            icon: const Icon(LynIcons.circleUser),
+            selectedIcon: const Icon(LynIcons.circleUser),
             label: l.navAccount,
           ),
         ],
@@ -99,7 +102,7 @@ List<Widget> clientHeaderActions(BuildContext context) {
         icon: Badge(
           isLabelVisible: account.unreadNotifications > 0,
           label: Text('${account.unreadNotifications}'),
-          child: const Icon(Icons.notifications_outlined),
+          child: const Icon(LynIcons.bell),
         ),
         onPressed: () => context.push('/notifications'),
       ),

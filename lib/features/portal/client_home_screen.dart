@@ -6,6 +6,9 @@ library;
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../app/di/app_scope.dart';
@@ -229,7 +232,7 @@ class _PortalTile extends StatelessWidget {
     subtitle: (subtitle?.isNotEmpty ?? false)
         ? Text(subtitle!, maxLines: 1, overflow: TextOverflow.ellipsis)
         : null,
-    trailing: onTap == null ? null : const Icon(Icons.chevron_right),
+    trailing: onTap == null ? null : const Icon(LynIcons.chevronRight),
     onTap: onTap,
   );
 }

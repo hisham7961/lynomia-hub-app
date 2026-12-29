@@ -3,6 +3,8 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../design/icons.dart';
+
 import '../../app/di/app_scope.dart';
 import '../../core/auth/auth_repository.dart';
 import '../../core/ui/async_view.dart';
@@ -94,8 +96,8 @@ class _SessionsScreenState extends State<SessionsScreen> {
                 child: ListTile(
                   leading: Icon(
                     s.platform == 'ios'
-                        ? Icons.phone_iphone
-                        : Icons.phone_android,
+                        ? LynIcons.smartphone
+                        : LynIcons.smartphone,
                   ),
                   title: Text(
                     [
@@ -112,10 +114,10 @@ class _SessionsScreenState extends State<SessionsScreen> {
                     ].join(' · '),
                   ),
                   trailing: s.current
-                      ? const Icon(Icons.check_circle, color: Colors.green)
+                      ? const Icon(LynIcons.circleCheck, color: Colors.green)
                       : IconButton(
                           tooltip: l.accountSessionRevoke,
-                          icon: const Icon(Icons.link_off),
+                          icon: const Icon(LynIcons.plug),
                           onPressed: () => _revoke(s),
                         ),
                 ),

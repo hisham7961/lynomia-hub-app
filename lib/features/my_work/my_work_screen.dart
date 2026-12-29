@@ -1,15 +1,21 @@
-/// مهامي (§48) — تجميع قدرات المستخدم القائمة: مهامه، اعتماداته، إشعاراته،
-/// رسائله — عبر واجهات فعلية لا منطق أعمال مكرر.
+/// مهامي (§48) — كل ما ينتظر المستخدم في قائمة واحدة مرشّحة بنوعه، ومداخل
+/// يومه: الاعتمادات، الحضور، التقويم، الرسائل. الجمع خادمي لا منطق مكرر.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/di/app_scope.dart';
+import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
-import '../../l10n/app_localizations.dart';
-import '../home/home_repository.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/art.dart';
+import '../../design/icons.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+import '../home/home_screen.dart';
 import '../shell/app_shell.dart';
+
+typedef _Work = ({HomeData data, int dm});
 
 class MyWorkScreen extends StatefulWidget {
   const MyWorkScreen({super.key});
@@ -19,156 +25,157 @@ class MyWorkScreen extends StatefulWidget {
 }
 
 class _MyWorkScreenState extends State<MyWorkScreen> {
-  HomeSnapshot? _snapshot;
-  int _dmUnread = 0;
-  Object? _error;
-  bool _loading = true;
+  String? _kind;
 
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    final c = AppScope.of(context);
-    try {
-      final snap = await c.home.fetch();
-      var dmUnread = 0;
-      try {
-        dmUnread = (await c.dm.threads()).unreadTotal;
-      } on Object {
-        // الرسائل ثانوية هنا — فشلها لا يسقط الشاشة.
-      }
-      if (mounted) {
-        setState(() {
-          _snapshot = snap;
-          _dmUnread = dmUnread;
-        });
-      }
-    } on Object catch (e) {
-      if (mounted) setState(() => _error = e);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
+  Future<_Work> _load() async {
+    final dm = context.hub.dm.threads().then(
+      (t) => t.unreadTotal,
+      onError: (Object _) => 0,
+    );
+    return (data: await fetchHome(context), dm: await dm);
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     return Scaffold(
       appBar: AppBar(
         title: Text(l.myWorkTitle),
         actions: shellHeaderActions(context),
       ),
-      body: AsyncView<HomeSnapshot>(
-        loading: _loading,
-        error: _error,
-        value: _snapshot,
-        onRetry: _load,
-        builder: (context, snap) => RefreshIndicator(
-          onRefresh: _load,
-          child: ListView(
-            padding: const EdgeInsets.all(16),
+      body: LoadView<_Work>(
+        load: _load,
+        builder: (context, w, reload) {
+          final h = w.data.home;
+          final inbox = w.data.ops?.o('inbox').l('items') ?? const <J>[];
+          final kinds = <String, String>{
+            for (final i in inbox) i.str('kind'): i.str('label'),
+          };
+          final seen = {for (final i in inbox) i.target()?.routePath};
+          final shown = [
+            for (final i in inbox)
+              if (_kind == null || i.str('kind') == _kind) i,
+          ];
+          final tasks = [
+            for (final t in h.myWork)
+              if (!seen.contains(t.target.routePath)) t,
+          ];
+          Future<void> go(String path) async {
+            await context.push(path);
+            await reload();
+          }
+
+          return LynList(
             children: [
-              _EntryTile(
-                icon: Icons.approval_outlined,
-                title: l.myWorkApprovals,
-                count: snap.approvalsCount,
-                onTap: () => context.push('/approvals'),
-              ),
-              _EntryTile(
-                icon: Icons.notifications_outlined,
-                title: l.myWorkNotifications,
-                count: snap.unreadNotifications,
-                onTap: () => context.push('/notifications'),
-              ),
-              _EntryTile(
-                icon: Icons.chat_bubble_outline,
-                title: l.myWorkMessages,
-                count: _dmUnread,
-                onTap: () => context.push('/messages'),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 20, bottom: 8),
-                child: Text(
-                  '${l.myWorkTasks} (${snap.myWorkCount})',
-                  style: Theme.of(context).textTheme.titleMedium,
+              _Shortcuts([
+                (
+                  LynIcons.stamp,
+                  l.myWorkApprovals,
+                  h.approvalsCount,
+                  () => go('/approvals'),
                 ),
+                (LynIcons.clock, l.workdayTitle, 0, () => go('/workday')),
+                (LynIcons.calendarDays, l.agendaTitle, 0, () => go('/agenda')),
+                (
+                  LynIcons.messageCircle,
+                  l.myWorkMessages,
+                  w.dm,
+                  () => go('/messages'),
+                ),
+              ]),
+              SectionHead(
+                l.homeTurn,
+                count: w.data.ops?.o('inbox').i('total') ?? h.approvalsCount,
               ),
-              if (snap.myWork.isEmpty)
-                const Card(
-                  margin: EdgeInsets.zero,
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: EmptyView(),
+              if (kinds.length > 1) ...[
+                FilterChips<String?>(
+                  items: [
+                    (null, l.flowsAll),
+                    for (final k in kinds.entries) (k.key, k.value),
+                  ],
+                  value: _kind,
+                  onChanged: (k) => setState(() => _kind = k),
+                ),
+                const SizedBox(height: Gap.s),
+              ],
+              if (shown.isEmpty)
+                Panel(
+                  child: EmptyView(
+                    message: l.homeClear,
+                    hint: l.homeClearHint,
+                    art: ArtKind.clear,
                   ),
                 )
               else
-                Card(
-                  margin: EdgeInsets.zero,
-                  child: Column(
-                    children: snap.myWork
-                        .map(
-                          (i) => ListTile(
-                            title: Text(
-                              i.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            subtitle: Text(
-                              [
-                                if (i.status != null) i.status!,
-                                if (i.due != null) i.due!,
-                              ].join(' · '),
-                            ),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () => context.push(i.target.routePath),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
+                Panel.rows([
+                  for (final i in shown) InboxRow(item: i, onDone: reload),
+                ]),
+              if (tasks.isNotEmpty) ...[
+                SectionHead(l.myWorkTasks, count: h.myWorkCount),
+                Panel.rows([
+                  for (final t in tasks)
+                    LynRow(
+                      icon: LynIcons.listChecks,
+                      title: t.name,
+                      subtitle: t.due,
+                      status: t.status,
+                      onTap: () => go(t.target.routePath),
+                    ),
+                ]),
+              ],
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }
 }
 
-class _EntryTile extends StatelessWidget {
-  const _EntryTile({
-    required this.icon,
-    required this.title,
-    required this.count,
-    required this.onTap,
-  });
+/// أربعة مداخل متصلة — أيقونة فوق اسمها، والعدد حين ينتظر شيء.
+class _Shortcuts extends StatelessWidget {
+  const _Shortcuts(this.items);
 
-  final IconData icon;
-  final String title;
-  final int count;
-  final VoidCallback onTap;
+  final List<(IconData, String, int, VoidCallback)> items;
 
   @override
-  Widget build(BuildContext context) => Card(
-    margin: const EdgeInsets.only(bottom: 8),
-    child: ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) => Panel(
+    padding: EdgeInsets.zero,
+    child: IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (count > 0) Badge(label: Text('$count')),
-          const SizedBox(width: 8),
-          const Icon(Icons.chevron_right),
+          for (final (i, (icon, label, count, onTap)) in items.indexed) ...[
+            if (i > 0) const VerticalDivider(width: 1),
+            Expanded(
+              child: InkWell(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: Gap.m,
+                    horizontal: Gap.xs,
+                  ),
+                  child: Column(
+                    children: [
+                      Badge(
+                        isLabelVisible: count > 0,
+                        label: Text('$count'),
+                        child: Icon(icon, color: context.lyn.brand),
+                      ),
+                      const SizedBox(height: Gap.s),
+                      Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        style: context.text.labelMedium,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
-      onTap: onTap,
     ),
   );
 }

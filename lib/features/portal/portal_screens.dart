@@ -5,6 +5,9 @@ library;
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+
+import '../../design/icons.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -120,7 +123,7 @@ class PortalProjectsScreen extends StatelessWidget {
             ?p.launchExpected,
           ].join(' · '),
         ),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(LynIcons.chevronRight),
         onTap: () => context.go('/portal/projects/${p.id}'),
       ),
     );
@@ -218,7 +221,7 @@ class PortalDocumentsScreen extends StatelessWidget {
       tileBuilder: (context, d) => ListTile(
         title: Text(d.name),
         subtitle: Text([?d.cat, ?d.docNo, ?d.expiry].join(' · ')),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(LynIcons.chevronRight),
         onTap: () => context.push('/portal/documents/${d.id}'),
       ),
     );
@@ -312,7 +315,7 @@ class PortalInvoicesScreen extends StatelessWidget {
             if (i.total != null) _money(l, i.total, i.currency),
           ].where((s) => s.isNotEmpty).join(' · '),
         ),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(LynIcons.chevronRight),
         onTap: () => context.go('/portal/invoices/${i.id}'),
       ),
     );
@@ -396,9 +399,9 @@ class PortalConversationsScreen extends StatelessWidget {
       title: l.portalConversations,
       fetch: (context) => AppScope.of(context).portal.conversations(),
       tileBuilder: (context, c) => ListTile(
-        leading: const Icon(Icons.forum_outlined),
+        leading: const Icon(LynIcons.messageCircle),
         title: Text(c.title ?? ''),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(LynIcons.chevronRight),
         onTap: () => context.go('/portal/conversations/${c.id}'),
       ),
     );
@@ -563,7 +566,7 @@ class _PortalConversationScreenState extends State<PortalConversationScreen> {
                             height: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Icon(Icons.send),
+                        : const Icon(LynIcons.send),
                   ),
                 ],
               ),

@@ -96,6 +96,8 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
     return norm(a) == norm(b);
   }
 
+  static bool _on(Object? v) => v == true || v == 1 || v == '1';
+
   Future<void> _save() async {
     final l = context.l;
     final form = _form.currentState!;
@@ -118,7 +120,13 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
       final v = _values[f.key];
       final blank = v == null || v == '' || v is List && v.isEmpty;
       if (isEdit) {
-        if (f.type == 'sec' ? blank : _same(v, _existing?[f.key])) continue;
+        final old = _existing?[f.key];
+        final kept = switch (f.type) {
+          'sec' => blank, // الفارغ يُبقي السر القائم
+          'bool' => _on(v) == _on(old), // غير المضبوط مُطفأ — لا «لا» لم تُختر
+          _ => _same(v, old),
+        };
+        if (kept) continue;
       } else if (blank) {
         continue;
       }

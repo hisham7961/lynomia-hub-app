@@ -1,10 +1,8 @@
 # مصفوفة تغطية القدرات (§124)
 
-المصدر: `contracts/mobile-capabilities.json` (٧٥ نقطة · خلفية v2.447.0). الحالة:
+المصدر: `contracts/mobile-capabilities.json` (١٦٢ نداءً على ١٤٣ مساراً · خلفية v2.633.0). الحالة:
 `IMPLEMENTED` مبنية ومختبرة · `NOT_APPLICABLE` ليست شاشة جوال بطبيعتها ·
 `BLOCKED_EXTERNAL_CONFIG` تنتظر اعتماداً خارجياً فقط · `BACKEND_GAP` فجوة عقد.
-
-**القدرات الجوالية غير المفسرة الغائبة = 0.**
 
 | قدرة الخلفية | العقد | موضع التطبيق | مدخل الواجهة | سياسة الاتصال | الاختبارات | الحالة |
 |---|---|---|---|---|---|---|
@@ -14,17 +12,17 @@
 | app-config/health | `app-config`, `health` | `AppConfigRepository` | بوابة الإقلاع | عامة | auth_flow + widget | IMPLEMENTED (health يُستدل به عند الحاجة عبر app-config نفسه) |
 | bootstrap/context/navigation | `bootstrap,context,navigation` | `BootstrapRepository`/`AccountState` | الإقلاع + المجالات + مبدل السياق | ETag | widget + وحدات | IMPLEMENTED |
 | المخطط | `schema[,/modules]` | `ModuleRepository.schema` | كل شاشات المحرك | ETag | module_engine | IMPLEMENTED |
-| CRUD العام (٦) | `{module}…` | `ModuleRepository` | قائمة/سجل/نموذج عامة | ONLINE + خبيئة قراءة | module_engine + widget | IMPLEMENTED |
+| CRUD العام (٧، ومعه `versions`) | `{module}…` | `ModuleRepository` | قائمة/سجل/نموذج عامة | ONLINE + خبيئة قراءة | module_engine + widget | IMPLEMENTED |
 | الإجراءات (٢) | `{module}/{id}/actions…` | `ModuleRepository.actions/runAction` | تبويب الإجراءات | ONLINE | module_engine | IMPLEMENTED |
 | المزامنة | `sync/{module}` | `SyncEngine` | سقوط خبيئة القوائم | حسب `sync_class` | sync_engine | IMPLEMENTED |
 | البيت | `home` | `HomeRepository` | الرئيسية + مهامي | ONLINE | widget | IMPLEMENTED |
 | البحث | `search` | `SearchRepository` | وجهة البحث | ONLINE | comm + widget | IMPLEMENTED |
 | الإشعارات (٥) | `notifications…` | `NotificationRepository` | شاشة الإشعارات + شارات | ONLINE (مؤشر) | comm + widget | IMPLEMENTED |
-| التعليقات (٢) | `comments` | `CommentRepository` | تبويب تعليقات السجل | ONLINE | comm | IMPLEMENTED |
-| DM (٤) | `dm/threads…` | `DmRepository` | الرسائل | ONLINE | comm | IMPLEMENTED |
+| التعليقات (٩) | `comments…` (رد/تفاعل/تثبيت/حل/تعديل/حذف/إلى مهمة) | `CommentRepository` | تبويب تعليقات السجل | ONLINE | comm | IMPLEMENTED |
+| DM (١٠) | `dm/threads…` | `DmRepository` | الرسائل | ONLINE | comm | IMPLEMENTED |
 | الاعتمادات (٤) | `approvals…` | `ApprovalRepository` | طابور/تفصيل/حسم | ONLINE | comm | IMPLEMENTED |
 | التفضيلات (٣) | `prefs[,/pin]` | `PrefsRepository` | حسابي (كتم/مثبتات) | ONLINE | مبني (مستودع) | IMPLEMENTED |
-| الملفات (٦) | `files/…` | `FileRepository` + `AttachmentsPanel` | تبويب المرفقات | ONLINE | comm + widget | IMPLEMENTED (سرد المرفقات القائمة: BACKEND_GAP — راجع backend-change-requests.md#1) |
+| الملفات (٨) | `files/…`, `attachments[,/{id}]` | `FileRepository` + `AttachmentsPanel` | تبويب المرفقات | ONLINE | comm + widget | IMPLEMENTED |
 | الماسح | `identity/resolve/{q}` | `IdentityRepository` + الماسح | أيقونة الرأس | ONLINE | comm | IMPLEMENTED |
 | التتبع (٣) | `tracking/…` | `TrackingRepository` + شاشة التتبع | حسابي ← التتبع | ONLINE (دفعات) | comm | IMPLEMENTED |
 | تسجيل الدفع (٢) | `push/register,unregister` | `PushRegistrar` | تلقائي عند الدخول/الخروج | ONLINE | مبني (مستودع) | BLOCKED_EXTERNAL_CONFIG (لا اعتماد FCM/APNs — المزود الصفري صادق) |
@@ -33,12 +31,29 @@
 | تفعيل حساب العميل (٢) | `activation/{token}[,/complete]` | `ActivationRepository` + شاشة التفعيل | رابط عميق `/activate/{token}` (عام) | ONLINE (عامة) | client_experience | IMPLEMENTED |
 | بوابة العميل (١٠) | `portal/home,engagements,projects[,/{id}],documents[,/{id}],invoices[,/{id}],conversations[,/{id}]` | `PortalRepository` + `ClientShell` وشاشات البوابة | قشرة حساب العميل كاملة | ONLINE (لا تخبئة — عالم حي) | client_experience + عزل القشرة | IMPLEMENTED |
 | إدارة أعضاء العميل (٤) | `clients/{client}/members…` | `ClientMembersRepository` + شاشة الأعضاء | سجل وحدة clients ← «أعضاء العميل» | ONLINE (+ تصعيد بالغرض) | client_experience | IMPLEMENTED |
+| يوم العمل والحضور (٣) | `attendance/today,check-in,check-out`, `work/today` | `WorkRepository` | مهامي ← يوم العمل | ONLINE (موقع بموافقة لكل تسجيل) | screens | IMPLEMENTED |
+| التقارير (٢) | `reports…` | `WorkRepository` | يوم العمل ← التقارير | ONLINE | مبني + معاينة | IMPLEMENTED |
+| المواعيد (٢) | `calendar`, `alerts` | `WorkRepository` | مهامي ← المواعيد | ONLINE | مبني + معاينة | IMPLEMENTED |
+| عهدتي ووثائقي | `me/custody`, `me/documents[,/{id}/file]` | `WorkRepository` | حسابي/المجالات ← العهدة | ONLINE | مبني + معاينة | IMPLEMENTED |
+| تسليم العهدة (٤) | `custody/{id}/…` | `RecordExtras` | إجراءات سجل الأصل | ONLINE + تصعيد | مبني + معاينة | IMPLEMENTED |
+| قرار الإجازة (٢) | `leaves/{id}/decision,decide` | `RecordExtras` | إجراءات سجل الإجازة | ONLINE | screens | IMPLEMENTED |
+| المالية (٥) | `fin/{id}/pay…`, `quotes/{id}/send,accept`, `purchases/{id}/receive` | `RecordExtras` | إجراءات السجل | ONLINE + تصعيد | مبني | IMPLEMENTED |
+| الجرد (٦) | `inventory/sessions…` | `InventoryRepository` | الماسح/المجالات ← الجرد | ONLINE + تصعيد | مبني + معاينة | IMPLEMENTED |
+| القنوات والمجموعات | `conversations…`, `groups…` | `ChannelRepository` | الرسائل ← القنوات | ONLINE | مبني + معاينة | IMPLEMENTED (بلا مؤشر «يكتب الآن» ولا تغيير دور عضو) |
+| المحفوظات (٣) | `saved` | `ChannelRepository` | الرسائل ← المحفوظات | ONLINE | مبني + معاينة | IMPLEMENTED |
+| بحث الرسائل | `search/messages` | `ChannelRepository` | البحث ← الرسائل | ONLINE | screens (الوجهة) | IMPLEMENTED |
+| اسأل Hub (٦) | `ask…` | `AskRepository` | البحث ← اسأل | ONLINE | مبني + معاينة | IMPLEMENTED (رد كامل لا `ask/stream`) |
+| مراكز التشغيل (١٢) | `ops/…` | `OpsRepository` | المجالات ← مراكز التشغيل | ONLINE + تصعيد | مبني + معاينة | IMPLEMENTED |
+| طلبات دعم العميل (٤) | `portal/tickets…` | `PortalRepository` | بيت العميل ← طلبات الدعم | ONLINE | screens | IMPLEMENTED |
+| الحضور الآني | `presence`, `…/typing` | — | — | — | — | NOT_APPLICABLE (يلزمه اتصال حي؛ الشاشة تحدّث كل ١٢ ثانية) |
 
 ## الحصيلة
 
-- قدرات الخلفية الجوالية: **75 نقطة / 25 مجموعة** (خلفية v2.447.0 — تجربة العميل §10–§18)
-- IMPLEMENTED: **23 مجموعة**
-- NOT_APPLICABLE: **1** (إدارة الدفع للمالك — سطح ويب إداري)
-- BLOCKED_EXTERNAL_CONFIG: **1** (تفعيل مزود الدفع الحقيقي)
-- BACKEND_GAP: بند فرعي واحد (سرد مرفقات سجل) — موثق
-- **غير مفسر: 0**
+- الخلفية v2.633.0: **162 نداءً على 143 مساراً**. اختبار
+  `test/contract/` يقابل كل نداء حرفي في `lib/` بمساره في العقد.
+- **بلا واجهة عمداً:** إدارة الدفع للمالك، الحضور الآني و«يكتب الآن»، البث
+  التدريجي لـ«اسأل»، وتغيير دور عضو قناة — وكلها متاحة في الويب.
+- **BLOCKED_EXTERNAL_CONFIG:** تفعيل مزود الدفع الحقيقي (FCM/APNs).
+- **فجوات العقد:** `docs/backend-change-requests.md`.
+- «مبني + معاينة» يعني أن الشاشة رُسمت من بيانات خادم تجريبي وروجعت، بلا
+  اختبار سلوك خاص بها بعد.

@@ -1,21 +1,22 @@
 # الدفع والروابط العميقة (§73–§77)
 
-## معمارية الدفع — صادقة NOT_CONFIGURED
+## الدفع
 
 ```text
 PushTokenProvider (واجهة)
- ├─ NotConfiguredPushProvider   ← الحالي: لا اعتماد FCM/APNs في المستودع
- └─ (لاحقاً) FcmPushProvider    ← يضاف مع firebase_messaging عند توفر الاعتماد
+ ├─ NotConfiguredPushProvider   ← بلا FIREBASE_* كاملة: «غير مهيأة» كما هي
+ └─ FcmPushProvider             ← حين تكتمل قيم المنصة الحالية
 PushRegistrar → POST push/register / push/unregister (للجلسة المصادقة فقط)
 ```
 
-- التطبيق يترجم ويعمل كاملاً بلا اعتماد؛ حسابي/التشخيص يظهران «غير مهيأة» —
-  لا نجاح مزيف (§73).
-- عند توفر الاعتماد: يضاف مزود حقيقي + `google-services.json`/إعداد APNs
-  (لا يلتزمان بالمستودع)، ويضبط الخادم `mobile.push_driver=fcm` +
-  `project_id` + `access_token` ويُتحقق عبر `GET push/admin/status`.
-- تدوير الرمز عبر `tokenRotations`؛ الخروج يلغي التسجيل (§74) والخادم يبطل
-  رموز التنصيب أيضاً.
+- الخيارات بـ`--dart-define-from-file=firebase.defines.json` لا بملفات
+  `google-services`؛ قيمة ناقصة أو معرف منصة خاطئة ⇒ غير مهيأ (§73). لا يُطلب
+  إذن الإشعارات قبل الدخول، ولا أصلاً بلا إعداد.
+- حالة «حسابي»: غير مهيأة · بانتظار رمز الجهاز · مرفوضة · مفعلة — من نتيجة
+  التسجيل الفعلية لا من وجود الشيفرة.
+- إعداد الخادم والاعتماد: `docs/OWNER_SETUP.md` §١ و§٢. **التسليم الفعلي لم
+  يُختبر على جهاز** — يلزمه الاعتماد.
+- تدوير الرمز يعيد التسجيل؛ الخروج يلغيه (§74) والخادم يبطل رموز التنصيب.
 - **خصوصية (§75):** الحمولة الخادمية عنوان عام + `{module,id,action}` + عدّ —
   التطبيق يعامل الدفع إشارة: بعد النقر يصادق ويجلب من الخادم؛ لا محتوى حساس
   في سجل محلي.
@@ -27,11 +28,12 @@ PushRegistrar → POST push/register / push/unregister (للجلسة المصا�
 و`/app/*`. `app_links` يلتقط البارد والحي، والموجه يطويها إلى
 `/r/:module/:id` — الملاحة العامة تحل أي وحدة مسموحة بلا خريطة شاشات صلبة.
 
+رابط يُفتح قبل الدخول، أو والتطبيق مقفل بالبصمة، يُحفظ في الذاكرة ويُتبع بعد
+الدخول مرة واحدة (الأحدث يغلب). هو وجهة لا تخويل: السجل يُجلب بصلاحية من دخل.
+
 ## Universal / App Links (§77)
 
-سقالة الشيفرة جاهزة (الالتقاط + الطي). **الربط المنصي NOT_CONFIGURED** حتى
-تصدر: Apple Team ID + Bundle ID النهائي، وAndroid package + بصمات SHA-256
-للتوقيع — تدخل في إعدادات الخادم (`mobile.dl_*`) فيخدم `/.well-known/*`
-تلقائياً، ويضاف الـintent-filter/associated domains النهائيان مع معرفات
-الإنتاج (REPLACE_BEFORE_STORE_RELEASE — `lib/core/config/app_identifiers.dart`).
-لا قيم توقيع مخترعة.
+`intent-filter` بـ`autoVerify` و`applinks:` موجودان، ونطاقهما من خارج الشيفرة
+(`lynomia.appLinkHost` / `APP_LINK_HOST`). الافتراضي `app-links.lynomia.invalid`
+محجوز لا يُحل، فلا ربط يُدعى. الربط الفعلي ينتظر النطاق وTeam ID وبصمات التوقيع
+في إعدادات الخادم (`mobile.dl_*`) — `docs/OWNER_SETUP.md` §٣ و§٤.

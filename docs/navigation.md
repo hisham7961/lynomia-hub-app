@@ -18,6 +18,9 @@
   /workday /reports /agenda /custody /inventory(/:id)
   /channels(/:id) /saved /ask
   /ops/{flows,integrations,security,kpis,team,activity}
+  /ops/sales(/evidence)
+  /ops/books(/statement/:kind | /aging | /lines | /receipts)
+  /ops/stock(/item)  /ops/customers(/list)
 قشرة العميل: /portal … /portal/tickets(/:id)
 ```
 

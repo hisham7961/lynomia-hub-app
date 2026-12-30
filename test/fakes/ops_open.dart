@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
@@ -82,6 +83,18 @@ Future<void> squeeze(
   tester.view.physicalSize = ui.Size(width, 7000);
   await tester.pumpAndSettle();
   expect(tester.takeException(), isNull);
+  // عنوان الشاشة يصغر ولا يُقطع.
+  final title = find.descendant(
+    of: find.byType(AppBar).last,
+    matching: find.byType(Text),
+  );
+  expect(uncut(tester, title.first), isTrue);
+}
+
+/// سطر يظهر كله: لا نقاط بعده ولا حرف خارج مكانه.
+bool uncut(WidgetTester tester, Finder text) {
+  final p = tester.renderObject<RenderParagraph>(text);
+  return p.getMaxIntrinsicWidth(double.infinity) <= p.size.width + 0.5;
 }
 
 /// الطلب بلا شبكة حتى تعود ([down] يعيد `false`).

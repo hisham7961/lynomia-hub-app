@@ -52,7 +52,7 @@ class _SalesScreenState extends State<SalesScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.salesTitle)),
+      appBar: AppBar(title: BarTitle(l.salesTitle)),
       body: LoadView<J>(
         key: _view,
         load: () => context.hub.ops.sales(_q),
@@ -353,7 +353,7 @@ class _SalesEvidenceScreenState extends State<SalesEvidenceScreen>
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.salesDocs)),
+      appBar: AppBar(title: BarTitle(l.salesDocs)),
       body: LoadView<J>(
         load: loadFirst,
         emptyWhen: (d) => d.l('items').isEmpty,

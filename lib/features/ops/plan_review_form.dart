@@ -162,7 +162,7 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
     return DraftGuard(
       dirty: _dirty,
       child: Scaffold(
-        appBar: AppBar(title: Text(l.planReviewTitle)),
+        appBar: AppBar(title: BarTitle(l.planReviewTitle)),
         body: LoadView<J>(
           key: _view,
           load: () => context.hub.ops.plan(widget.plan),

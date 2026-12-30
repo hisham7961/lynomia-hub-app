@@ -78,6 +78,29 @@ class Panel extends StatelessWidget {
   );
 }
 
+/// عنوان الشريط بكلمة ثابتة: يصغر إن ضاق مكانه ولا يُقطع.
+class BarTitle extends StatelessWidget {
+  const BarTitle(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) =>
+      FittedBox(fit: BoxFit.scaleDown, child: Text(text));
+}
+
+/// عرض [text] على سطر واحد بخط [style] وبتكبير النص في الجهاز.
+double lineWidth(BuildContext context, String text, TextStyle style) {
+  final p = TextPainter(
+    text: TextSpan(text: text, style: style),
+    textDirection: TextDirection.ltr,
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout();
+  final w = p.width;
+  p.dispose();
+  return w;
+}
+
 class SectionHead extends StatelessWidget {
   const SectionHead(
     this.title, {

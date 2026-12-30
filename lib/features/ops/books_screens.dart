@@ -50,7 +50,7 @@ class _BooksScreenState extends State<BooksScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.booksTitle)),
+      appBar: AppBar(title: BarTitle(l.booksTitle)),
       body: LoadView<J>(
         key: _view,
         load: () => context.hub.ops.books(_q),
@@ -832,7 +832,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
     ];
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: BarTitle(
           kinds.where((k) => k.$1 == _kind).firstOrNull?.$2 ??
               l.booksStatements,
         ),
@@ -962,13 +962,8 @@ class _Line extends StatelessWidget {
       final a = x.o('amounts');
       final v = a.s('amount') ?? a.s('closing');
       if (v == null) continue;
-      final p = TextPainter(
-        text: TextSpan(text: money(v), style: _amount(context, true)),
-        textDirection: TextDirection.ltr,
-        textScaler: MediaQuery.textScalerOf(context),
-      )..layout();
-      if (p.width > w) w = p.width;
-      p.dispose();
+      final one = lineWidth(context, money(v), _amount(context, true));
+      if (one > w) w = one;
     }
     return w.ceilToDouble();
   }
@@ -1085,7 +1080,7 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
     final side = _q['side'] == 'payable' ? 'payable' : 'receivable';
     return Scaffold(
       appBar: AppBar(
-        title: Text(side == 'payable' ? l.booksPayable : l.booksReceivable),
+        title: BarTitle(side == 'payable' ? l.booksPayable : l.booksReceivable),
       ),
       body: LoadView<J>(
         key: _view,
@@ -1332,7 +1327,7 @@ class _BooksLinesScreenState extends State<BooksLinesScreen> with PagedItems {
     final l = context.l;
     final from = widget.query['from'] ?? '', to = widget.query['to'] ?? '';
     return Scaffold(
-      appBar: AppBar(title: Text(l.booksLines)),
+      appBar: AppBar(title: BarTitle(l.booksLines)),
       body: LoadView<J>(
         load: loadFirst,
         builder: (context, d, _) {
@@ -1452,7 +1447,7 @@ class _BooksReceiptsScreenState extends State<BooksReceiptsScreen>
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.booksReceipts)),
+      appBar: AppBar(title: BarTitle(l.booksReceipts)),
       body: LoadView<J>(
         load: loadFirst,
         builder: (context, d, _) {

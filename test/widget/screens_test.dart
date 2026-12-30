@@ -10,11 +10,13 @@ import 'package:go_router/go_router.dart';
 import 'package:lynomia_hub_app/app/app.dart';
 import 'package:lynomia_hub_app/core/api/json.dart';
 import 'package:lynomia_hub_app/design/shapes.dart';
+import 'package:lynomia_hub_app/design/theme.dart';
 import 'package:lynomia_hub_app/features/portal/portal_models.dart';
 import 'package:lynomia_hub_app/features/portal/portal_screens.dart';
 import 'package:lynomia_hub_app/features/search/message_path.dart';
 
 import '../fakes/fakes.dart';
+import '../fakes/ops_open.dart' show uncut;
 import '../features/client_experience_test.dart' show clientBootstrapPayload;
 import 'rtl_app_test.dart' show appConfigPayload, wireAuthenticatedRoutes;
 
@@ -446,6 +448,40 @@ void main() {
     await openAt(tester, '/no/such/place');
     expect(find.textContaining('Page Not Found'), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('خط المدة: عدد الأيام كامل، وينزل سطراً إن ضاق عنه', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    Future<Rect> at(double width) async {
+      tester.view.physicalSize = Size(width, 400);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: lynTheme(Brightness.light),
+          home: Scaffold(
+            body: DateLine(
+              from: DateTime(2026, 12, 30),
+              to: DateTime(2028, 3),
+              fromLabel: '30 ديسمبر 2026',
+              toLabel: '1 مارس 2028',
+              note: 'بعد 427 يوماً',
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(uncut(tester, find.text('بعد 427 يوماً')), isTrue);
+      return tester.getRect(find.text('بعد 427 يوماً'));
+    }
+
+    final day = find.text('30 ديسمبر 2026');
+    final wide = await at(800);
+    expect(wide.center.dy, closeTo(tester.getRect(day).center.dy, 4));
+    final narrow = await at(320);
+    expect(narrow.top, greaterThanOrEqualTo(tester.getRect(day).bottom));
   });
 
   testWidgets('تقليل الحركة: لا متحرك حجم، والواجهة بحالها النهائية', (

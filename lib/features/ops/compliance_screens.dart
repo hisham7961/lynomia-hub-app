@@ -131,7 +131,7 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.dutiesTitle)),
+      appBar: AppBar(title: BarTitle(l.dutiesTitle)),
       body: LoadView<J>(
         key: _view,
         load: loadFirst,
@@ -607,7 +607,9 @@ class DutyScreen extends StatelessWidget {
     final l = context.l;
     final risky = module == 'issues';
     return Scaffold(
-      appBar: AppBar(title: Text(risky ? l.riskPageTitle : l.dutyPageTitle)),
+      appBar: AppBar(
+        title: BarTitle(risky ? l.riskPageTitle : l.dutyPageTitle),
+      ),
       body: LoadView<J>(
         load: () => context.hub.ops.duty(module, id),
         builder: (context, d, reload) {

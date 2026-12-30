@@ -232,7 +232,7 @@ class _RecordScreenState extends State<RecordScreen> {
       initialIndex: widget.tab == 'comments' ? tabs.length - 2 : 0,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(schema.label),
+          title: BarTitle(schema.label),
           actions: [
             if (schema.can.e)
               IconButton(

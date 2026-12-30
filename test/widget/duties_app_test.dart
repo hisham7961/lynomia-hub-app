@@ -987,6 +987,12 @@ void main() {
       expect(find.byType(DutyScreen), findsOneWidget);
     });
 
+    testWidgets('عرض 320 بنص 1.3: الحال والعنوان بلا قطع', (tester) async {
+      await open(tester, 'compliance', _dutyId, _duty, (_) => fx('duty'));
+      await squeeze(tester);
+      expect(find.text('حاله الآن: متأخر'), findsOneWidget);
+    });
+
     testWidgets('سياسة هي خطة استمرارية: حالها وموعد تمرينها', (tester) async {
       await open(
         tester,

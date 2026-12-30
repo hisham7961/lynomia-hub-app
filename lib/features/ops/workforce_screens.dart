@@ -250,7 +250,7 @@ class _WorkforceScreenState extends State<WorkforceScreen> with _ByReason {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.wfTitle)),
+      appBar: AppBar(title: BarTitle(l.wfTitle)),
       body: LoadView<J>(
         load: context.hub.ops.workforce,
         emptyWhen: (d) =>
@@ -463,7 +463,7 @@ class _WorkforceEmployeeScreenState extends State<WorkforceEmployeeScreen>
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.wfDigital)),
+      appBar: AppBar(title: BarTitle(l.wfDigital)),
       body: LoadView<J>(
         load: () => context.hub.ops.workforceEmployee(widget.id),
         builder: (context, d, reload) {
@@ -746,7 +746,7 @@ class _WorkforceTaskScreenState extends State<WorkforceTaskScreen>
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.wfTaskTitle)),
+      appBar: AppBar(title: BarTitle(l.wfTaskTitle)),
       body: LoadView<J>(
         load: () => context.hub.ops.workforceTask(widget.task),
         builder: (context, d, reload) {

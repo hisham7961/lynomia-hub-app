@@ -73,7 +73,7 @@ class _ContinuityScreenState extends State<ContinuityScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.contTitle)),
+      appBar: AppBar(title: BarTitle(l.contTitle)),
       body: LoadView<J>(
         key: _view,
         load: () => context.hub.ops.continuity(_company),
@@ -192,7 +192,7 @@ class ContinuityPlanScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.contPlan)),
+      appBar: AppBar(title: BarTitle(l.contPlan)),
       body: LoadView<J>(
         load: () => context.hub.ops.continuityPlan(id),
         builder: (context, d, reload) {
@@ -532,7 +532,7 @@ class _ExerciseFormState extends State<ExerciseForm> {
     return DraftGuard(
       dirty: _dirty,
       child: Scaffold(
-        appBar: AppBar(title: Text(l.exTitle)),
+        appBar: AppBar(title: BarTitle(l.exTitle)),
         body: LoadView<J>(
           key: _view,
           load: () => context.hub.ops.continuityPlan(widget.plan),

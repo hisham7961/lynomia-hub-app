@@ -80,7 +80,7 @@ class _PlansScreenState extends State<PlansScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.planTitle)),
+      appBar: AppBar(title: BarTitle(l.planTitle)),
       body: LoadView<J>(
         key: _view,
         load: () => context.hub.ops.plans(_company),
@@ -331,7 +331,7 @@ class PlanScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.planTitle)),
+      appBar: AppBar(title: BarTitle(l.planTitle)),
       body: LoadView<J>(
         load: () => context.hub.ops.plan(id),
         builder: (context, d, reload) {
@@ -852,7 +852,7 @@ class PlanReviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.planReviewTitle)),
+      appBar: AppBar(title: BarTitle(l.planReviewTitle)),
       body: LoadView<J>(
         load: () => context.hub.ops.planReview(plan, id),
         builder: (context, d, _) {

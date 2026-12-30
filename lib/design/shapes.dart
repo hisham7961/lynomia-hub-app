@@ -536,23 +536,50 @@ class DateLine extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Row(
-              textDirection: TextDirection.ltr,
-              children: [
-                Text(fromLabel, style: context.text.labelSmall),
-                Expanded(
-                  child: Text(
-                    note ?? '',
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.text.labelMedium!.copyWith(
-                      color: over ? c.bad : c.ink,
+            LayoutBuilder(
+              builder: (context, box) {
+                final small = context.text.labelSmall!;
+                final ink = context.text.labelMedium!.copyWith(
+                  color: over ? c.bad : c.ink,
+                );
+                final from = Text(fromLabel, style: small);
+                final to = Text(toLabel, style: small);
+                final said = note == null
+                    ? null
+                    : Text(note!, textAlign: TextAlign.center, style: ink);
+                // ما لا يسعه السطر ينزل وحده تحته: «بعد 42…» عدد آخر.
+                final fits =
+                    said != null &&
+                    lineWidth(context, fromLabel, small) +
+                            lineWidth(context, note!, ink) +
+                            lineWidth(context, toLabel, small) +
+                            Gap.l <=
+                        box.maxWidth;
+                if (fits) {
+                  return Row(
+                    textDirection: TextDirection.ltr,
+                    children: [
+                      from,
+                      Expanded(child: said),
+                      to,
+                    ],
+                  );
+                }
+                return Column(
+                  children: [
+                    SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        textDirection: TextDirection.ltr,
+                        alignment: WrapAlignment.spaceBetween,
+                        spacing: Gap.s,
+                        children: [from, to],
+                      ),
                     ),
-                  ),
-                ),
-                Text(toLabel, style: context.text.labelSmall),
-              ],
+                    ?said,
+                  ],
+                );
+              },
             ),
           ],
         ),

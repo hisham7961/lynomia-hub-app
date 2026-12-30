@@ -105,7 +105,7 @@ class _StockScreenState extends State<StockScreen> with PagedItems {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.stockTitle)),
+      appBar: AppBar(title: BarTitle(l.stockTitle)),
       body: LoadView<J>(
         key: _view,
         load: loadFirst,
@@ -379,7 +379,7 @@ class StockItemScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.stockTitle)),
+      appBar: AppBar(title: BarTitle(l.stockTitle)),
       body: LoadView<J>(
         load: () => context.hub.ops.stockItem(company, item),
         builder: (context, x, _) => LynList(

@@ -161,7 +161,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
     return DraftGuard(
       dirty: _dirty,
       child: Scaffold(
-        appBar: AppBar(title: Text(l.proofFormTitle)),
+        appBar: AppBar(title: BarTitle(l.proofFormTitle)),
         body: LoadView<J>(
           key: _view,
           load: () => context.hub.ops.duty(widget.module, widget.id),

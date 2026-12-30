@@ -123,7 +123,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.customersTitle)),
+      appBar: AppBar(title: BarTitle(l.customersTitle)),
       body: LoadView<J>(
         key: _view,
         load: () => context.hub.ops.customers(_q),
@@ -514,7 +514,7 @@ class _CustomerListScreenState extends State<CustomerListScreen>
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(_title ?? l.customersTitle)),
+      appBar: AppBar(title: BarTitle(_title ?? l.customersTitle)),
       body: LoadView<J>(
         load: _load,
         emptyWhen: (d) => _known(d) && d.l('items').isEmpty,

@@ -3,7 +3,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
@@ -27,13 +26,8 @@ class _PinsScreenState extends State<PinsScreen> {
   Future<void> _toggle(PinTarget t, Future<void> Function() reload) async {
     if (_busy) return;
     setState(() => _busy = true);
-    // مفتاح للنقرة الواحدة: إعادة المحاولة العابرة لا تعكس التثبيت (§58).
-    final key = const Uuid().v4();
     final repo = context.hub.serverPrefs;
-    if (await lynRun(
-      context,
-      () => repo.togglePin(t.token, idempotencyKey: key),
-    )) {
+    if (await lynRun(context, () => repo.togglePin(t.token))) {
       await reload();
     }
     if (mounted) setState(() => _busy = false);

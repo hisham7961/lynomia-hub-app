@@ -2,7 +2,6 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../core/api/api_client.dart';
 
@@ -102,11 +101,11 @@ class PrefsRepository {
 
   /// تبديل تثبيت — ليس عديم الأثر ⇒ idempotency للفعل الواحد.
   Future<bool> togglePin(String token, {String? idempotencyKey}) async {
-    final data = await api.sendData(
+    final data = await api.sendOnce(
       'POST',
       'prefs/pin',
       body: {'token': token},
-      idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+      idempotencyKey: idempotencyKey,
     );
     pinsRevision.value++;
     return data['pinned'] == true;

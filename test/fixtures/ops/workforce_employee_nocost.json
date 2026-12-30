@@ -1,0 +1,88 @@
+{
+ "data": {
+  "employee": {
+   "id": "4083d737-9b37-4827-be58-6d54e791294f",
+   "name": "سعد",
+   "role": "stock_watcher",
+   "role_label": "مراقب مخزون",
+   "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+   "company": {
+    "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+    "name": "صيدليات الواحة"
+   },
+   "responsible": {
+    "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+    "name": "مريم الخالد"
+   },
+   "state": "active",
+   "state_label": "يعمل",
+   "level": 2,
+   "level_label": "يقرأ ويكتب مسودة حين يُطلب منه، ويقترح مهمة متابعة لا تُفتح حتى يعتمدها إنسان",
+   "hold": null,
+   "stopped_why": null,
+   "now": null,
+   "queued": 0,
+   "waiting": 1,
+   "draft_terms": null,
+   "cost": null,
+   "can": {
+    "give": true,
+    "hold": true,
+    "manage": true
+   }
+  },
+  "terms": {
+   "id": "8c01d08f-63a6-4524-9a2c-04982b880949",
+   "number": 1,
+   "state": "approved",
+   "responsible": {
+    "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+    "name": "مريم الخالد"
+   },
+   "skills": [
+    {
+     "key": "hub_stock_cover",
+     "label": "ما سينفد من المخزون ومتى"
+    }
+   ],
+   "level": 2,
+   "level_label": "يقرأ ويكتب مسودة حين يُطلب منه، ويقترح مهمة متابعة لا تُفتح حتى يعتمدها إنسان",
+   "cadence": null,
+   "cadence_label": null,
+   "run_cap": "1.0000",
+   "month_cap": "5.0000",
+   "instructions": "ابدأ بما ينفد خلال أسبوع. لا تذكر الأصناف الموسمية.",
+   "seal": null,
+   "written_by": "يوسف الراشد",
+   "decided_by": "مريم الخالد",
+   "decided_at": "2026-12-31T08:25:00+03:00",
+   "note": null
+  },
+  "not_working": null,
+  "runs": [
+   {
+    "id": "ca54efd9-5347-4ce6-ba5f-e07d2323a51a",
+    "task_id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+    "task": "ماذا سينفد قبل وصول الطلبية؟",
+    "round": 2,
+    "state": "review",
+    "state_label": "مسودة تنتظر قرار إنسان",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:36:00+03:00"
+   },
+   {
+    "id": "8748defa-a60d-499d-8e4e-2a9b0a9e24f3",
+    "task_id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+    "task": "ماذا سينفد قبل وصول الطلبية؟",
+    "round": 1,
+    "state": "returned",
+    "state_label": "أُعيدت",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:32:00+03:00"
+   }
+  ]
+ },
+ "request_id": "243fbced-932c-4c8d-a283-6f241aef5a92"
+}

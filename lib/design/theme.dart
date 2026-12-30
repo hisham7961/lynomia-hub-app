@@ -149,7 +149,8 @@ ThemeData lynTheme(Brightness brightness) {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 22),
+        // رأسياً: نص من سطرين (شاشة ضيقة، خط مكبَّر) لا يلامس حافة الزر.
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: Gap.s),
         shape: pill,
         textStyle: text.labelLarge,
       ),
@@ -157,7 +158,8 @@ ThemeData lynTheme(Brightness brightness) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(64, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 22),
+        // رأسياً: نص من سطرين (شاشة ضيقة، خط مكبَّر) لا يلامس حافة الزر.
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: Gap.s),
         shape: pill,
         foregroundColor: c.ink,
         side: BorderSide(color: c.lineStrong),

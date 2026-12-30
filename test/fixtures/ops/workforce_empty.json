@@ -1,0 +1,17 @@
+{
+ "data": {
+  "employees": [],
+  "waiting": [],
+  "holds": [],
+  "can_stop": [
+   {
+    "scope": "company",
+    "company_id": "ce4f51d2-706e-4036-9df4-03be8eb7e858",
+    "label": "كل الموظفين الرقميين في شركةُ ألِف"
+   }
+  ],
+  "off": [],
+  "not_working": null
+ },
+ "request_id": "bd738ac4-2725-4733-a158-dd1df972e73c"
+}

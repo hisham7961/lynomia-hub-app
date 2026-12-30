@@ -38,7 +38,10 @@ class HubNotificationItem {
   final String? screen;
   final DateTime? createdAt;
 
-  String? get path => target?.routePath ?? screen;
+  /// شروط موظف رقمي تنتظر الموافقة تصل بلا وجهة: قسمهم يعرضها.
+  String? get home => kind == 'workforce' ? '/ops/workforce' : null;
+
+  String? get path => target?.routePath ?? screen ?? home;
 }
 
 class NotificationsPage {

@@ -1,0 +1,71 @@
+{
+ "data": {
+  "task": {
+   "id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+   "title": "ماذا سينفد قبل وصول الطلبية؟",
+   "status": "قيد التنفيذ",
+   "digital": true
+  },
+  "rounds": [
+   {
+    "sources": [],
+    "id": "ca54efd9-5347-4ce6-ba5f-e07d2323a51a",
+    "task_id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+    "task": "ماذا سينفد قبل وصول الطلبية؟",
+    "round": 2,
+    "state": "review",
+    "state_label": "مسودة تنتظر قرار إنسان",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:36:00+03:00",
+    "deployment": {
+     "id": "4083d737-9b37-4827-be58-6d54e791294f",
+     "name": "سعد",
+     "role_label": "مراقب مخزون"
+    },
+    "note": null,
+    "figures_until": null,
+    "followup": null,
+    "draft": null,
+    "caveat": null,
+    "hidden": true,
+    "decided_by": null,
+    "decision_note": null,
+    "cost": null,
+    "can_decide": false,
+    "can_return": false,
+    "can_restart": false
+   },
+   {
+    "sources": [],
+    "id": "8748defa-a60d-499d-8e4e-2a9b0a9e24f3",
+    "task_id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+    "task": "ماذا سينفد قبل وصول الطلبية؟",
+    "round": 1,
+    "state": "returned",
+    "state_label": "أُعيدت",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:32:00+03:00",
+    "deployment": {
+     "id": "4083d737-9b37-4827-be58-6d54e791294f",
+     "name": "سعد",
+     "role_label": "مراقب مخزون"
+    },
+    "note": null,
+    "figures_until": null,
+    "followup": null,
+    "draft": null,
+    "caveat": null,
+    "hidden": true,
+    "decided_by": "مريم الخالد",
+    "decision_note": null,
+    "cost": null,
+    "can_decide": false,
+    "can_return": false,
+    "can_restart": false
+   }
+  ]
+ },
+ "request_id": "0b408b0b-7132-4e4f-9a32-857ac35ef313"
+}

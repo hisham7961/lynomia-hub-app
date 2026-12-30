@@ -3154,4 +3154,306 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get wfTitle => 'Digital employees';
+
+  @override
+  String get wfAbout =>
+      'What they are doing, what waits for a person, and stopping them';
+
+  @override
+  String get wfIntro => 'They read and write drafts. A person decides.';
+
+  @override
+  String get wfDigital => 'Digital employee';
+
+  @override
+  String wfOffAll(String why) {
+    return 'Not working now: $why';
+  }
+
+  @override
+  String wfOff(String why) {
+    return 'Not working now: $why';
+  }
+
+  @override
+  String wfHeldCompany(String company) {
+    return 'Digital employees at $company are stopped';
+  }
+
+  @override
+  String get wfHeldAll => 'All digital employees are stopped';
+
+  @override
+  String get wfHeldOne => 'Work is stopped';
+
+  @override
+  String wfHeldWide(String scope) {
+    return 'This stop covers: $scope';
+  }
+
+  @override
+  String wfHeldBy(String by) {
+    return 'Ordered by $by';
+  }
+
+  @override
+  String get wfLift => 'Lift the stop';
+
+  @override
+  String get wfLiftWhy => 'Reason for lifting it';
+
+  @override
+  String get wfLifted => 'The stop was lifted';
+
+  @override
+  String get wfWaiting => 'Waiting for a person';
+
+  @override
+  String get wfHiddenTask => 'A task you cannot see';
+
+  @override
+  String get wfCrew => 'Who they are';
+
+  @override
+  String wfResponsible(String name) {
+    return 'Responsible: $name';
+  }
+
+  @override
+  String get wfNoResponsible =>
+      'No one is responsible until the terms are approved';
+
+  @override
+  String get wfHeld => 'Stopped';
+
+  @override
+  String get wfIdle => 'Not working now';
+
+  @override
+  String get wfNoWork => 'No work in hand';
+
+  @override
+  String wfWaitingN(int n) {
+    return 'Needs a person: $n';
+  }
+
+  @override
+  String get wfRetired => 'No longer working';
+
+  @override
+  String wfMonth(String v) {
+    return '$v this month';
+  }
+
+  @override
+  String wfMonthOf(String v, String cap) {
+    return '$v this month, limit $cap';
+  }
+
+  @override
+  String wfUsd(String v) {
+    return '$v USD';
+  }
+
+  @override
+  String wfUnknownCalls(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n calls with an unknown cost',
+      one: '1 call with an unknown cost',
+      zero: 'No calls with an unknown cost',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wfStop => 'Stop this work';
+
+  @override
+  String get wfStopWider => 'Stop more than one';
+
+  @override
+  String wfStopTitle(String who) {
+    return 'Stop $who';
+  }
+
+  @override
+  String get wfStopWhy => 'Reason for stopping';
+
+  @override
+  String get wfStopNow => 'Stop now';
+
+  @override
+  String get wfStopped => 'Work is stopped';
+
+  @override
+  String get wfEmpty => 'No digital employees you can see';
+
+  @override
+  String get wfEmptyHint =>
+      'The feature is turned on for each company in the features center. Their terms are then written in Hub on the web.';
+
+  @override
+  String wfAt(String role, String company) {
+    return '$role at $company';
+  }
+
+  @override
+  String wfDraftTerms(int n) {
+    return 'Terms waiting for approval, version $n';
+  }
+
+  @override
+  String get wfDraftMine =>
+      'The decision is yours. Read and approve them in Hub on the web.';
+
+  @override
+  String get wfDraftOther =>
+      'They are approved in Hub on the web, and do not apply before that.';
+
+  @override
+  String get wfWork => 'Work';
+
+  @override
+  String get wfNoRuns => 'No task has been given yet.';
+
+  @override
+  String wfRound(int n) {
+    return 'Round $n';
+  }
+
+  @override
+  String get wfByItself => 'Started by itself';
+
+  @override
+  String wfTerms(int n) {
+    return 'Terms in force, version $n';
+  }
+
+  @override
+  String get wfTermsReads => 'What it reads';
+
+  @override
+  String get wfTermsLevel => 'Level of independence';
+
+  @override
+  String get wfTermsCadence => 'When it starts by itself';
+
+  @override
+  String get wfTermsCap => 'Cost limit';
+
+  @override
+  String wfTermsCaps(String run, String month) {
+    return '$run per round, $month per month';
+  }
+
+  @override
+  String get wfTermsGuide => 'Instructions';
+
+  @override
+  String wfTermsWritten(String by) {
+    return 'Written by $by';
+  }
+
+  @override
+  String wfTermsApproved(String by, String day) {
+    return 'Approved by $by on $day';
+  }
+
+  @override
+  String get wfCost => 'Cost';
+
+  @override
+  String wfCostTotal(String v) {
+    return 'Since it started: $v';
+  }
+
+  @override
+  String get wfTaskTitle => 'Digital employee’s work';
+
+  @override
+  String get wfOpenTask => 'Open the task';
+
+  @override
+  String wfAsked(String note) {
+    return 'Asked to fix: $note';
+  }
+
+  @override
+  String get wfHiddenDraft =>
+      'It wrote a draft from sources you cannot see or that are no longer available, so it is not shown to you.';
+
+  @override
+  String wfUntil(String day) {
+    return 'Figures up to $day';
+  }
+
+  @override
+  String get wfSources => 'Sources';
+
+  @override
+  String get wfNoSource => 'no source';
+
+  @override
+  String get wfProposed => 'Suggested follow-up';
+
+  @override
+  String get wfProposedWeb =>
+      'Approve or reject the suggestion in Hub on the web.';
+
+  @override
+  String wfDecided(String name) {
+    return 'Decided by $name';
+  }
+
+  @override
+  String wfRoundCost(String v) {
+    return 'This round cost $v';
+  }
+
+  @override
+  String get wfAccept => 'Accept and complete the task';
+
+  @override
+  String get wfAcceptAsk => 'Accept the draft?';
+
+  @override
+  String wfAcceptBody(String task) {
+    return 'This completes the task “$task”.';
+  }
+
+  @override
+  String get wfAcceptDo => 'Accept';
+
+  @override
+  String get wfAccepted => 'Draft accepted, task complete';
+
+  @override
+  String get wfReturn => 'Send back with a reason';
+
+  @override
+  String get wfReturnWhy => 'What is missing?';
+
+  @override
+  String get wfReturnDo => 'Send it back';
+
+  @override
+  String get wfReturned => 'Sent back. A new round starts';
+
+  @override
+  String get wfRestartWeb =>
+      'This needs a person: restart it in Hub on the web.';
+
+  @override
+  String get wfEarlier => 'Earlier rounds';
+
+  @override
+  String get wfNoRounds => 'No round has started yet';
+
+  @override
+  String get wfNotDigital => 'This task is not with a digital employee';
 }

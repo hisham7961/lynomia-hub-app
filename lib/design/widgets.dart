@@ -161,6 +161,12 @@ String isolateParts(String s) => s.contains(' · ')
     ? s.split(' · ').map((p) => '\u2068$p\u2069').join(' · ')
     : s;
 
+/// كل يوم في نص خادمي (`2026-11-01`) يبقى بترتيبه وسط العربية.
+String isolateDays(String s) => s.replaceAllMapped(
+  RegExp(r'\d{4}-\d{2}-\d{2}'),
+  (m) => '\u2066${m[0]}\u2069',
+);
+
 class LynRow extends StatelessWidget {
   const LynRow({
     super.key,
@@ -757,6 +763,7 @@ Future<String?> lynPrompt(
   required String action,
   String? initial,
   int maxLines = 1,
+  int? maxLength,
   bool required = true,
   TextInputType? keyboard,
 }) {
@@ -781,6 +788,7 @@ Future<String?> lynPrompt(
             controller: controller,
             autofocus: true,
             maxLines: maxLines,
+            maxLength: maxLength,
             keyboardType: keyboard,
             decoration: InputDecoration(labelText: label),
           ),

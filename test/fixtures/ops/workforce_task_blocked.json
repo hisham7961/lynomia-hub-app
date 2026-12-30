@@ -1,0 +1,46 @@
+{
+ "data": {
+  "task": {
+   "id": "cfe41e9a-49b8-4e54-add9-b9a69e433dea",
+   "title": "راجع المخزون بعد الجرد",
+   "status": "جديدة",
+   "digital": true
+  },
+  "rounds": [
+   {
+    "sources": [],
+    "id": "e7b1bcef-8d2e-4182-84c4-b22494f5ff3f",
+    "task_id": "cfe41e9a-49b8-4e54-add9-b9a69e433dea",
+    "task": "راجع المخزون بعد الجرد",
+    "round": 1,
+    "state": "blocked",
+    "state_label": "تعذّر ويحتاج إنساناً",
+    "why": "بلغ سقف كلفته المعتمد (الجولة أو الشهر)",
+    "by_itself": false,
+    "at": "2026-12-31T08:56:00+03:00",
+    "deployment": {
+     "id": "4bfac7f2-9e6c-4053-b57b-8872d81b0550",
+     "name": "فهد",
+     "role_label": "مراقب مخزون"
+    },
+    "note": null,
+    "figures_until": null,
+    "followup": null,
+    "draft": null,
+    "caveat": null,
+    "hidden": false,
+    "decided_by": null,
+    "decision_note": null,
+    "cost": {
+     "spent": "0.0000",
+     "unknown": 0,
+     "currency": "USD"
+    },
+    "can_decide": false,
+    "can_return": false,
+    "can_restart": true
+   }
+  ]
+ },
+ "request_id": "19964fbd-130b-41dc-bc99-77d8503a9115"
+}

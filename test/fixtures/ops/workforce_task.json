@@ -1,0 +1,95 @@
+{
+ "data": {
+  "task": {
+   "id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+   "title": "ماذا سينفد قبل وصول الطلبية؟",
+   "status": "قيد التنفيذ",
+   "digital": true
+  },
+  "rounds": [
+   {
+    "sources": [
+     {
+      "n": 1,
+      "label": "ما سينفد من المخزون ومتى"
+     }
+    ],
+    "id": "ca54efd9-5347-4ce6-ba5f-e07d2323a51a",
+    "task_id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+    "task": "ماذا سينفد قبل وصول الطلبية؟",
+    "round": 2,
+    "state": "review",
+    "state_label": "مسودة تنتظر قرار إنسان",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:36:00+03:00",
+    "deployment": {
+     "id": "4083d737-9b37-4827-be58-6d54e791294f",
+     "name": "سعد",
+     "role_label": "مراقب مخزون"
+    },
+    "note": "اذكر كم يكفي كل صنف، وهل له طلب في الطريق.",
+    "figures_until": "2026-12-30",
+    "followup": {
+     "title": "اطلب كريم الشمس من المورّد",
+     "why": "لا طلب له في الطريق",
+     "state": "open",
+     "state_label": "تنتظر اعتماداً",
+     "task_id": null
+    },
+    "draft": "كريم الشمس يكفي 3 أيام، ولا طلب له في الطريق [#1].\n\nالمقترح طلب 88 وحدة اليوم [#1].\n\nلم أجد مهلة توريد خاصة بهذا الصنف، فالحساب على المهلة العامة في الإعدادات. [بلا مصدر]",
+    "caveat": "فيها أقوال بلا مصدر، وكل منها موسوم في النص (1).",
+    "hidden": false,
+    "decided_by": null,
+    "decision_note": null,
+    "cost": {
+     "spent": "0.0005",
+     "unknown": 0,
+     "currency": "USD"
+    },
+    "can_decide": true,
+    "can_return": true,
+    "can_restart": false
+   },
+   {
+    "sources": [
+     {
+      "n": 1,
+      "label": "ما سينفد من المخزون ومتى"
+     }
+    ],
+    "id": "8748defa-a60d-499d-8e4e-2a9b0a9e24f3",
+    "task_id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+    "task": "ماذا سينفد قبل وصول الطلبية؟",
+    "round": 1,
+    "state": "returned",
+    "state_label": "أُعيدت",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:32:00+03:00",
+    "deployment": {
+     "id": "4083d737-9b37-4827-be58-6d54e791294f",
+     "name": "سعد",
+     "role_label": "مراقب مخزون"
+    },
+    "note": null,
+    "figures_until": "2026-12-30",
+    "followup": null,
+    "draft": "كريم الشمس يوشك على النفاد، والمقترح طلب 88 وحدة [#1].",
+    "caveat": null,
+    "hidden": false,
+    "decided_by": "مريم الخالد",
+    "decision_note": "اذكر كم يكفي كل صنف، وهل له طلب في الطريق.",
+    "cost": {
+     "spent": "0.0005",
+     "unknown": 0,
+     "currency": "USD"
+    },
+    "can_decide": false,
+    "can_return": false,
+    "can_restart": false
+   }
+  ]
+ },
+ "request_id": "21eeedd3-e9f2-45fa-9e30-94e63e163208"
+}

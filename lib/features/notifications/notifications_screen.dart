@@ -161,7 +161,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       }
     });
     if (!go) return;
-    final path = opened.path;
+    final path = opened.path ?? n.home;
     path == null
         ? lynToast(context, context.l.notificationNoTarget)
         : await context.push(path);

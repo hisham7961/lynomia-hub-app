@@ -29,10 +29,7 @@ bool _arabic(BuildContext context) =>
 /// نص خادمي: كل يوم فيه (`2026-11-01`) يبقى بترتيبه وسط العربية، والنص كله
 /// بترتيبه وسط الإنجليزية، وإلا قُرئ «1 إلى 30 يوماً» مقلوباً.
 String serverText(BuildContext context, String s) {
-  final days = s.replaceAllMapped(
-    RegExp(r'\d{4}-\d{2}-\d{2}'),
-    (m) => ltr(m[0]!),
-  );
+  final days = isolateDays(s);
   return s.isEmpty || _arabic(context) ? days : '\u2068$days\u2069';
 }
 

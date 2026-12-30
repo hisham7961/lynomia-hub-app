@@ -1,0 +1,124 @@
+{
+ "data": {
+  "notifications": [
+   {
+    "id": "c88172ff-e3ce-4d9e-81ca-a0950c4ebd30",
+    "kind": "workforce",
+    "text": "📋 شروط «خالد» (موظف رقمي) تنتظر موافقتك: تجعلك مسؤولاً عنه، ويعمل بصلاحياتك",
+    "read": false,
+    "module": null,
+    "record_id": null,
+    "target": null,
+    "screen": null,
+    "created_at": "2026-12-31T08:56:00+03:00"
+   },
+   {
+    "id": "be68624f-32f2-47ae-9296-1284d6920750",
+    "kind": "workforce",
+    "text": "📋 شروط «سالم» (موظف رقمي) تنتظر موافقتك: تجعلك مسؤولاً عنه، ويعمل بصلاحياتك",
+    "read": false,
+    "module": null,
+    "record_id": null,
+    "target": null,
+    "screen": null,
+    "created_at": "2026-12-31T08:56:00+03:00"
+   },
+   {
+    "id": "83c36e4a-e9db-45a2-8154-fabeb696b172",
+    "kind": "workforce",
+    "text": "📋 شروط «فهد» (موظف رقمي) تنتظر موافقتك: تجعلك مسؤولاً عنه، ويعمل بصلاحياتك",
+    "read": false,
+    "module": null,
+    "record_id": null,
+    "target": null,
+    "screen": null,
+    "created_at": "2026-12-31T08:56:00+03:00"
+   },
+   {
+    "id": "0bd4114e-29c5-4573-9d5f-8cd79bfe6ef9",
+    "kind": "workforce",
+    "text": "📋 شروط «هند» (موظف رقمي) تنتظر موافقتك: تجعلك مسؤولاً عنه، ويعمل بصلاحياتك",
+    "read": false,
+    "module": null,
+    "record_id": null,
+    "target": null,
+    "screen": null,
+    "created_at": "2026-12-31T08:56:00+03:00"
+   },
+   {
+    "id": "df78caea-a959-466d-920c-ca0e634cf4a6",
+    "kind": "workforce",
+    "text": "📝 مسودة من «نورة» (موظف رقمي) تنتظر قرارك",
+    "read": false,
+    "module": "tasks",
+    "record_id": "de304ad5-88eb-4bf7-bbc3-17f8fc8a15aa",
+    "target": {
+     "module": "tasks",
+     "id": "de304ad5-88eb-4bf7-bbc3-17f8fc8a15aa",
+     "action": "show"
+    },
+    "screen": null,
+    "created_at": "2026-12-31T08:36:00+03:00"
+   },
+   {
+    "id": "b030a17b-628f-435e-8e00-540001ce4005",
+    "kind": "workforce",
+    "text": "📋 شروط «نورة» (موظف رقمي) تنتظر موافقتك: تجعلك مسؤولاً عنه، ويعمل بصلاحياتك",
+    "read": false,
+    "module": null,
+    "record_id": null,
+    "target": null,
+    "screen": null,
+    "created_at": "2026-12-31T08:36:00+03:00"
+   },
+   {
+    "id": "961b0b86-3991-4d58-9cc5-507344342517",
+    "kind": "workforce",
+    "text": "📝 مسودة من «سعد» (موظف رقمي) تنتظر قرارك",
+    "read": false,
+    "module": "tasks",
+    "record_id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+    "target": {
+     "module": "tasks",
+     "id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+     "action": "show"
+    },
+    "screen": null,
+    "created_at": "2026-12-31T08:36:00+03:00"
+   },
+   {
+    "id": "d950eb67-ae3c-4733-8068-9c6f55e07b7a",
+    "kind": "workforce",
+    "text": "📋 شروط «سعد» (موظف رقمي) تنتظر موافقتك: تجعلك مسؤولاً عنه، ويعمل بصلاحياتك",
+    "read": false,
+    "module": null,
+    "record_id": null,
+    "target": null,
+    "screen": null,
+    "created_at": "2026-12-31T08:25:00+03:00"
+   },
+   {
+    "id": "84f797c9-41c0-405d-baf4-976095daecb0",
+    "kind": "workforce",
+    "text": "📝 مسودة من «سعد» (موظف رقمي) تنتظر قرارك",
+    "read": false,
+    "module": "tasks",
+    "record_id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+    "target": {
+     "module": "tasks",
+     "id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+     "action": "show"
+    },
+    "screen": null,
+    "created_at": "2026-12-31T08:25:00+03:00"
+   }
+  ],
+  "unread": 9,
+  "cursor": {
+   "next": null,
+   "has_more": false,
+   "per": 25
+  }
+ },
+ "request_id": "ee27e61f-6f15-4788-821a-34888a67f5ab"
+}

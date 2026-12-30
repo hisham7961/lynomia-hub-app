@@ -3146,4 +3146,303 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get wfTitle => 'الموظفون الرقميون';
+
+  @override
+  String get wfAbout => 'ما بيدهم الآن، وما ينتظر إنساناً، والإيقاف';
+
+  @override
+  String get wfIntro => 'يقرؤون ويكتبون مسودات، والقرار لإنسان.';
+
+  @override
+  String get wfDigital => 'موظف رقمي';
+
+  @override
+  String wfOffAll(String why) {
+    return 'لا يعملون الآن: $why';
+  }
+
+  @override
+  String wfOff(String why) {
+    return 'لا يعمل الآن: $why';
+  }
+
+  @override
+  String wfHeldCompany(String company) {
+    return 'عمل الموظفين الرقميين في $company موقوف';
+  }
+
+  @override
+  String get wfHeldAll => 'عمل كل الموظفين الرقميين موقوف';
+
+  @override
+  String get wfHeldOne => 'عمله موقوف';
+
+  @override
+  String wfHeldWide(String scope) {
+    return 'الإيقاف يشمل: $scope';
+  }
+
+  @override
+  String wfHeldBy(String by) {
+    return 'بأمر $by';
+  }
+
+  @override
+  String get wfLift => 'ارفع الإيقاف';
+
+  @override
+  String get wfLiftWhy => 'سبب رفع الإيقاف';
+
+  @override
+  String get wfLifted => 'رُفع الإيقاف';
+
+  @override
+  String get wfWaiting => 'ينتظر إنساناً';
+
+  @override
+  String get wfHiddenTask => 'مهمة لا تراها';
+
+  @override
+  String get wfCrew => 'من هم';
+
+  @override
+  String wfResponsible(String name) {
+    return 'المسؤول: $name';
+  }
+
+  @override
+  String get wfNoResponsible => 'لا مسؤول حتى تُعتمد شروطه';
+
+  @override
+  String get wfHeld => 'موقوف';
+
+  @override
+  String get wfIdle => 'لا يعمل الآن';
+
+  @override
+  String get wfNoWork => 'لا عمل بيده';
+
+  @override
+  String wfWaitingN(int n) {
+    return 'ينتظر إنساناً: $n';
+  }
+
+  @override
+  String get wfRetired => 'انتهى عملهم';
+
+  @override
+  String wfMonth(String v) {
+    return '$v هذا الشهر';
+  }
+
+  @override
+  String wfMonthOf(String v, String cap) {
+    return '$v هذا الشهر من سقف $cap';
+  }
+
+  @override
+  String wfUsd(String v) {
+    return '$v دولار';
+  }
+
+  @override
+  String wfUnknownCalls(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n نداء بكلفة غير معلومة',
+      many: '$n نداءً بكلفة غير معلومة',
+      few: '$n نداءات بكلفة غير معلومة',
+      two: 'نداءان بكلفة غير معلومة',
+      one: 'نداء واحد بكلفة غير معلومة',
+      zero: 'لا نداء بكلفة غير معلومة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wfStop => 'أوقف عمله';
+
+  @override
+  String get wfStopWider => 'إيقاف أوسع';
+
+  @override
+  String wfStopTitle(String who) {
+    return 'إيقاف $who';
+  }
+
+  @override
+  String get wfStopWhy => 'سبب الإيقاف';
+
+  @override
+  String get wfStopNow => 'أوقف الآن';
+
+  @override
+  String get wfStopped => 'أُوقف العمل';
+
+  @override
+  String get wfEmpty => 'لا موظف رقمي تراه';
+
+  @override
+  String get wfEmptyHint =>
+      'تُفعَّل القدرة لكل شركة من مركز القدرات، ثم تُكتب شروطهم في Hub على الويب.';
+
+  @override
+  String wfAt(String role, String company) {
+    return '$role في $company';
+  }
+
+  @override
+  String wfDraftTerms(int n) {
+    return 'شروط تنتظر الاعتماد، النسخة $n';
+  }
+
+  @override
+  String get wfDraftMine => 'القرار فيها لك. تُقرأ وتُعتمد في Hub على الويب.';
+
+  @override
+  String get wfDraftOther => 'تُعتمد في Hub على الويب، ولا يُعمل بها قبل ذلك.';
+
+  @override
+  String get wfWork => 'عمله';
+
+  @override
+  String get wfNoRuns => 'لم تُسند إليه مهمة بعد.';
+
+  @override
+  String wfRound(int n) {
+    return 'الجولة $n';
+  }
+
+  @override
+  String get wfByItself => 'بدأها بنفسه';
+
+  @override
+  String wfTerms(int n) {
+    return 'شروطه السارية، النسخة $n';
+  }
+
+  @override
+  String get wfTermsReads => 'ما يقرؤه';
+
+  @override
+  String get wfTermsLevel => 'مستوى الاستقلالية';
+
+  @override
+  String get wfTermsCadence => 'متى يبدأ بنفسه';
+
+  @override
+  String get wfTermsCap => 'سقف الكلفة';
+
+  @override
+  String wfTermsCaps(String run, String month) {
+    return '$run للجولة، و$month للشهر';
+  }
+
+  @override
+  String get wfTermsGuide => 'توجيهات';
+
+  @override
+  String wfTermsWritten(String by) {
+    return 'كُتبت بيد $by';
+  }
+
+  @override
+  String wfTermsApproved(String by, String day) {
+    return 'اعتُمدت بيد $by في $day';
+  }
+
+  @override
+  String get wfCost => 'كلفته';
+
+  @override
+  String wfCostTotal(String v) {
+    return 'منذ بدأ: $v';
+  }
+
+  @override
+  String get wfTaskTitle => 'عمل الموظف الرقمي';
+
+  @override
+  String get wfOpenTask => 'افتح المهمة';
+
+  @override
+  String wfAsked(String note) {
+    return 'طُلب منه إصلاح: $note';
+  }
+
+  @override
+  String get wfHiddenDraft =>
+      'كتب مسودة من مصادر لا تراها أو لم تعد متاحة، فلا تُعرض لك.';
+
+  @override
+  String wfUntil(String day) {
+    return 'الأرقام حتى $day';
+  }
+
+  @override
+  String get wfSources => 'المصادر';
+
+  @override
+  String get wfNoSource => 'بلا مصدر';
+
+  @override
+  String get wfProposed => 'اقترح متابعة';
+
+  @override
+  String get wfProposedWeb => 'يُعتمد الاقتراح أو يُرفض في Hub على الويب.';
+
+  @override
+  String wfDecided(String name) {
+    return 'بقرار $name';
+  }
+
+  @override
+  String wfRoundCost(String v) {
+    return 'كلفة الجولة $v';
+  }
+
+  @override
+  String get wfAccept => 'اقبلها وأكمل المهمة';
+
+  @override
+  String get wfAcceptAsk => 'تقبل المسودة؟';
+
+  @override
+  String wfAcceptBody(String task) {
+    return 'تكتمل بها المهمة «$task».';
+  }
+
+  @override
+  String get wfAcceptDo => 'اقبلها';
+
+  @override
+  String get wfAccepted => 'قُبلت المسودة واكتملت المهمة';
+
+  @override
+  String get wfReturn => 'أعدها بسبب';
+
+  @override
+  String get wfReturnWhy => 'ما ينقصها؟';
+
+  @override
+  String get wfReturnDo => 'أعدها إليه';
+
+  @override
+  String get wfReturned => 'أُعيدت إليه، وتبدأ جولة جديدة';
+
+  @override
+  String get wfRestartWeb => 'تحتاج إنساناً: يُعاد تشغيلها في Hub على الويب.';
+
+  @override
+  String get wfEarlier => 'الجولات السابقة';
+
+  @override
+  String get wfNoRounds => 'لم تبدأ جولة بعد';
+
+  @override
+  String get wfNotDigital => 'هذه المهمة ليست عند موظف رقمي';
 }

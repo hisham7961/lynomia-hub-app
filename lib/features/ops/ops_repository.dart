@@ -72,6 +72,19 @@ class OpsRepository extends FeatureApi {
     {'company': company, 'reason': reason},
   );
 
+  /// الموظفون الرقميون: من هم وما ينتظر إنساناً، والإيقاف، وقرار المسودة.
+  Future<J> workforce() => read('ops/workforce');
+  Future<J> workforceEmployee(String id) => read('ops/workforce/$id');
+  Future<J> workforceTask(String task) => read('ops/workforce/tasks/$task');
+  Future<J> holdWorkforce(Map<String, String?> body) =>
+      write('POST', 'ops/workforce/holds', body);
+  Future<J> liftWorkforceHold(String hold, String why) =>
+      write('POST', 'ops/workforce/holds/$hold/lift', {'why': why});
+  Future<J> acceptWorkforceRun(String run) =>
+      write('POST', 'ops/workforce/runs/$run/accept');
+  Future<J> returnWorkforceRun(String run, String why) =>
+      write('POST', 'ops/workforce/runs/$run/return', {'why': why});
+
   Future<J> freeze(String key, bool on) =>
       write('PUT', 'ops/security/freeze/$key', {'on': on});
   Future<J> revokeSession(String id) =>

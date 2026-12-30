@@ -1,0 +1,51 @@
+{
+ "data": {
+  "employees": [
+   {
+    "id": "815f9eac-cc5f-4eb8-b40a-565335a2af34",
+    "name": "سعد",
+    "role": "stock_watcher",
+    "role_label": "مراقب مخزون",
+    "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+    "company": {
+     "id": "31a8c2ab-affc-45eb-8b01-af475a533f06",
+     "name": "شركةُ ألِف"
+    },
+    "responsible": {
+     "id": "621eedee-b55e-4ade-91e5-a0b0417ef21e",
+     "name": "مسؤول المخزون"
+    },
+    "state": "active",
+    "state_label": "يعمل",
+    "level": 1,
+    "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+    "hold": null,
+    "stopped_why": "قدرة «الموظفون الرقميون» مطفأة لهذه الشركة",
+    "now": null,
+    "queued": 0,
+    "waiting": 0,
+    "draft_terms": null,
+    "cost": null,
+    "can": {
+     "give": false,
+     "hold": true,
+     "manage": true
+    }
+   }
+  ],
+  "waiting": [],
+  "holds": [],
+  "can_stop": [
+   {
+    "scope": "company",
+    "company_id": "31a8c2ab-affc-45eb-8b01-af475a533f06",
+    "label": "كل الموظفين الرقميين في شركةُ ألِف"
+   }
+  ],
+  "off": [
+   "31a8c2ab-affc-45eb-8b01-af475a533f06"
+  ],
+  "not_working": "بوابة النماذج غير مهيّأة"
+ },
+ "request_id": "29e1f59f-16a6-4c82-8480-1c5eafbb2bae"
+}

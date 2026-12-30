@@ -15,6 +15,7 @@ import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../modules/faces.g.dart';
+import '../ops/workforce_screens.dart' show kRobot;
 import '../shell/app_shell.dart';
 import 'ia_models.dart';
 
@@ -50,7 +51,7 @@ class _DomainsScreenState extends State<DomainsScreen> {
     final account = AppScope.of(context).account;
     final a = _access;
     bool can(String k) => a?.b(k) ?? false;
-    final centers = [
+    final centers = <(Object, String, String, String)>[
       if (can('flows'))
         (LynIcons.workflow, l.flowsTitle, l.flowsAbout, '/ops/flows'),
       if (can('integrations'))
@@ -80,6 +81,7 @@ class _DomainsScreenState extends State<DomainsScreen> {
           l.customersAbout,
           '/ops/customers',
         ),
+      if (can('workforce')) (kRobot, l.wfTitle, l.wfAbout, '/ops/workforce'),
       if (can('kpis')) (LynIcons.target, l.kpisTitle, l.kpisAbout, '/ops/kpis'),
       if (can('team')) (LynIcons.users, l.teamTitle, l.teamAbout, '/ops/team'),
       if (can('activity'))
@@ -125,9 +127,10 @@ class _DomainsScreenState extends State<DomainsScreen> {
                   min: 300,
                   gap: 0,
                   children: [
-                    for (final (icon, title, about, path) in centers)
+                    for (final (mark, title, about, path) in centers)
                       LynRow(
-                        icon: icon,
+                        icon: mark is IconData ? mark : null,
+                        glyph: mark is String ? mark : null,
                         hue: Hue.teal,
                         title: title,
                         subtitle: about,

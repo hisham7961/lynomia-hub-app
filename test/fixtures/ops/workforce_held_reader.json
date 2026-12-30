@@ -1,0 +1,345 @@
+{
+ "data": {
+  "employees": [
+   {
+    "id": "4083d737-9b37-4827-be58-6d54e791294f",
+    "name": "سعد",
+    "role": "stock_watcher",
+    "role_label": "مراقب مخزون",
+    "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+    "company": {
+     "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "name": "صيدليات الواحة"
+    },
+    "responsible": {
+     "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+     "name": "مريم الخالد"
+    },
+    "state": "active",
+    "state_label": "يعمل",
+    "level": 2,
+    "level_label": "يقرأ ويكتب مسودة حين يُطلب منه، ويقترح مهمة متابعة لا تُفتح حتى يعتمدها إنسان",
+    "hold": {
+     "id": "9d236fd3-6870-435a-9ba0-4d40f9616aaa",
+     "scope": "company",
+     "scope_label": "كل الموظفين الرقميين في الشركة",
+     "company_id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "why": "نغيّر النموذج هذا الأسبوع",
+     "at": "2026-12-31T08:56:00+03:00",
+     "by": "يوسف الراشد",
+     "can_lift": false
+    },
+    "stopped_why": null,
+    "now": null,
+    "queued": 0,
+    "waiting": 1,
+    "draft_terms": null,
+    "cost": {
+     "month": "0.0010",
+     "total": "0.0010",
+     "cap": "5.0000",
+     "unknown": 0,
+     "currency": "USD"
+    },
+    "can": {
+     "give": false,
+     "hold": true,
+     "manage": false
+    }
+   },
+   {
+    "id": "5952f810-5b41-485a-b1d9-c53e7688229a",
+    "name": "نورة",
+    "role": "sales_follower",
+    "role_label": "متابع مبيعات",
+    "about": "يبيّن ما تغيّر في المبيعات وأين، ومن توقّف عن الشراء من العملاء.",
+    "company": {
+     "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "name": "صيدليات الواحة"
+    },
+    "responsible": {
+     "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+     "name": "مريم الخالد"
+    },
+    "state": "active",
+    "state_label": "يعمل",
+    "level": 3,
+    "level_label": "يقرأ ويكتب مسودة ويقترح متابعة، ويبدأ ذلك بنفسه كل يوم أو كل أسبوع بلا طلب. وكل مسودة واقتراح ينتظران إنساناً",
+    "hold": {
+     "id": "9d236fd3-6870-435a-9ba0-4d40f9616aaa",
+     "scope": "company",
+     "scope_label": "كل الموظفين الرقميين في الشركة",
+     "company_id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "why": "نغيّر النموذج هذا الأسبوع",
+     "at": "2026-12-31T08:56:00+03:00",
+     "by": "يوسف الراشد",
+     "can_lift": false
+    },
+    "stopped_why": null,
+    "now": {
+     "id": "2a658e18-3dc5-40c4-80dc-219121b86e15",
+     "task_id": "99dec82b-2447-4b29-a816-f2f84d9bfe66",
+     "task": "قارن مبيعات ديسمبر بنوفمبر وقل أين انخفضت",
+     "round": 1,
+     "state": "queued",
+     "state_label": "ينتظر دوره",
+     "why": null,
+     "by_itself": false,
+     "at": "2026-12-31T08:56:00+03:00"
+    },
+    "queued": 1,
+    "waiting": 0,
+    "draft_terms": null,
+    "cost": {
+     "month": "0.0005",
+     "total": "0.0005",
+     "cap": "20.0000",
+     "unknown": 0,
+     "currency": "USD"
+    },
+    "can": {
+     "give": false,
+     "hold": true,
+     "manage": false
+    }
+   },
+   {
+    "id": "327fd13a-05bb-4fee-b835-bbf090e1211c",
+    "name": "هند",
+    "role": "stock_watcher",
+    "role_label": "مراقب مخزون",
+    "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+    "company": {
+     "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "name": "صيدليات الواحة"
+    },
+    "responsible": {
+     "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+     "name": "مريم الخالد"
+    },
+    "state": "draft",
+    "state_label": "لم تُعتمد شروطه بعد",
+    "level": null,
+    "level_label": null,
+    "hold": {
+     "id": "9d236fd3-6870-435a-9ba0-4d40f9616aaa",
+     "scope": "company",
+     "scope_label": "كل الموظفين الرقميين في الشركة",
+     "company_id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "why": "نغيّر النموذج هذا الأسبوع",
+     "at": "2026-12-31T08:56:00+03:00",
+     "by": "يوسف الراشد",
+     "can_lift": false
+    },
+    "stopped_why": null,
+    "now": null,
+    "queued": 0,
+    "waiting": 0,
+    "draft_terms": {
+     "id": "87d5f05d-e971-474f-be48-772412dc37bb",
+     "number": 1,
+     "can_decide": true
+    },
+    "cost": {
+     "month": "0.0000",
+     "total": "0.0000",
+     "cap": null,
+     "unknown": 0,
+     "currency": "USD"
+    },
+    "can": {
+     "give": false,
+     "hold": false,
+     "manage": false
+    }
+   },
+   {
+    "id": "4bfac7f2-9e6c-4053-b57b-8872d81b0550",
+    "name": "فهد",
+    "role": "stock_watcher",
+    "role_label": "مراقب مخزون",
+    "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+    "company": {
+     "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "name": "صيدليات الواحة"
+    },
+    "responsible": {
+     "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+     "name": "مريم الخالد"
+    },
+    "state": "active",
+    "state_label": "يعمل",
+    "level": 1,
+    "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+    "hold": {
+     "id": "9d236fd3-6870-435a-9ba0-4d40f9616aaa",
+     "scope": "company",
+     "scope_label": "كل الموظفين الرقميين في الشركة",
+     "company_id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "why": "نغيّر النموذج هذا الأسبوع",
+     "at": "2026-12-31T08:56:00+03:00",
+     "by": "يوسف الراشد",
+     "can_lift": false
+    },
+    "stopped_why": null,
+    "now": null,
+    "queued": 0,
+    "waiting": 1,
+    "draft_terms": null,
+    "cost": {
+     "month": "0.0000",
+     "total": "0.0000",
+     "cap": "5.0000",
+     "unknown": 0,
+     "currency": "USD"
+    },
+    "can": {
+     "give": false,
+     "hold": true,
+     "manage": false
+    }
+   },
+   {
+    "id": "7b2eea81-45fe-4010-a472-0025d7246070",
+    "name": "خالد",
+    "role": "sales_follower",
+    "role_label": "متابع مبيعات",
+    "about": "يبيّن ما تغيّر في المبيعات وأين، ومن توقّف عن الشراء من العملاء.",
+    "company": {
+     "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "name": "صيدليات الواحة"
+    },
+    "responsible": {
+     "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+     "name": "مريم الخالد"
+    },
+    "state": "active",
+    "state_label": "يعمل",
+    "level": 1,
+    "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+    "hold": {
+     "id": "9d236fd3-6870-435a-9ba0-4d40f9616aaa",
+     "scope": "company",
+     "scope_label": "كل الموظفين الرقميين في الشركة",
+     "company_id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "why": "نغيّر النموذج هذا الأسبوع",
+     "at": "2026-12-31T08:56:00+03:00",
+     "by": "يوسف الراشد",
+     "can_lift": false
+    },
+    "stopped_why": null,
+    "now": null,
+    "queued": 0,
+    "waiting": 0,
+    "draft_terms": null,
+    "cost": {
+     "month": "0.0000",
+     "total": "0.0000",
+     "cap": "5.0000",
+     "unknown": 0,
+     "currency": "USD"
+    },
+    "can": {
+     "give": false,
+     "hold": true,
+     "manage": false
+    }
+   },
+   {
+    "id": "56cf63f4-7085-469c-8bac-3ef5559c16c9",
+    "name": "سالم",
+    "role": "stock_watcher",
+    "role_label": "مراقب مخزون",
+    "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+    "company": {
+     "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "name": "صيدليات الواحة"
+    },
+    "responsible": {
+     "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+     "name": "مريم الخالد"
+    },
+    "state": "retired",
+    "state_label": "انتهى عمله",
+    "level": 1,
+    "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+    "hold": {
+     "id": "9d236fd3-6870-435a-9ba0-4d40f9616aaa",
+     "scope": "company",
+     "scope_label": "كل الموظفين الرقميين في الشركة",
+     "company_id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+     "why": "نغيّر النموذج هذا الأسبوع",
+     "at": "2026-12-31T08:56:00+03:00",
+     "by": "يوسف الراشد",
+     "can_lift": false
+    },
+    "stopped_why": null,
+    "now": null,
+    "queued": 0,
+    "waiting": 0,
+    "draft_terms": null,
+    "cost": {
+     "month": "0.0000",
+     "total": "0.0000",
+     "cap": "5.0000",
+     "unknown": 0,
+     "currency": "USD"
+    },
+    "can": {
+     "give": false,
+     "hold": false,
+     "manage": false
+    }
+   }
+  ],
+  "waiting": [
+   {
+    "kind": "terms",
+    "label": "تنتظر اعتمادك",
+    "deployment_id": "327fd13a-05bb-4fee-b835-bbf090e1211c",
+    "name": "هند",
+    "run_id": null,
+    "task_id": null,
+    "title": "شروط هند، النسخة 1",
+    "why": null
+   },
+   {
+    "kind": "review",
+    "label": "مسودة تنتظر قرار إنسان",
+    "deployment_id": "4083d737-9b37-4827-be58-6d54e791294f",
+    "name": "سعد",
+    "run_id": "ca54efd9-5347-4ce6-ba5f-e07d2323a51a",
+    "task_id": "2c40a882-e68c-47fb-bdb3-d898ed0692fb",
+    "title": "ماذا سينفد قبل وصول الطلبية؟",
+    "why": null
+   },
+   {
+    "kind": "blocked",
+    "label": "تعذّر ويحتاج إنساناً",
+    "deployment_id": "4bfac7f2-9e6c-4053-b57b-8872d81b0550",
+    "name": "فهد",
+    "run_id": "e7b1bcef-8d2e-4182-84c4-b22494f5ff3f",
+    "task_id": "cfe41e9a-49b8-4e54-add9-b9a69e433dea",
+    "title": "راجع المخزون بعد الجرد",
+    "why": "بلغ سقف كلفته المعتمد (الجولة أو الشهر)"
+   }
+  ],
+  "holds": [
+   {
+    "id": "9d236fd3-6870-435a-9ba0-4d40f9616aaa",
+    "scope": "company",
+    "scope_label": "كل الموظفين الرقميين في الشركة",
+    "company_id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+    "why": "نغيّر النموذج هذا الأسبوع",
+    "at": "2026-12-31T08:56:00+03:00",
+    "by": "يوسف الراشد",
+    "can_lift": false,
+    "company": "صيدليات الواحة"
+   }
+  ],
+  "can_stop": [],
+  "off": [],
+  "not_working": null
+ },
+ "request_id": "b0f73f31-2c27-441e-808f-7ed76c51ef3e"
+}

@@ -1,0 +1,15 @@
+{
+ "data": {
+  "hold": {
+   "id": "458c3a66-ba8b-41ed-8e8f-f5ff279f6afc",
+   "scope": "deployment",
+   "scope_label": "الموظف الرقمي",
+   "company_id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+   "why": "أراجع مصدر المخزون",
+   "at": "2026-12-31T08:56:00+03:00",
+   "by": "مريم الخالد",
+   "can_lift": true
+  }
+ },
+ "request_id": "226dce73-1185-46f6-95fd-84faba8a7249"
+}

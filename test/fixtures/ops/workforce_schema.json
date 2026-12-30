@@ -1,0 +1,278 @@
+{
+ "data": {
+  "schema_version": "c4b44955649c",
+  "mobile_api_version": "1",
+  "modules": [
+   {
+    "key": "tasks",
+    "label": "المهام",
+    "sync_class": "CACHEABLE_INCREMENTAL",
+    "can": {
+     "v": true,
+     "a": true,
+     "e": true,
+     "d": false
+    },
+    "fields": [
+     {
+      "key": "title",
+      "label": "عنوان المهمة",
+      "type": "text",
+      "required": true,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "projectId",
+      "label": "المشروع",
+      "type": "ref",
+      "required": true,
+      "ref": "projects",
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "assigneeId",
+      "label": "المسؤول",
+      "type": "ref",
+      "required": false,
+      "ref": "users",
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "parts",
+      "label": "المشاركون",
+      "type": "ref",
+      "required": false,
+      "ref": "users",
+      "multi": true,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "private",
+      "label": "مهمة خاصة — تظهر للمسؤول والمشاركين ومُنشئها ومدير المشروع فقط",
+      "type": "bool",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "featId",
+      "label": "المتطلب المنفَّذ (خيط التتبع)",
+      "type": "ref",
+      "required": false,
+      "ref": "feats",
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "priority",
+      "label": "الأولوية",
+      "type": "sel",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": [
+       "عاجلة",
+       "عالية",
+       "متوسطة",
+       "منخفضة"
+      ],
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "status",
+      "label": "الحالة",
+      "type": "sel",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": [
+       "جديدة",
+       "قيد التنفيذ",
+       "مكتملة",
+       "متوقفة",
+       "ملغاة",
+       "منجزة"
+      ],
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "startDate",
+      "label": "تاريخ البداية",
+      "type": "date",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "due",
+      "label": "الموعد النهائي",
+      "type": "date",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "estH",
+      "label": "الوقت المتوقع (س)",
+      "type": "num",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "actH",
+      "label": "الوقت الفعلي (س)",
+      "type": "num",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "progress",
+      "label": "نسبة الإنجاز %",
+      "type": "num",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "dept",
+      "label": "القسم",
+      "type": "sel",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": [
+       "إدارة",
+       "تطوير",
+       "تصميم",
+       "تسويق",
+       "محتوى",
+       "عمليات",
+       "أخرى"
+      ],
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "ticketId",
+      "label": "التذكرة المصدر",
+      "type": "ref",
+      "required": false,
+      "ref": "tickets",
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "approval",
+      "label": "الاعتماد",
+      "type": "sel",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": [
+       "لا يلزم",
+       "بانتظار اعتماد",
+       "معتمدة",
+       "مرفوضة"
+      ],
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "lateReason",
+      "label": "سبب التأخير",
+      "type": "ta",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "att",
+      "label": "مرفق",
+      "type": "file",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "desc",
+      "label": "الوصف",
+      "type": "ta",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "tags",
+      "label": "وسوم",
+      "type": "tags",
+      "required": false,
+      "ref": null,
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     },
+     {
+      "key": "decisionId",
+      "label": "القرار المنبثقة عنه",
+      "type": "ref",
+      "required": false,
+      "ref": "decisions",
+      "multi": false,
+      "options": null,
+      "hint": null,
+      "readonly": false
+     }
+    ]
+   }
+  ]
+ },
+ "request_id": "7f56cb7d-6943-4b6c-942e-371a463b58ca"
+}

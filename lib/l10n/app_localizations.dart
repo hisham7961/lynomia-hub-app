@@ -5527,6 +5527,480 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{n, plural, =0{بلا مستندات} one{مستند واحد} two{مستندان} few{{n} مستندات} many{{n} مستنداً} other{{n} مستند}}'**
   String booksDocsN(int n);
+
+  /// No description provided for @wfTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموظفون الرقميون'**
+  String get wfTitle;
+
+  /// No description provided for @wfAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما بيدهم الآن، وما ينتظر إنساناً، والإيقاف'**
+  String get wfAbout;
+
+  /// No description provided for @wfIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرؤون ويكتبون مسودات، والقرار لإنسان.'**
+  String get wfIntro;
+
+  /// No description provided for @wfDigital.
+  ///
+  /// In ar, this message translates to:
+  /// **'موظف رقمي'**
+  String get wfDigital;
+
+  /// No description provided for @wfOffAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يعملون الآن: {why}'**
+  String wfOffAll(String why);
+
+  /// No description provided for @wfOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يعمل الآن: {why}'**
+  String wfOff(String why);
+
+  /// No description provided for @wfHeldCompany.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمل الموظفين الرقميين في {company} موقوف'**
+  String wfHeldCompany(String company);
+
+  /// No description provided for @wfHeldAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمل كل الموظفين الرقميين موقوف'**
+  String get wfHeldAll;
+
+  /// No description provided for @wfHeldOne.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمله موقوف'**
+  String get wfHeldOne;
+
+  /// No description provided for @wfHeldWide.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإيقاف يشمل: {scope}'**
+  String wfHeldWide(String scope);
+
+  /// No description provided for @wfHeldBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'بأمر {by}'**
+  String wfHeldBy(String by);
+
+  /// No description provided for @wfLift.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفع الإيقاف'**
+  String get wfLift;
+
+  /// No description provided for @wfLiftWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب رفع الإيقاف'**
+  String get wfLiftWhy;
+
+  /// No description provided for @wfLifted.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفع الإيقاف'**
+  String get wfLifted;
+
+  /// No description provided for @wfWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر إنساناً'**
+  String get wfWaiting;
+
+  /// No description provided for @wfHiddenTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة لا تراها'**
+  String get wfHiddenTask;
+
+  /// No description provided for @wfCrew.
+  ///
+  /// In ar, this message translates to:
+  /// **'من هم'**
+  String get wfCrew;
+
+  /// No description provided for @wfResponsible.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسؤول: {name}'**
+  String wfResponsible(String name);
+
+  /// No description provided for @wfNoResponsible.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مسؤول حتى تُعتمد شروطه'**
+  String get wfNoResponsible;
+
+  /// No description provided for @wfHeld.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف'**
+  String get wfHeld;
+
+  /// No description provided for @wfIdle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يعمل الآن'**
+  String get wfIdle;
+
+  /// No description provided for @wfNoWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا عمل بيده'**
+  String get wfNoWork;
+
+  /// No description provided for @wfWaitingN.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر إنساناً: {n}'**
+  String wfWaitingN(int n);
+
+  /// No description provided for @wfRetired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى عملهم'**
+  String get wfRetired;
+
+  /// No description provided for @wfMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'{v} هذا الشهر'**
+  String wfMonth(String v);
+
+  /// No description provided for @wfMonthOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{v} هذا الشهر من سقف {cap}'**
+  String wfMonthOf(String v, String cap);
+
+  /// No description provided for @wfUsd.
+  ///
+  /// In ar, this message translates to:
+  /// **'{v} دولار'**
+  String wfUsd(String v);
+
+  /// No description provided for @wfUnknownCalls.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{لا نداء بكلفة غير معلومة} one{نداء واحد بكلفة غير معلومة} two{نداءان بكلفة غير معلومة} few{{n} نداءات بكلفة غير معلومة} many{{n} نداءً بكلفة غير معلومة} other{{n} نداء بكلفة غير معلومة}}'**
+  String wfUnknownCalls(int n);
+
+  /// No description provided for @wfStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقف عمله'**
+  String get wfStop;
+
+  /// No description provided for @wfStopWider.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف أوسع'**
+  String get wfStopWider;
+
+  /// No description provided for @wfStopTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف {who}'**
+  String wfStopTitle(String who);
+
+  /// No description provided for @wfStopWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الإيقاف'**
+  String get wfStopWhy;
+
+  /// No description provided for @wfStopNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقف الآن'**
+  String get wfStopNow;
+
+  /// No description provided for @wfStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُوقف العمل'**
+  String get wfStopped;
+
+  /// No description provided for @wfEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا موظف رقمي تراه'**
+  String get wfEmpty;
+
+  /// No description provided for @wfEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُفعَّل القدرة لكل شركة من مركز القدرات، ثم تُكتب شروطهم في Hub على الويب.'**
+  String get wfEmptyHint;
+
+  /// No description provided for @wfAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'{role} في {company}'**
+  String wfAt(String role, String company);
+
+  /// No description provided for @wfDraftTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط تنتظر الاعتماد، النسخة {n}'**
+  String wfDraftTerms(int n);
+
+  /// No description provided for @wfDraftMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرار فيها لك. تُقرأ وتُعتمد في Hub على الويب.'**
+  String get wfDraftMine;
+
+  /// No description provided for @wfDraftOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُعتمد في Hub على الويب، ولا يُعمل بها قبل ذلك.'**
+  String get wfDraftOther;
+
+  /// No description provided for @wfWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمله'**
+  String get wfWork;
+
+  /// No description provided for @wfNoRuns.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُسند إليه مهمة بعد.'**
+  String get wfNoRuns;
+
+  /// No description provided for @wfRound.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجولة {n}'**
+  String wfRound(int n);
+
+  /// No description provided for @wfByItself.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأها بنفسه'**
+  String get wfByItself;
+
+  /// No description provided for @wfTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'شروطه السارية، النسخة {n}'**
+  String wfTerms(int n);
+
+  /// No description provided for @wfTermsReads.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يقرؤه'**
+  String get wfTermsReads;
+
+  /// No description provided for @wfTermsLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى الاستقلالية'**
+  String get wfTermsLevel;
+
+  /// No description provided for @wfTermsCadence.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى يبدأ بنفسه'**
+  String get wfTermsCadence;
+
+  /// No description provided for @wfTermsCap.
+  ///
+  /// In ar, this message translates to:
+  /// **'سقف الكلفة'**
+  String get wfTermsCap;
+
+  /// No description provided for @wfTermsCaps.
+  ///
+  /// In ar, this message translates to:
+  /// **'{run} للجولة، و{month} للشهر'**
+  String wfTermsCaps(String run, String month);
+
+  /// No description provided for @wfTermsGuide.
+  ///
+  /// In ar, this message translates to:
+  /// **'توجيهات'**
+  String get wfTermsGuide;
+
+  /// No description provided for @wfTermsWritten.
+  ///
+  /// In ar, this message translates to:
+  /// **'كُتبت بيد {by}'**
+  String wfTermsWritten(String by);
+
+  /// No description provided for @wfTermsApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتُمدت بيد {by} في {day}'**
+  String wfTermsApproved(String by, String day);
+
+  /// No description provided for @wfCost.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلفته'**
+  String get wfCost;
+
+  /// No description provided for @wfCostTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'منذ بدأ: {v}'**
+  String wfCostTotal(String v);
+
+  /// No description provided for @wfTaskTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمل الموظف الرقمي'**
+  String get wfTaskTitle;
+
+  /// No description provided for @wfOpenTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح المهمة'**
+  String get wfOpenTask;
+
+  /// No description provided for @wfAsked.
+  ///
+  /// In ar, this message translates to:
+  /// **'طُلب منه إصلاح: {note}'**
+  String wfAsked(String note);
+
+  /// No description provided for @wfHiddenDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتب مسودة من مصادر لا تراها أو لم تعد متاحة، فلا تُعرض لك.'**
+  String get wfHiddenDraft;
+
+  /// No description provided for @wfUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرقام حتى {day}'**
+  String wfUntil(String day);
+
+  /// No description provided for @wfSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر'**
+  String get wfSources;
+
+  /// No description provided for @wfNoSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مصدر'**
+  String get wfNoSource;
+
+  /// No description provided for @wfProposed.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترح متابعة'**
+  String get wfProposed;
+
+  /// No description provided for @wfProposedWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُعتمد الاقتراح أو يُرفض في Hub على الويب.'**
+  String get wfProposedWeb;
+
+  /// No description provided for @wfDecided.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقرار {name}'**
+  String wfDecided(String name);
+
+  /// No description provided for @wfRoundCost.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلفة الجولة {v}'**
+  String wfRoundCost(String v);
+
+  /// No description provided for @wfAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقبلها وأكمل المهمة'**
+  String get wfAccept;
+
+  /// No description provided for @wfAcceptAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقبل المسودة؟'**
+  String get wfAcceptAsk;
+
+  /// No description provided for @wfAcceptBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكتمل بها المهمة «{task}».'**
+  String wfAcceptBody(String task);
+
+  /// No description provided for @wfAcceptDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقبلها'**
+  String get wfAcceptDo;
+
+  /// No description provided for @wfAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'قُبلت المسودة واكتملت المهمة'**
+  String get wfAccepted;
+
+  /// No description provided for @wfReturn.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعدها بسبب'**
+  String get wfReturn;
+
+  /// No description provided for @wfReturnWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما ينقصها؟'**
+  String get wfReturnWhy;
+
+  /// No description provided for @wfReturnDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعدها إليه'**
+  String get wfReturnDo;
+
+  /// No description provided for @wfReturned.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُعيدت إليه، وتبدأ جولة جديدة'**
+  String get wfReturned;
+
+  /// No description provided for @wfRestartWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج إنساناً: يُعاد تشغيلها في Hub على الويب.'**
+  String get wfRestartWeb;
+
+  /// No description provided for @wfEarlier.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجولات السابقة'**
+  String get wfEarlier;
+
+  /// No description provided for @wfNoRounds.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تبدأ جولة بعد'**
+  String get wfNoRounds;
+
+  /// No description provided for @wfNotDigital.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه المهمة ليست عند موظف رقمي'**
+  String get wfNotDigital;
 }
 
 class _AppLocalizationsDelegate

@@ -23,6 +23,7 @@ import '../modules/faces.g.dart';
 import '../modules/module_repository.dart';
 import '../modules/module_schema.dart';
 import '../modules/record_view.dart';
+import '../ops/workforce_screens.dart';
 import 'field_display.dart';
 import 'record_extras.dart';
 
@@ -297,7 +298,7 @@ class _RecordScreenState extends State<RecordScreen> {
           ],
           body: TabBarView(
             children: [
-              _FieldsTab(v),
+              _FieldsTab(v, onChanged: _load),
               if (hasActions)
                 _ActionsTab(
                   v: v,
@@ -361,7 +362,11 @@ class _Hero extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (sub.isNotEmpty) HueText(sub, context.text.bodySmall),
-                HueText(v.title, context.text.headlineSmall, lines: 4),
+                HueText(
+                  isolateDays(v.title),
+                  context.text.headlineSmall,
+                  lines: 4,
+                ),
                 if (amount != null) ...[
                   const SizedBox(height: Gap.s),
                   HueText(amount, context.text.headlineMedium),
@@ -410,9 +415,10 @@ class _OnBlockPill extends StatelessWidget {
 }
 
 class _FieldsTab extends StatefulWidget {
-  const _FieldsTab(this.v);
+  const _FieldsTab(this.v, {required this.onChanged});
 
   final RecordView v;
+  final Future<void> Function() onChanged;
 
   @override
   State<_FieldsTab> createState() => _FieldsTabState();
@@ -440,7 +446,7 @@ class _FieldsTabState extends State<_FieldsTab>
     ];
     final empty = [
       for (final f in s.fields)
-        if (_blank(v.rec[f.key])) f,
+        if (_blank(v.rec[f.key]) && !(v.digital && f.key == 'assigneeId')) f,
     ];
     List<FieldSpec> of(String t) => [
       for (final f in filled)
@@ -486,6 +492,7 @@ class _FieldsTabState extends State<_FieldsTab>
     ];
 
     final first = <Widget>[
+      if (v.digital) DigitalWorkPanel(v.rec.id, onChanged: widget.onChanged),
       if (at >= 0 && stages.length > 1) ...[
         SectionHead(l.recordStage),
         Panel(

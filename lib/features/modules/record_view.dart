@@ -111,6 +111,14 @@ class RecordView {
     return v == true || v == 1 || v == '1';
   }
 
+  /// مهمة عند موظف رقمي: الخادم يعيد معرّف إسناده ومسؤولها البشري خالٍ. من لا
+  /// يصله حقل المسؤول لا يُقال له شيء.
+  bool get digital =>
+      module == 'tasks' &&
+      schema?.field('assigneeId') != null &&
+      (rec['assigneeId']?.toString() ?? '').isEmpty &&
+      (rec['assignee_deployment_id']?.toString() ?? '').isNotEmpty;
+
   FieldSpec? get stage => schema == null ? null : stageField(schema!);
 
   String? get status {

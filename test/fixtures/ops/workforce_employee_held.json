@@ -1,0 +1,80 @@
+{
+ "data": {
+  "employee": {
+   "id": "7b2eea81-45fe-4010-a472-0025d7246070",
+   "name": "خالد",
+   "role": "sales_follower",
+   "role_label": "متابع مبيعات",
+   "about": "يبيّن ما تغيّر في المبيعات وأين، ومن توقّف عن الشراء من العملاء.",
+   "company": {
+    "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+    "name": "صيدليات الواحة"
+   },
+   "responsible": {
+    "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+    "name": "مريم الخالد"
+   },
+   "state": "active",
+   "state_label": "يعمل",
+   "level": 1,
+   "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+   "hold": {
+    "id": "e41a8a9c-3ae8-47f6-9caf-13e717080ade",
+    "scope": "deployment",
+    "scope_label": "الموظف الرقمي",
+    "company_id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+    "why": "نراجع أرقام المبيعات بعد تغيير الأسعار",
+    "at": "2026-12-31T08:56:00+03:00",
+    "by": "مريم الخالد",
+    "can_lift": true
+   },
+   "stopped_why": null,
+   "now": null,
+   "queued": 0,
+   "waiting": 0,
+   "draft_terms": null,
+   "cost": {
+    "month": "0.0000",
+    "total": "0.0000",
+    "cap": "5.0000",
+    "unknown": 0,
+    "currency": "USD"
+   },
+   "can": {
+    "give": false,
+    "hold": false,
+    "manage": false
+   }
+  },
+  "terms": {
+   "id": "0b2b9290-dc40-460f-86bc-6bc5bfd78058",
+   "number": 1,
+   "state": "approved",
+   "responsible": {
+    "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+    "name": "مريم الخالد"
+   },
+   "skills": [
+    {
+     "key": "hub_sales_change",
+     "label": "مقارنة المبيعات بين فترتين"
+    }
+   ],
+   "level": 1,
+   "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+   "cadence": null,
+   "cadence_label": null,
+   "run_cap": "1.0000",
+   "month_cap": "5.0000",
+   "instructions": null,
+   "seal": null,
+   "written_by": "يوسف الراشد",
+   "decided_by": "مريم الخالد",
+   "decided_at": "2026-12-31T08:56:00+03:00",
+   "note": null
+  },
+  "not_working": null,
+  "runs": []
+ },
+ "request_id": "074f942a-87c8-43ed-8e0b-2ae40b4cfa2d"
+}

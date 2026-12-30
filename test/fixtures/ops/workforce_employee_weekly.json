@@ -1,0 +1,119 @@
+{
+ "data": {
+  "employee": {
+   "id": "5952f810-5b41-485a-b1d9-c53e7688229a",
+   "name": "نورة",
+   "role": "sales_follower",
+   "role_label": "متابع مبيعات",
+   "about": "يبيّن ما تغيّر في المبيعات وأين، ومن توقّف عن الشراء من العملاء.",
+   "company": {
+    "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+    "name": "صيدليات الواحة"
+   },
+   "responsible": {
+    "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+    "name": "مريم الخالد"
+   },
+   "state": "active",
+   "state_label": "يعمل",
+   "level": 3,
+   "level_label": "يقرأ ويكتب مسودة ويقترح متابعة، ويبدأ ذلك بنفسه كل يوم أو كل أسبوع بلا طلب. وكل مسودة واقتراح ينتظران إنساناً",
+   "hold": null,
+   "stopped_why": null,
+   "now": {
+    "id": "2a658e18-3dc5-40c4-80dc-219121b86e15",
+    "task_id": "99dec82b-2447-4b29-a816-f2f84d9bfe66",
+    "task": "قارن مبيعات ديسمبر بنوفمبر وقل أين انخفضت",
+    "round": 1,
+    "state": "queued",
+    "state_label": "ينتظر دوره",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:56:00+03:00"
+   },
+   "queued": 1,
+   "waiting": 0,
+   "draft_terms": null,
+   "cost": {
+    "month": "0.0005",
+    "total": "0.0005",
+    "cap": "20.0000",
+    "unknown": 0,
+    "currency": "USD"
+   },
+   "can": {
+    "give": true,
+    "hold": true,
+    "manage": false
+   }
+  },
+  "terms": {
+   "id": "72ef0c62-5bfd-4c1d-87d9-b40dab8e0128",
+   "number": 1,
+   "state": "approved",
+   "responsible": {
+    "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+    "name": "مريم الخالد"
+   },
+   "skills": [
+    {
+     "key": "hub_customers_stopped",
+     "label": "من توقّف عن الشراء من العملاء"
+    },
+    {
+     "key": "hub_sales_change",
+     "label": "مقارنة المبيعات بين فترتين"
+    }
+   ],
+   "level": 3,
+   "level_label": "يقرأ ويكتب مسودة ويقترح متابعة، ويبدأ ذلك بنفسه كل يوم أو كل أسبوع بلا طلب. وكل مسودة واقتراح ينتظران إنساناً",
+   "cadence": "weekly",
+   "cadence_label": "كل أسبوع",
+   "run_cap": "1.5000",
+   "month_cap": "20.0000",
+   "instructions": null,
+   "seal": null,
+   "written_by": "يوسف الراشد",
+   "decided_by": "مريم الخالد",
+   "decided_at": "2026-12-31T08:36:00+03:00",
+   "note": null
+  },
+  "not_working": null,
+  "runs": [
+   {
+    "id": "2a658e18-3dc5-40c4-80dc-219121b86e15",
+    "task_id": "99dec82b-2447-4b29-a816-f2f84d9bfe66",
+    "task": "قارن مبيعات ديسمبر بنوفمبر وقل أين انخفضت",
+    "round": 1,
+    "state": "queued",
+    "state_label": "ينتظر دوره",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:56:00+03:00"
+   },
+   {
+    "id": "8e6df244-81ed-4560-9305-52ec712b0781",
+    "task_id": "de304ad5-88eb-4bf7-bbc3-17f8fc8a15aa",
+    "task": "من توقّف عن الشراء هذا الشهر؟",
+    "round": 1,
+    "state": "accepted",
+    "state_label": "قُبلت",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:36:00+03:00"
+   },
+   {
+    "id": "004f3fd9-8759-4c06-8d46-edc511d316f0",
+    "task_id": "1e8e2b07-a0e4-411c-b5f5-f63b900082d1",
+    "task": "متابعة المبيعات والعملاء المتوقّفين — 2026-12-27",
+    "round": 1,
+    "state": "stopped",
+    "state_label": "أُنهيت",
+    "why": "لم يتغير ما يقرؤه منذ مسودته السابقة، وهي أو اقتراحها ينتظر قراراً، فلم يكتب أخرى",
+    "by_itself": true,
+    "at": "2026-12-31T08:36:00+03:00"
+   }
+  ]
+ },
+ "request_id": "7e1b8baf-12b6-4382-af04-61c762b94eec"
+}

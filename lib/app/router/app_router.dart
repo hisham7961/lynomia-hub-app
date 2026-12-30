@@ -28,6 +28,7 @@ import '../../features/ops/flow_screens.dart';
 import '../../features/ops/ops_screens.dart';
 import '../../features/ops/sales_screens.dart';
 import '../../features/ops/stock_screens.dart';
+import '../../features/ops/workforce_screens.dart';
 import '../../features/portal/client_home_screen.dart';
 import '../../features/portal/client_shell.dart';
 import '../../features/portal/portal_screens.dart';
@@ -436,6 +437,22 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           path: 'list',
           builder: (context, state) =>
               CustomerListScreen(query: state.uri.queryParameters),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/workforce',
+      builder: (context, state) => const WorkforceScreen(),
+      routes: [
+        GoRoute(
+          path: 'tasks/:task',
+          builder: (context, state) =>
+              WorkforceTaskScreen(task: state.pathParameters['task']!),
+        ),
+        GoRoute(
+          path: ':id',
+          builder: (context, state) =>
+              WorkforceEmployeeScreen(id: state.pathParameters['id']!),
         ),
       ],
     ),

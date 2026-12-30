@@ -1,0 +1,49 @@
+{
+ "data": {
+  "employee": {
+   "id": "327fd13a-05bb-4fee-b835-bbf090e1211c",
+   "name": "هند",
+   "role": "stock_watcher",
+   "role_label": "مراقب مخزون",
+   "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+   "company": {
+    "id": "728397cf-1d0b-4aee-bc78-086264c5d72a",
+    "name": "صيدليات الواحة"
+   },
+   "responsible": {
+    "id": "17862399-8fff-421b-9b03-5ea72c53062b",
+    "name": "مريم الخالد"
+   },
+   "state": "draft",
+   "state_label": "لم تُعتمد شروطه بعد",
+   "level": null,
+   "level_label": null,
+   "hold": null,
+   "stopped_why": null,
+   "now": null,
+   "queued": 0,
+   "waiting": 0,
+   "draft_terms": {
+    "id": "87d5f05d-e971-474f-be48-772412dc37bb",
+    "number": 1,
+    "can_decide": true
+   },
+   "cost": {
+    "month": "0.0000",
+    "total": "0.0000",
+    "cap": null,
+    "unknown": 0,
+    "currency": "USD"
+   },
+   "can": {
+    "give": false,
+    "hold": false,
+    "manage": false
+   }
+  },
+  "terms": null,
+  "not_working": null,
+  "runs": []
+ },
+ "request_id": "4265ad99-adc2-4c7d-9921-7196d99f38dc"
+}

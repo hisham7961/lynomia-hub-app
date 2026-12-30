@@ -87,7 +87,7 @@ class FaceItem extends StatelessWidget {
 
   Widget _title(BuildContext context, {TextStyle? style, int lines = 2}) =>
       Text(
-        v.title,
+        isolateDays(v.title),
         maxLines: lines,
         overflow: TextOverflow.ellipsis,
         style: style ?? _t(context).titleMedium,
@@ -577,6 +577,27 @@ class FaceItem extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: _t(context).bodySmall,
                   ),
+                  if (v.digital)
+                    Row(
+                      children: [
+                        ExcludeSemantics(
+                          child: LynGlyph(
+                            '🤖',
+                            size: 14,
+                            color: context.lyn.hue(Hue.violet).ink,
+                          ),
+                        ),
+                        const SizedBox(width: Gap.xs),
+                        Flexible(
+                          child: Text(
+                            context.l.wfDigital,
+                            style: _t(context).labelMedium!.copyWith(
+                              color: context.lyn.hue(Hue.violet).ink,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                 ],
               ),
             ),

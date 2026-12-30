@@ -1,15 +1,19 @@
 {
  "data": {
-  "label": "الإيرادات",
   "debit": "0.000",
   "credit": "0.000",
   "total": "0.000",
+  "state": "ok",
+  "reason": null,
+  "notes": [],
+  "complete_through": "2026-12-31T08:00:00+03:00",
+  "label": "الإيرادات",
   "items": [],
   "count": 0,
   "page": 1,
   "pages": 1,
   "filters": {
-   "company": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "company": "41f23476-03c3-4337-ac7d-d176f35f86b8",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -18,7 +22,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "ed0df673-5be9-4959-9727-e8b6753a28a1"
+ "request_id": "499d7171-a49f-41a1-8fb4-8675aba02e3e"
 }

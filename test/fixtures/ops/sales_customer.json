@@ -2,7 +2,7 @@
  "data": {
   "companies": [
    {
-    "key": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+    "key": "d2e517db-7487-48af-aaa7-2b327d34a331",
     "label": "شركة ألف"
    }
   ],
@@ -78,7 +78,7 @@
    }
   ],
   "filters": {
-   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
    "metric": "sales.confirmed",
    "period": "month",
    "compare": "previous",
@@ -95,7 +95,7 @@
    "metric": "sales.confirmed",
    "label": "المبيعات المؤكدة",
    "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
-   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "company_id": "d2e517db-7487-48af-aaa7-2b327d34a331",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -109,16 +109,16 @@
     "to": "2026-11-30",
     "days": 30
    },
-   "current": "4460.000",
+   "current": "5360.000",
    "previous": "5000.000",
-   "delta": "-540.000",
-   "pct": "-10.80",
+   "delta": "360.000",
+   "pct": "7.20",
    "pct_reason": null,
-   "direction": "down",
+   "direction": "up",
    "by": "customer",
    "groups": [
     {
-     "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:7",
+     "key": "c:f608dde7-dcd8-4914-b314-0cadfe8371f0:7",
      "label": "صيدلية الواحة",
      "kind": "group",
      "count": 1,
@@ -126,21 +126,21 @@
      "current": "0.000",
      "previous": "5000.000",
      "delta": "-5000.000",
-     "share": "925.9"
+     "share": "-1388.9"
     },
     {
-     "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:9",
+     "key": "c:f608dde7-dcd8-4914-b314-0cadfe8371f0:9",
      "label": "مجمع السالمية الطبي",
      "kind": "group",
      "count": 1,
      "present_in": "current",
-     "current": "3610.000",
+     "current": "4510.000",
      "previous": "0.000",
-     "delta": "3610.000",
-     "share": "-668.5"
+     "delta": "4510.000",
+     "share": "1252.8"
     },
     {
-     "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:21",
+     "key": "c:f608dde7-dcd8-4914-b314-0cadfe8371f0:21",
      "label": "متجر ليان",
      "kind": "group",
      "count": 1,
@@ -148,7 +148,7 @@
      "current": "850.000",
      "previous": "0.000",
      "delta": "850.000",
-     "share": "-157.4"
+     "share": "236.1"
     }
    ],
    "groups_reason": null,
@@ -161,35 +161,26 @@
    "taken": false,
    "proposed": false,
    "can_decide": true,
-   "draft": {
-    "title": "انخفاض مبيعات شركة ألف 10.8%",
-    "due": "2027-01-03",
-    "metric": "sales.confirmed",
-    "from": "2026-12-01",
-    "to": "2026-12-30",
-    "comparison": "previous",
-    "span": "month",
-    "body": "المبيعات المؤكدة من 2026-12-01 إلى 2026-12-30 مقابل 2026-11-01 إلى 2026-11-30. أكبرُ ما نقص: «صيدلية الواحة» (توقّف بيعُه).\n\nلم يُقَس السبب. ممّا يُفحص: توفّرُ المنتج في المخزون، وسعرُه، وتوقّفُ عميلٍ أو قناة، والموسمُ مقابل العام الماضي."
-   },
+   "draft": null,
    "assignees": [
     {
-     "id": "8dc1379e-5343-4411-9bb4-5bb5fe1872d4",
+     "id": "3e02faac-a428-4681-b59f-1da9d509b76b",
      "name": "المالك"
     },
     {
-     "id": "615bdebc-8417-4349-9b9e-a6cac4661cb1",
+     "id": "f1f17e1e-022a-4d93-b3e8-e871944dd546",
      "name": "قارئ"
     },
     {
-     "id": "2e15d480-fc7e-4a4a-bcb2-c23dfcfad5f3",
+     "id": "293de93b-207b-4068-bb62-1e88a4544d06",
      "name": "مشاهد"
     },
     {
-     "id": "b777d0b6-b6fb-412d-9c80-f550ac1adefe",
+     "id": "92e64405-5f7c-47e1-91bd-30d690045cd6",
      "name": "موظفة"
     }
    ]
   }
  },
- "request_id": "0d15abea-799c-4534-b342-49b4a8c776ee"
+ "request_id": "e489ed31-55fe-4a29-b5b6-778914c83db3"
 }

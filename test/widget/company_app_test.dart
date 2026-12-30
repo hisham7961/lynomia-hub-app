@@ -12,7 +12,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
+import 'package:lynomia_hub_app/app/app.dart';
 import 'package:lynomia_hub_app/core/api/api_envelope.dart';
+import 'package:lynomia_hub_app/design/viz.dart';
+import 'package:lynomia_hub_app/design/widgets.dart';
 import 'package:lynomia_hub_app/features/notifications/notification_repository.dart';
 import 'package:lynomia_hub_app/features/ops/books_screens.dart';
 import 'package:lynomia_hub_app/features/ops/company_parts.dart';
@@ -109,15 +112,17 @@ void main() {
           ).path,
       ];
       expect(paths, [
+        '/ops/customers',
         '/ops/stock/item',
         '/ops/stock/item',
         '/ops/books/aging',
-        '/ops/customers',
       ]);
     });
 
     testWidgets('إشعار الصنف يفتح الصنف نفسه', (tester) async {
-      final n = (_data('notifications')['notifications'] as List).first as Map;
+      final n = (_data('notifications')['notifications'] as List)
+          .cast<Map<String, dynamic>>()
+          .firstWhere((n) => '${n['text']}'.contains('كريم الشمس'));
       final h = await _open(
         tester,
         '/notifications',
@@ -234,7 +239,10 @@ void main() {
         expect(find.text(ltr(v)), findsOneWidget);
       }
       expect(find.text('كان ${ltr('2,879.500')}'), findsOneWidget);
-      expect(find.text('منها متأخر ${ltr('6,240.250')}'), findsOneWidget);
+      expect(
+        find.text('المتأخر ${ltr('6,390.250')} قبل خصم ما لم يُطابق'),
+        findsOneWidget,
+      );
       expect(find.text('صيدلية الواحة'), findsOneWidget);
       expect(_has(ltr('57,889.000')), findsOneWidget);
       expect(_has('بلا مقارنة'), findsOneWidget); // تحصيل بلا فترة مقابلة
@@ -288,6 +296,92 @@ void main() {
         findsOneWidget,
       );
       expect(_has('كان '), findsNothing);
+    });
+
+    testWidgets('النقد المحجوب: لا رقم ولا رسم، ولا باب يكشفه', (tester) async {
+      final h = await _open(tester, '/ops/books', {
+        'ops/books': 'cashless_books',
+        'ops/books/statement/profit': 'cashless_profit',
+      });
+      expect(find.text('النقد في الدفتر: محجوب عنك'), findsOneWidget);
+      expect(_has('رصيدُ البنوك لا يظهر لحسابك'), findsOneWidget);
+      expect(find.byType(SparkLine), findsNothing);
+      expect(find.text('بنك الكويت الوطني'), findsNothing);
+      expect(_has('أرصدةُ حسابات الصندوق'), findsNothing);
+      expect(_has(ltr('5,510.250')), findsWidgets); // وما عداه يُقرأ
+      expect(find.text('ميزان المراجعة'), findsNothing);
+      expect(find.text('الميزانية العمومية'), findsNothing);
+      expect(find.text('حركة النقد'), findsNothing);
+      await _tap(tester, find.text('قائمة الدخل'));
+      expect(find.byType(BooksStatementScreen), findsOneWidget);
+      expect(find.byType(ChoiceChip), findsOneWidget);
+      expect(find.text('ميزان المراجعة'), findsNothing);
+      expect(h.transport.sent('GET ops/books/statement/trial'), isEmpty);
+    });
+
+    testWidgets('وقائمة تكشفه من رابط: محجوبة، ومنها إلى الدخل', (
+      tester,
+    ) async {
+      await _open(tester, '/ops/books/statement/trial', {
+        'ops/books/statement/trial': 'cashless_trial',
+        'ops/books/statement/profit': 'cashless_profit',
+      });
+      expect(find.text('ميزان المراجعة: محجوب عنك'), findsOneWidget);
+      await _tap(tester, find.byType(ChoiceChip));
+      expect(find.text('تكلفة البضاعة المباعة'), findsOneWidget);
+    });
+
+    testWidgets('وسطوره: السبب وحده بلا مجموع', (tester) async {
+      await _open(tester, '/ops/books/lines?to=2026-12-30', {
+        'ops/books/lines': 'cashless_lines',
+      });
+      expect(find.text('النقد في الصندوق والبنوك: محجوب عنك'), findsOneWidget);
+      expect(find.text('مدين ناقص دائن'), findsNothing);
+      expect(find.text('لا سطور مرحّلة بهذه الشروط.'), findsNothing);
+    });
+
+    testWidgets('سطر الراتب بلا اسم صاحبه، والسبب مقول', (tester) async {
+      await _open(tester, '/ops/books/lines?to=2026-12-30', {
+        'ops/books/lines': 'payroll_lines',
+      });
+      expect(find.text(ltr('1,100.500')), findsOneWidget);
+      expect(_has('6100 رواتب'), findsOneWidget);
+      expect(_has('والرواتبُ محجوبةٌ عن حسابك'), findsOneWidget);
+      expect(_has('سالم العنزي'), findsNothing);
+    });
+
+    testWidgets('قيد الإقفال يُقال بجانب الصفر الذي صنعه', (tester) async {
+      await _open(tester, '/ops/books', {
+        'ops/books': 'closing_books',
+        'ops/books/statement/profit': 'closing_profit',
+      });
+      final why = _has('الربحُ قبل هذا الإقفال 5,510.250');
+      expect(why, findsOneWidget);
+      final y = tester.getTopLeft(why).dy;
+      expect(y, lessThan(tester.getTopLeft(find.text('إيراد الدفاتر')).dy));
+      await _tap(tester, find.text('الربح في الدفاتر'));
+      expect(why, findsOneWidget);
+      expect(
+        tester.getTopLeft(why).dy,
+        lessThan(tester.getTopLeft(find.text('الإيرادات')).dy),
+      );
+    });
+
+    testWidgets('الشاشة الفرعية ترفض وحدها ثم تعود', (tester) async {
+      var answer = _fx('forbidden', 403);
+      await _open(
+        tester,
+        '/ops/books/aging',
+        {},
+        wire: (t) {
+          t.on('GET ops/books/aging', (_) => answer);
+        },
+      );
+      expect(find.text('لا صلاحية لك على هذه العملية'), findsOneWidget);
+      expect(find.text('لنا'), findsNothing);
+      answer = _fx('aging_parties');
+      await _tap(tester, find.text('إعادة المحاولة'));
+      expect(find.text('صيدلية الواحة'), findsOneWidget);
     });
 
     testWidgets('المجهول بسببه، ولا صفر في الشاشة', (tester) async {
@@ -422,7 +516,8 @@ void main() {
         ),
       );
       expect(find.text(ltr('3,000.250')), findsOneWidget);
-      expect(find.text('متأخر منذ 101 يوم، مستند واحد'), findsOneWidget);
+      expect(find.text('متأخّرٌ منذ 101 يوم، مستند واحد'), findsOneWidget);
+      expect(find.text('له رصيدٌ لم يُطابَق، مستند واحد'), findsOneWidget);
       expect(_has('السالب دفعة أو إشعار'), findsOneWidget);
       await _tap(tester, find.text('صيدلية الواحة'));
       expect(
@@ -533,7 +628,7 @@ void main() {
       expect(find.text('3 أصناف تحتاج قراراً'), findsOneWidget);
       expect(find.text('لا رصيد'), findsOneWidget);
       expect(find.text('5 أيام'), findsOneWidget);
-      expect(find.text('اطلب نحو ${ltr('47')}'), findsOneWidget);
+      expect(find.text('اطلب نحو ${ltr('47')} حبّة'), findsOneWidget);
       expect(_has('في الطريق ${ltr('200')} تصل'), findsOneWidget);
       await _tap(tester, _has('غير معلومة ولم يُحكم عليها'));
       expect(_last(h, 'ops/stock').queryParameters['state'], 'unknown');
@@ -667,13 +762,61 @@ void main() {
       // من يوم النفاد 5 يناير إلى الوصول 15 يناير.
       expect(find.text('10 أيام بلا رصيد قبل وصول التوريد'), findsOneWidget);
       expect(find.text(ltr('180')), findsOneWidget);
-      expect(_has('ما في الطريق يكفي إن وصل'), findsOneWidget);
-      expect(find.text('وصل ${ltr('40')} من ${ltr('240')}'), findsOneWidget);
+      expect(find.text('لو طُلب اليوم وصل بعد 10 أيام'), findsOneWidget);
+      expect(_has('لكنه يصل بعد أن ينفد'), findsOneWidget);
+      expect(_has('المرتجعُ لا يُطرح'), findsOneWidget);
+      expect(_has('لم يذكرها المصدر'), findsNothing);
+      expect(
+        find.text('وصل ${ltr('40')} من ${ltr('240')} حبّة'),
+        findsOneWidget,
+      );
       expect(find.text('رفّ 8'), findsOneWidget);
       expect(_last(h, 'ops/stock/item').queryParameters, {
         'company': 'c1',
         'item': 'p1',
       });
+    });
+
+    testWidgets('وحدة بيعه لا تُحوَّل: لا معدل ولا اقتراح، والسبب مرة', (
+      tester,
+    ) async {
+      await _open(tester, '/ops/stock/item?company=c1&item=p1', {
+        'ops/stock/item': 'stock_item_unit',
+      });
+      expect(find.text('متى ينفد: غير معلوم'), findsOneWidget);
+      expect(_has('ولا معاملَ بينهما في المصدر'), findsOneWidget);
+      expect(find.text(ltr('64')), findsWidgets);
+      expect(find.text('غير معلوم'), findsNWidgets(2)); // ما بيع ومعدله
+      expect(_has('اطلب نحو'), findsNothing);
+    });
+
+    testWidgets('والقائمة تقوله بجانب الصنف، والمرتجع بجانب الأرقام', (
+      tester,
+    ) async {
+      await _open(tester, '/ops/stock', {'ops/stock': 'stock_all'});
+      expect(find.text('زيت الأرغان'), findsOneWidget);
+      expect(_has('ولا معاملَ بينهما في المصدر'), findsOneWidget);
+      expect(_has('المرتجعُ لا يُطرح'), findsOneWidget);
+      expect(_has('المتاح ${ltr('64')} حبّة'), findsOneWidget);
+    });
+
+    testWidgets('صنف بلا وحدة في المصدر يُقال، و403 للصنف وحده', (
+      tester,
+    ) async {
+      var answer = _fx('forbidden', 403);
+      await _open(
+        tester,
+        '/ops/stock/item?company=c1&item=p1',
+        {},
+        wire: (t) {
+          t.on('GET ops/stock/item', (_) => answer);
+        },
+      );
+      expect(find.text('لا صلاحية لك على هذه العملية'), findsOneWidget);
+      expect(find.text('كيف تُحسب'), findsNothing);
+      answer = okData(_data('stock_item')..['unit'] = null);
+      await _tap(tester, find.text('إعادة المحاولة'));
+      expect(find.text('وحدة هذا الصنف لم يذكرها المصدر.'), findsOneWidget);
     });
 
     testWidgets('صنف كميته مجهولة: لا رقم مكانها', (tester) async {
@@ -723,9 +866,15 @@ void main() {
       expect(find.text('منهم 1 من الأكبر شراءً'), findsOneWidget);
       expect(find.text('59 يوماً'), findsOneWidget);
       expect(_has('وكان كل 10 أيام'), findsOneWidget);
-      expect(find.text('5 عملاء اشتروا في السنة'), findsOneWidget);
+      expect(find.text('6 عملاء اشتروا في السنة'), findsOneWidget);
       expect(_has('بلا عملاء الآن: الأفضل'), findsOneWidget);
       expect(_has(ltr('120.000')), findsWidgets);
+      expect(
+        _has('وله اشتراك جارٍ في أودو لا يُعد متوقفاً: 1'),
+        findsOneWidget,
+      );
+      expect(find.text('مشتركون'), findsOneWidget);
+      expect(_has('المرتجعُ لا يُطرح'), findsOneWidget);
       expect(find.text('الجارية'), findsOneWidget); // بلا السابقة المكررة
       await _tap(tester, find.text('الأوفياء'));
       expect(_last(h, 'ops/customers/list').queryParameters['list'], 'loyal');
@@ -748,6 +897,34 @@ void main() {
       expect(find.text('اشتراكات أودو شهرياً'), findsOneWidget);
       expect(_has('لم يتوقف أحد'), findsNothing);
       expect(_has('لم يشترِ أحد'), findsNothing);
+    });
+
+    testWidgets('بلا أطراف مكتملة لا يُعد عميل، والناقص مسمى', (tester) async {
+      await _open(tester, '/ops/customers', {
+        'ops/customers': 'partners_customers',
+      });
+      expect(find.text('من توقف عن الشراء: غير معلوم'), findsOneWidget);
+      expect(find.text('شرائح العملاء: غير متاحة'), findsOneWidget);
+      expect(_has('الناقص: أسماءُ العملاء وفروعُهم'), findsNWidgets(2));
+      expect(_has('لم يتوقف أحد'), findsNothing);
+      expect(_has(ltr('165.000')), findsOneWidget); // والاشتراكات معلومة
+    });
+
+    testWidgets('قائمة العملاء ترفض وحدها ثم تعود', (tester) async {
+      var answer = _fx('forbidden', 403);
+      await _open(
+        tester,
+        '/ops/customers/list?list=lapsed',
+        {},
+        wire: (t) {
+          t.on('GET ops/customers/list', (_) => answer);
+        },
+      );
+      expect(find.text('لا صلاحية لك على هذه العملية'), findsOneWidget);
+      expect(find.text('لا شيء في هذه القائمة الآن.'), findsNothing);
+      answer = _fx('customers_lapsed');
+      await _tap(tester, find.text('إعادة المحاولة'));
+      expect(find.text('122 يوماً'), findsOneWidget);
     });
 
     testWidgets('الفارغ يُقال فارغاً، والاشتراكات غير المعلنة بسببها', (
@@ -909,6 +1086,9 @@ void main() {
       ('/ops/books/aging', 'ops/books/aging', 'aging_parties'),
       ('/ops/books/aging?bucket=older', 'ops/books/aging', 'aging_bucket'),
       ('/ops/books/lines?to=2026-12-30', 'ops/books/lines', 'lines'),
+      ('/ops/books', 'ops/books', 'cashless_books'),
+      ('/ops/books', 'ops/books', 'closing_books'),
+      ('/ops/stock/item', 'ops/stock/item', 'stock_item_unit'),
       ('/ops/books/receipts', 'ops/books/receipts', 'receipts'),
       ('/ops/stock', 'ops/stock', 'stock_all'),
       ('/ops/stock/item', 'ops/stock/item', 'stock_item'),
@@ -937,6 +1117,51 @@ void main() {
             expect(p.didExceedMaxLines, isFalse, reason: p.text.toPlainText());
           }
         }
+      });
+    }
+  });
+
+  group('الإنجليزية من اليسار، 360 بنص 1.3', () {
+    for (final (path, key, name, title, ordered) in [
+      (
+        '/ops/books',
+        'ops/books',
+        'books',
+        'Company books',
+        '\u20681 إلى 30 يوماً\u2069',
+      ),
+      (
+        '/ops/stock',
+        'ops/stock',
+        'stock',
+        'Stock running out',
+        '\u2068Available ${ltr('0')} حبّة\u2069, \u2068Sells',
+      ),
+      (
+        '/ops/customers',
+        'ops/customers',
+        'customers',
+        'Customers we may lose',
+        '\u2068Usually every 10 days\u2069, \u2068Last order',
+      ),
+    ]) {
+      testWidgets(name, (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+        addTearDown(tester.platformDispatcher.clearAllTestValues);
+        await _open(tester, path, {key: name});
+        tester.element(find.byType(LynList)).setAppLocale(const Locale('en'));
+        tester.view.physicalSize = const ui.Size(360, 6000);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text(title), findsOneWidget);
+        expect(
+          Directionality.of(tester.element(find.text(title))),
+          TextDirection.ltr,
+        );
+        expect(_has(ordered), findsWidgets);
+        // فاصلة العربية من نص الخادم وحده، والمبلغ قبل عملته.
+        expect(_has('\u2069،'), findsNothing);
+        expect(_has('\u2068\u2066'), findsNothing);
       });
     }
   });

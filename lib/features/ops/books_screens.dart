@@ -63,8 +63,14 @@ class _BooksScreenState extends State<BooksScreen> {
               );
           void lines(J o) => _pushLines(context, f, o);
           final parts = [
-            for (final k in ['profit', 'receivable', 'payable', 'cash']) d.o(k),
-            d.o('receipts'),
+            for (final k in [
+              'profit',
+              'receivable',
+              'payable',
+              'cash',
+              'receipts',
+            ])
+              if (d.o(k).str('state') != 'cash_hidden') d.o(k),
           ];
           return LynList(
             children: [
@@ -138,7 +144,7 @@ void _pushLines(BuildContext context, J filters, J o) => context.push(
 class _Gaps extends StatelessWidget {
   const _Gaps(this.gaps, {this.onOpen});
 
-  final List<J> gaps;
+  final Iterable<J> gaps;
   final ValueChanged<J>? onOpen;
 
   @override
@@ -166,7 +172,7 @@ class _Gaps extends StatelessWidget {
                 const SizedBox(width: Gap.s),
                 Expanded(
                   child: Text(
-                    serverText(g.str('text')),
+                    serverText(context, g.str('text')),
                     style: context.text.bodySmall,
                   ),
                 ),
@@ -175,6 +181,25 @@ class _Gaps extends StatelessWidget {
           ),
         ),
     ],
+  );
+}
+
+/// قيد الإقفال يجعل ربح الفترة صفراً، فيُقال بجانب الرقم لا تحت اللوح.
+bool _closes(J gap) => gap.str('code') == 'closing_entry';
+
+/// رقم لا يُعرض: محجوب عن هذا الحساب، أو غير متاح، بسببه من الخادم.
+class _NoFigure extends StatelessWidget {
+  const _NoFigure(this.name, this.a);
+
+  final String name;
+  final J a;
+
+  @override
+  Widget build(BuildContext context) => UnknownPanel(
+    a.str('state') == 'cash_hidden'
+        ? context.l.booksHidden(name)
+        : context.l.booksUnavailable(name),
+    a.s('reason'),
   );
 }
 
@@ -194,7 +219,7 @@ class _Delta extends StatelessWidget {
       return why == null
           ? const SizedBox.shrink()
           : Text(
-              l.booksNoCompare(serverText(why)),
+              l.booksNoCompare(serverText(context, why)),
               style: context.text.bodySmall,
             );
     }
@@ -223,7 +248,10 @@ class _Delta extends StatelessWidget {
             ),
           )
         else if (a.has('pct_reason'))
-          Text(serverText(a.str('pct_reason')), style: context.text.bodySmall),
+          Text(
+            serverText(context, a.str('pct_reason')),
+            style: context.text.bodySmall,
+          ),
       ],
     );
   }
@@ -248,7 +276,7 @@ class _Profit extends StatelessWidget {
     final l = context.l;
     final c = context.lyn;
     if (!p.has('figures')) {
-      return UnknownPanel(l.booksUnavailable(l.booksProfit), p.s('reason'));
+      return _NoFigure(l.booksProfit, p);
     }
     final a = p.o('figures'), was = a.o('previous');
     final loss = a.n('net') < 0;
@@ -298,6 +326,7 @@ class _Profit extends StatelessWidget {
           ),
           const SizedBox(height: Gap.xs),
           BigFigure('${money(a.str('net'))} $currency'),
+          _Gaps(p.l('gaps').where(_closes)),
           const SizedBox(height: Gap.xs),
           _Delta(a, currency, reason: p.s('comparison_reason')),
           if (a.has('delta') && cmp.has('from'))
@@ -346,7 +375,7 @@ class _Profit extends StatelessWidget {
               padding: const EdgeInsets.only(top: Gap.m),
               child: Text(l.booksNoGross, style: context.text.bodySmall),
             ),
-          _Gaps(p.l('gaps'), onOpen: onGap),
+          _Gaps(p.l('gaps').where((g) => !_closes(g)), onOpen: onGap),
         ],
       ),
     );
@@ -455,11 +484,32 @@ List<(String, double)> _ages(J summary) => [
   for (final b in summary.l('buckets')) (b.str('key'), b.n('amount')),
 ];
 
-String _lateText(BuildContext context, J x) => x.i('days_late') > 0
+/// حال الطرف كما يقولها الخادم، وحال المستند من أيامه.
+String _lateText(BuildContext context, J x) => x.has('standing')
+    ? serverText(context, x.str('standing'))
+    : x.i('days_late') > 0
     ? context.l.booksLate(context.l.daysN(x.i('days_late')))
-    : x.n(x.has('residual') ? 'residual' : 'total') < 0
+    : x.n('residual') < 0
     ? context.l.booksCredit
     : context.l.booksNotDue;
+
+/// المتأخر من الموجب وحده: دفعة طرف لم تُطابق لا تُنقص تأخر غيره.
+class _Overdue extends StatelessWidget {
+  const _Overdue(this.a);
+
+  final J a;
+
+  @override
+  Widget build(BuildContext context) {
+    final v = money(a.str('overdue'));
+    return Text(
+      a.n('unapplied') == 0
+          ? context.l.booksOverdue(v)
+          : context.l.booksOverdueGross(v),
+      style: context.text.titleSmall!.copyWith(color: context.lyn.fg(Tone.bad)),
+    );
+  }
+}
 
 /// ما لنا أو ما علينا في نهاية يوم: كم، ومنذ متى، وعند من.
 class _Debt extends StatelessWidget {
@@ -476,7 +526,7 @@ class _Debt extends StatelessWidget {
     final c = context.lyn;
     final title = side == 'receivable' ? l.booksReceivable : l.booksPayable;
     if (!a.has('total')) {
-      return UnknownPanel(l.booksUnavailable(title), a.s('reason'));
+      return _NoFigure(title, a);
     }
     final names = a.has('top');
     return Panel(
@@ -500,11 +550,7 @@ class _Debt extends StatelessWidget {
               '${money(a.str('total'))} $currency',
               style: context.text.headlineSmall,
             ),
-            if (a.n('overdue') > 0)
-              Text(
-                l.booksOverdue(money(a.str('overdue'))),
-                style: context.text.titleSmall!.copyWith(color: c.fg(Tone.bad)),
-              ),
+            if (a.n('overdue') > 0) _Overdue(a),
             const SizedBox(height: Gap.m),
             _AgeBar(_ages(a)),
             const SizedBox(height: Gap.s),
@@ -527,7 +573,7 @@ class _Debt extends StatelessWidget {
                         const SizedBox(width: Gap.s),
                         Expanded(
                           child: Text(
-                            b.str('label'),
+                            serverText(context, b.str('label')),
                             style: context.text.bodyMedium,
                           ),
                         ),
@@ -613,7 +659,7 @@ class _Cash extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     if (!a.has('total')) {
-      return UnknownPanel(l.booksUnavailable(l.booksCash), a.s('reason'));
+      return _NoFigure(l.booksCash, a);
     }
     final weeks = a.l('weeks');
     return Panel(
@@ -700,7 +746,7 @@ class _Collected extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     if (!a.has('current')) {
-      return UnknownPanel(l.booksUnavailable(l.booksReceipts), a.s('reason'));
+      return _NoFigure(l.booksReceipts, a);
     }
     final p = a.o('period');
     return Panel(
@@ -711,8 +757,10 @@ class _Collected extends StatelessWidget {
         children: [
           Text(l.booksReceipts, style: context.text.titleMedium),
           Text(
-            '${l.salesFromTo(ltr(p.str('from')), ltr(p.str('to')))}، '
-            '${l.booksPayments(a.i('count'))}',
+            listed(context, [
+              l.salesFromTo(ltr(p.str('from')), ltr(p.str('to'))),
+              l.booksPayments(a.i('count')),
+            ]),
             style: context.text.bodySmall,
           ),
           const SizedBox(height: Gap.s),
@@ -775,6 +823,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    // النقد المحجوب يُستخرج من الثلاث الأخرى، فلا يفتحها الخادم معه.
     final kinds = [
       ('profit', l.booksStProfit),
       ('balance', l.booksStBalance),
@@ -800,7 +849,9 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
           return LynList(
             children: [
               FilterChips<String>(
-                items: kinds,
+                items: d.m['cash_visible'] == false
+                    ? kinds.take(1).toList()
+                    : kinds,
                 value: _kind,
                 onChanged: (v) {
                   setState(() => _kind = v);
@@ -821,12 +872,10 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
               ),
               const SizedBox(height: Gap.m),
               if (s.str('state') != 'ok')
-                UnknownPanel(
-                  l.booksUnavailable(
-                    kinds.where((k) => k.$1 == kind).firstOrNull?.$2 ??
-                        s.str('label'),
-                  ),
-                  s.s('reason'),
+                _NoFigure(
+                  kinds.where((k) => k.$1 == kind).firstOrNull?.$2 ??
+                      s.str('label'),
+                  s,
                 )
               else if (empty)
                 Panel(
@@ -841,7 +890,9 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
                     l.booksIn(d.str('currency_label')),
                     if (s.o('columns').has('previous') &&
                         s.has('comparison_reason'))
-                      l.booksNoCompare(serverText(s.str('comparison_reason')))
+                      l.booksNoCompare(
+                        serverText(context, s.str('comparison_reason')),
+                      )
                     else if (s.o('columns').has('previous') &&
                         s.o('comparison').has('from'))
                       l.booksAgainst(
@@ -851,6 +902,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
                   ].join('. '),
                   style: context.text.bodySmall,
                 ),
+                _Gaps(s.l('gaps').where(_closes)),
                 const SizedBox(height: Gap.s),
                 Panel(
                   padding: const EdgeInsets.symmetric(vertical: Gap.s),
@@ -869,7 +921,10 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
                   ),
                 ),
               ],
-              _Gaps(s.l('gaps'), onOpen: (o) => _pushLines(context, f, o)),
+              _Gaps(
+                s.l('gaps').where((g) => !_closes(g)),
+                onOpen: (o) => _pushLines(context, f, o),
+              ),
               SourcePanel([
                 l.booksSourceNote,
                 s.str('definition'),
@@ -987,7 +1042,7 @@ class _Line extends StatelessWidget {
               ],
             ),
             if (x.has('note'))
-              Text(serverText(x.str('note')), style: t.bodySmall),
+              Text(serverText(context, x.str('note')), style: t.bodySmall),
             if (rest.isNotEmpty)
               Wrap(
                 spacing: Gap.m,
@@ -1071,11 +1126,9 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
               ),
               const SizedBox(height: Gap.m),
               if (!a.has('total'))
-                UnknownPanel(
-                  l.booksUnavailable(
-                    side == 'payable' ? l.booksPayable : l.booksReceivable,
-                  ),
-                  a.s('reason'),
+                _NoFigure(
+                  side == 'payable' ? l.booksPayable : l.booksReceivable,
+                  a,
                 )
               else if (a.i('documents') == 0)
                 Panel(
@@ -1096,13 +1149,7 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
                           '${money(a.str('total'))} $cur',
                           style: context.text.headlineMedium,
                         ),
-                        if (a.n('overdue') > 0)
-                          Text(
-                            l.booksOverdue(money(a.str('overdue'))),
-                            style: context.text.titleSmall!.copyWith(
-                              color: context.lyn.fg(Tone.bad),
-                            ),
-                          ),
+                        if (a.n('overdue') > 0) _Overdue(a),
                         const SizedBox(height: Gap.m),
                         _AgeBar(_ages(a), height: 16),
                         if (a.n('unapplied') != 0) ...[
@@ -1134,8 +1181,9 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
                       (
                         b.str('key'),
                         party.isEmpty
-                            ? '${b.str('label')} ${money(b.str('amount'))}'
-                            : b.str('label'),
+                            ? '${serverText(context, b.str('label'))} '
+                                  '${money(b.str('amount'))}'
+                            : serverText(context, b.str('label')),
                       ),
                   ],
                   value: bucket,
@@ -1214,8 +1262,10 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
             ],
           ),
           Text(
-            '${_lateText(context, x)}، '
-            '${context.l.booksDocsN(x.i('documents'))}',
+            listed(context, [
+              _lateText(context, x),
+              context.l.booksDocsN(x.i('documents')),
+            ]),
             style: context.text.bodySmall,
           ),
           if (x.n('total') > 0) ...[
@@ -1241,11 +1291,11 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
     return LynRow(
       title: ltr(x.str('name')),
       subtitleLines: 5,
-      subtitle: [
+      subtitle: listed(context, [
         x.str('party'),
         _lateText(context, x),
         if (x.has('due_day')) l.booksDue(dayText(context, x.str('due_day'))),
-      ].where((s) => s.isNotEmpty).join('، '),
+      ]),
       trailing: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -1288,6 +1338,9 @@ class _BooksLinesScreenState extends State<BooksLinesScreen> with PagedItems {
         builder: (context, d, _) {
           final items = itemsOf(d);
           final cur = d.str('currency_label');
+          if (d.str('state') != 'ok') {
+            return LynList(children: [_NoFigure(d.str('label'), d)]);
+          }
           return LynList(
             children: [
               Panel(
@@ -1297,12 +1350,12 @@ class _BooksLinesScreenState extends State<BooksLinesScreen> with PagedItems {
                   children: [
                     Text(d.str('label'), style: context.text.titleMedium),
                     Text(
-                      [
+                      listed(context, [
                         from.isEmpty
                             ? l.booksFromStart(ltr(to))
                             : l.salesFromTo(ltr(from), ltr(to)),
                         if (widget.query['cash'] == '1') l.booksCashSides,
-                      ].join('، '),
+                      ]),
                       style: context.text.bodySmall,
                     ),
                     const SizedBox(height: Gap.s),
@@ -1317,6 +1370,14 @@ class _BooksLinesScreenState extends State<BooksLinesScreen> with PagedItems {
                   ],
                 ),
               ),
+              for (final n in d.strings('notes'))
+                Padding(
+                  padding: const EdgeInsets.only(top: Gap.s),
+                  child: Text(
+                    serverText(context, n),
+                    style: context.text.bodySmall,
+                  ),
+                ),
               SectionHead(l.booksLines, count: d.i('count')),
               if (items.isEmpty)
                 Panel(
@@ -1331,11 +1392,11 @@ class _BooksLinesScreenState extends State<BooksLinesScreen> with PagedItems {
                     LynRow(
                       title: ltr(x.str('name')),
                       subtitleLines: 5,
-                      subtitle: [
+                      subtitle: listed(context, [
                         dayText(context, x.str('day')),
                         x.str('account'),
                         x.str('party'),
-                      ].where((s) => s.isNotEmpty).join('، '),
+                      ]),
                       trailing: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.end,
@@ -1408,7 +1469,10 @@ class _BooksReceiptsScreenState extends State<BooksReceiptsScreen>
               for (final n in a.strings('notes'))
                 Padding(
                   padding: const EdgeInsets.only(top: Gap.s),
-                  child: Text(serverText(n), style: context.text.bodySmall),
+                  child: Text(
+                    serverText(context, n),
+                    style: context.text.bodySmall,
+                  ),
                 ),
               if (a.has('current') && days.isEmpty)
                 Padding(
@@ -1428,11 +1492,11 @@ class _BooksReceiptsScreenState extends State<BooksReceiptsScreen>
                       title: x.s('party') ?? ltr(x.str('name')),
                       titleLines: 2,
                       subtitleLines: 5,
-                      subtitle: [
+                      subtitle: listed(context, [
                         if (x.has('party')) ltr(x.str('name')),
                         x.str('journal'),
                         if (x.b('unclassified')) l.booksUnclear,
-                      ].where((s) => s.isNotEmpty).join('، '),
+                      ]),
                       trailing: Text(
                         '${money(x.str('amount'))} '
                         '${x.str('currency') == a.str('currency') ? cur : x.str('currency')}',

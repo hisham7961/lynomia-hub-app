@@ -17,7 +17,7 @@
    ],
    "lines": [
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:10",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:10",
      "level": "account",
      "label": "بنك الكويت الوطني",
      "code": "1010",
@@ -29,13 +29,13 @@
       "closing": "42049.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:10",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:10",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:11",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:11",
      "level": "account",
      "label": "صندوق المعرض",
      "code": "1020",
@@ -47,13 +47,13 @@
       "closing": "15840.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:11",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:11",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:12",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:12",
      "level": "account",
      "label": "العملاء",
      "code": "1200",
@@ -65,13 +65,13 @@
       "closing": "8220.750"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:12",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:12",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:21",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:21",
      "level": "account",
      "label": "المورّدون",
      "code": "2100",
@@ -83,13 +83,13 @@
       "closing": "-4000.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:21",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:21",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:30",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:30",
      "level": "account",
      "label": "رأس المال",
      "code": "3000",
@@ -101,12 +101,12 @@
       "closing": "-40000.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:30",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:30",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:40",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:40",
      "level": "account",
      "label": "مبيعات الجملة",
      "code": "4000",
@@ -118,13 +118,13 @@
       "closing": "-68970.750"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:40",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:40",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:41",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:41",
      "level": "account",
      "label": "مبيعات المتجر",
      "code": "4010",
@@ -136,13 +136,13 @@
       "closing": "-15840.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:41",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:41",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:50",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:50",
      "level": "account",
      "label": "تكلفة البضاعة المباعة",
      "code": "5000",
@@ -154,13 +154,13 @@
       "closing": "41620.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:50",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:50",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:60",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:60",
      "level": "account",
      "label": "إيجار المعرض والمخزن",
      "code": "6000",
@@ -172,13 +172,13 @@
       "closing": "7800.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:60",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:60",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:61",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:61",
      "level": "account",
      "label": "رواتب",
      "code": "6100",
@@ -190,13 +190,13 @@
       "closing": "13206.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:61",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:61",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:90",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:90",
      "level": "account",
      "label": "حساب قديم",
      "code": "9999",
@@ -208,7 +208,7 @@
       "closing": "75.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:90",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:90",
       "from": "2026-12-01",
       "to": "2026-12-30"
      }
@@ -233,7 +233,7 @@
    "kind": "trial",
    "label": "ميزان المراجعة",
    "definition": "لكلِّ حسابٍ رصيدُه أوّلَ الفترة وما تحرّك فيها ورصيدُه آخرَها. الرصيدُ مدينٌ ناقص دائن، فالدائنُ سالب.",
-   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "company_id": "d2e517db-7487-48af-aaa7-2b327d34a331",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -251,7 +251,7 @@
    }
   },
   "filters": {
-   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -260,7 +260,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "907a1401-5b48-4ecc-8635-83ff29588bea"
+ "request_id": "9c6b12dd-fcba-4daf-8965-0bfc5fe8062c"
 }

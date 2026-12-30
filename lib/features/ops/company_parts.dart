@@ -23,9 +23,29 @@ String money(String raw, {bool sign = false}) => ltr(
   '${groupNum(raw)}',
 );
 
-/// نص خادمي فيه أيام (`2026-11-01`): كل يوم يبقى بترتيبه وسط العربية.
-String serverText(String s) =>
-    s.replaceAllMapped(RegExp(r'\d{4}-\d{2}-\d{2}'), (m) => ltr(m[0]!));
+bool _arabic(BuildContext context) =>
+    Localizations.localeOf(context).languageCode == 'ar';
+
+/// نص خادمي: كل يوم فيه (`2026-11-01`) يبقى بترتيبه وسط العربية، والنص كله
+/// بترتيبه وسط الإنجليزية، وإلا قُرئ «1 إلى 30 يوماً» مقلوباً.
+String serverText(BuildContext context, String s) {
+  final days = s.replaceAllMapped(
+    RegExp(r'\d{4}-\d{2}-\d{2}'),
+    (m) => ltr(m[0]!),
+  );
+  return s.isEmpty || _arabic(context) ? days : '\u2068$days\u2069';
+}
+
+/// أجزاء سطر واحد بفاصلة لغة الواجهة، وكل جزء في اتجاهه. والفارغ يسقط.
+String listed(BuildContext context, Iterable<String> parts) {
+  final live = parts.where((p) => p.isNotEmpty);
+  return _arabic(context)
+      ? live.join('، ')
+      : live
+            // ما بدأ برقم أو رمز (مبلغ وعملته) يبقى من اليسار.
+            .map((p) => p.startsWith('\u2066') ? ltr(p) : '\u2068$p\u2069')
+            .join(', ');
+}
 
 String isoDay(DateTime d) => d.toIso8601String().substring(0, 10);
 
@@ -385,7 +405,7 @@ class UnknownPanel extends StatelessWidget {
         Text(title, style: context.text.titleMedium),
         if (reason?.isNotEmpty ?? false) ...[
           const SizedBox(height: Gap.s),
-          Text(serverText(reason!), style: context.text.bodyMedium),
+          Text(serverText(context, reason!), style: context.text.bodyMedium),
         ],
       ],
     ),
@@ -413,7 +433,10 @@ class SourcePanel extends StatelessWidget {
               for (final s in lines.where((s) => s.isNotEmpty))
                 Padding(
                   padding: const EdgeInsets.only(bottom: Gap.s),
-                  child: Text(serverText(s), style: context.text.bodySmall),
+                  child: Text(
+                    serverText(context, s),
+                    style: context.text.bodySmall,
+                  ),
                 ),
               Text(
                 through == null

@@ -1,0 +1,50 @@
+{
+ "data": {
+  "debit": "1750.500",
+  "credit": "0.000",
+  "total": "1750.500",
+  "state": "ok",
+  "reason": null,
+  "notes": [
+   "اسمُ الطرف يظهر على سطور الذمم وحدها: ما عداها قد يكون راتباً، والرواتبُ محجوبةٌ عن حسابك."
+  ],
+  "complete_through": "2026-12-31T08:00:00+03:00",
+  "label": "المصروفات",
+  "items": [
+   {
+    "name": "MOV9182",
+    "type": "entry",
+    "day": "2026-12-27",
+    "account": "6100 رواتب",
+    "debit": "1100.500",
+    "credit": "0.000",
+    "party": null
+   },
+   {
+    "name": "MOV9179",
+    "type": "entry",
+    "day": "2026-12-25",
+    "account": "6000 إيجار المعرض والمخزن",
+    "debit": "650.000",
+    "credit": "0.000",
+    "party": null
+   }
+  ],
+  "count": 2,
+  "page": 1,
+  "pages": 1,
+  "filters": {
+   "company": "1692ceac-21b3-4792-b8c7-8147e4f2a002",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true,
+  "cash_visible": false
+ },
+ "request_id": "c252f6ba-c510-4f2f-84f6-709f5b4b0943"
+}

@@ -4568,6 +4568,30 @@ abstract class AppLocalizations {
   /// **'لهذه الشركة مهمة متابعة مفتوحة، وهذه هي'**
   String get figuresTaskExists;
 
+  /// No description provided for @booksHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name}: محجوب عنك'**
+  String booksHidden(String name);
+
+  /// No description provided for @booksOverdueGross.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتأخر {v} قبل خصم ما لم يُطابق'**
+  String booksOverdueGross(String v);
+
+  /// No description provided for @stockNoUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'وحدة هذا الصنف لم يذكرها المصدر.'**
+  String get stockNoUnit;
+
+  /// No description provided for @customersSubscribed.
+  ///
+  /// In ar, this message translates to:
+  /// **'ومن طال صمته وله اشتراك جارٍ في أودو لا يُعد متوقفاً: {n}.'**
+  String customersSubscribed(int n);
+
   /// No description provided for @booksTitle.
   ///
   /// In ar, this message translates to:
@@ -4685,7 +4709,7 @@ abstract class AppLocalizations {
   /// No description provided for @booksOverdue.
   ///
   /// In ar, this message translates to:
-  /// **'منها متأخر {v}'**
+  /// **'المتأخر {v}'**
   String booksOverdue(String v);
 
   /// No description provided for @booksUnapplied.
@@ -4967,7 +4991,7 @@ abstract class AppLocalizations {
   /// No description provided for @stockScale.
   ///
   /// In ar, this message translates to:
-  /// **'الشريط أيام يكفيها المتاح، والعلامة موعد وصول التوريد أو مهلة طلب جديد. المقياس 60 يوماً.'**
+  /// **'الشريط أيام يكفيها المتاح، والعلامة مهلة طلب جديد، أو موعد التوريد القادم إن لم تُعلم. المقياس 60 يوماً.'**
   String get stockScale;
 
   /// No description provided for @stockFree.
@@ -5075,7 +5099,7 @@ abstract class AppLocalizations {
   /// No description provided for @stockHowSuggest.
   ///
   /// In ar, this message translates to:
-  /// **'الاقتراح: ما يكفي المهلة واحتياطاً {safety} ومدة طلب {order}، ناقص المتاح وما في الطريق. ولا يُنشأ من هنا أمر شراء.'**
+  /// **'الاقتراح: ما يكفي المهلة واحتياطاً {safety} ومدة طلب {order}، ناقص المتاح وما في الطريق. وما في الطريق توريد إن وصل قبل النفاد وكفى حتى نهاية المهلة. ولا يُنشأ من هنا أمر شراء.'**
   String stockHowSuggest(String safety, String order);
 
   /// No description provided for @stockUnclassified.

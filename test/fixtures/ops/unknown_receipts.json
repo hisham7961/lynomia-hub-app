@@ -6,7 +6,7 @@
    "kind": "receipts",
    "label": "التحصيل",
    "definition": "دفعاتٌ واردةٌ من العملاء، مرحّلةٌ أو مدفوعة، بيوم الدفع. لا تدخلها التحويلاتُ بين حسابات الشركة، ولا يُطرح منها ما رُدّ إلى العملاء.",
-   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company_id": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -37,7 +37,7 @@
   "page": 1,
   "pages": 1,
   "filters": {
-   "company": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -46,7 +46,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "152a3697-2712-44f0-8024-969cac60ba51"
+ "request_id": "c9d05f5d-8a61-45b3-9cc0-8123831ed152"
 }

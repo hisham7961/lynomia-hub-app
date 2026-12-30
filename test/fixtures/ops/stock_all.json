@@ -1,12 +1,16 @@
 {
  "data": {
+  "basis": [
+   "الكميّاتُ بوحدة القياس المسجَّلة للصنف في أودو، وما بيع أو طُلب بوحدةٍ أخرى من فئتها حُوّل إليها بمعامل أودو. وما لا معاملَ له فصنفُه غيرُ معلوم: بلا معدّلٍ ولا اقتراح.",
+   "المرتجعُ لا يُطرح: ما رُدّ بعد البيع يبقى محسوباً بكميّته ومبلغه، لأن الأرقامَ من أوامر البيع لا من فواتيرها."
+  ],
   "companies": [
    {
-    "key": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+    "key": "d2e517db-7487-48af-aaa7-2b327d34a331",
     "label": "شركة ألف"
    }
   ],
-  "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+  "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
   "states": [
    {
     "key": "needs",
@@ -43,7 +47,7 @@
   ],
   "items": [
    {
-    "key": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:12",
+    "key": "p:f608dde7-dcd8-4914-b314-0cadfe8371f0:12",
     "name": "شامبو جونسون للأطفال",
     "class": "B",
     "state": "out",
@@ -64,10 +68,11 @@
     "lead_from": "setting",
     "lead_orders": 0,
     "suggest": "47",
-    "suggest_why": null
+    "suggest_why": null,
+    "unit": "حبّة"
    },
    {
-    "key": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:11",
+    "key": "p:f608dde7-dcd8-4914-b314-0cadfe8371f0:11",
     "name": "كريم الشمس 50 مل",
     "class": "B",
     "state": "short",
@@ -88,10 +93,11 @@
     "lead_from": "setting",
     "lead_orders": 0,
     "suggest": null,
-    "suggest_why": "ما في الطريق يكفي إن وصل"
+    "suggest_why": "ما في الطريق يكفي، لكنه يصل بعد أن ينفد",
+    "unit": "حبّة"
    },
    {
-    "key": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:13",
+    "key": "p:f608dde7-dcd8-4914-b314-0cadfe8371f0:13",
     "name": "سيروم فيتامين سي",
     "class": "B",
     "state": "reorder",
@@ -112,12 +118,13 @@
     "lead_from": "setting",
     "lead_orders": 0,
     "suggest": "17",
-    "suggest_why": null
+    "suggest_why": null,
+    "unit": "حبّة"
    },
    {
-    "key": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:14",
+    "key": "p:f608dde7-dcd8-4914-b314-0cadfe8371f0:14",
     "name": "غسول الوجه اليومي",
-    "class": "C",
+    "class": "B",
     "state": "ok",
     "why": null,
     "on_hand": "900",
@@ -136,10 +143,11 @@
     "lead_from": "setting",
     "lead_orders": 0,
     "suggest": null,
-    "suggest_why": "لا حاجةَ بعد"
+    "suggest_why": "لا حاجةَ بعد",
+    "unit": "حبّة"
    },
    {
-    "key": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:16",
+    "key": "p:f608dde7-dcd8-4914-b314-0cadfe8371f0:16",
     "name": "قناع الطين",
     "class": null,
     "state": "idle",
@@ -160,10 +168,11 @@
     "lead_from": "setting",
     "lead_orders": 0,
     "suggest": null,
-    "suggest_why": "لا بيعَ في المدّة"
+    "suggest_why": "لا بيعَ في المدّة",
+    "unit": null
    },
    {
-    "key": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:15",
+    "key": "p:f608dde7-dcd8-4914-b314-0cadfe8371f0:15",
     "name": "مرطب الشفاه",
     "class": "C",
     "state": "unknown",
@@ -184,10 +193,36 @@
     "lead_from": "setting",
     "lead_orders": 0,
     "suggest": null,
-    "suggest_why": "أوّلُ بيعه منذ أقلَّ من 14 يوماً، فلا معدّلَ له بعد"
+    "suggest_why": "أوّلُ بيعه منذ أقلَّ من 14 يوماً، فلا معدّلَ له بعد",
+    "unit": null
+   },
+   {
+    "key": "p:f608dde7-dcd8-4914-b314-0cadfe8371f0:17",
+    "name": "زيت الأرغان",
+    "class": "C",
+    "state": "unknown",
+    "why": "وحدةُ القياس في بيعه غيرُ وحدة الصنف، ولا معاملَ بينهما في المصدر",
+    "on_hand": "64",
+    "reserved": "0",
+    "free": "64",
+    "rate": null,
+    "rate_days": null,
+    "sold": null,
+    "cover": null,
+    "runs_out": null,
+    "incoming": "0",
+    "dead": null,
+    "arrives": null,
+    "late": false,
+    "lead": 10,
+    "lead_from": "setting",
+    "lead_orders": 0,
+    "suggest": null,
+    "suggest_why": "وحدةُ القياس في بيعه غيرُ وحدة الصنف، ولا معاملَ بينهما في المصدر",
+    "unit": "حبّة"
    }
   ],
-  "count": 6,
+  "count": 7,
   "page": 1,
   "pages": 1,
   "followup": {
@@ -198,23 +233,23 @@
    "draft": {
     "title": "توفير أصناف تنفد في شركة ألف (2)",
     "due": "2027-01-03",
-    "body": "أصنافٌ تنفد بمعدّل بيعها قبل أن يصل توريدُها:\n- شامبو جونسون للأطفال: نفد\n- كريم الشمس 50 مل: يكفي 5 يوماً\n\nممّا يُفحص: أمرُ شراءٍ قائمٌ تأخّر، والكميّةُ المقترحةُ في الشاشة، ووحدةُ القياس في البيع والشراء. ولا ينشئ Hub أمرَ شراء."
+    "body": "أصنافٌ تنفد بمعدّل بيعها قبل أن يصل توريدُها:\n- شامبو جونسون للأطفال: نفد\n- كريم الشمس 50 مل: يكفي 5 أيّام\n\nممّا يُفحص: أمرُ شراءٍ قائمٌ تأخّر، والكميّةُ المقترحةُ في الشاشة، ووحدةُ القياس في البيع والشراء. ولا ينشئ Hub أمرَ شراء."
    },
    "assignees": [
     {
-     "id": "8dc1379e-5343-4411-9bb4-5bb5fe1872d4",
+     "id": "3e02faac-a428-4681-b59f-1da9d509b76b",
      "name": "المالك"
     },
     {
-     "id": "615bdebc-8417-4349-9b9e-a6cac4661cb1",
+     "id": "f1f17e1e-022a-4d93-b3e8-e871944dd546",
      "name": "قارئ"
     },
     {
-     "id": "2e15d480-fc7e-4a4a-bcb2-c23dfcfad5f3",
+     "id": "293de93b-207b-4068-bb62-1e88a4544d06",
      "name": "مشاهد"
     },
     {
-     "id": "b777d0b6-b6fb-412d-9c80-f550ac1adefe",
+     "id": "92e64405-5f7c-47e1-91bd-30d690045cd6",
      "name": "موظفة"
     }
    ]
@@ -255,10 +290,10 @@
    "reorder": 1,
    "ok": 1,
    "idle": 1,
-   "unknown": 1,
-   "all": 6
+   "unknown": 2,
+   "all": 7
   },
   "filter": "all"
  },
- "request_id": "9fb2ceb7-4eec-43dd-adae-39ac0e306fad"
+ "request_id": "4e5a8da5-983b-4f95-a909-79075da821ce"
 }

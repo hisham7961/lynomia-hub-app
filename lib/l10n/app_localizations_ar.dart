@@ -2448,6 +2448,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get figuresTaskExists => 'لهذه الشركة مهمة متابعة مفتوحة، وهذه هي';
 
   @override
+  String booksHidden(String name) {
+    return '$name: محجوب عنك';
+  }
+
+  @override
+  String booksOverdueGross(String v) {
+    return 'المتأخر $v قبل خصم ما لم يُطابق';
+  }
+
+  @override
+  String get stockNoUnit => 'وحدة هذا الصنف لم يذكرها المصدر.';
+
+  @override
+  String customersSubscribed(int n) {
+    return 'ومن طال صمته وله اشتراك جارٍ في أودو لا يُعد متوقفاً: $n.';
+  }
+
+  @override
   String get booksTitle => 'دفاتر الشركة';
 
   @override
@@ -2517,7 +2535,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String booksOverdue(String v) {
-    return 'منها متأخر $v';
+    return 'المتأخر $v';
   }
 
   @override
@@ -2698,7 +2716,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stockScale =>
-      'الشريط أيام يكفيها المتاح، والعلامة موعد وصول التوريد أو مهلة طلب جديد. المقياس 60 يوماً.';
+      'الشريط أيام يكفيها المتاح، والعلامة مهلة طلب جديد، أو موعد التوريد القادم إن لم تُعلم. المقياس 60 يوماً.';
 
   @override
   String stockFree(String v) {
@@ -2777,7 +2795,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String stockHowSuggest(String safety, String order) {
-    return 'الاقتراح: ما يكفي المهلة واحتياطاً $safety ومدة طلب $order، ناقص المتاح وما في الطريق. ولا يُنشأ من هنا أمر شراء.';
+    return 'الاقتراح: ما يكفي المهلة واحتياطاً $safety ومدة طلب $order، ناقص المتاح وما في الطريق. وما في الطريق توريد إن وصل قبل النفاد وكفى حتى نهاية المهلة. ولا يُنشأ من هنا أمر شراء.';
   }
 
   @override

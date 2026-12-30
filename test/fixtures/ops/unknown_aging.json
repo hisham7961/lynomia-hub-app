@@ -6,7 +6,7 @@
    "kind": "receivable",
    "label": "المستحقُّ لنا",
    "definition": "المتبقّي من سطور حسابات ذمم العملاء بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
-   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company_id": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -32,7 +32,7 @@
   "page": 1,
   "pages": 1,
   "filters": {
-   "company": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -41,7 +41,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "5947cc7e-1d2a-49dc-a144-c70016bb27e0"
+ "request_id": "50dec842-d34d-4d9a-ba3b-efc4e62cf571"
 }

@@ -2470,6 +2470,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'This company already has an open follow-up; here it is';
 
   @override
+  String booksHidden(String name) {
+    return '$name: hidden from you';
+  }
+
+  @override
+  String booksOverdueGross(String v) {
+    return 'Overdue $v, before unmatched payments';
+  }
+
+  @override
+  String get stockNoUnit => 'The source does not give a unit for this item.';
+
+  @override
+  String customersSubscribed(int n) {
+    return 'Silent for long but on a running Odoo subscription, so not counted: $n.';
+  }
+
+  @override
   String get booksTitle => 'Company books';
 
   @override
@@ -2539,7 +2557,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String booksOverdue(String v) {
-    return 'Of which overdue $v';
+    return 'Overdue $v';
   }
 
   @override
@@ -2677,7 +2695,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Posted entries as imported from Odoo, read only. Entries recorded in Hub are not included.';
 
   @override
-  String get stockTitle => 'What will run out, and when';
+  String get stockTitle => 'Stock running out';
 
   @override
   String get stockAbout => 'From Odoo stock, sales and purchase orders';
@@ -2720,7 +2738,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockScale =>
-      'The bar is how many days stock will last; the mark is when supply arrives, or the lead time of a new order. The scale is 60 days.';
+      'The bar is the days the free stock lasts. The mark is the lead time of a new order, or the next delivery if that is unknown. The scale is 60 days.';
 
   @override
   String stockFree(String v) {
@@ -2801,7 +2819,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stockHowSuggest(String safety, String order) {
-    return 'Suggestion: enough for the lead time, a reserve of $safety and an order period of $order, less available stock and what is on the way. No purchase order is created here.';
+    return 'Suggestion: enough for the lead time, a reserve of $safety and an order period of $order, less available stock and what is on the way. An order on its way counts only if it arrives before stock runs out and lasts through the lead time. No purchase order is created here.';
   }
 
   @override
@@ -2931,7 +2949,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockSalesDocs => 'Sales orders behind this rate';
 
   @override
-  String get customersTitle => 'Our customers, and who we are losing';
+  String get customersTitle => 'Customers we may lose';
 
   @override
   String get customersAbout => 'Segments, and who stopped buying';

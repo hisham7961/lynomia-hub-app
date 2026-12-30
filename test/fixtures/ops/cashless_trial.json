@@ -1,0 +1,43 @@
+{
+ "data": {
+  "statement": {
+   "state": "cash_hidden",
+   "reason": "محجوب: رصيدُ البنوك لا يظهر لحسابك، ولا ما يُستخرج منه",
+   "kind": "trial",
+   "label": "ميزان المراجعة",
+   "definition": "لكلِّ حسابٍ رصيدُه أوّلَ الفترة وما تحرّك فيها ورصيدُه آخرَها. الرصيدُ مدينٌ ناقص دائن، فالدائنُ سالب.",
+   "company_id": "1692ceac-21b3-4792-b8c7-8147e4f2a002",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "columns": {
+    "opening": "رصيد أوّل الفترة",
+    "debit": "مدين",
+    "credit": "دائن",
+    "closing": "رصيد آخر الفترة"
+   },
+   "figures": null,
+   "gaps": [],
+   "lines": []
+  },
+  "filters": {
+   "company": "1692ceac-21b3-4792-b8c7-8147e4f2a002",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true,
+  "cash_visible": false
+ },
+ "request_id": "05700bee-008c-458f-937d-1bfee7bb1c5b"
+}

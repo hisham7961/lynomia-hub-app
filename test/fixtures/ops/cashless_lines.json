@@ -1,0 +1,29 @@
+{
+ "data": {
+  "state": "cash_hidden",
+  "reason": "محجوب: رصيدُ البنوك لا يظهر لحسابك، ولا ما يُستخرج منه",
+  "notes": [],
+  "complete_through": "2026-12-31T08:00:00+03:00",
+  "label": "النقد في الصندوق والبنوك",
+  "debit": null,
+  "credit": null,
+  "total": null,
+  "items": [],
+  "count": 0,
+  "page": 1,
+  "pages": 1,
+  "filters": {
+   "company": "1692ceac-21b3-4792-b8c7-8147e4f2a002",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true,
+  "cash_visible": false
+ },
+ "request_id": "98c3073e-b41d-4c88-88bb-d193a4789938"
+}

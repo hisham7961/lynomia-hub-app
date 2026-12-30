@@ -28,7 +28,7 @@
      "open": null
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:10",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:10",
      "level": "account",
      "label": "بنك الكويت الوطني",
      "code": "1010",
@@ -37,12 +37,12 @@
       "amount": "42049.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:10",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:10",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:11",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:11",
      "level": "account",
      "label": "صندوق المعرض",
      "code": "1020",
@@ -51,12 +51,12 @@
       "amount": "15840.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:11",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:11",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:12",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:12",
      "level": "account",
      "label": "العملاء",
      "code": "1200",
@@ -65,7 +65,7 @@
       "amount": "8220.750"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:12",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:12",
       "to": "2026-12-30"
      }
     },
@@ -90,7 +90,7 @@
      "open": null
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:21",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:21",
      "level": "account",
      "label": "المورّدون",
      "code": "2100",
@@ -99,7 +99,7 @@
       "amount": "4000.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:21",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:21",
       "to": "2026-12-30"
      }
     },
@@ -124,7 +124,7 @@
      "open": null
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:30",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:30",
      "level": "account",
      "label": "رأس المال",
      "code": "3000",
@@ -133,7 +133,7 @@
       "amount": "40000.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:30",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:30",
       "to": "2026-12-30"
      }
     },
@@ -191,7 +191,7 @@
      "open": null
     },
     {
-     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:90",
+     "key": "account:a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:90",
      "level": "account",
      "label": "حساب قديم",
      "code": "9999",
@@ -200,7 +200,7 @@
       "amount": "75.000"
      },
      "open": {
-      "account": "d89b8131-750e-42ba-9a28-e091537c9380:90",
+      "account": "a8c4bb2c-d63e-4cc8-b99d-b903644ca0b6:90",
       "to": "2026-12-30"
      }
     }
@@ -210,7 +210,7 @@
    "kind": "balance",
    "label": "الميزانية العموميّة",
    "definition": "أرصدةُ الحسابات من أوّل قيدٍ حتى نهاية اليوم. وأودو لا يُقفل السنةَ بقيد، فنتيجةُ الإيرادات والمصروفات تدخل حقوقَ الملكيّة بسطرين: ما قبل السنة الماليّة وما فيها.",
-   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "company_id": "d2e517db-7487-48af-aaa7-2b327d34a331",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -226,7 +226,7 @@
    "year_start": "2026-01-01"
   },
   "filters": {
-   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -235,7 +235,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "38dd74c8-c9ee-4da7-b6cf-e93cb012e78f"
+ "request_id": "564bd6f1-efe0-4887-b22c-bee134306078"
 }

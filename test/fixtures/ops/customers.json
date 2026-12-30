@@ -1,12 +1,15 @@
 {
  "data": {
+  "basis": [
+   "المرتجعُ لا يُطرح: ما رُدّ بعد البيع يبقى محسوباً بكميّته ومبلغه، لأن الأرقامَ من أوامر البيع لا من فواتيرها."
+  ],
   "companies": [
    {
-    "key": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+    "key": "d2e517db-7487-48af-aaa7-2b327d34a331",
     "label": "شركة ألف"
    }
   ],
-  "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+  "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
   "lists": [
    {
     "key": "champions",
@@ -49,6 +52,10 @@
     "label": "خاملون"
    },
    {
+    "key": "subscribed",
+    "label": "مشتركون"
+   },
+   {
     "key": "lapsed",
     "label": "توقّفوا عن الشراء بعد انتظام"
    },
@@ -87,8 +94,8 @@
     "to": "2026-12-30",
     "days": 365
    },
-   "customers": 5,
-   "total": "25784.000",
+   "customers": 6,
+   "total": "27484.000",
    "segments": [
     {
      "key": "champions",
@@ -114,8 +121,8 @@
      "says": "يطلبون بانتظام، وآخرُ أمرٍ قريبٌ بما يكفي",
      "condition": "آخرُ أمرٍ قبل 120 يوماً فأقلّ، الأوامر أكثرُ من 2",
      "customers": 2,
-     "amount": "23614.000",
-     "share": "91.6"
+     "amount": "24514.000",
+     "share": "89.2"
     },
     {
      "key": "new",
@@ -142,7 +149,7 @@
      "condition": "آخرُ أمرٍ قبل 60 يوماً فأقلّ، الأوامر 2 فأقلّ، القيمة 20,000 د.ك فأقلّ",
      "customers": 1,
      "amount": "850.000",
-     "share": "3.3"
+     "share": "3.1"
     },
     {
      "key": "attention",
@@ -160,7 +167,7 @@
      "condition": "آخرُ أمرٍ قبل 121 يوماً فأكثر، الأوامر أكثرُ من 2",
      "customers": 1,
      "amount": "1200.000",
-     "share": "4.7"
+     "share": "4.4"
     },
     {
      "key": "lost",
@@ -169,7 +176,7 @@
      "condition": "آخرُ أمرٍ قبل 241 يوماً فأكثر، الأوامر 1 فأقلّ",
      "customers": 1,
      "amount": "120.000",
-     "share": "0.5"
+     "share": "0.4"
     },
     {
      "key": "hibernating",
@@ -179,6 +186,15 @@
      "customers": 0,
      "amount": "0.000",
      "share": "0.0"
+    },
+    {
+     "key": "subscribed",
+     "label": "مشتركون",
+     "says": "آخرُ أمرٍ لهم قديم، ولهم اشتراكٌ جارٍ في أودو يُفوتر بلا أمرٍ جديد",
+     "condition": "اشتراكٌ حالُه «جارٍ»، وآخرُ أمرٍ خارجَ حدود القريب",
+     "customers": 1,
+     "amount": "800.000",
+     "share": "2.9"
     }
    ],
    "unnamed": null,
@@ -213,7 +229,7 @@
    "important": 1,
    "rows": [
     {
-     "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:7",
+     "key": "c:f608dde7-dcd8-4914-b314-0cadfe8371f0:7",
      "name": "صيدلية الواحة",
      "orders": 4,
      "visits": 4,
@@ -227,7 +243,7 @@
      "important": true
     },
     {
-     "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:8",
+     "key": "c:f608dde7-dcd8-4914-b314-0cadfe8371f0:8",
      "name": "عيادة النور للجلدية",
      "orders": 4,
      "visits": 4,
@@ -246,16 +262,17 @@
     "to": "2026-12-30",
     "days": 730
    },
-   "regular": 3,
+   "regular": 4,
    "irregular": 2,
    "state": "ok",
    "reason": null,
-   "currency": "KWD"
+   "currency": "KWD",
+   "subscribed": 1
   },
   "subscriptions": {
    "currency_label": "د.ك",
    "currency": "KWD",
-   "monthly": "120.000",
+   "monthly": "165.000",
    "monthly_reason": null,
    "state": "ok",
    "reason": null,
@@ -268,7 +285,7 @@
    },
    "soon_until": "2027-01-29",
    "counts": {
-    "active": 2,
+    "active": 3,
     "renewing": 1,
     "overdue": 1,
     "started": 1,
@@ -288,23 +305,23 @@
    },
    "assignees": [
     {
-     "id": "8dc1379e-5343-4411-9bb4-5bb5fe1872d4",
+     "id": "3e02faac-a428-4681-b59f-1da9d509b76b",
      "name": "المالك"
     },
     {
-     "id": "615bdebc-8417-4349-9b9e-a6cac4661cb1",
+     "id": "f1f17e1e-022a-4d93-b3e8-e871944dd546",
      "name": "قارئ"
     },
     {
-     "id": "2e15d480-fc7e-4a4a-bcb2-c23dfcfad5f3",
+     "id": "293de93b-207b-4068-bb62-1e88a4544d06",
      "name": "مشاهد"
     },
     {
-     "id": "b777d0b6-b6fb-412d-9c80-f550ac1adefe",
+     "id": "92e64405-5f7c-47e1-91bd-30d690045cd6",
      "name": "موظفة"
     }
    ]
   }
  },
- "request_id": "ac184394-239a-4aec-987a-5e567b204c72"
+ "request_id": "932668a9-5291-44cd-8c56-b44952636b90"
 }

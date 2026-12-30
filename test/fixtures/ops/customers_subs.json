@@ -1,6 +1,6 @@
 {
  "data": {
-  "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+  "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
   "items": [
    {
     "name": "SUB02",
@@ -19,9 +19,18 @@
     "starts": "2026-02-01",
     "ends": "2027-01-20",
     "next_invoice": "2027-01-01"
+   },
+   {
+    "name": "SUB03",
+    "customer": "مركز الشفاء",
+    "monthly": "45.000",
+    "currency": "د.ك",
+    "starts": "2026-07-01",
+    "ends": null,
+    "next_invoice": "2027-01-01"
    }
   ],
-  "count": 2,
+  "count": 3,
   "page": 1,
   "pages": 1,
   "names_visible": true,
@@ -31,5 +40,5 @@
   "currency": null,
   "window": null
  },
- "request_id": "9a1726d6-32bd-464a-916a-d9675f7686bd"
+ "request_id": "94703bd4-3620-406c-96d8-33d641bdb36b"
 }

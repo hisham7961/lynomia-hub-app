@@ -1,0 +1,72 @@
+{
+ "data": {
+  "basis": [
+   "الكميّاتُ بوحدة القياس المسجَّلة للصنف في أودو، وما بيع أو طُلب بوحدةٍ أخرى من فئتها حُوّل إليها بمعامل أودو. وما لا معاملَ له فصنفُه غيرُ معلوم: بلا معدّلٍ ولا اقتراح.",
+   "المرتجعُ لا يُطرح: ما رُدّ بعد البيع يبقى محسوباً بكميّته ومبلغه، لأن الأرقامَ من أوامر البيع لا من فواتيرها."
+  ],
+  "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
+  "state_label": "غيرُ معلوم",
+  "key": "p:f608dde7-dcd8-4914-b314-0cadfe8371f0:17",
+  "name": "زيت الأرغان",
+  "class": "C",
+  "sold_in": null,
+  "state": "unknown",
+  "why": "وحدةُ القياس في بيعه غيرُ وحدة الصنف، ولا معاملَ بينهما في المصدر",
+  "on_hand": "64",
+  "reserved": "0",
+  "free": "64",
+  "rate": null,
+  "rate_days": null,
+  "sold": null,
+  "cover": null,
+  "runs_out": null,
+  "incoming": "0",
+  "dead": null,
+  "arrives": null,
+  "late": false,
+  "lead": 10,
+  "lead_from": "setting",
+  "lead_orders": 0,
+  "suggest": null,
+  "suggest_why": "وحدةُ القياس في بيعه غيرُ وحدة الصنف، ولا معاملَ بينهما في المصدر",
+  "unit": "حبّة",
+  "stock": {
+   "state": "ok",
+   "reason": null,
+   "as_of": "2026-12-30",
+   "complete_through": "2026-12-31T23:59:59+03:00",
+   "notes": []
+  },
+  "sales": {
+   "state": "ok",
+   "reason": null,
+   "as_of": "2026-12-30",
+   "complete_through": "2026-12-31T23:59:59+03:00",
+   "notes": []
+  },
+  "purchases": {
+   "state": "ok",
+   "reason": null,
+   "as_of": "2026-12-30",
+   "complete_through": "2026-12-31T23:59:59+03:00",
+   "notes": []
+  },
+  "policy": {
+   "lead": 10,
+   "safety": 7,
+   "order": 30
+  },
+  "records": {
+   "levels": [
+    {
+     "location": "رفّ 8",
+     "quantity": "64",
+     "reserved": "0"
+    }
+   ],
+   "purchases": [],
+   "vendors": true
+  }
+ },
+ "request_id": "64b4c566-da3c-4b96-b029-b646917fbbe9"
+}

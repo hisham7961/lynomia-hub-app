@@ -1,9 +1,13 @@
 {
  "data": {
-  "label": "الإيرادات",
   "debit": "0.000",
   "credit": "14540.750",
   "total": "-14540.750",
+  "state": "ok",
+  "reason": null,
+  "notes": [],
+  "complete_through": "2026-12-31T08:00:00+03:00",
+  "label": "الإيرادات",
   "items": [
    {
     "name": "MOV9195",
@@ -46,7 +50,7 @@
   "page": 1,
   "pages": 1,
   "filters": {
-   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -55,7 +59,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "76d595cb-ed8c-4e4e-bc50-b2cb7811416b"
+ "request_id": "b34eba6b-eaef-4b5c-9e91-4f733f5c554d"
 }

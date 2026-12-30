@@ -1,9 +1,9 @@
 {
  "data": {
-  "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+  "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
   "items": [
    {
-    "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:7",
+    "key": "c:f608dde7-dcd8-4914-b314-0cadfe8371f0:7",
     "name": "صيدلية الواحة",
     "segment": "loyal",
     "orders": 4,
@@ -13,13 +13,13 @@
     "scores": "433"
    },
    {
-    "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:9",
+    "key": "c:f608dde7-dcd8-4914-b314-0cadfe8371f0:9",
     "name": "مجمع السالمية الطبي",
     "segment": "loyal",
-    "orders": 10,
+    "orders": 11,
     "last": "2026-12-28",
     "days": 2,
-    "amount": "3614.000",
+    "amount": "4514.000",
     "scores": "552"
    }
   ],
@@ -37,5 +37,5 @@
    "days": 365
   }
  },
- "request_id": "06ecc633-d282-4ce7-bfcc-5e3c3baf3b16"
+ "request_id": "88fd5850-ccca-424f-9b35-37932f4e0037"
 }

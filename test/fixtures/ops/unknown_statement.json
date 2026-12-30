@@ -6,7 +6,7 @@
    "kind": "profit",
    "label": "الربح في الدفاتر",
    "definition": "إيرادُ الدفاتر ناقصَ التكلفة والمصروفات، من القيود المرحّلة وحدها وبتاريخ القيد، بعملة دفاتر الشركة. وليس ما قُبض.",
-   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company_id": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -32,7 +32,7 @@
    "lines": []
   },
   "filters": {
-   "company": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -41,7 +41,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "8d19e058-d1d5-4884-8472-5f517ec027b0"
+ "request_id": "fa177102-7956-4d9c-98da-a5b24b3a1e78"
 }

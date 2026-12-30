@@ -35,7 +35,7 @@
    "integrations": false,
    "security": false,
    "kpis": false,
-   "team": false,
+   "team": true,
    "activity": true,
    "sales": true,
    "books": true,
@@ -43,5 +43,5 @@
    "customers": true
   }
  },
- "request_id": "554d52ce-a9d4-42a5-8f70-fd46c228ea85"
+ "request_id": "05257b7c-cb53-42c4-bf53-fb62e6ce9321"
 }

@@ -182,7 +182,10 @@ class _Change extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '$title، ${l.salesFromTo(ltr(period.str('from')), ltr(period.str('to')))}',
+            listed(context, [
+              title,
+              l.salesFromTo(ltr(period.str('from')), ltr(period.str('to'))),
+            ]),
             style: context.text.bodySmall,
           ),
           const SizedBox(height: 6),
@@ -378,13 +381,13 @@ class _SalesEvidenceScreenState extends State<SalesEvidenceScreen>
             for (final x in itemsOf(d))
               LynRow(
                 title: x.str('name'),
-                subtitle: [
+                subtitle: listed(context, [
                   ltr(x.str('day')),
                   if (x.b('refund')) l.salesRefund,
                   x.str('customer'),
                   x.str('channel'),
                   x.str('source'),
-                ].where((s) => s.isNotEmpty).join('، '),
+                ]),
                 trailing: Text(
                   '${ltr(x.str('amount'))} ${x.str('currency')}',
                   style: context.text.titleSmall,

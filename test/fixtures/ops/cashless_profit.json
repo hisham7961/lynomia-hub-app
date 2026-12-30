@@ -1,0 +1,273 @@
+{
+ "data": {
+  "statement": {
+   "figures": {
+    "income": "14540.750",
+    "cost_of_sales": "7280.000",
+    "expenses": "1750.500",
+    "gross": "7260.750",
+    "net": "5510.250",
+    "previous": {
+     "income": "8620.000",
+     "cost_of_sales": "3990.000",
+     "expenses": "1750.500",
+     "gross": "4630.000",
+     "net": "2879.500"
+    },
+    "delta": "2630.750",
+    "pct": "91.36",
+    "direction": "up",
+    "pct_reason": null
+   },
+   "gaps": [
+    {
+     "code": "unplaced",
+     "amount": "75.000",
+     "open": null,
+     "text": "حسابٌ واحدٌ بلا موضعٍ في القوائم، ومجموعُها 75.000 د.ك (مدين − دائن)، فإن كانت إيراداً أو مصروفاً تغيّر الربحُ بقدرها."
+    }
+   ],
+   "lines": [
+    {
+     "key": "heading:income",
+     "level": "heading",
+     "label": "الإيرادات",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "account:b30ae67a-58f5-4b53-9009-5bec5234454a:40",
+     "level": "account",
+     "label": "مبيعات الجملة",
+     "code": "4000",
+     "note": null,
+     "amounts": {
+      "amount": "12780.750",
+      "previous": "6940.000"
+     },
+     "open": {
+      "account": "b30ae67a-58f5-4b53-9009-5bec5234454a:40",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:b30ae67a-58f5-4b53-9009-5bec5234454a:41",
+     "level": "account",
+     "label": "مبيعات المتجر",
+     "code": "4010",
+     "note": null,
+     "amounts": {
+      "amount": "1760.000",
+      "previous": "1680.000"
+     },
+     "open": {
+      "account": "b30ae67a-58f5-4b53-9009-5bec5234454a:41",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "total:income",
+     "level": "total",
+     "label": "إيراد الدفاتر",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "14540.750",
+      "previous": "8620.000"
+     },
+     "open": {
+      "section": "income",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "heading:cost_of_sales",
+     "level": "heading",
+     "label": "تكلفة المبيعات",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "account:b30ae67a-58f5-4b53-9009-5bec5234454a:50",
+     "level": "account",
+     "label": "تكلفة البضاعة المباعة",
+     "code": "5000",
+     "note": null,
+     "amounts": {
+      "amount": "7280.000",
+      "previous": "3990.000"
+     },
+     "open": {
+      "account": "b30ae67a-58f5-4b53-9009-5bec5234454a:50",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "total:cost_of_sales",
+     "level": "total",
+     "label": "مجموع تكلفة المبيعات",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "7280.000",
+      "previous": "3990.000"
+     },
+     "open": {
+      "section": "cost_of_sales",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "gross",
+     "level": "total",
+     "label": "الربح الإجماليّ",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "7260.750",
+      "previous": "4630.000"
+     },
+     "open": null
+    },
+    {
+     "key": "heading:operating_expenses",
+     "level": "heading",
+     "label": "المصروفات",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "account:b30ae67a-58f5-4b53-9009-5bec5234454a:60",
+     "level": "account",
+     "label": "إيجار المعرض والمخزن",
+     "code": "6000",
+     "note": null,
+     "amounts": {
+      "amount": "650.000",
+      "previous": "650.000"
+     },
+     "open": {
+      "account": "b30ae67a-58f5-4b53-9009-5bec5234454a:60",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:b30ae67a-58f5-4b53-9009-5bec5234454a:61",
+     "level": "account",
+     "label": "رواتب",
+     "code": "6100",
+     "note": null,
+     "amounts": {
+      "amount": "1100.500",
+      "previous": "1100.500"
+     },
+     "open": {
+      "account": "b30ae67a-58f5-4b53-9009-5bec5234454a:61",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "total:operating_expenses",
+     "level": "total",
+     "label": "مجموع المصروفات",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "1750.500",
+      "previous": "1750.500"
+     },
+     "open": {
+      "section": "operating_expenses",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "net",
+     "level": "total",
+     "label": "الربح في الدفاتر",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "5510.250",
+      "previous": "2879.500"
+     },
+     "open": null
+    },
+    {
+     "key": "heading:unplaced",
+     "level": "heading",
+     "label": "حساباتٌ بلا موضع، لم تدخل الربح",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "account:b30ae67a-58f5-4b53-9009-5bec5234454a:90",
+     "level": "account",
+     "label": "حساب قديم",
+     "code": "9999",
+     "note": "بلا نوعٍ في أودو",
+     "amounts": {
+      "amount": "75.000",
+      "previous": "0.000"
+     },
+     "open": null
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "profit",
+   "label": "الربح في الدفاتر",
+   "definition": "إيرادُ الدفاتر ناقصَ التكلفة والمصروفات، من القيود المرحّلة وحدها وبتاريخ القيد، بعملة دفاتر الشركة. وليس ما قُبض.",
+   "company_id": "1692ceac-21b3-4792-b8c7-8147e4f2a002",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "columns": {
+    "amount": "هذه الفترة",
+    "previous": "الفترة السابقة"
+   },
+   "comparison": {
+    "mode": "previous",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "days": 30
+   },
+   "comparison_reason": null
+  },
+  "filters": {
+   "company": "1692ceac-21b3-4792-b8c7-8147e4f2a002",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true,
+  "cash_visible": false
+ },
+ "request_id": "389c262d-5c84-47e2-9738-5e3f0addcaea"
+}

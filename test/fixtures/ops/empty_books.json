@@ -2,7 +2,7 @@
  "data": {
   "companies": [
    {
-    "key": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+    "key": "41f23476-03c3-4337-ac7d-d176f35f86b8",
     "label": "شركة ألف"
    }
   ],
@@ -75,6 +75,7 @@
      "income": "0.000",
      "cost_of_sales": null,
      "expenses": "0.000",
+     "gross": null,
      "net": "0.000"
     },
     "delta": "0.000",
@@ -88,7 +89,7 @@
    "kind": "profit",
    "label": "الربح في الدفاتر",
    "definition": "إيرادُ الدفاتر ناقصَ التكلفة والمصروفات، من القيود المرحّلة وحدها وبتاريخ القيد، بعملة دفاتر الشركة. وليس ما قُبض.",
-   "company_id": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "company_id": "41f23476-03c3-4337-ac7d-d176f35f86b8",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -120,7 +121,7 @@
    "kind": "receipts",
    "label": "التحصيل",
    "definition": "دفعاتٌ واردةٌ من العملاء، مرحّلةٌ أو مدفوعة، بيوم الدفع. لا تدخلها التحويلاتُ بين حسابات الشركة، ولا يُطرح منها ما رُدّ إلى العملاء.",
-   "company_id": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "company_id": "41f23476-03c3-4337-ac7d-d176f35f86b8",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -144,7 +145,7 @@
    "kind": "cash",
    "label": "النقد في الدفتر",
    "definition": "أرصدةُ حسابات الصندوق والبنوك كما هي في الدفتر، لا كما يقول كشفُ البنك.",
-   "company_id": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "company_id": "41f23476-03c3-4337-ac7d-d176f35f86b8",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -203,7 +204,7 @@
    "kind": "receivable",
    "label": "المستحقُّ لنا",
    "definition": "المتبقّي من سطور حسابات ذمم العملاء بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
-   "company_id": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "company_id": "41f23476-03c3-4337-ac7d-d176f35f86b8",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -262,7 +263,7 @@
    "kind": "payable",
    "label": "المستحقُّ علينا",
    "definition": "المتبقّي من سطور حسابات ذمم المورّدين بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
-   "company_id": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "company_id": "41f23476-03c3-4337-ac7d-d176f35f86b8",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -278,7 +279,7 @@
    "top": []
   },
   "filters": {
-   "company": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "company": "41f23476-03c3-4337-ac7d-d176f35f86b8",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -287,7 +288,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "58a0caa7-259d-4164-a7db-d967c4c47e6e"
+ "request_id": "d273a8c2-fc10-4052-9a6f-c0010c177b2a"
 }

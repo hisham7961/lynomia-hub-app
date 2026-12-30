@@ -88,11 +88,11 @@ class _Silent extends StatelessWidget {
             ),
             const SizedBox(height: Gap.xs),
             Text(
-              [
+              listed(context, [
                 l.customersEvery(l.daysN(x.i('every'))),
                 l.customersLast(dayText(context, x.str('last'))),
                 l.customersBought('${money(x.str('amount'))} $currency'),
-              ].join('، '),
+              ]),
               style: context.text.bodySmall,
             ),
           ],
@@ -159,6 +159,15 @@ class _CustomersScreenState extends State<CustomersScreen> {
               ),
               const SizedBox(height: Gap.xl),
               _Segments(d.o('segments'), onOpen: names ? list : null),
+              if (d.o('segments').str('state') == 'ok')
+                for (final t in d.strings('basis'))
+                  Padding(
+                    padding: const EdgeInsets.only(top: Gap.s),
+                    child: Text(
+                      serverText(context, t),
+                      style: context.text.bodySmall,
+                    ),
+                  ),
               const SizedBox(height: Gap.xl),
               _Subs(
                 d.o('subscriptions'),
@@ -189,7 +198,10 @@ class _CustomersScreenState extends State<CustomersScreen> {
                           ? l.figuresAsOf(dayText(context, d.str('as_of')))
                           : l.figuresNotThrough,
                     ])
-                      Text(serverText(t), style: context.text.bodySmall),
+                      Text(
+                        serverText(context, t),
+                        style: context.text.bodySmall,
+                      ),
                   ],
                 ),
               ),
@@ -250,7 +262,10 @@ class _CustomersScreenState extends State<CustomersScreen> {
         ),
       const SizedBox(height: Gap.s),
       Text(
-        l.customersBase(a.i('regular'), a.i('irregular')),
+        [
+          l.customersBase(a.i('regular'), a.i('irregular')),
+          if (a.i('subscribed') > 0) l.customersSubscribed(a.i('subscribed')),
+        ].join(' '),
         style: context.text.bodySmall,
       ),
     ];
@@ -348,20 +363,26 @@ class _Segments extends StatelessWidget {
                         ],
                       ],
                     ),
-                    Text(s.str('says'), style: context.text.bodySmall),
+                    Text(
+                      serverText(context, s.str('says')),
+                      style: context.text.bodySmall,
+                    ),
                     if (s.has('share')) ...[
                       const SizedBox(height: Gap.s),
                       PartBar(s.n('share') / 100, c.brand, height: 8),
                     ],
                     const SizedBox(height: 6),
                     Text(
-                      [
+                      listed(context, [
                         '${money(s.str('amount'))} $cur',
                         if (s.has('share')) ltr('${s.str('share')}%'),
-                      ].join('، '),
+                      ]),
                       style: context.text.bodyMedium,
                     ),
-                    Text(s.str('condition'), style: context.text.bodySmall),
+                    Text(
+                      serverText(context, s.str('condition')),
+                      style: context.text.bodySmall,
+                    ),
                   ],
                 ),
               ),
@@ -370,7 +391,7 @@ class _Segments extends StatelessWidget {
         if (idle.isNotEmpty) ...[
           const SizedBox(height: Gap.s),
           Text(
-            l.customersSegEmpty(idle.join('، ')),
+            l.customersSegEmpty(serverText(context, idle.join('، '))),
             style: context.text.bodySmall,
           ),
         ],
@@ -407,7 +428,10 @@ class _Subs extends StatelessWidget {
               style: context.text.headlineSmall,
             )
           else
-            Text(a.str('monthly_reason'), style: context.text.bodyMedium),
+            Text(
+              serverText(context, a.str('monthly_reason')),
+              style: context.text.bodyMedium,
+            ),
           Text(l.customersSubsNote, style: context.text.bodySmall),
           const SizedBox(height: Gap.s),
           for (final k in counts.m.keys)
@@ -532,10 +556,10 @@ class _CustomerListScreenState extends State<CustomerListScreen>
                       title: x.str('name'),
                       titleLines: 2,
                       subtitleLines: 5,
-                      subtitle: [
+                      subtitle: listed(context, [
                         l.customersOrders(x.i('orders')),
                         l.customersLast(dayText(context, x.str('last'))),
-                      ].join('، '),
+                      ]),
                       trailing: Text(
                         '${money(x.str('amount'))} $cur',
                         style: context.text.titleSmall,
@@ -563,7 +587,7 @@ class _CustomerListScreenState extends State<CustomerListScreen>
       title: x.s('customer') ?? ltr(x.str('name')),
       titleLines: 2,
       subtitleLines: 5,
-      subtitle: [
+      subtitle: listed(context, [
         if (x.has('customer')) ltr(x.str('name')),
         if (widget.query['list'] == 'subs_started' && x.has('starts'))
           l.subsStarts(dayText(context, x.str('starts'))),
@@ -572,7 +596,7 @@ class _CustomerListScreenState extends State<CustomerListScreen>
             : l.subsNoEnd,
         if (x.has('next_invoice'))
           l.subsNext(dayText(context, x.str('next_invoice'))),
-      ].join('، '),
+      ]),
       trailing: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,

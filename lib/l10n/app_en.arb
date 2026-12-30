@@ -877,6 +877,10 @@
   "figuresOneTask": "One task is created for this company, and it links back to these figures.",
   "figuresLastTask": "Previous follow-up",
   "figuresTaskExists": "This company already has an open follow-up; here it is",
+  "booksHidden": "{name}: hidden from you",
+  "booksOverdueGross": "Overdue {v}, before unmatched payments",
+  "stockNoUnit": "The source does not give a unit for this item.",
+  "customersSubscribed": "Silent for long but on a running Odoo subscription, so not counted: {n}.",
   "booksTitle": "Company books",
   "booksAbout": "Profit, what we are owed and owe, and cash",
   "booksProfit": "Profit in the books",
@@ -896,7 +900,7 @@
   "booksReceivable": "Receivables",
   "booksPayable": "Payables",
   "booksDayEnd": "At the end of {day}",
-  "booksOverdue": "Of which overdue {v}",
+  "booksOverdue": "Overdue {v}",
   "booksUnapplied": "Includes {v} of payments and credit notes not matched to their invoices yet.",
   "booksLate": "Overdue for {days}",
   "booksNotDue": "Not due yet",
@@ -934,7 +938,7 @@
   "booksReceiptsEmpty": "No customer payment in this period. This zero was read from the source.",
   "booksUnclear": "May be an internal transfer",
   "booksSourceNote": "Posted entries as imported from Odoo, read only. Entries recorded in Hub are not included.",
-  "stockTitle": "What will run out, and when",
+  "stockTitle": "Stock running out",
   "stockAbout": "From Odoo stock, sales and purchase orders",
   "stockNeeds": "{n, plural, =0{No item needs a decision now} one{1 item needs a decision} other{{n} items need a decision}}",
   "stockQtyUnknown": "Quantities are unknown",
@@ -943,7 +947,7 @@
   "stockNone": "The source has no stocked items for this company.",
   "stockNoneState": "No item is in this state.",
   "stockNotJudged": "Unknown, not judged: {n}",
-  "stockScale": "The bar is how many days stock will last; the mark is when supply arrives, or the lead time of a new order. The scale is 60 days.",
+  "stockScale": "The bar is the days the free stock lasts. The mark is the lead time of a new order, or the next delivery if that is unknown. The scale is 60 days.",
   "stockFree": "Available {v}",
   "stockRate": "Sells {v} a day",
   "stockComing": "On the way {v}",
@@ -961,7 +965,7 @@
   "stockHowRate": "Daily sales: quantity on confirmed orders over the last 90 complete days. Days without stock pull the rate below real demand.",
   "stockHowLead": "Lead time: from order day to planned day on three fully received orders, otherwise from settings: {v}.",
   "stockLeadUnset": "not set",
-  "stockHowSuggest": "Suggestion: enough for the lead time, a reserve of {safety} and an order period of {order}, less available stock and what is on the way. No purchase order is created here.",
+  "stockHowSuggest": "Suggestion: enough for the lead time, a reserve of {safety} and an order period of {order}, less available stock and what is on the way. An order on its way counts only if it arrives before stock runs out and lasts through the lead time. No purchase order is created here.",
   "stockUnclassified": "Sold, but the source does not say if stocked, so not listed: {n}",
   "stockRunsOut": "Runs out around {day}",
   "stockOutNow": "Nothing available now",
@@ -994,7 +998,7 @@
   "stockNoPlace": "Unnamed location",
   "stockHeld": "{v} reserved",
   "stockSalesDocs": "Sales orders behind this rate",
-  "customersTitle": "Our customers, and who we are losing",
+  "customersTitle": "Customers we may lose",
   "customersAbout": "Segments, and who stopped buying",
   "customersHidden": "Customer names are hidden from your account, so only counts and totals are shown.",
   "customersLapsed": "{n, plural, =0{No regular customer has stopped buying} one{1 regular customer stopped buying} other{{n} regular customers stopped buying}}",
@@ -1507,5 +1511,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "@booksHidden": {"placeholders": {"name": {"type": "String"}}},
+  "@booksOverdueGross": {"placeholders": {"v": {"type": "String"}}},
+  "@customersSubscribed": {"placeholders": {"n": {"type": "int"}}}
 }

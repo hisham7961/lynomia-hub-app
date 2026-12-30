@@ -40,14 +40,42 @@ int? _daysTo(String from, String to) {
   return a == null || b == null ? null : b.difference(a).inDays;
 }
 
-/// متى يصل توريد، بالأيام من بدء حساب التغطية: أمر في الطريق لم يفت موعده، وإلا
-/// مهلة طلب جديد. الفرق عن يوم النفاد يُقاس من اليومين كما أرسلهما الخادم.
-int? _supplyIn(J x) {
-  if (!x.has('arrives')) return x.has('lead') ? x.i('lead') : null;
-  final after = x.b('late')
-      ? null
-      : _daysTo(x.str('runs_out'), x.str('arrives'));
+/// العلامة على المقياس، بالأيام: مهلة طلب جديد، وبها يحكم الخادم؛ وإلا فأمر في
+/// الطريق لم يفت موعده.
+int? _supplyIn(J x) => x.has('lead') ? x.i('lead') : _arrivesIn(x);
+
+/// يوم وصول ما في الطريق على مقياس التغطية نفسه: فرقه عن يوم النفاد من اليومين
+/// كما أرسلهما الخادم.
+int? _arrivesIn(J x) {
+  if (!x.has('arrives') || x.b('late')) return null;
+  final after = _daysTo(x.str('runs_out'), x.str('arrives'));
   return after == null ? null : x.i('cover') + after;
+}
+
+/// كمية بوحدة صنفها إن ذكرها المصدر.
+String _qty(J x, String key) =>
+    [money(x.str(key)), if (x.has('unit')) x.str('unit')].join(' ');
+
+/// ما يكتبه الخادم بجانب هذه الأرقام: الوحدة، وأن المرتجع لا يُطرح.
+class _Basis extends StatelessWidget {
+  const _Basis(this.x);
+
+  final J x;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final t in [
+        ...x.strings('basis'),
+        if (x.has('key') && !x.has('unit')) context.l.stockNoUnit,
+      ])
+        Padding(
+          padding: const EdgeInsets.only(top: Gap.s),
+          child: Text(serverText(context, t), style: context.text.bodySmall),
+        ),
+    ],
+  );
 }
 
 class StockScreen extends StatefulWidget {
@@ -103,7 +131,9 @@ class _StockScreenState extends State<StockScreen> with PagedItems {
                     counts.i('all') == 0
                         ? l.stockNone
                         : sales.str('state') != 'ok'
-                        ? l.stockRateUnknown(sales.str('reason'))
+                        ? l.stockRateUnknown(
+                            serverText(context, sales.str('reason')),
+                          )
                         : l.stockNeeds(counts.i('needs')),
                     style: sales.str('state') == 'ok' && counts.i('all') > 0
                         ? context.text.headlineSmall
@@ -111,7 +141,11 @@ class _StockScreenState extends State<StockScreen> with PagedItems {
                   ),
                 ),
                 if (orders.str('state') != 'ok')
-                  NoticeBar(l.stockOrdersUnknown(orders.str('reason'))),
+                  NoticeBar(
+                    l.stockOrdersUnknown(
+                      serverText(context, orders.str('reason')),
+                    ),
+                  ),
                 if (filter == 'needs' && counts.i('unknown') > 0)
                   Padding(
                     padding: const EdgeInsets.only(bottom: Gap.m),
@@ -176,6 +210,7 @@ class _StockScreenState extends State<StockScreen> with PagedItems {
                     const SizedBox(height: Gap.s),
                     Text(l.stockScale, style: context.text.bodySmall),
                   ],
+                  _Basis(d),
                 ],
                 moreButton(d),
               ],
@@ -205,7 +240,10 @@ class _StockScreenState extends State<StockScreen> with PagedItems {
                       })
                         n,
                     ])
-                      Text(serverText(t), style: context.text.bodySmall),
+                      Text(
+                        serverText(context, t),
+                        style: context.text.bodySmall,
+                      ),
                     Text(switch (d.o('stock').at('complete_through')) {
                       null => l.figuresNotThrough,
                       final at => l.salesThrough(
@@ -239,7 +277,7 @@ class _Item extends StatelessWidget {
     final supply = _supplyIn(x);
     final incoming = x.n('incoming') > 0;
     final facts = [
-      if (x.has('free')) l.stockFree(money(x.str('free'))),
+      if (x.has('free')) l.stockFree(_qty(x, 'free')),
       if (x.n('rate') > 0) l.stockRate(money(x.str('rate'))),
       if (incoming)
         x.b('late')
@@ -263,7 +301,10 @@ class _Item extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text(x.str('name'), style: context.text.titleSmall),
+                  child: Text(
+                    serverText(context, x.str('name')),
+                    style: context.text.titleSmall,
+                  ),
                 ),
                 const SizedBox(width: Gap.m),
                 ConstrainedBox(
@@ -301,20 +342,26 @@ class _Item extends StatelessWidget {
               ),
               const SizedBox(height: Gap.xs),
             ],
-            Text(facts.join('، '), style: context.text.bodySmall),
+            Text(listed(context, facts), style: context.text.bodySmall),
             if (x.has('suggest'))
               Padding(
                 padding: const EdgeInsets.only(top: Gap.xs),
                 child: Text(
-                  l.stockOrder(money(x.str('suggest'))),
+                  l.stockOrder(_qty(x, 'suggest')),
                   style: context.text.titleSmall,
                 ),
               )
             else if (x.has('why'))
-              Text(serverText(x.str('why')), style: context.text.bodySmall)
+              Text(
+                serverText(context, x.str('why')),
+                style: context.text.bodySmall,
+              )
             else if (x.has('suggest_why') &&
                 const ['out', 'short', 'reorder'].contains(kind))
-              Text(x.str('suggest_why'), style: context.text.bodySmall),
+              Text(
+                serverText(context, x.str('suggest_why')),
+                style: context.text.bodySmall,
+              ),
           ],
         ),
       ),
@@ -337,7 +384,10 @@ class StockItemScreen extends StatelessWidget {
         load: () => context.hub.ops.stockItem(company, item),
         builder: (context, x, _) => LynList(
           children: [
-            Text(x.str('name'), style: context.text.headlineSmall),
+            Text(
+              serverText(context, x.str('name')),
+              style: context.text.headlineSmall,
+            ),
             const SizedBox(height: Gap.s),
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -351,6 +401,7 @@ class StockItemScreen extends StatelessWidget {
             _Suggest(x),
             SectionHead(l.stockHow),
             _Working(x),
+            _Basis(x),
             SectionHead(l.stockPurchases),
             _Purchases(x),
             SectionHead(l.stockWhere),
@@ -391,8 +442,10 @@ class _When extends StatelessWidget {
       );
     }
     final cover = x.i('cover');
-    final supply = _supplyIn(x);
-    final gap = supply == null ? 0 : supply - cover;
+    final comes = _arrivesIn(x), lead = x.has('lead') ? x.i('lead') : null;
+    final gap = comes == null ? 0 : comes - cover;
+    // العلامة ما تقوله الأسطر تحتها: توريد يصل بعد النفاد، وإلا المهلة.
+    final supply = gap > 0 ? comes : lead ?? comes;
     final max = [cover, supply ?? 0, 7].reduce((a, b) => a > b ? a : b) * 1.05;
     return Panel(
       padding: const EdgeInsets.all(20),
@@ -418,16 +471,16 @@ class _When extends StatelessWidget {
             color: _stateColor(c, x.str('state')),
           ),
           const SizedBox(height: Gap.s),
-          Text(
-            x.has('arrives')
-                ? (x.b('late')
-                      ? l.stockComingLate(money(x.str('incoming')))
-                      : l.stockArrivesOn(dayText(context, x.str('arrives'))))
-                : supply == null
+          for (final t in [
+            if (x.n('incoming') > 0 && x.b('late'))
+              l.stockComingLate(_qty(x, 'incoming'))
+            else if (x.has('arrives'))
+              l.stockArrivesOn(dayText(context, x.str('arrives'))),
+            lead == null
                 ? '${l.stockLead}: ${l.stockUnknown}'
-                : l.stockIfOrdered(l.daysN(supply)),
-            style: context.text.titleSmall,
-          ),
+                : l.stockIfOrdered(l.daysN(lead)),
+          ])
+            Text(t, style: context.text.titleSmall),
           if (gap > 0)
             Text(
               l.stockGap(l.daysN(gap)),
@@ -457,7 +510,7 @@ class _Suggest extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                l.stockOrder(money(x.str('suggest'))),
+                l.stockOrder(_qty(x, 'suggest')),
                 style: context.text.titleLarge,
               ),
               const SizedBox(height: Gap.xs),
@@ -474,11 +527,14 @@ class _Suggest extends StatelessWidget {
         ),
       );
     }
-    if (!x.has('suggest_why')) return const SizedBox.shrink();
+    // السبب نفسه مقول فوقه حين لا يُعرف متى ينفد.
+    if (!x.has('suggest_why') || x.s('suggest_why') == x.s('why')) {
+      return const SizedBox.shrink();
+    }
     return Padding(
       padding: const EdgeInsets.only(top: Gap.m),
       child: Text(
-        l.stockNoSuggest(x.str('suggest_why')),
+        l.stockNoSuggest(serverText(context, x.str('suggest_why'))),
         style: context.text.bodyMedium,
       ),
     );
@@ -501,7 +557,7 @@ class _Working extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FigureRow(l.stockOnHand, v('on_hand')),
+          FigureRow(l.stockOnHand, v('on_hand'), note: x.s('unit')),
           FigureRow(l.stockReserved, v('reserved')),
           FigureRow(l.stockAvailable, v('free'), strong: true),
           const Divider(),
@@ -532,7 +588,11 @@ class _Working extends StatelessWidget {
             l.stockIncoming,
             v('incoming'),
             note: orders.str('state') == 'ok'
-                ? (x.has('dead') ? l.stockDead(money(x.str('dead'))) : null)
+                ? x.has('dead')
+                      ? l.stockDead(money(x.str('dead')))
+                      : x.has('incoming')
+                      ? null
+                      : x.s('why')
                 : orders.s('reason'),
           ),
           FigureRow(
@@ -581,7 +641,10 @@ class _Purchases extends StatelessWidget {
     final orders = x.o('purchases');
     if (orders.str('state') != 'ok') {
       return Panel(
-        child: Text(orders.str('reason'), style: context.text.bodyMedium),
+        child: Text(
+          serverText(context, orders.str('reason')),
+          style: context.text.bodyMedium,
+        ),
       );
     }
     final list = x.o('records').l('purchases');
@@ -608,12 +671,15 @@ class _Purchases extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: Gap.m),
-                  Text(
-                    l.stockReceived(
-                      money(p.str('received')),
-                      money(p.str('quantity')),
+                  Flexible(
+                    child: Text(
+                      l.stockReceived(
+                        money(p.str('received')),
+                        _qty(p, 'quantity'),
+                      ),
+                      style: context.text.titleSmall,
+                      textAlign: TextAlign.end,
                     ),
-                    style: context.text.titleSmall,
                   ),
                 ],
               ),
@@ -636,12 +702,12 @@ class _Purchases extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                [
+                listed(context, [
                   if (p.has('vendor')) ltr(p.str('name')),
                   p.has('planned')
                       ? l.stockPlanned(dayText(context, p.str('planned')))
                       : l.stockNoPlan,
-                ].join('، '),
+                ]),
                 style: context.text.bodySmall!.copyWith(
                   color:
                       p.has('planned') && p.str('planned').compareTo(today) < 0
@@ -669,7 +735,9 @@ class _Places extends StatelessWidget {
     if (stock.str('state') != 'ok' || list.isEmpty) {
       return Panel(
         child: Text(
-          stock.str('state') != 'ok' ? stock.str('reason') : l.stockWhereNone,
+          stock.str('state') != 'ok'
+              ? serverText(context, stock.str('reason'))
+              : l.stockWhereNone,
           style: context.text.bodyMedium,
         ),
       );

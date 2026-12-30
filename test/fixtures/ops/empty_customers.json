@@ -1,12 +1,15 @@
 {
  "data": {
+  "basis": [
+   "المرتجعُ لا يُطرح: ما رُدّ بعد البيع يبقى محسوباً بكميّته ومبلغه، لأن الأرقامَ من أوامر البيع لا من فواتيرها."
+  ],
   "companies": [
    {
-    "key": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+    "key": "41f23476-03c3-4337-ac7d-d176f35f86b8",
     "label": "شركة ألف"
    }
   ],
-  "company": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+  "company": "41f23476-03c3-4337-ac7d-d176f35f86b8",
   "lists": [
    {
     "key": "champions",
@@ -47,6 +50,10 @@
    {
     "key": "hibernating",
     "label": "خاملون"
+   },
+   {
+    "key": "subscribed",
+    "label": "مشتركون"
    },
    {
     "key": "lapsed",
@@ -179,6 +186,15 @@
      "customers": 0,
      "amount": "0.000",
      "share": null
+    },
+    {
+     "key": "subscribed",
+     "label": "مشتركون",
+     "says": "آخرُ أمرٍ لهم قديم، ولهم اشتراكٌ جارٍ في أودو يُفوتر بلا أمرٍ جديد",
+     "condition": "اشتراكٌ حالُه «جارٍ»، وآخرُ أمرٍ خارجَ حدود القريب",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
     }
    ],
    "unnamed": null,
@@ -221,7 +237,8 @@
    "irregular": 0,
    "state": "ok",
    "reason": null,
-   "currency": "KWD"
+   "currency": "KWD",
+   "subscribed": 0
   },
   "subscriptions": {
    "currency_label": null,
@@ -252,23 +269,23 @@
    "draft": null,
    "assignees": [
     {
-     "id": "9bac15ab-53f1-49f8-8e9a-051ffc412b02",
+     "id": "d64badfb-3eff-4c8f-8c3f-1af642466d1c",
      "name": "المالك"
     },
     {
-     "id": "4fc7b1de-498a-4cff-8db3-e7fea8b2c345",
+     "id": "20cb9d00-0c7f-448e-82df-770e8a83d0a1",
      "name": "قارئ"
     },
     {
-     "id": "8f2558dd-7bdb-4e8a-9245-0cdc8a63e44f",
+     "id": "ae624a76-484a-4d14-bd34-71b311ee26c1",
      "name": "مشاهد"
     },
     {
-     "id": "29fae8c1-f8ed-4fae-8909-08545c7a62c9",
+     "id": "9f38f897-2ab1-45a3-9c34-73c55219ecf0",
      "name": "موظفة"
     }
    ]
   }
  },
- "request_id": "0c08b930-aa68-4f4a-83c6-47eb663b3fae"
+ "request_id": "664ef19d-1c07-461a-bc5d-b4aee2e4ae73"
 }

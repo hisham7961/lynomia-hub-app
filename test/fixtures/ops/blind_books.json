@@ -2,7 +2,7 @@
  "data": {
   "companies": [
    {
-    "key": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+    "key": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
     "label": "شركة ألف"
    }
   ],
@@ -75,6 +75,7 @@
      "income": "8620.000",
      "cost_of_sales": "3990.000",
      "expenses": "1750.500",
+     "gross": "4630.000",
      "net": "2879.500"
     },
     "delta": "2630.750",
@@ -95,7 +96,7 @@
    "kind": "profit",
    "label": "الربح في الدفاتر",
    "definition": "إيرادُ الدفاتر ناقصَ التكلفة والمصروفات، من القيود المرحّلة وحدها وبتاريخ القيد، بعملة دفاتر الشركة. وليس ما قُبض.",
-   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "company_id": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -127,7 +128,7 @@
    "kind": "receipts",
    "label": "التحصيل",
    "definition": "دفعاتٌ واردةٌ من العملاء، مرحّلةٌ أو مدفوعة، بيوم الدفع. لا تدخلها التحويلاتُ بين حسابات الشركة، ولا يُطرح منها ما رُدّ إلى العملاء.",
-   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "company_id": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -151,22 +152,22 @@
    "total": "57889.000",
    "accounts": [
     {
-     "key": "7868dabb-8bd3-49d5-a0eb-3f81b7b93f88:10",
+     "key": "db104503-081d-435d-bbc4-d89f5de43cef:10",
      "code": "1010",
      "name": "بنك الكويت الوطني",
      "amount": "42049.000",
      "open": {
-      "account": "7868dabb-8bd3-49d5-a0eb-3f81b7b93f88:10",
+      "account": "db104503-081d-435d-bbc4-d89f5de43cef:10",
       "to": "2026-12-30"
      }
     },
     {
-     "key": "7868dabb-8bd3-49d5-a0eb-3f81b7b93f88:11",
+     "key": "db104503-081d-435d-bbc4-d89f5de43cef:11",
      "code": "1020",
      "name": "صندوق المعرض",
      "amount": "15840.000",
      "open": {
-      "account": "7868dabb-8bd3-49d5-a0eb-3f81b7b93f88:11",
+      "account": "db104503-081d-435d-bbc4-d89f5de43cef:11",
       "to": "2026-12-30"
      }
     }
@@ -230,7 +231,7 @@
    "kind": "cash",
    "label": "النقد في الدفتر",
    "definition": "أرصدةُ حسابات الصندوق والبنوك كما هي في الدفتر، لا كما يقول كشفُ البنك.",
-   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "company_id": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -244,7 +245,7 @@
   },
   "receivable": {
    "total": "8220.750",
-   "overdue": "6240.250",
+   "overdue": "6390.250",
    "unapplied": "-150.000",
    "documents": 5,
    "parties": 5,
@@ -286,7 +287,7 @@
    "kind": "receivable",
    "label": "المستحقُّ لنا",
    "definition": "المتبقّي من سطور حسابات ذمم العملاء بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
-   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "company_id": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -345,7 +346,7 @@
    "kind": "payable",
    "label": "المستحقُّ علينا",
    "definition": "المتبقّي من سطور حسابات ذمم المورّدين بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
-   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "company_id": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -361,7 +362,7 @@
    "top": null
   },
   "filters": {
-   "company": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "company": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -370,7 +371,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": false
+  "names_visible": false,
+  "cash_visible": true
  },
- "request_id": "0b796468-bc82-4dac-bbdd-5533d54684d2"
+ "request_id": "1b8753db-5351-4035-9fd3-ace74ae7d9ea"
 }

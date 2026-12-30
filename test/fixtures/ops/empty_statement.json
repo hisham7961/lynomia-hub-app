@@ -29,7 +29,7 @@
    "kind": "trial",
    "label": "ميزان المراجعة",
    "definition": "لكلِّ حسابٍ رصيدُه أوّلَ الفترة وما تحرّك فيها ورصيدُه آخرَها. الرصيدُ مدينٌ ناقص دائن، فالدائنُ سالب.",
-   "company_id": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "company_id": "41f23476-03c3-4337-ac7d-d176f35f86b8",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -47,7 +47,7 @@
    }
   },
   "filters": {
-   "company": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "company": "41f23476-03c3-4337-ac7d-d176f35f86b8",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -56,7 +56,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "98fb3860-5025-44aa-9c34-9f1a9a49e5ee"
+ "request_id": "fbb27eb0-23f5-4896-9cdb-f801bacb27ed"
 }

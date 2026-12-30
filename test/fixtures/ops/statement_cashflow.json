@@ -181,7 +181,7 @@
    "kind": "cashflow",
    "label": "حركة النقد",
    "definition": "الأطرافُ الأخرى لكلِّ قيدٍ مسَّ حسابَ نقدٍ في الفترة. والتحويلُ بين حسابَي نقدٍ للشركة لا طرفَ له فلا يظهر.",
-   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "company_id": "d2e517db-7487-48af-aaa7-2b327d34a331",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -196,7 +196,7 @@
    }
   },
   "filters": {
-   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "company": "d2e517db-7487-48af-aaa7-2b327d34a331",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -205,7 +205,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "7dbce692-6fcb-4982-a899-81422e00fbc8"
+ "request_id": "7e94eb99-540e-4beb-8e8a-7d1e28ff19f6"
 }

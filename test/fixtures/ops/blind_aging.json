@@ -2,7 +2,7 @@
  "data": {
   "summary": {
    "total": "8220.750",
-   "overdue": "6240.250",
+   "overdue": "6390.250",
    "unapplied": "-150.000",
    "documents": 5,
    "parties": 5,
@@ -44,7 +44,7 @@
    "kind": "receivable",
    "label": "المستحقُّ لنا",
    "definition": "المتبقّي من سطور حسابات ذمم العملاء بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
-   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "company_id": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -114,7 +114,7 @@
   "page": 1,
   "pages": 1,
   "filters": {
-   "company": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "company": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -123,7 +123,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": false
+  "names_visible": false,
+  "cash_visible": true
  },
- "request_id": "5f3c492b-17f7-4ba5-9c0f-8e977c43b923"
+ "request_id": "c7bf8ff2-e4ba-4b4a-a1ba-b78cb5e84cdf"
 }

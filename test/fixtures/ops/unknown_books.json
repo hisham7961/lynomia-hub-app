@@ -2,7 +2,7 @@
  "data": {
   "companies": [
    {
-    "key": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+    "key": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
     "label": "شركة ألف"
    }
   ],
@@ -70,7 +70,7 @@
    "kind": "profit",
    "label": "الربح في الدفاتر",
    "definition": "إيرادُ الدفاتر ناقصَ التكلفة والمصروفات، من القيود المرحّلة وحدها وبتاريخ القيد، بعملة دفاتر الشركة. وليس ما قُبض.",
-   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company_id": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -96,7 +96,7 @@
    "kind": "receipts",
    "label": "التحصيل",
    "definition": "دفعاتٌ واردةٌ من العملاء، مرحّلةٌ أو مدفوعة، بيوم الدفع. لا تدخلها التحويلاتُ بين حسابات الشركة، ولا يُطرح منها ما رُدّ إلى العملاء.",
-   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company_id": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -128,7 +128,7 @@
    "kind": "cash",
    "label": "النقد في الدفتر",
    "definition": "أرصدةُ حسابات الصندوق والبنوك كما هي في الدفتر، لا كما يقول كشفُ البنك.",
-   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company_id": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -149,7 +149,7 @@
    "kind": "receivable",
    "label": "المستحقُّ لنا",
    "definition": "المتبقّي من سطور حسابات ذمم العملاء بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
-   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company_id": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -177,7 +177,7 @@
    "kind": "payable",
    "label": "المستحقُّ علينا",
    "definition": "المتبقّي من سطور حسابات ذمم المورّدين بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
-   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company_id": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "currency": "KWD",
    "decimals": 3,
    "period": {
@@ -200,7 +200,7 @@
    "top": null
   },
   "filters": {
-   "company": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "company": "7dcb7bde-eae6-4720-a7ac-e9f0b8eb869a",
    "period": "month",
    "compare": "previous",
    "from": "2026-12-01",
@@ -209,7 +209,8 @@
   },
   "filter_error": null,
   "currency_label": "د.ك",
-  "names_visible": true
+  "names_visible": true,
+  "cash_visible": true
  },
- "request_id": "6ea4e4b1-b33d-4d2d-b5d2-2581f29efcb8"
+ "request_id": "59ae105e-6cb4-4555-b1df-0d2217849e4e"
 }

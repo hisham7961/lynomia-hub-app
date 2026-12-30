@@ -1,12 +1,15 @@
 {
  "data": {
+  "basis": [
+   "المرتجعُ لا يُطرح: ما رُدّ بعد البيع يبقى محسوباً بكميّته ومبلغه، لأن الأرقامَ من أوامر البيع لا من فواتيرها."
+  ],
   "companies": [
    {
-    "key": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+    "key": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
     "label": "شركة ألف"
    }
   ],
-  "company": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+  "company": "658ee935-bee3-47ab-bde2-f7c8df010bbb",
   "lists": [
    {
     "key": "champions",
@@ -49,6 +52,10 @@
     "label": "خاملون"
    },
    {
+    "key": "subscribed",
+    "label": "مشتركون"
+   },
+   {
     "key": "lapsed",
     "label": "توقّفوا عن الشراء بعد انتظام"
    },
@@ -87,8 +94,8 @@
     "to": "2026-12-30",
     "days": 365
    },
-   "customers": 5,
-   "total": "25784.000",
+   "customers": 6,
+   "total": "27484.000",
    "segments": [
     {
      "key": "champions",
@@ -114,8 +121,8 @@
      "says": "يطلبون بانتظام، وآخرُ أمرٍ قريبٌ بما يكفي",
      "condition": "آخرُ أمرٍ قبل 120 يوماً فأقلّ، الأوامر أكثرُ من 2",
      "customers": 2,
-     "amount": "23614.000",
-     "share": "91.6"
+     "amount": "24514.000",
+     "share": "89.2"
     },
     {
      "key": "new",
@@ -142,7 +149,7 @@
      "condition": "آخرُ أمرٍ قبل 60 يوماً فأقلّ، الأوامر 2 فأقلّ، القيمة 20,000 د.ك فأقلّ",
      "customers": 1,
      "amount": "850.000",
-     "share": "3.3"
+     "share": "3.1"
     },
     {
      "key": "attention",
@@ -160,7 +167,7 @@
      "condition": "آخرُ أمرٍ قبل 121 يوماً فأكثر، الأوامر أكثرُ من 2",
      "customers": 1,
      "amount": "1200.000",
-     "share": "4.7"
+     "share": "4.4"
     },
     {
      "key": "lost",
@@ -169,7 +176,7 @@
      "condition": "آخرُ أمرٍ قبل 241 يوماً فأكثر، الأوامر 1 فأقلّ",
      "customers": 1,
      "amount": "120.000",
-     "share": "0.5"
+     "share": "0.4"
     },
     {
      "key": "hibernating",
@@ -179,6 +186,15 @@
      "customers": 0,
      "amount": "0.000",
      "share": "0.0"
+    },
+    {
+     "key": "subscribed",
+     "label": "مشتركون",
+     "says": "آخرُ أمرٍ لهم قديم، ولهم اشتراكٌ جارٍ في أودو يُفوتر بلا أمرٍ جديد",
+     "condition": "اشتراكٌ حالُه «جارٍ»، وآخرُ أمرٍ خارجَ حدود القريب",
+     "customers": 1,
+     "amount": "800.000",
+     "share": "2.9"
     }
    ],
    "unnamed": null,
@@ -217,16 +233,17 @@
     "to": "2026-12-30",
     "days": 730
    },
-   "regular": 3,
+   "regular": 4,
    "irregular": 2,
    "state": "ok",
    "reason": null,
-   "currency": "KWD"
+   "currency": "KWD",
+   "subscribed": 1
   },
   "subscriptions": {
    "currency_label": "د.ك",
    "currency": "KWD",
-   "monthly": "120.000",
+   "monthly": "165.000",
    "monthly_reason": null,
    "state": "ok",
    "reason": null,
@@ -239,7 +256,7 @@
    },
    "soon_until": "2027-01-29",
    "counts": {
-    "active": 2,
+    "active": 3,
     "renewing": 1,
     "overdue": 1,
     "started": 1,
@@ -256,5 +273,5 @@
    "assignees": []
   }
  },
- "request_id": "7483b394-5465-45d6-b2f3-464fdd3fb1c4"
+ "request_id": "147b4749-5796-4fde-9448-3a59492a1b35"
 }

@@ -1,6 +1,6 @@
 # مصفوفة تغطية القدرات (§124)
 
-المصدر: `contracts/mobile-capabilities.json` (١٦٢ نداءً على ١٤٣ مساراً · خلفية v2.635.0). الحالة:
+المصدر: `contracts/mobile-capabilities.json` (١٦٢ نداءً على ١٤٣ مساراً · خلفية v2.635.2). الحالة:
 `IMPLEMENTED` مبنية ومختبرة · `NOT_APPLICABLE` ليست شاشة جوال بطبيعتها ·
 `BLOCKED_EXTERNAL_CONFIG` تنتظر اعتماداً خارجياً فقط · `BACKEND_GAP` فجوة عقد.
 

@@ -7,10 +7,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lynomia_hub_app/features/workday/work_repository.dart';
 import 'package:lynomia_hub_app/design/icons.dart';
 import 'package:lynomia_hub_app/design/viz.dart';
 import 'package:lynomia_hub_app/design/widgets.dart';
-import 'package:lynomia_hub_app/features/workday/work_repository.dart';
 
 import '../fakes/fakes.dart';
 import 'screens_test.dart' show openAt;

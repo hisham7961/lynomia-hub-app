@@ -36,8 +36,8 @@ class ChannelRepository extends FeatureApi {
   Future<J> fork(String id, List<String> people) =>
       write('POST', 'groups/$id/participants', {'participants': people});
   Future<J> join(String id) => write('POST', 'conversations/$id/join');
-  Future<J> favorite(String id) => write('POST', 'conversations/$id/favorite');
-  Future<J> archive(String id) => write('POST', 'conversations/$id/archive');
+  Future<J> favorite(String id) => toggle('conversations/$id/favorite');
+  Future<J> archive(String id) => toggle('conversations/$id/archive');
   Future<J> notify(String id, String mode) =>
       write('PUT', 'conversations/$id/notify', {'pref': mode});
   Future<J> addMember(String id, String user) =>

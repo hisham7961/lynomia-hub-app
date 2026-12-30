@@ -127,19 +127,7 @@ class _RecordScreenState extends State<RecordScreen> {
   Future<void> _runAction(ActionSpec spec) async {
     final l = context.l;
     // نسخة تُستعاد تُختار من السجل نفسه لا برقم يُكتب.
-    if (spec.needs.contains('version')) {
-      final version = await showVersions(context, widget.module, widget.id);
-      if (version == null || !mounted) return;
-      return _guarded(
-        () => context.hub.modules.runAction(
-          widget.module,
-          widget.id,
-          spec,
-          input: {'version': version},
-        ),
-        l.actionDone,
-      );
-    }
+    if (spec.needs.contains('version')) return _versions(spec);
     // تمييز الإجراء (§56): هدام ⇒ تأكيد؛ محمي ⇒ إعلام بالتصفيف.
     if ((spec.destructive || spec.requiresApproval) &&
         !await lynConfirm(
@@ -158,6 +146,26 @@ class _RecordScreenState extends State<RecordScreen> {
     await _guarded(
       () => context.hub.modules.runAction(widget.module, widget.id, spec),
       l.actionDone,
+    );
+  }
+
+  /// سجل النسخ؛ والاستعادة تُعرض وتُرسل حين يتيحها الخادم لهذا السجل وحده.
+  Future<void> _versions([ActionSpec? restore]) async {
+    final version = await showVersions(
+      context,
+      widget.module,
+      widget.id,
+      restorable: restore != null,
+    );
+    if (version == null || restore == null || !mounted) return;
+    await _guarded(
+      () => context.hub.modules.runAction(
+        widget.module,
+        widget.id,
+        restore,
+        input: {'version': version},
+      ),
+      context.l.actionDone,
     );
   }
 
@@ -254,7 +262,11 @@ class _RecordScreenState extends State<RecordScreen> {
                 _menu(
                   LynIcons.history,
                   l.recordHistory,
-                  () => showVersions(context, widget.module, widget.id),
+                  () => _versions(
+                    _actions?.actions
+                        .where((a) => a.needs.contains('version'))
+                        .firstOrNull,
+                  ),
                 ),
                 if (schema.can.d)
                   _menu(LynIcons.trash2, l.actionDelete, _delete),
@@ -686,51 +698,55 @@ class _ActionsTab extends StatelessWidget {
 }
 
 /// سجل النسخ — يعيد رقم النسخة المختارة للاستعادة، أو `null`.
-Future<int?> showVersions(BuildContext context, String module, String id) =>
-    showModalBottomSheet<int>(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) => SizedBox(
-        height: MediaQuery.sizeOf(ctx).height * .75,
-        child: LoadView<J>(
-          load: () => context.hub.extras.versions(module, id),
-          emptyWhen: (d) => d.l('versions').isEmpty,
-          builder: (ctx, d, _) => LynList(
-            children: [
-              Text(ctx.l.recordHistory, style: ctx.text.titleLarge),
-              const SizedBox(height: Gap.m),
-              for (final x in d.l('versions'))
-                LynRow(
-                  leading: LynAvatar(x.str('by'), size: 36),
-                  title: ctx.l.recordVersion(x.i('version')),
-                  subtitle: [
-                    if (x.strings('changed').isNotEmpty)
-                      ctx.l.recordChanged(x.strings('changed').join('، ')),
-                    ctx.ago(x.at('at')),
-                  ].join(' · '),
-                  trailing: x.b('current')
-                      ? StatusPill(ctx.l.recordVersionCurrent, tone: Tone.ok)
-                      : x.b('restorable')
-                      ? IconButton(
-                          tooltip: ctx.l.recordRestoreVersion,
-                          icon: const Icon(LynIcons.archiveRestore, size: 18),
-                          onPressed: () async {
-                            if (await lynConfirm(
-                                  ctx,
-                                  title: ctx.l.recordRestoreVersion,
-                                  body: ctx.l.recordRestoreBody,
-                                  action: ctx.l.recordRestoreVersion,
-                                  cancel: ctx.l.actionCancel,
-                                ) &&
-                                ctx.mounted) {
-                              Navigator.pop(ctx, x.i('version'));
-                            }
-                          },
-                        )
-                      : null,
-                ),
-            ],
-          ),
-        ),
+Future<int?> showVersions(
+  BuildContext context,
+  String module,
+  String id, {
+  required bool restorable,
+}) => showModalBottomSheet<int>(
+  context: context,
+  isScrollControlled: true,
+  builder: (ctx) => SizedBox(
+    height: MediaQuery.sizeOf(ctx).height * .75,
+    child: LoadView<J>(
+      load: () => context.hub.extras.versions(module, id),
+      emptyWhen: (d) => d.l('versions').isEmpty,
+      builder: (ctx, d, _) => LynList(
+        children: [
+          Text(ctx.l.recordHistory, style: ctx.text.titleLarge),
+          const SizedBox(height: Gap.m),
+          for (final x in d.l('versions'))
+            LynRow(
+              leading: LynAvatar(x.o('by').str('name'), size: 36),
+              title: ctx.l.recordVersion(x.i('version')),
+              subtitle: [
+                if (x.strings('changed').isNotEmpty)
+                  ctx.l.recordChanged(x.strings('changed').join('، ')),
+                ctx.ago(x.at('at')),
+              ].join(' · '),
+              trailing: x.b('current')
+                  ? StatusPill(ctx.l.recordVersionCurrent, tone: Tone.ok)
+                  : restorable && x.b('restorable')
+                  ? IconButton(
+                      tooltip: ctx.l.recordRestoreVersion,
+                      icon: const Icon(LynIcons.archiveRestore, size: 18),
+                      onPressed: () async {
+                        if (await lynConfirm(
+                              ctx,
+                              title: ctx.l.recordRestoreVersion,
+                              body: ctx.l.recordRestoreBody,
+                              action: ctx.l.recordRestoreVersion,
+                              cancel: ctx.l.actionCancel,
+                            ) &&
+                            ctx.mounted) {
+                          Navigator.pop(ctx, x.i('version'));
+                        }
+                      },
+                    )
+                  : null,
+            ),
+        ],
       ),
-    );
+    ),
+  ),
+);

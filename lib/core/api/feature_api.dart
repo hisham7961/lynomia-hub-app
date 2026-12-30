@@ -21,6 +21,10 @@ abstract class FeatureApi {
         ),
       );
 
+  /// نقطة **تبديل** لا تقرأ مفتاح التكرار: محاولة ثانية بعد رد ضائع تعكسها،
+  /// فلا إعادة آلية — يُقال الفشل ويُقرأ الحال من جديد.
+  Future<J> toggle(String path) async => J(await api.sendData('POST', path));
+
   Future<J> write(
     String method,
     String path, [

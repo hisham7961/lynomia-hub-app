@@ -93,10 +93,15 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
                 const SizedBox(height: Gap.l),
                 OutlinedButton(
                   onPressed: () => lynRun(context, () async {
+                    final next = _page + 1;
                     final p = await this.context.hub.approvals.pending(
-                      page: ++_page,
+                      page: next,
                     );
-                    if (mounted) setState(() => _more.addAll(p.items));
+                    if (!mounted) return;
+                    setState(() {
+                      _page = next;
+                      _more.addAll(p.items);
+                    });
                   }),
                   child: Text(l.loadMore),
                 ),

@@ -73,7 +73,12 @@ class _SalesScreenState extends State<SalesScreen> {
       lastDate: now,
     );
     if (r != null) {
-      await _set({'period': v, 'from': _iso(r.start), 'to': _iso(r.end)});
+      await _set({
+        'period': v,
+        'from': _iso(r.start),
+        'to': _iso(r.end),
+        'span': '',
+      });
     }
   }
 
@@ -422,6 +427,7 @@ class _FollowUp extends StatelessWidget {
         'from': d.str('from'),
         'to': d.str('to'),
         'compare': d.str('comparison'),
+        'span': d.str('span'),
         ...input,
       });
     });

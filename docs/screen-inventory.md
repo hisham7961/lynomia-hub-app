@@ -3,7 +3,7 @@
 | المسار | الغرض | اعتماد الخلفية | الصلاحية/القدرة | دون اتصال | الرابط العميق |
 |---|---|---|---|---|---|
 | `/launch` | بوابة الإقلاع الحتمية | `app-config` (+`bootstrap` عند جلسة) | عامة | حالات صريحة: انقطاع/صيانة/قفل/تحديث | يُنتظر ثم يعاد التوجيه |
-| `/login` | دخول + MFA | `auth/login`, `auth/mfa/verify` | عامة | رسالة شبكة صادقة | — |
+| `/login` | دخول + MFA، وبرمز استرداد لمن أعلنه الخادم له | `auth/login`, `auth/mfa/verify` | عامة | رسالة شبكة صادقة | — |
 | `/home` | الرئيسية | `home` | الجلسة | خطأ قابل للإعادة | عناصرها وجهات `{module,id}` |
 | `/mywork` | مهامي: الدور عليك وأبواب اليوم | `ops/overview`, `home`, `dm/threads` | الجلسة | كالرئيسية | مداخل للاعتمادات/الإشعارات/الرسائل |
 | `/domains`, `/domains/:key` | المجالات ← أقسام ← وجهات | `bootstrap.ia`/`navigation` | منطق خادمياً | من لقطة bootstrap | وجهات module ⇒ `/m/*` |
@@ -35,5 +35,13 @@
 | `/ops/books/aging` | الذمم وأعمارها، ثم مستنداتها | `ops/books/aging` | كذلك | يتطلب اتصالاً | الطرف ⇒ مستنداته |
 | `/ops/books/lines`, `/ops/books/receipts` | القيود والدفعات خلف الرقم | `ops/books/lines`, `receipts` | كذلك | يتطلب اتصالاً | — |
 | `/ops/stock`, `/ops/stock/item` | ماذا سينفد ومتى، ثم حساب الصنف | `ops/stock*` | `access.stock` | يتطلب اتصالاً | المهمة ⇒ `/r/tasks/*` |
-| `/ops/customers`, `/ops/customers/list` | من توقف، والشرائح، والاشتراكات | `ops/customers*` | `access.customers`، والقوائم لمن يرى الأسماء | يتطلب اتصالاً | العميل ⇒ أوامره في `ops/sales/evidence` |
+| `/ops/customers`, `/ops/customers/list` | من توقف، والشرائح، والاشتراكات، وسبب القائمة المجهولة | `ops/customers*` | `access.customers`، والقوائم لمن يرى الأسماء | يتطلب اتصالاً | العميل ⇒ أوامره في `ops/sales/evidence` |
+| `/ops/workforce`, `/ops/workforce/:id` | الموظفون الرقميون: ما ينتظر إنساناً، والإيقاف ورفعه، وشروط كل منهم وعمله | `ops/workforce*` | `access.workforce`، و`can` لكل موظف وإيقاف | يتطلب اتصالاً | المهمة ⇒ `/ops/workforce/tasks/*` |
+| `/ops/workforce/tasks/:task` | عمل الموظف الرقمي في مهمة: مسودته ومصادرها، وقبولها أو إعادتها | `ops/workforce/tasks/{task}`, `runs/*` | `can_decide` و`can_return` | يتطلب اتصالاً | المهمة ⇒ `/r/tasks/*` |
+| `/ops/plans`, `/ops/plans/:id` | الخطة الاستراتيجية: أين نحن منها، وما تأخر ولماذا | `ops/plans*` | `access.plans`، وما لا يُقرأ سجله بلا اسم ولا رقم | يتطلب اتصالاً | `screen: plan` |
+| `/ops/plans/:id/review`, `/ops/plans/:id/reviews/:review` | تسجيل مراجعة اليوم، وقراءة مراجعة سابقة | `ops/plans/{id}/reviews*` | `review` من الخادم | يتطلب اتصالاً؛ ما كُتب يبقى | القرار ⇒ `/r/decisions/*` |
+| `/ops/compliance`, `/ops/compliance/:module/:id` | الالتزامات والمخاطر بحكم الخادم، وأدلة كل سجل | `ops/compliance*` | `access.compliance`، والأقسام من `sections` | يتطلب اتصالاً | `screen: compliance` |
+| `/ops/compliance/:module/:id/evidence` | إسناد ملف دليلاً بتاريخه | `…/evidence` (multipart) | `can_attach`، والموعد لمن له `can_move_due` | يتطلب اتصالاً؛ ما كُتب يبقى | — |
+| `/ops/continuity`, `/ops/continuity/:id` | خطط الاستمرارية وتمارينها | `ops/continuity*` | `access.continuity` | يتطلب اتصالاً | `screen: compliance` بقسم `plans` |
+| `/ops/continuity/:id/exercise` | تسجيل نتيجة تمرين، ومهمة لما كشفه | `…/exercises` | `can_record` و`can_open_task` | يتطلب اتصالاً؛ ما كُتب يبقى | المهمة ⇒ `/r/tasks/*` |
 | `/portal/tickets`, `/portal/tickets/:id` | طلبات دعم العميل | `portal/tickets*` | حساب عميل | يتطلب اتصالاً | — |

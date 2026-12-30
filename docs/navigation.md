@@ -21,6 +21,9 @@
   /ops/sales(/evidence)
   /ops/books(/statement/:kind | /aging | /lines | /receipts)
   /ops/stock(/item)  /ops/customers(/list)
+  /ops/workforce(/:id | /tasks/:task)
+  /ops/plans(/:id(/review | /reviews/:review))
+  /ops/compliance(/:module/:id(/evidence))  /ops/continuity(/:id(/exercise))
 قشرة العميل: /portal … /portal/tickets(/:id)
 ```
 

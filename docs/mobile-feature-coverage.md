@@ -1,12 +1,13 @@
 # مصفوفة تغطية القدرات (§124)
 
-المصدر: `contracts/mobile-capabilities.json` (١٧٩ نداءً على ١٦٠ مساراً · خلفية v2.637.0). الحالة:
+المصدر: `contracts/mobile-capabilities.json` (١٩٨ نداءً على ١٧٩ مساراً · خلفية v2.639.0). الحالة:
 `IMPLEMENTED` مبنية ومختبرة · `NOT_APPLICABLE` ليست شاشة جوال بطبيعتها ·
 `BLOCKED_EXTERNAL_CONFIG` تنتظر اعتماداً خارجياً فقط · `BACKEND_GAP` فجوة عقد.
 
 | قدرة الخلفية | العقد | موضع التطبيق | مدخل الواجهة | سياسة الاتصال | الاختبارات | الحالة |
 |---|---|---|---|---|---|---|
 | دخول/MFA/تحديث/خروج/خروج شامل | `auth/login,mfa/verify,refresh,logout,logout-all` | `core/auth` | شاشة الدخول + حسابي | ONLINE | auth_flow + api_client | IMPLEMENTED (القفل البيومتري لم يُجرَّب على جهاز) |
+| الدخول برمز استرداد | `auth/login` (`details.methods`), `auth/mfa/verify` | `RecoveryCode` + شاشة الدخول | «ليس معي الهاتف»، حين يعلن الخادم `recovery` | ONLINE (لا يُحفظ ولا يُسجَّل ولا يعاد إرساله) | `login_recovery_test` | IMPLEMENTED (الخادم يعلنه من v2.640.0، وعلى v2.639.0 لا يظهر شيء) |
 | جلسات الجوال + إبطال | `auth/sessions[,/{id}]` | `AuthRepository.sessions/revoke` | حسابي ← الجلسات | ONLINE | auth_flow | IMPLEMENTED |
 | التصعيد | `auth/step-up` | `runWithStepUp` | حوار عند 428 | ONLINE | auth_flow | IMPLEMENTED |
 | app-config/health | `app-config`, `health` | `AppConfigRepository` + `ResumeCoordinator` | بوابة الإقلاع + العودة للواجهة (صيانة/إصدار أحدث) | عامة | auth_flow + `platform_app_test` | IMPLEMENTED |
@@ -37,7 +38,7 @@
 | عهدتي ووثائقي | `me/custody`, `me/documents[,/{id}/file]` | `WorkRepository` | حسابي/المجالات ← العهدة | ONLINE | `work_screens_test` | IMPLEMENTED |
 | تسليم العهدة (٤) | `custody/{id}/…` | `RecordExtras` | إجراءات سجل الأصل | ONLINE + تصعيد | `live_and_ops_test` | IMPLEMENTED (كان يُرفض دائماً لغياب التاريخ حتى v1.1.0) |
 | قرار الإجازة (٢) | `leaves/{id}/decision,decide` | `RecordExtras` | إجراءات سجل الإجازة، وسبب غيابها | ONLINE | screens + `workflow_app_test` | IMPLEMENTED |
-| المالية (٥) | `fin/{id}/pay…`, `quotes/{id}/send,accept`, `purchases/{id}/receive` | `RecordExtras` | إجراءات السجل | ONLINE + تصعيد | `work_screens_test` | IMPLEMENTED |
+| المالية (٥) | `fin/{id}/pay…`, `quotes/{id}/send,accept`, `purchases/{id}/receive` | `RecordExtras` | إجراءات السجل | ONLINE + تصعيد | `work_screens_test` | IMPLEMENTED («بلا حساب» وتنبيه الحساب الذي لا يظهر: حين يعيد الخادم `no_bank_id` و`document_bank_unlisted`، وهما بعد v2.639.0) |
 | الجرد (٦) | `inventory/sessions…` | `InventoryRepository` | الماسح/المجالات ← الجرد | ONLINE + تصعيد | `work_screens_test` | IMPLEMENTED |
 | القنوات والمجموعات | `conversations…`, `groups…` | `ChannelRepository` | الرسائل ← القنوات | ONLINE | `work_screens_test`, `live_and_ops_test` (الأدوار)، `workflow_app_test` (توسيع مجموعة) | IMPLEMENTED (بلا مؤشر «يكتب الآن») |
 | المحفوظات (٣) | `saved` | `ChannelRepository` | الرسائل ← المحفوظات | ONLINE | `live_and_ops_test` | IMPLEMENTED |
@@ -48,12 +49,16 @@
 | دفاتر الشركة (٥) | `ops/books[/statement/{kind}·/aging·/lines·/receipts]` | `OpsRepository.books*` | المجالات ← دفاتر الشركة، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
 | ماذا سينفد ومتى (٤) | `ops/stock[/item·/followup·/followup/reject]` | `OpsRepository.stock*` | المجالات ← ماذا سينفد ومتى، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
 | عملاؤنا ومن نخسره (٤) | `ops/customers[/list·/followup·/followup/reject]` | `OpsRepository.customers*` | المجالات ← عملاؤنا ومن نخسره، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
+| الموظفون الرقميون (٧) | `ops/workforce[/{deployment}·/tasks/{task}·/runs/{run}/accept·/return·/holds·/holds/{hold}/lift]` | `OpsRepository.workforce*` | المجالات ← الموظفون الرقميون، والإشعار، وسجل المهمة وقائمتها | ONLINE | `workforce_app_test` | IMPLEMENTED (الشروط وإسناد العمل من الويب: لا مسار لهما) |
+| الخطط (٤) | `ops/plans[/{id}·/{id}/reviews·/{id}/reviews/{rid}]` | `OpsRepository.plan*` | المجالات ← الخطة الاستراتيجية، والإشعار | ONLINE | `plans_app_test` | IMPLEMENTED (قراءة ومراجعة؛ الكتابة والاعتماد من الويب) |
+| الامتثال والالتزامات (٥) | `ops/compliance[/{module}/{id}·/{module}/{id}/evidence]`, `ops/{what}/followup[/reject]` | `OpsRepository.compliance/duty/attachEvidence/dutiesFollowUp` | المجالات ← الامتثال والالتزامات، والإشعار، وأعلى سجل الالتزام والتزام العقد والخطر والسياسة | ONLINE (الدليل بمفتاح ثابت) | `duties_app_test` | IMPLEMENTED (سحب الدليل وإسناد السجل من الويب) |
+| خطط الاستمرارية (٣) | `ops/continuity[/{id}·/{id}/exercises]` | `OpsRepository.continuity*` | المجالات ← خطط الاستمرارية، والإشعار | ONLINE | `duties_app_test` | IMPLEMENTED (قراءة وتسجيل تمرين ومتابعة؛ الكتابة والاعتماد من الويب) |
 | طلبات دعم العميل (٤) | `portal/tickets…` | `PortalRepository` | بيت العميل ← طلبات الدعم | ONLINE | screens | IMPLEMENTED |
 | الحضور الآني | `presence`, `…/typing` | — | — | — | — | NOT_APPLICABLE (أُزيل بقرار موثق؛ يلزمه اتصال حي) |
 
 ## الحصيلة
 
-- الخلفية v2.637.0: **179 نداءً على 160 مساراً**. اختبار
+- الخلفية v2.639.0: **198 نداءً على 179 مساراً**. اختبار
   `test/contract/` يقابل كل نداء حرفي في `lib/` بمساره في العقد، وكل نداء في
   العقد إما مستعمل وإما في قائمة المتروك عمداً بسببه.
 - **بلا واجهة عمداً:** إدارة الدفع للمالك، الحضور الآني و«يكتب الآن» —

@@ -2128,4 +2128,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get channelsRoleOwnerDrop => 'لن يملك إدارة القناة بعد هذا التغيير.';
+
+  @override
+  String get notificationChannelName => 'إشعارات لينوميا هب';
+
+  @override
+  String get notificationChannelDescription =>
+      'الرسائل والاعتمادات والتنبيهات من مساحة عملك';
+
+  @override
+  String get pushPermissionDenied =>
+      'مرفوضة — فعّل إذن الإشعارات من إعدادات الجهاز';
+
+  @override
+  String get pushAwaitingToken => 'مهيأة — بانتظار رمز الجهاز';
+
+  @override
+  String get pushBannerDefaultTitle => 'إشعار جديد';
+
+  @override
+  String get pushBannerOpen => 'فتح';
+
+  @override
+  String get pushTestReceived => 'وصل إشعار تجريبي من مركز منصة الجوال';
+
+  @override
+  String get notificationNoTarget => 'لا وجهة لهذا الإشعار';
+
+  @override
+  String get appVersionTitle => 'إصدار التطبيق';
+
+  @override
+  String get updateAvailableTitle => 'إصدار أحدث متاح';
+
+  @override
+  String get updateAvailableBody => 'التحديث اختياري الآن — افتح المتجر';
+
+  @override
+  String get supportTitle => 'الدعم';
+
+  @override
+  String get pinsTitle => 'المثبتات';
+
+  @override
+  String get pinsHint =>
+      'ما تثبته هنا يظهر في الرئيسية على الجوال وفي شريطك على الويب.';
+
+  @override
+  String pinsCount(int count, int max) {
+    return 'مثبت $count من $max';
+  }
+
+  @override
+  String get pinsFilter => 'ابحث في الوجهات';
+
+  @override
+  String get pinsEdit => 'تعديل';
+
+  @override
+  String get accountAbout => 'التطبيق';
+
+  @override
+  String stateOfflineSyncedAt(String when) {
+    return 'آخر مزامنة $when';
+  }
 }

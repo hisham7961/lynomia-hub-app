@@ -2141,4 +2141,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get channelsRoleOwnerDrop => 'They will no longer manage the channel.';
+
+  @override
+  String get notificationChannelName => 'Lynomia Hub notifications';
+
+  @override
+  String get notificationChannelDescription =>
+      'Messages, approvals and alerts from your workspace';
+
+  @override
+  String get pushPermissionDenied =>
+      'Denied — enable notification permission in device settings';
+
+  @override
+  String get pushAwaitingToken => 'Configured — waiting for the device token';
+
+  @override
+  String get pushBannerDefaultTitle => 'New notification';
+
+  @override
+  String get pushBannerOpen => 'Open';
+
+  @override
+  String get pushTestReceived =>
+      'Test notification received from the Mobile Platform center';
+
+  @override
+  String get notificationNoTarget => 'This notification has nothing to open';
+
+  @override
+  String get appVersionTitle => 'App version';
+
+  @override
+  String get updateAvailableTitle => 'A newer version is available';
+
+  @override
+  String get updateAvailableBody =>
+      'Updating is optional for now — open the store';
+
+  @override
+  String get supportTitle => 'Support';
+
+  @override
+  String get pinsTitle => 'Pinned';
+
+  @override
+  String get pinsHint =>
+      'What you pin here appears on your home screen, and in your sidebar on the web.';
+
+  @override
+  String pinsCount(int count, int max) {
+    return '$count of $max pinned';
+  }
+
+  @override
+  String get pinsFilter => 'Search destinations';
+
+  @override
+  String get pinsEdit => 'Edit';
+
+  @override
+  String get accountAbout => 'About';
+
+  @override
+  String stateOfflineSyncedAt(String when) {
+    return 'Last synced $when';
+  }
 }

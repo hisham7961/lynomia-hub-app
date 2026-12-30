@@ -1137,5 +1137,41 @@
   "channelsRoleMemberHint": "يقرأ ويكتب",
   "channelsRoleGuestHint": "يقرأ ولا يكتب",
   "channelsRoleOwnerGrant": "سيدير القناة وأعضاءها مثلك، ويمكنه تغيير دورك.",
-  "channelsRoleOwnerDrop": "لن يملك إدارة القناة بعد هذا التغيير."
+  "channelsRoleOwnerDrop": "لن يملك إدارة القناة بعد هذا التغيير.",
+  "notificationChannelName": "إشعارات لينوميا هب",
+  "notificationChannelDescription": "الرسائل والاعتمادات والتنبيهات من مساحة عملك",
+  "pushPermissionDenied": "مرفوضة — فعّل إذن الإشعارات من إعدادات الجهاز",
+  "pushAwaitingToken": "مهيأة — بانتظار رمز الجهاز",
+  "pushBannerDefaultTitle": "إشعار جديد",
+  "pushBannerOpen": "فتح",
+  "pushTestReceived": "وصل إشعار تجريبي من مركز منصة الجوال",
+  "notificationNoTarget": "لا وجهة لهذا الإشعار",
+  "appVersionTitle": "إصدار التطبيق",
+  "updateAvailableTitle": "إصدار أحدث متاح",
+  "updateAvailableBody": "التحديث اختياري الآن — افتح المتجر",
+  "supportTitle": "الدعم",
+  "pinsTitle": "المثبتات",
+  "pinsHint": "ما تثبته هنا يظهر في الرئيسية على الجوال وفي شريطك على الويب.",
+  "pinsCount": "مثبت {count} من {max}",
+  "@pinsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "pinsFilter": "ابحث في الوجهات",
+  "pinsEdit": "تعديل",
+  "accountAbout": "التطبيق",
+  "stateOfflineSyncedAt": "آخر مزامنة {when}",
+  "@stateOfflineSyncedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  }
 }

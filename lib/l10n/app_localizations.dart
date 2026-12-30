@@ -4021,6 +4021,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لن يملك إدارة القناة بعد هذا التغيير.'**
   String get channelsRoleOwnerDrop;
+
+  /// No description provided for @notificationChannelName.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات لينوميا هب'**
+  String get notificationChannelName;
+
+  /// No description provided for @notificationChannelDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرسائل والاعتمادات والتنبيهات من مساحة عملك'**
+  String get notificationChannelDescription;
+
+  /// No description provided for @pushPermissionDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوضة — فعّل إذن الإشعارات من إعدادات الجهاز'**
+  String get pushPermissionDenied;
+
+  /// No description provided for @pushAwaitingToken.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهيأة — بانتظار رمز الجهاز'**
+  String get pushAwaitingToken;
+
+  /// No description provided for @pushBannerDefaultTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار جديد'**
+  String get pushBannerDefaultTitle;
+
+  /// No description provided for @pushBannerOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح'**
+  String get pushBannerOpen;
+
+  /// No description provided for @pushTestReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل إشعار تجريبي من مركز منصة الجوال'**
+  String get pushTestReceived;
+
+  /// No description provided for @notificationNoTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا وجهة لهذا الإشعار'**
+  String get notificationNoTarget;
+
+  /// No description provided for @appVersionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار التطبيق'**
+  String get appVersionTitle;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار أحدث متاح'**
+  String get updateAvailableTitle;
+
+  /// No description provided for @updateAvailableBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحديث اختياري الآن — افتح المتجر'**
+  String get updateAvailableBody;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدعم'**
+  String get supportTitle;
+
+  /// No description provided for @pinsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المثبتات'**
+  String get pinsTitle;
+
+  /// No description provided for @pinsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تثبته هنا يظهر في الرئيسية على الجوال وفي شريطك على الويب.'**
+  String get pinsHint;
+
+  /// No description provided for @pinsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثبت {count} من {max}'**
+  String pinsCount(int count, int max);
+
+  /// No description provided for @pinsFilter.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في الوجهات'**
+  String get pinsFilter;
+
+  /// No description provided for @pinsEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get pinsEdit;
+
+  /// No description provided for @accountAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطبيق'**
+  String get accountAbout;
+
+  /// No description provided for @stateOfflineSyncedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة {when}'**
+  String stateOfflineSyncedAt(String when);
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,12 @@
+# قالب توقيع إصدار Android. انسخه إلى مكان خارج المستودع وأشر إليه بـ
+# LYNOMIA_KEY_PROPERTIES، أو إلى android/key.properties (متجاهَل في git).
+# بلا قيم حقيقية يفشل بناء الإصدار ولا يُوقَّع بمفتاح debug. راجع docs/OWNER_SETUP.md §٥.
+#
+#   keytool -genkeypair -v -keystore ~/keys/lynomia-upload.jks -alias upload \
+#           -keyalg RSA -keysize 4096 -validity 10000
+#
+# storeFile نسبي إلى مجلد android/ أو مسار مطلق خارج المستودع (المفضل).
+storeFile=/ABSOLUTE/PATH/OUTSIDE/REPO/lynomia-upload.jks
+storePassword=REPLACE_BEFORE_STORE_RELEASE
+keyAlias=upload
+keyPassword=REPLACE_BEFORE_STORE_RELEASE

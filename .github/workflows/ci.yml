@@ -1,10 +1,25 @@
-# بوابة CI (§137) — تنسيق/تحليل/اختبارات (وحدات+widget+عقود) + بناء Android تجريبي.
-# لا اعتماد إنتاجي مطلوب — كل الاختبارات على fakes ولقطات العقد الملتزمة.
+# بوابة CI — تنسيق وتحليل واختبارات، ثم بناء Android وiOS.
+# لا اعتماد مطلوب للبوابة: الاختبارات على Fakes ولقطات العقد الملتزمة.
+# الإصدار الموقَّع يُبنى فقط حين توجد أسراره (docs/OWNER_SETUP.md §٦):
+#   secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
+#            ANDROID_KEY_PASSWORD, FIREBASE_DEFINES_JSON (اختياري)
+#   vars:    LYNOMIA_ANDROID_APP_ID, LYNOMIA_APP_LINK_HOST, API_BASE_URL
 name: ci
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.47.2'
 
 jobs:
   quality:
@@ -13,46 +28,117 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.2'
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
       - run: flutter pub get
       - name: Dart format check
         run: dart format --set-exit-if-changed .
       - name: Analyze
         run: flutter analyze
-      - name: Tests (unit + widget + contract)
+      - name: Tests (unit + widget + contract + governance)
         run: flutter test
 
-  android-build:
+  android:
     runs-on: ubuntu-latest
     needs: quality
+    env:
+      LYNOMIA_ANDROID_APP_ID: ${{ vars.LYNOMIA_ANDROID_APP_ID }}
+      LYNOMIA_APP_LINK_HOST: ${{ vars.LYNOMIA_APP_LINK_HOST }}
+      HAS_RELEASE_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
+          cache: gradle
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.2'
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
       - run: flutter pub get
-      - name: Build debug APK (smoke)
+      - name: Build debug APK (smoke — بلا اعتماد)
         run: flutter build apk --debug
 
-  # يفعل عند توفر عداء macOS للمشروع — بناء iOS بلا توقيع (§137).
-  ios-build:
-    if: ${{ false }}
+      - name: Release without a key must fail (لا توقيع بمفتاح debug)
+        if: env.HAS_RELEASE_KEY != 'true'
+        run: |
+          if flutter build appbundle --release > release.log 2>&1; then
+            echo "::error::بُني إصدار بلا مفتاح توقيع"; exit 1
+          fi
+          grep -q "Release signing is not configured" release.log || { cat release.log; exit 1; }
+
+      # الإصدار الموقَّع: فقط حين تتوفر أسراره. المفتاح خارج مجلد المستودع.
+      - name: Restore release keystore
+        if: env.HAS_RELEASE_KEY == 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+      - name: Firebase defines (اختياري)
+        if: env.HAS_RELEASE_KEY == 'true'
+        env:
+          FIREBASE_DEFINES_JSON: ${{ secrets.FIREBASE_DEFINES_JSON }}
+        run: |
+          if [ -n "$FIREBASE_DEFINES_JSON" ]; then
+            printf '%s' "$FIREBASE_DEFINES_JSON" > firebase.defines.json
+          else
+            echo '{}' > firebase.defines.json
+          fi
+      - name: Build release App Bundle
+        if: env.HAS_RELEASE_KEY == 'true'
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: |
+          flutter build appbundle --release \
+            --dart-define=APP_ENV=prod \
+            --dart-define=API_BASE_URL="$API_BASE_URL" \
+            --dart-define-from-file=firebase.defines.json
+      - name: Upload App Bundle
+        if: env.HAS_RELEASE_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 14
+      - name: Remove signing material
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks" firebase.defines.json
+
+  ios:
+    # دقائق macOS أغلى: على الطلبات والفرع الأساس والتشغيل اليدوي لا على كل دفعة.
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
     runs-on: macos-latest
     needs: quality
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.2'
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
       - run: flutter pub get
-      - run: flutter build ios --no-codesign
+      # بلا توقيع: يتحقق من المشروع والاستحقاقات والأيقونات والإضافات (SwiftPM) — التوقيع
+      # والرفع إلى App Store Connect يدويان أو بمسارٍ لاحق (OWNER_SETUP §٣).
+      - name: Build iOS (no codesign)
+        run: flutter build ios --no-codesign

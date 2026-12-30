@@ -92,9 +92,16 @@ class Stations extends StatelessWidget {
       child: ExcludeSemantics(
         child: LayoutBuilder(
           builder: (context, box) {
-            final w = math.max(box.maxWidth / labels.length, 78.0);
-            return _CenterScroll(
-              offset: w * (at + .5) - box.maxWidth / 2,
+            // عدد صحيح من المحطات في العرض، والتمرير يقف على حدودها: لا تسمية
+            // تُقص عند حافة، والأولى والأخيرة تظهران كاملتين.
+            final least = MediaQuery.textScalerOf(context).scale(78);
+            final fit = (box.maxWidth / least).floor().clamp(1, labels.length);
+            final w = box.maxWidth / fit;
+            return _StationScroll(
+              // تغير العرض (دوران) يعيد الوقوف على المحطة الحالية.
+              key: ValueKey((w, at)),
+              step: w,
+              first: (at - fit ~/ 2).clamp(0, labels.length - fit),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -178,20 +185,26 @@ class Stations extends StatelessWidget {
         );
 }
 
-/// تمرير أفقي يبدأ والمحطة الحالية في مرأى العين.
-class _CenterScroll extends StatefulWidget {
-  const _CenterScroll({required this.offset, required this.child});
+/// تمرير أفقي يبدأ والمحطة الحالية في مرأى العين، ويقف على حدود محطة.
+class _StationScroll extends StatefulWidget {
+  const _StationScroll({
+    super.key,
+    required this.step,
+    required this.first,
+    required this.child,
+  });
 
-  final double offset;
+  final double step;
+  final int first;
   final Widget child;
 
   @override
-  State<_CenterScroll> createState() => _CenterScrollState();
+  State<_StationScroll> createState() => _StationScrollState();
 }
 
-class _CenterScrollState extends State<_CenterScroll> {
+class _StationScrollState extends State<_StationScroll> {
   late final _c = ScrollController(
-    initialScrollOffset: math.max(0, widget.offset),
+    initialScrollOffset: widget.step * widget.first,
   );
 
   @override
@@ -204,9 +217,46 @@ class _CenterScrollState extends State<_CenterScroll> {
   Widget build(BuildContext context) => SingleChildScrollView(
     controller: _c,
     scrollDirection: Axis.horizontal,
-    physics: const ClampingScrollPhysics(),
+    physics: _StepPhysics(widget.step, parent: const ClampingScrollPhysics()),
     child: widget.child,
   );
+}
+
+class _StepPhysics extends ScrollPhysics {
+  const _StepPhysics(this.step, {super.parent});
+
+  final double step;
+
+  @override
+  _StepPhysics applyTo(ScrollPhysics? ancestor) =>
+      _StepPhysics(step, parent: buildParent(ancestor));
+
+  @override
+  Simulation? createBallisticSimulation(ScrollMetrics at, double velocity) {
+    if (at.outOfRange) return super.createBallisticSimulation(at, velocity);
+    final tolerance = toleranceFor(at);
+    final page = at.pixels / step;
+    final target =
+        (velocity > tolerance.velocity
+            ? page.ceil()
+            : velocity < -tolerance.velocity
+            ? page.floor()
+            : page.round()) *
+        step;
+    final to = target.clamp(at.minScrollExtent, at.maxScrollExtent);
+    return (to - at.pixels).abs() < tolerance.distance
+        ? null
+        : ScrollSpringSimulation(
+            spring,
+            at.pixels,
+            to,
+            velocity,
+            tolerance: tolerance,
+          );
+  }
+
+  @override
+  bool get allowImplicitScrolling => false;
 }
 
 /// ختم قرار: يهبط مرة ثم يستقر مائلاً. بتقليل الحركة يظهر مستقراً.

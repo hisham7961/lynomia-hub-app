@@ -61,6 +61,11 @@
 - `ops/customers` → `subscriptions.counts` بلا تسميات، فتؤخذ من `lists` وتُنزع سابقتها.
   المقترح: `subscriptions.states: [{key, label, count}]`.
 - `screen: customers` قد يحمل `segment` بلا وصف في العقد، فيُهمل. المقترح: وصفه أو حذفه.
+- `basis` في `ops/stock` و`ops/customers` قائمة جمل بلا مفاتيح، فتُعرض كلها معاً تحت
+  الأرقام لا كل جملة بجانب رقمها. المقترح: `basis: [{key, text}]`.
+- `ops/customers/list` قبل اكتمال استيراد الأطراف: 404 برسالة «غير متاحة لحسابك»، والسبب
+  الاستيراد لا الصلاحية. التطبيق لا يعرض الباب حينها، ويبقى الرابط القديم. المقترح: 200
+  بـ`state` و`reason` كما في `ops/customers`.
 
 ## سُدّت
 

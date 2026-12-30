@@ -1,0 +1,24 @@
+{
+ "data": {
+  "id": "37b1b577-ce50-4ba6-ac1c-da454d833d15",
+  "can_pay": true,
+  "reason": null,
+  "remaining": "74.500",
+  "currency": "KWD",
+  "banks": [
+   {
+    "id": "a2259771-10b7-469b-adc8-c7f9d6877953",
+    "name": "البنك الوطني · الجاري",
+    "currency": "KWD"
+   },
+   {
+    "id": "f4bc27ca-40da-4de5-8407-779e89ea91e1",
+    "name": "صندوق الفرع",
+    "currency": "KWD"
+   }
+  ],
+  "default_bank_id": null,
+  "step_up_purpose": "action:fin:pay"
+ },
+ "request_id": "250ecbb4-5150-456f-8b98-ff45a62f60aa"
+}

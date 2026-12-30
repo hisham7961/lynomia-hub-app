@@ -11,6 +11,7 @@ import '../../core/api/json.dart';
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
+import '../../core/ui/writing.dart';
 import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
@@ -186,14 +187,20 @@ class _RecordExtrasState extends State<RecordExtras> {
     final l = context.l;
     final can = _can;
     if (can == null || !can.b('can_pay')) return _why(context);
-    final left = '${groupNum(can.str('remaining'))} ${can.str('currency')}';
+    // محجوب عن دوره: لا يُقال «المتبقي» بلا رقم.
+    final left = can.s('remaining');
     return HueHero(
       hue: Hue.azure,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          HueText(l.payRemaining(left), context.text.titleLarge),
-          const SizedBox(height: Gap.l),
+          if (left != null) ...[
+            HueText(
+              l.payRemaining('${groupNum(left)} ${can.str('currency')}'),
+              context.text.titleLarge,
+            ),
+            const SizedBox(height: Gap.l),
+          ],
           FilledButton.icon(
             onPressed: () async {
               final body = await showModalBottomSheet<Map<String, dynamic>>(
@@ -354,11 +361,28 @@ class _PaySheet extends StatefulWidget {
 }
 
 class _PaySheetState extends State<_PaySheet> {
+  /// حساب المستند كما هو: لا يُرسل `bankId` فيأخذه الخادم.
+  static const _document = '';
+
   final _form = GlobalKey<FormState>();
   late final _amount = TextEditingController(text: widget.o.str('remaining'));
   final _ref = TextEditingController();
-  late String? _bank = widget.o.s('default_bank_id');
+  late final _banks = widget.o.l('banks');
+
+  /// ما يُرسل لدفعة بلا حساب. خادم لا يسميه يرفضها، فلا خيار لها.
+  late final _none = widget.o.s('no_bank_id');
+
+  /// على المستند حساب لا يظهر لهذا القارئ، وترك الاختيار يعنيه.
+  late final _hidden = widget.o.b('document_bank_unlisted');
+  late final bool _choosing = _banks.isNotEmpty || _hidden;
+  late String? _bank = _first();
   DateTime _day = DateTime.now();
+
+  String? _first() {
+    final own = widget.o.s('default_bank_id');
+    if (_banks.any((b) => b.s('id') == own)) return own;
+    return _hidden ? _document : _none;
+  }
 
   @override
   void dispose() {
@@ -370,8 +394,12 @@ class _PaySheetState extends State<_PaySheet> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final banks = widget.o.l('banks');
-    if (!banks.any((b) => b.s('id') == _bank)) _bank = null;
+    final left = widget.o.s('remaining');
+    final options = [
+      if (_hidden) (_document, l.payBankDocument),
+      if (_none case final none?) (none, l.payBankNone),
+      for (final b in _banks) (b.str('id'), b.str('name')),
+    ];
     return Padding(
       padding: EdgeInsets.fromLTRB(
         Gap.l,
@@ -395,34 +423,56 @@ class _PaySheetState extends State<_PaySheet> {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
+                  inputFormatters: [latinDigits],
                   textDirection: TextDirection.ltr,
+                  // الرقم تحت عنوانه لا ملاصقاً لعملته.
+                  textAlign: Directionality.of(context) == TextDirection.rtl
+                      ? TextAlign.right
+                      : TextAlign.left,
                   style: context.text.headlineMedium,
                   decoration: InputDecoration(
                     labelText: l.payAmount,
                     suffixText: widget.o.str('currency'),
-                    helperText: l.payRemaining(widget.o.str('remaining')),
+                    helperText: left == null ? null : l.payRemaining(left),
                   ),
                   validator: (t) {
                     final n = Decimal.tryParse(t?.trim() ?? '');
                     if (n == null || n <= Decimal.zero) return l.payInvalid;
-                    final left = Decimal.tryParse(widget.o.str('remaining'));
-                    return left != null && n > left ? l.payTooMuch : null;
+                    final cap = Decimal.tryParse(left ?? '');
+                    return cap != null && n > cap ? l.payTooMuch : null;
                   },
                 ),
-                if (banks.isNotEmpty) ...[
+                if (_choosing) ...[
                   const SizedBox(height: Gap.m),
                   DropdownButtonFormField<String>(
                     initialValue: _bank,
-                    decoration: InputDecoration(labelText: l.payBank),
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      labelText: l.payBank,
+                      helperText: _bank != null && _bank == _none
+                          ? l.payBankNoneHint
+                          : null,
+                    ),
                     items: [
-                      for (final b in banks)
-                        DropdownMenuItem(
-                          value: b.str('id'),
-                          child: Text(b.str('name')),
+                      for (final (value, name) in options)
+                        DropdownMenuItem(value: value, child: Text(name)),
+                    ],
+                    // القائمة تلف الاسم الطويل كاملاً، والخانة تقول إنه أطول.
+                    itemHeight: null,
+                    selectedItemBuilder: (_) => [
+                      for (final o in options)
+                        Text(
+                          o.$2,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                     ],
-                    onChanged: (v) => _bank = v,
+                    onChanged: (v) => setState(() => _bank = v),
                   ),
+                  if (_bank == _document) ...[
+                    const SizedBox(height: Gap.s),
+                    NoticeBar(l.payBankHidden),
+                  ],
                 ],
                 const SizedBox(height: Gap.m),
                 OutlinedButton.icon(
@@ -450,7 +500,7 @@ class _PaySheetState extends State<_PaySheet> {
                     if (!_form.currentState!.validate()) return;
                     Navigator.pop(context, {
                       'amount': _amount.text.trim(),
-                      'bankId': ?_bank,
+                      if (_choosing && _bank != _document) 'bankId': ?_bank,
                       'payDate': WorkRepository.ymd(_day),
                       if (_ref.text.trim().isNotEmpty)
                         'payRef': _ref.text.trim(),

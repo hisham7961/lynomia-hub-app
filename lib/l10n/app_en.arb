@@ -1793,5 +1793,9 @@
   "riskAmount": "Amount: {why}",
   "contRtoIs": "Recovery time: {time}",
   "exFoundForTask": "Write what it revealed so a task can be opened",
-  "customersListUnknown": "Who is in this list is not known yet"
+  "customersListUnknown": "Who is in this list is not known yet",
+  "payBankDocument": "Document’s account",
+  "payBankNone": "No account",
+  "payBankNoneHint": "No account balance changes",
+  "payBankHidden": "You cannot see this document’s account. Unless you choose another one, the payment goes to it."
 }

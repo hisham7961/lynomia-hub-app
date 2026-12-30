@@ -7201,6 +7201,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يُعرف من في هذه القائمة بعد'**
   String get customersListUnknown;
+
+  /// No description provided for @payBankDocument.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسجل على المستند'**
+  String get payBankDocument;
+
+  /// No description provided for @payBankNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا حساب'**
+  String get payBankNone;
+
+  /// No description provided for @payBankNoneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يتغير رصيد أي حساب'**
+  String get payBankNoneHint;
+
+  /// No description provided for @payBankHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب المستند لا يظهر لك. إن لم تختر غيره سُجّلت الدفعة عليه.'**
+  String get payBankHidden;
 }
 
 class _AppLocalizationsDelegate

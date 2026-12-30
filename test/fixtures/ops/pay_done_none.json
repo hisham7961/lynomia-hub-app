@@ -1,0 +1,23 @@
+{
+ "data": {
+  "amount": "10.500",
+  "document": {
+   "id": "a1e67783-83aa-42fb-b791-de42da09ba9b",
+   "doc_no": "INV-1",
+   "kind": "فاتورة مبيعات",
+   "state": "مدفوعة جزئياً",
+   "currency": "KWD",
+   "total": "100.000",
+   "paid": "36.000",
+   "remaining": "64.000"
+  },
+  "payment": {
+   "amount": "10.500",
+   "at": "2026-12-30",
+   "ref": null,
+   "bank_id": null,
+   "seq": 1
+  }
+ },
+ "request_id": "dcf9ee9e-1dfc-46cb-89e3-1550ac2eb85c"
+}

@@ -2308,5 +2308,9 @@
   "contRtoIs": "زمن التعافي: {time}",
   "@contRtoIs": {"placeholders": {"time": {"type": "String"}}},
   "exFoundForTask": "اكتب ما كشفه لتُفتح له مهمة",
-  "customersListUnknown": "لا يُعرف من في هذه القائمة بعد"
+  "customersListUnknown": "لا يُعرف من في هذه القائمة بعد",
+  "payBankDocument": "المسجل على المستند",
+  "payBankNone": "بلا حساب",
+  "payBankNoneHint": "لا يتغير رصيد أي حساب",
+  "payBankHidden": "حساب المستند لا يظهر لك. إن لم تختر غيره سُجّلت الدفعة عليه."
 }

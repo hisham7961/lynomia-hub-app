@@ -4240,4 +4240,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get customersListUnknown => 'لا يُعرف من في هذه القائمة بعد';
+
+  @override
+  String get payBankDocument => 'المسجل على المستند';
+
+  @override
+  String get payBankNone => 'بلا حساب';
+
+  @override
+  String get payBankNoneHint => 'لا يتغير رصيد أي حساب';
+
+  @override
+  String get payBankHidden =>
+      'حساب المستند لا يظهر لك. إن لم تختر غيره سُجّلت الدفعة عليه.';
 }

@@ -1,0 +1,15 @@
+{
+ "data": {
+  "id": "65440b03-cfde-4923-bd2e-e0a2f0850094",
+  "can_pay": true,
+  "reason": null,
+  "remaining": "74.500",
+  "currency": "KWD",
+  "banks": [],
+  "default_bank_id": null,
+  "document_bank_unlisted": false,
+  "no_bank_id": "none",
+  "step_up_purpose": "action:fin:pay"
+ },
+ "request_id": "cb1f578d-aafb-4f26-927f-64da13506856"
+}

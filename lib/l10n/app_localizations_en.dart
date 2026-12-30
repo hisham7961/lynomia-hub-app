@@ -4240,4 +4240,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customersListUnknown => 'Who is in this list is not known yet';
+
+  @override
+  String get payBankDocument => 'Document’s account';
+
+  @override
+  String get payBankNone => 'No account';
+
+  @override
+  String get payBankNoneHint => 'No account balance changes';
+
+  @override
+  String get payBankHidden =>
+      'You cannot see this document’s account. Unless you choose another one, the payment goes to it.';
 }

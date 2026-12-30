@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../fakes/fakes.dart';
+import '../fakes/ops_open.dart' show fx, fxData, squeeze;
 import 'screens_test.dart' show openAt;
 
 Finder _button(String text) => find.ancestor(
@@ -18,6 +19,12 @@ Future<void> _tap(WidgetTester tester, Finder f) async {
   await tester.tap(f);
   await tester.pumpAndSettle(const Duration(seconds: 5));
 }
+
+/// حسابات خيارات الدفع بأسمائها.
+Map<String, dynamic> _banks(String options) => {
+  for (final b in fxData(options)['banks'] as List)
+    (b as Map)['name'] as String: b['id'],
+};
 
 /// سجل وحدة أعمال مفتوح على تبويب إجراءاته.
 Future<TestHarness> _record(
@@ -315,6 +322,162 @@ void main() {
         sent.headers.keys.map((k) => k.toLowerCase()),
         contains('idempotency-key'),
       );
+    });
+
+    group('حساب الدفعة', () {
+      const own = 'البنك الوطني · الجاري', other = 'صندوق الفرع';
+      const none = 'بلا حساب', document = 'المسجل على المستند';
+      final field = find.byType(DropdownButtonFormField<String>);
+      final hidden = find.textContaining('حساب المستند لا يظهر لك');
+
+      Future<TestHarness> open(WidgetTester tester, String options) async {
+        final h = await _record(
+          tester,
+          'fin',
+          {'title': 'فاتورة', 'status': 'مرسلة'},
+          (t) => t
+            ..on('GET fin/x1/pay-options', (_) => fx(options))
+            ..on('POST fin/x1/pay', (_) => fx('pay_done_none')),
+        );
+        await _tap(tester, _button('تسجيل دفعة'));
+        return h;
+      }
+
+      Future<void> choose(WidgetTester tester, String name) async {
+        await _tap(tester, field);
+        await _tap(tester, find.text(name).last);
+      }
+
+      Future<Map<String, dynamic>> pay(
+        WidgetTester tester,
+        TestHarness h,
+      ) async {
+        await _tap(tester, _button('تسجيل دفعة').last);
+        return h.transport.sent('POST fin/x1/pay').single.jsonBody;
+      }
+
+      testWidgets('خادم لا يعرف «بلا حساب»: لا خيار لها ولا تنبيه', (
+        tester,
+      ) async {
+        final h = await open(tester, 'pay_own_before');
+        await _tap(tester, field);
+        expect(find.text(own), findsWidgets);
+        expect(find.text(other), findsOneWidget);
+        expect(find.text(none), findsNothing);
+        expect(find.text(document), findsNothing);
+        await _tap(tester, find.text(other).last);
+        expect(hidden, findsNothing);
+        final banks = _banks('pay_own_before');
+        expect((await pay(tester, h))['bankId'], banks[other]);
+      });
+
+      testWidgets('والمستند بلا حساب عنده: لا يُختار شيء ولا يُرسل', (
+        tester,
+      ) async {
+        final h = await open(tester, 'pay_bare_before');
+        expect(field, findsOneWidget);
+        expect(find.text(none), findsNothing);
+        expect(find.text('لا يتغير رصيد أي حساب'), findsNothing);
+        expect((await pay(tester, h)).keys, isNot(contains('bankId')));
+      });
+
+      testWidgets('حساب المستند مختار، و«بلا حساب» يُرسل كما سماه الخادم', (
+        tester,
+      ) async {
+        final h = await open(tester, 'pay_own');
+        expect(find.text(own), findsOneWidget);
+        expect(hidden, findsNothing);
+        await choose(tester, none);
+        expect(find.text('لا يتغير رصيد أي حساب'), findsOneWidget);
+        final body = await pay(tester, h);
+        expect(body['bankId'], 'none');
+        expect(body['amount'], '74.500');
+      });
+
+      testWidgets('ومن لم يغيّره دُفع على حساب المستند', (tester) async {
+        final h = await open(tester, 'pay_own');
+        expect((await pay(tester, h))['bankId'], _banks('pay_own')[own]);
+      });
+
+      testWidgets('مستند بلا حساب: «بلا حساب» هو المختار ويُرسل صريحاً', (
+        tester,
+      ) async {
+        final h = await open(tester, 'pay_bare');
+        expect(find.text(none), findsOneWidget);
+        expect(hidden, findsNothing);
+        expect((await pay(tester, h))['bankId'], 'none');
+      });
+
+      testWidgets('حساب لا يظهر: يُنبَّه إليه، وتركه لا يُرسل شيئاً', (
+        tester,
+      ) async {
+        final h = await open(tester, 'pay_unlisted');
+        expect(find.text(document), findsOneWidget);
+        expect(hidden, findsOneWidget);
+        expect((await pay(tester, h)).keys, isNot(contains('bankId')));
+      });
+
+      testWidgets('ومن اختار غيره زال التنبيه وأُرسل ما اختاره', (
+        tester,
+      ) async {
+        final h = await open(tester, 'pay_unlisted');
+        await choose(tester, own);
+        expect(hidden, findsNothing);
+        expect((await pay(tester, h))['bankId'], _banks('pay_unlisted')[own]);
+      });
+
+      testWidgets('من لا يرى الحسابات: له «بلا حساب» والتنبيه', (tester) async {
+        final h = await open(tester, 'pay_blind');
+        expect(hidden, findsOneWidget);
+        await choose(tester, none);
+        expect(hidden, findsNothing);
+        expect((await pay(tester, h))['bankId'], 'none');
+      });
+
+      testWidgets('ولا حساب على المستند ولا في القائمة: لا خانة ولا إرسال', (
+        tester,
+      ) async {
+        final h = await open(tester, 'pay_blind_bare');
+        expect(field, findsNothing);
+        expect(hidden, findsNothing);
+        expect((await pay(tester, h)).keys, isNot(contains('bankId')));
+      });
+
+      testWidgets('مبلغ بأرقام عربية يُرسل رقماً، ومتبقٍ محجوب لا يُذكر', (
+        tester,
+      ) async {
+        final h = await _record(
+          tester,
+          'fin',
+          {'title': 'فاتورة', 'status': 'مرسلة'},
+          (t) => t
+            ..onData('GET fin/x1/pay-options', {
+              'can_pay': true,
+              'reason': null,
+              'remaining': null,
+              'currency': 'KWD',
+              'banks': <dynamic>[],
+              'default_bank_id': null,
+            })
+            ..onData('POST fin/x1/pay', {'ok': true}),
+        );
+        await _tap(tester, _button('تسجيل دفعة'));
+        expect(find.textContaining('المتبقي'), findsNothing);
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'المبلغ'),
+          '٢٥٫٥٠٠',
+        );
+        expect((await pay(tester, h))['amount'], '25.500');
+      });
+
+      for (final locale in ['ar', 'en']) {
+        testWidgets('عرض 320 بنص مكبر · $locale', (tester) async {
+          await open(tester, 'pay_unlisted');
+          await squeeze(tester, locale: locale);
+          await _tap(tester, field);
+          expect(tester.takeException(), isNull);
+        });
+      }
     });
 
     testWidgets('العرض: ما أُحيل للاعتماد لا يُقال عنه أُرسل', (tester) async {

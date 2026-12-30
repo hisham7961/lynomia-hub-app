@@ -7225,6 +7225,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حساب المستند لا يظهر لك. إن لم تختر غيره سُجّلت الدفعة عليه.'**
   String get payBankHidden;
+
+  /// No description provided for @mfaNoPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس معي الهاتف'**
+  String get mfaNoPhone;
+
+  /// No description provided for @mfaUseApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعمال رمز التطبيق'**
+  String get mfaUseApp;
+
+  /// No description provided for @mfaRecovery.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز استرداد من قائمتك'**
+  String get mfaRecovery;
+
+  /// No description provided for @mfaRecoveryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رمزاً من رموز الاسترداد التي حفظتها. كل رمز يعمل مرة واحدة.'**
+  String get mfaRecoveryHint;
+
+  /// No description provided for @mfaRecoveryShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز عشر خانات'**
+  String get mfaRecoveryShort;
+
+  /// No description provided for @mfaRecoveryBad.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الرمز غير صحيح أو استُعمل من قبل. جرّب رمزاً آخر من قائمتك.'**
+  String get mfaRecoveryBad;
+
+  /// No description provided for @mfaRecoverySubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول برمز الاسترداد'**
+  String get mfaRecoverySubmit;
 }
 
 class _AppLocalizationsDelegate

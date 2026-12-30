@@ -1797,5 +1797,12 @@
   "payBankDocument": "Document’s account",
   "payBankNone": "No account",
   "payBankNoneHint": "No account balance changes",
-  "payBankHidden": "You cannot see this document’s account. Unless you choose another one, the payment goes to it."
+  "payBankHidden": "You cannot see this document’s account. Unless you choose another one, the payment goes to it.",
+  "mfaNoPhone": "I don’t have my phone",
+  "mfaUseApp": "Use the app code",
+  "mfaRecovery": "Recovery code",
+  "mfaRecoveryHint": "Enter one of the recovery codes you saved. Each code works once.",
+  "mfaRecoveryShort": "The code has ten characters",
+  "mfaRecoveryBad": "That code is wrong or has already been used. Try another one from your list.",
+  "mfaRecoverySubmit": "Sign in with code"
 }

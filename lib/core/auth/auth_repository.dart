@@ -64,6 +64,24 @@ class LoginMfaChallenge extends LoginOutcome {
   final String challengeId;
   final List<String> methods;
   final DateTime? expiresAt;
+
+  /// بقي للحساب رمز استرداد، فمن ليس معه هاتفه يدخل به في `code` نفسه.
+  bool get hasRecovery => methods.contains('recovery');
+
+  /// التحدي بعد رمز رُفض بـ`MFA_REQUIRED`، أو `null` إن انتهى.
+  ///
+  /// الكود واحد للرمز الخاطئ وللتحدي المنتهي، فيُعرف المنتهي بمهلته، وبسقوط
+  /// `recovery` من طرقه وقد كانت فيها.
+  LoginMfaChallenge? refused(ApiException e) {
+    final left = e.mfaMethods;
+    if (expiresAt?.isBefore(DateTime.now()) ?? false) return null;
+    if (hasRecovery && !left.contains('recovery')) return null;
+    return LoginMfaChallenge(
+      challengeId: challengeId,
+      methods: left,
+      expiresAt: expiresAt,
+    );
+  }
 }
 
 class MobileSessionInfo {
@@ -155,6 +173,7 @@ class AuthRepository {
   }
 
   /// `POST auth/mfa/verify` — فشل الرمز يعود `MFA_REQUIRED` (التحدي حي ضمن مهلته).
+  /// و[code] رمز التطبيق أو رمز استرداد: الخادم يميزهما بطوله.
   Future<LoginSession> mfaVerify({
     required String challengeId,
     required String code,

@@ -4253,4 +4253,27 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get payBankHidden =>
       'حساب المستند لا يظهر لك. إن لم تختر غيره سُجّلت الدفعة عليه.';
+
+  @override
+  String get mfaNoPhone => 'ليس معي الهاتف';
+
+  @override
+  String get mfaUseApp => 'استعمال رمز التطبيق';
+
+  @override
+  String get mfaRecovery => 'رمز استرداد من قائمتك';
+
+  @override
+  String get mfaRecoveryHint =>
+      'أدخل رمزاً من رموز الاسترداد التي حفظتها. كل رمز يعمل مرة واحدة.';
+
+  @override
+  String get mfaRecoveryShort => 'الرمز عشر خانات';
+
+  @override
+  String get mfaRecoveryBad =>
+      'هذا الرمز غير صحيح أو استُعمل من قبل. جرّب رمزاً آخر من قائمتك.';
+
+  @override
+  String get mfaRecoverySubmit => 'دخول برمز الاسترداد';
 }

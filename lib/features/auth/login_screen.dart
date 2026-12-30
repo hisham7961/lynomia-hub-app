@@ -7,8 +7,10 @@ import '../../design/icons.dart';
 
 import '../../app/di/app_scope.dart';
 import '../../core/auth/auth_repository.dart';
+import '../../core/auth/recovery_code.dart';
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
+import '../../core/ui/writing.dart';
 import '../../design/art.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -31,24 +33,29 @@ class _LoginScreenState extends State<LoginScreen> {
   final _password = TextEditingController();
   final _code = TextEditingController();
 
+  /// رمز الاسترداد: يعيش هنا حتى يُرسل، ويُمحى حين تُغادر خانته.
+  final _spare = TextEditingController();
+
   bool _busy = false;
   bool _visible = false;
   String? _error;
   LoginMfaChallenge? _challenge;
+
+  /// ليس معه هاتفه: خانة رمز الاسترداد بدل رمز التطبيق.
+  bool _noPhone = false;
 
   @override
   void dispose() {
     _email.dispose();
     _password.dispose();
     _code.dispose();
+    _spare.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
+    if (_busy || !(_form.currentState?.validate() ?? false)) return;
     final l = AppLocalizations.of(context)!;
-    if (_challenge == null && !(_form.currentState?.validate() ?? false)) {
-      return;
-    }
     setState(() {
       _busy = true;
       _error = null;
@@ -66,7 +73,7 @@ class _LoginScreenState extends State<LoginScreen> {
       } else {
         outcome = await c.auth.mfaVerify(
           challengeId: _challenge!.challengeId,
-          code: _code.text.trim(),
+          code: _noPhone ? _spare.text : _code.text.trim(),
         );
       }
       if (!mounted) return;
@@ -74,29 +81,61 @@ class _LoginScreenState extends State<LoginScreen> {
         case final LoginMfaChallenge challenge:
           setState(() => _challenge = challenge);
         case LoginSession(:final tokens):
+          _code.clear();
+          _spare.clear();
           await c.session.adopt(tokens);
           // الجاهزية تطلق تسجيل الدفع عبر PushCoordinator، للدخول وللجلسة
           // المستعادة معاً (§74).
           await c.launch.onSignedIn();
       }
     } on ApiException catch (e) {
-      setState(() {
-        if (_challenge != null && e.code == ApiErrorCode.mfaRequired) {
-          // رمز خاطئ ضمن التحدي الحي — يبقى في شاشة الرمز.
-          _error = e.message.isNotEmpty ? e.message : l.mfaHint;
-        } else if (_challenge != null) {
-          // انتهت مهلة التحدي — عودة لبيانات الدخول.
-          _challenge = null;
-          _error = l.mfaExpired;
-        } else {
-          _error = describeError(context, e);
-        }
-      });
+      if (mounted) setState(() => _refused(e));
     } on NetworkException {
-      setState(() => _error = l.errNetwork);
+      if (mounted) setState(() => _error = l.errNetwork);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// رفض الخادم بكوده: أيبقى في خطوة الرمز أم يعيد الدخول؟
+  void _refused(ApiException e) {
+    final l = AppLocalizations.of(context)!;
+    final challenge = _challenge;
+    if (challenge == null) {
+      _error = describeError(context, e);
+      return;
+    }
+    switch (e.code) {
+      case ApiErrorCode.mfaRequired:
+        final left = challenge.refused(e);
+        if (left == null) return _restart(l.mfaExpired);
+        _challenge = left;
+        _error = _noPhone
+            ? l.mfaRecoveryBad
+            : e.message.isNotEmpty
+            ? e.message
+            : l.mfaHint;
+      case ApiErrorCode.unauthenticated:
+        _restart(l.mfaExpired);
+      case ApiErrorCode.accountRestricted || ApiErrorCode.lockdown:
+        _restart(describeError(context, e));
+      default:
+        // خنق أو عطل: لم يُحكم على الرمز، والتحدي حي.
+        _error = describeError(context, e);
+    }
+  }
+
+  void _restart(String why) {
+    _challenge = null;
+    _switch(noPhone: false);
+    _error = why;
+  }
+
+  void _switch({required bool noPhone}) {
+    _noPhone = noPhone;
+    _error = null;
+    _code.clear();
+    _spare.clear();
   }
 
   @override
@@ -123,7 +162,11 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: Gap.xs),
               Text(
-                mfa ? l.mfaHint : l.loginSubtitle,
+                !mfa
+                    ? l.loginSubtitle
+                    : _noPhone
+                    ? l.mfaRecoveryHint
+                    : l.mfaHint,
                 style: context.text.bodyLarge!.copyWith(
                   color: const Color(0xFFB9BBC4),
                 ),
@@ -211,8 +254,31 @@ class _LoginScreenState extends State<LoginScreen> {
                   (v == null || v.isEmpty) ? l.loginRequired : null,
               onFieldSubmitted: (_) => _submit(),
             ),
+          ] else if (_noPhone) ...[
+            TextFormField(
+              key: const ValueKey('recovery'),
+              controller: _spare,
+              autofocus: true,
+              // لا تتعلمه لوحة المفاتيح ولا تصححه، ولا يعرض الجهاز حفظه.
+              autocorrect: false,
+              enableSuggestions: false,
+              enableIMEPersonalizedLearning: false,
+              textCapitalization: TextCapitalization.characters,
+              textDirection: TextDirection.ltr,
+              textAlign: TextAlign.center,
+              inputFormatters: [latinDigits, RecoveryCode.formatter],
+              decoration: InputDecoration(
+                labelText: l.mfaRecovery,
+                hintText: RecoveryCode.shape,
+              ),
+              autovalidateMode: AutovalidateMode.onUserInteractionIfError,
+              validator: (v) =>
+                  RecoveryCode.complete(v ?? '') ? null : l.mfaRecoveryShort,
+              onFieldSubmitted: (_) => _submit(),
+            ),
           ] else ...[
             TextFormField(
+              key: const ValueKey('code'),
               controller: _code,
               autofocus: true,
               keyboardType: TextInputType.number,
@@ -220,6 +286,8 @@ class _LoginScreenState extends State<LoginScreen> {
               textAlign: TextAlign.center,
               autofillHints: const [AutofillHints.oneTimeCode],
               decoration: InputDecoration(labelText: l.mfaCode),
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? l.loginRequired : null,
               onFieldSubmitted: (_) => _submit(),
             ),
           ],
@@ -236,8 +304,23 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : Text(mfa ? l.actionConfirm : l.actionLogin),
+                : Text(
+                    !mfa
+                        ? l.actionLogin
+                        : _noPhone
+                        ? l.mfaRecoverySubmit
+                        : l.actionConfirm,
+                  ),
           ),
+          if (_challenge?.hasRecovery ?? false) ...[
+            const SizedBox(height: Gap.s),
+            TextButton(
+              onPressed: _busy
+                  ? null
+                  : () => setState(() => _switch(noPhone: !_noPhone)),
+              child: Text(_noPhone ? l.mfaUseApp : l.mfaNoPhone),
+            ),
+          ],
         ],
       ),
     ),

@@ -1,0 +1,10 @@
+{
+ "error": "الحساب مقفل مؤقتاً بعد محاولات فاشلة — أعد المحاولة بعد 15 دقيقة",
+ "code": "ACCOUNT_RESTRICTED",
+ "message": "الحساب مقفل مؤقتاً بعد محاولات فاشلة — أعد المحاولة بعد 15 دقيقة",
+ "details": {
+  "reason": "account_locked",
+  "retry_after_min": 15
+ },
+ "request_id": "8cb22bc8-25db-4be3-b79b-4898585f1d5f"
+}

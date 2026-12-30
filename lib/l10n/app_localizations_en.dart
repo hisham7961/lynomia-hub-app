@@ -4253,4 +4253,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get payBankHidden =>
       'You cannot see this document’s account. Unless you choose another one, the payment goes to it.';
+
+  @override
+  String get mfaNoPhone => 'I don’t have my phone';
+
+  @override
+  String get mfaUseApp => 'Use the app code';
+
+  @override
+  String get mfaRecovery => 'Recovery code';
+
+  @override
+  String get mfaRecoveryHint =>
+      'Enter one of the recovery codes you saved. Each code works once.';
+
+  @override
+  String get mfaRecoveryShort => 'The code has ten characters';
+
+  @override
+  String get mfaRecoveryBad =>
+      'That code is wrong or has already been used. Try another one from your list.';
+
+  @override
+  String get mfaRecoverySubmit => 'Sign in with code';
 }

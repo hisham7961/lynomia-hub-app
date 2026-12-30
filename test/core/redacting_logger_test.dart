@@ -14,6 +14,17 @@ void main() {
     expect(lines.single.contains('secret-value'), isFalse);
   });
 
+  test('رمز الاسترداد يُطمس حيث ورد، والتاريخ والمعرّف يبقيان', () {
+    final lines = <String>[];
+    RedactingLogger(sink: lines.add)
+      ..info('code K7M2Q-9XHTB rejected')
+      ..info('GET tasks/2c40a882-e68c-47fb-bdb3-d898ed0692fb?on=2026-12-30');
+    expect(lines.first, isNot(contains('K7M2Q')));
+    expect(lines.first, isNot(contains('9XHTB')));
+    expect(lines.last, contains('2c40a882-e68c-47fb-bdb3-d898ed0692fb'));
+    expect(lines.last, contains('2026-12-30'));
+  });
+
   test('المفاتيح الحساسة تطمس من الخرائط', () {
     final out = RedactingLogger.redactMap({
       'password': 'p@ss',

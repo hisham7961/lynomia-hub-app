@@ -17,6 +17,8 @@ class RedactingLogger {
     // رموز الجلسة النصية (lyma_/lymr_) وأي Bearer
     RegExp(r'ly(ma|mr)_[A-Za-z0-9._-]+'),
     RegExp(r'Bearer\s+\S+'),
+    // رمز استرداد `XXXXX-XXXXX`
+    RegExp(r'\b[0-9A-Z]{5}-[0-9A-Z]{5}\b'),
   ];
 
   static final RegExp _sensitiveKey = RegExp(

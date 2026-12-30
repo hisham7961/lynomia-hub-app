@@ -44,6 +44,7 @@
 | بحث الرسائل | `search/messages` | `ChannelRepository` | البحث ← الرسائل | ONLINE | screens (الوجهة) | IMPLEMENTED |
 | اسأل Hub (٦) | `ask…` | `AskRepository` | البحث ← اسأل | ONLINE | `live_and_ops_test`, `api_client_test` | IMPLEMENTED (`ask/stream`: المراحل حية، والرد كامل بعد التحقق من مصادره) |
 | مراكز التشغيل (١٢) | `ops/…` | `OpsRepository` | المجالات ← مراكز التشغيل | ONLINE + تصعيد | `work_screens_test` (المسارات والأمن)، `live_and_ops_test` (النشاط والفريق والمؤشرات)، والباقي معاينة | IMPLEMENTED |
+| مبيعات الشركة (٤) | `ops/sales[/evidence·/followup·/followup/reject]` | `OpsRepository.sales*` | المجالات ← مبيعات الشركة، والإشعار، واسأل Hub | ONLINE | `sales_app_test` | IMPLEMENTED |
 | طلبات دعم العميل (٤) | `portal/tickets…` | `PortalRepository` | بيت العميل ← طلبات الدعم | ONLINE | screens | IMPLEMENTED |
 | الحضور الآني | `presence`, `…/typing` | — | — | — | — | NOT_APPLICABLE (أُزيل بقرار موثق؛ يلزمه اتصال حي) |
 

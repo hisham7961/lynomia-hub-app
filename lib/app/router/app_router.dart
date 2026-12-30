@@ -24,6 +24,7 @@ import '../../features/my_work/my_work_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/ops/flow_screens.dart';
 import '../../features/ops/ops_screens.dart';
+import '../../features/ops/sales_screens.dart';
 import '../../features/portal/client_home_screen.dart';
 import '../../features/portal/client_shell.dart';
 import '../../features/portal/portal_screens.dart';
@@ -368,6 +369,18 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
     ),
     GoRoute(path: '/ops/team', builder: (context, state) => const TeamScreen()),
     GoRoute(path: '/ops/kpis', builder: (context, state) => const KpisScreen()),
+    GoRoute(
+      path: '/ops/sales',
+      builder: (context, state) =>
+          SalesScreen(initial: state.uri.queryParameters),
+      routes: [
+        GoRoute(
+          path: 'evidence',
+          builder: (context, state) =>
+              SalesEvidenceScreen(query: state.uri.queryParameters),
+        ),
+      ],
+    ),
     GoRoute(
       path: '/ops/integrations',
       builder: (context, state) => const IntegrationsScreen(),

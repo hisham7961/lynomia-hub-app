@@ -2291,4 +2291,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whyCustodyNotHeld => 'No one holds this asset now';
+
+  @override
+  String get salesTitle => 'Company sales';
+
+  @override
+  String get salesAbout => 'What changed and where from';
+
+  @override
+  String salesUp(String name) {
+    return '$name rose';
+  }
+
+  @override
+  String salesDown(String name) {
+    return '$name fell';
+  }
+
+  @override
+  String salesFlat(String name) {
+    return '$name did not change';
+  }
+
+  @override
+  String salesUnknown(String name) {
+    return '$name: comparison not available';
+  }
+
+  @override
+  String get salesNow => 'This period';
+
+  @override
+  String get salesBefore => 'Compared with';
+
+  @override
+  String salesFromTo(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get salesWhy => 'What made the difference';
+
+  @override
+  String get salesNoGroups => 'No breakdown for this period';
+
+  @override
+  String get salesCompany => 'Company';
+
+  @override
+  String get salesPeriod => 'Period';
+
+  @override
+  String get salesCompare => 'Against';
+
+  @override
+  String get salesMetric => 'Measure';
+
+  @override
+  String get salesSource => 'Where this figure comes from';
+
+  @override
+  String salesThrough(String at) {
+    return 'Import complete up to $at';
+  }
+
+  @override
+  String get salesDocs => 'Documents behind the figure';
+
+  @override
+  String get salesDocsEmpty => 'No documents in this period';
+
+  @override
+  String get salesDocsTotal => 'Total of these documents';
+
+  @override
+  String get salesDocsNoRate =>
+      'Total not available: an exchange rate is missing';
+
+  @override
+  String get salesRefund => 'Refund';
+
+  @override
+  String get salesTaskOpen => 'Follow-up under way';
+
+  @override
+  String get salesTaskTaken =>
+      'A colleague already has an open follow-up task for this company';
+
+  @override
+  String get salesProposed => 'A proposed task is waiting for you';
+
+  @override
+  String salesProposedNote(String from, String to) {
+    return 'For $from to $to. It is not created until you approve it.';
+  }
+
+  @override
+  String get salesOwnTask => 'Follow up this drop with a task';
+
+  @override
+  String get salesReview => 'Review and approve';
+
+  @override
+  String get salesCreateTask => 'Create task';
+
+  @override
+  String get salesReject => 'Reject proposal';
+
+  @override
+  String get salesRejectWhy => 'Reason for rejecting';
+
+  @override
+  String get salesRejected =>
+      'Proposal rejected. It will not return for this same drop';
+
+  @override
+  String get salesTaskTitle => 'Task title';
+
+  @override
+  String get salesTaskWho => 'Assignee';
+
+  @override
+  String get salesTaskNobody => 'No one yet';
+
+  @override
+  String salesTaskDue(String date) {
+    return 'Due: $date';
+  }
+
+  @override
+  String get salesTaskCreated => 'Follow-up task created';
+
+  @override
+  String get salesTaskExists =>
+      'This drop already has an open task; here it is';
+
+  @override
+  String get salesNone => 'No sales figures for your account';
+
+  @override
+  String get askFollowUp => 'Review the figures and follow up';
+
+  @override
+  String get askOpenFigures => 'Open the figures and documents';
 }

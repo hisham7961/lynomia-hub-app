@@ -2271,4 +2271,143 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whyCustodyNotHeld => 'ليس في عهدة أحد الآن';
+
+  @override
+  String get salesTitle => 'مبيعات الشركة';
+
+  @override
+  String get salesAbout => 'ما الذي تغيّر ومن أين';
+
+  @override
+  String salesUp(String name) {
+    return '$name زادت';
+  }
+
+  @override
+  String salesDown(String name) {
+    return '$name نقصت';
+  }
+
+  @override
+  String salesFlat(String name) {
+    return '$name كما كانت';
+  }
+
+  @override
+  String salesUnknown(String name) {
+    return '$name: المقارنة غير متاحة';
+  }
+
+  @override
+  String get salesNow => 'هذه الفترة';
+
+  @override
+  String get salesBefore => 'فترة المقارنة';
+
+  @override
+  String salesFromTo(String from, String to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
+  String get salesWhy => 'ما الذي صنع الفرق';
+
+  @override
+  String get salesNoGroups => 'لا تفصيل لهذه الفترة';
+
+  @override
+  String get salesCompany => 'الشركة';
+
+  @override
+  String get salesPeriod => 'الفترة';
+
+  @override
+  String get salesCompare => 'مقابل';
+
+  @override
+  String get salesMetric => 'المؤشر';
+
+  @override
+  String get salesSource => 'من أين هذا الرقم';
+
+  @override
+  String salesThrough(String at) {
+    return 'اكتمل الاستيراد حتى $at';
+  }
+
+  @override
+  String get salesDocs => 'المستندات خلف الرقم';
+
+  @override
+  String get salesDocsEmpty => 'لا مستندات في هذه الفترة';
+
+  @override
+  String get salesDocsTotal => 'المجموع من هذه المستندات';
+
+  @override
+  String get salesDocsNoRate => 'المجموع غير متاح: سعر صرف ناقص';
+
+  @override
+  String get salesRefund => 'مرتجع';
+
+  @override
+  String get salesTaskOpen => 'المتابعة جارية';
+
+  @override
+  String get salesTaskTaken => 'لهذه الشركة مهمة متابعة مفتوحة عند زميل لك';
+
+  @override
+  String get salesProposed => 'مهمة مقترحة تنتظر قرارك';
+
+  @override
+  String salesProposedNote(String from, String to) {
+    return 'عن الفترة من $from إلى $to. لا تُنشأ حتى تعتمدها.';
+  }
+
+  @override
+  String get salesOwnTask => 'تابِع هذا الانخفاض بمهمة';
+
+  @override
+  String get salesReview => 'راجعها واعتمدها';
+
+  @override
+  String get salesCreateTask => 'أنشئ المهمة';
+
+  @override
+  String get salesReject => 'ارفض الاقتراح';
+
+  @override
+  String get salesRejectWhy => 'سبب الرفض';
+
+  @override
+  String get salesRejected => 'رُفض الاقتراح، ولن يعود لهذا الانخفاض نفسه';
+
+  @override
+  String get salesTaskTitle => 'عنوان المهمة';
+
+  @override
+  String get salesTaskWho => 'المسؤول';
+
+  @override
+  String get salesTaskNobody => 'بلا مسؤول بعد';
+
+  @override
+  String salesTaskDue(String date) {
+    return 'الموعد: $date';
+  }
+
+  @override
+  String get salesTaskCreated => 'أُنشئت مهمة المتابعة';
+
+  @override
+  String get salesTaskExists => 'لهذا الانخفاض مهمة مفتوحة، وهذه هي';
+
+  @override
+  String get salesNone => 'لا أرقام مبيعات لحسابك';
+
+  @override
+  String get askFollowUp => 'راجع الأرقام وتابعها بمهمة';
+
+  @override
+  String get askOpenFigures => 'افتح الأرقام ومستنداتها';
 }

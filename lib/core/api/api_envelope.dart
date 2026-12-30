@@ -67,3 +67,17 @@ class DeepTarget {
   /// مسار شاشة السجل داخل التطبيق.
   String get routePath => '/r/$module/$id';
 }
+
+/// مسار شاشة لا سجل وراءها (`screen`: مبيعات شركة في فترة). اسم لا يعرفه هذا
+/// الإصدار يعود null كغيابه.
+String? screenPath(Object? json) {
+  if (json is! Map || json['name'] != 'sales') return null;
+  final params = {
+    for (final e in (json['params'] as Map? ?? const {}).entries)
+      '${e.key}': '${e.value}',
+  };
+  return Uri(
+    path: '/ops/sales',
+    queryParameters: params.isEmpty ? null : params,
+  ).toString();
+}

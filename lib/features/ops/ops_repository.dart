@@ -25,6 +25,20 @@ class OpsRepository extends FeatureApi {
   Future<J> setFlow(String id, bool on) =>
       write('PUT', 'ops/flows/$id', {'enabled': on});
 
+  /// مبيعات شركة في فترة مقابل نظيرتها — [q] مفاتيح الرابط نفسها.
+  Future<J> sales(Map<String, String?> q) => read('ops/sales', q);
+  Future<J> salesEvidence(Map<String, String?> q) =>
+      read('ops/sales/evidence', q);
+
+  /// مهمة واحدة بقرار إنسان؛ الإعادة تعيد المهمة نفسها.
+  Future<J> salesFollowUp(Map<String, String?> body) =>
+      write('POST', 'ops/sales/followup', body);
+  Future<J> rejectSalesFollowUp(String company, String reason) => write(
+    'POST',
+    'ops/sales/followup/reject',
+    {'company': company, 'reason': reason},
+  );
+
   Future<J> freeze(String key, bool on) =>
       write('PUT', 'ops/security/freeze/$key', {'on': on});
   Future<J> revokeSession(String id) =>

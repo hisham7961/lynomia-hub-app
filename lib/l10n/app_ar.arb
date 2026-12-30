@@ -1204,5 +1204,108 @@
   "whyLeaveNotDecider": "يقرر هذا الطلب مدير الموظف أو الموارد البشرية",
   "whyPaySettled": "سُدد المبلغ كاملاً",
   "whyPayDead": "لا تُسجل دفعة على مستند ملغى أو مسودة",
-  "whyCustodyNotHeld": "ليس في عهدة أحد الآن"
+  "whyCustodyNotHeld": "ليس في عهدة أحد الآن",
+  "salesTitle": "مبيعات الشركة",
+  "salesAbout": "ما الذي تغيّر ومن أين",
+  "salesUp": "{name} زادت",
+  "@salesUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salesDown": "{name} نقصت",
+  "@salesDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salesFlat": "{name} كما كانت",
+  "@salesFlat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salesUnknown": "{name}: المقارنة غير متاحة",
+  "@salesUnknown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salesNow": "هذه الفترة",
+  "salesBefore": "فترة المقارنة",
+  "salesFromTo": "من {from} إلى {to}",
+  "@salesFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "salesWhy": "ما الذي صنع الفرق",
+  "salesNoGroups": "لا تفصيل لهذه الفترة",
+  "salesCompany": "الشركة",
+  "salesPeriod": "الفترة",
+  "salesCompare": "مقابل",
+  "salesMetric": "المؤشر",
+  "salesSource": "من أين هذا الرقم",
+  "salesThrough": "اكتمل الاستيراد حتى {at}",
+  "@salesThrough": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "salesDocs": "المستندات خلف الرقم",
+  "salesDocsEmpty": "لا مستندات في هذه الفترة",
+  "salesDocsTotal": "المجموع من هذه المستندات",
+  "salesDocsNoRate": "المجموع غير متاح: سعر صرف ناقص",
+  "salesRefund": "مرتجع",
+  "salesTaskOpen": "المتابعة جارية",
+  "salesTaskTaken": "لهذه الشركة مهمة متابعة مفتوحة عند زميل لك",
+  "salesProposed": "مهمة مقترحة تنتظر قرارك",
+  "salesProposedNote": "عن الفترة من {from} إلى {to}. لا تُنشأ حتى تعتمدها.",
+  "@salesProposedNote": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "salesOwnTask": "تابِع هذا الانخفاض بمهمة",
+  "salesReview": "راجعها واعتمدها",
+  "salesCreateTask": "أنشئ المهمة",
+  "salesReject": "ارفض الاقتراح",
+  "salesRejectWhy": "سبب الرفض",
+  "salesRejected": "رُفض الاقتراح، ولن يعود لهذا الانخفاض نفسه",
+  "salesTaskTitle": "عنوان المهمة",
+  "salesTaskWho": "المسؤول",
+  "salesTaskNobody": "بلا مسؤول بعد",
+  "salesTaskDue": "الموعد: {date}",
+  "@salesTaskDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "salesTaskCreated": "أُنشئت مهمة المتابعة",
+  "salesTaskExists": "لهذا الانخفاض مهمة مفتوحة، وهذه هي",
+  "salesNone": "لا أرقام مبيعات لحسابك",
+  "askFollowUp": "راجع الأرقام وتابعها بمهمة",
+  "askOpenFigures": "افتح الأرقام ومستنداتها"
 }

@@ -766,5 +766,108 @@
   "whyLeaveNotDecider": "The employee's manager or HR decides this request",
   "whyPaySettled": "Fully paid",
   "whyPayDead": "Payments cannot be recorded on a draft or cancelled document",
-  "whyCustodyNotHeld": "No one holds this asset now"
+  "whyCustodyNotHeld": "No one holds this asset now",
+  "salesTitle": "Company sales",
+  "salesAbout": "What changed and where from",
+  "salesUp": "{name} rose",
+  "@salesUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salesDown": "{name} fell",
+  "@salesDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salesFlat": "{name} did not change",
+  "@salesFlat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salesUnknown": "{name}: comparison not available",
+  "@salesUnknown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salesNow": "This period",
+  "salesBefore": "Compared with",
+  "salesFromTo": "{from} to {to}",
+  "@salesFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "salesWhy": "What made the difference",
+  "salesNoGroups": "No breakdown for this period",
+  "salesCompany": "Company",
+  "salesPeriod": "Period",
+  "salesCompare": "Against",
+  "salesMetric": "Measure",
+  "salesSource": "Where this figure comes from",
+  "salesThrough": "Import complete up to {at}",
+  "@salesThrough": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "salesDocs": "Documents behind the figure",
+  "salesDocsEmpty": "No documents in this period",
+  "salesDocsTotal": "Total of these documents",
+  "salesDocsNoRate": "Total not available: an exchange rate is missing",
+  "salesRefund": "Refund",
+  "salesTaskOpen": "Follow-up under way",
+  "salesTaskTaken": "A colleague already has an open follow-up task for this company",
+  "salesProposed": "A proposed task is waiting for you",
+  "salesProposedNote": "For {from} to {to}. It is not created until you approve it.",
+  "@salesProposedNote": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "salesOwnTask": "Follow up this drop with a task",
+  "salesReview": "Review and approve",
+  "salesCreateTask": "Create task",
+  "salesReject": "Reject proposal",
+  "salesRejectWhy": "Reason for rejecting",
+  "salesRejected": "Proposal rejected. It will not return for this same drop",
+  "salesTaskTitle": "Task title",
+  "salesTaskWho": "Assignee",
+  "salesTaskNobody": "No one yet",
+  "salesTaskDue": "Due: {date}",
+  "@salesTaskDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "salesTaskCreated": "Follow-up task created",
+  "salesTaskExists": "This drop already has an open task; here it is",
+  "salesNone": "No sales figures for your account",
+  "askFollowUp": "Review the figures and follow up",
+  "askOpenFigures": "Open the figures and documents"
 }

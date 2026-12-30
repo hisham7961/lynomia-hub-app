@@ -67,6 +67,8 @@ class _DomainsScreenState extends State<DomainsScreen> {
           l.securityAbout,
           '/ops/security',
         ),
+      if (can('sales'))
+        (LynIcons.trendingDown, l.salesTitle, l.salesAbout, '/ops/sales'),
       if (can('kpis')) (LynIcons.target, l.kpisTitle, l.kpisAbout, '/ops/kpis'),
       if (can('team')) (LynIcons.users, l.teamTitle, l.teamAbout, '/ops/team'),
       if (can('activity'))
@@ -274,6 +276,7 @@ class DestinationTile extends StatelessWidget {
     'integrations.index': '/ops/integrations',
     'security.index': '/ops/security',
     'kpis.index': '/ops/kpis',
+    'companysales.index': '/ops/sales',
     'audit.index': '/ops/activity',
     'team.index': '/ops/team',
     'approvals.index': '/approvals',

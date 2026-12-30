@@ -3,7 +3,7 @@
     "info": {
         "title": "Lynomia Hub — Mobile API",
         "version": "1",
-        "x-hub-version": "2.635.0",
+        "x-hub-version": "2.636.0",
         "description": "سطحُ الجوال الأصيل (first-party) لتطبيق iOS/Android — **مستقلٌّ عن `/api/v1`** (مفتاح التكامل) ولا يمسّه.\nالمصادقةُ جلسةٌ من زوجِ رمزَين: وصولٌ قصيرُ الأجل (Bearer) + تحديثٌ متجدّدٌ لمرّة، كلاهما مُجزّأٌ خادميّاً ومربوطٌ بالجهاز.\nكلُّ ردٍّ يحمل `X-Request-Id` و`X-API-Version`، وكلُّ خطأٍ يحمل `code` آليّاً (لا يُطالَب العميلُ بقراءة العربية) و`request_id`.\nالقفلُ التفاؤليّ عبر `If-Match` (نسخةُ السجل) ⇒ `VERSION_CONFLICT`، وعدمُ الأثرِ عبر `Idempotency-Key` على كلِّ جانبٍ قابلٍ للإعادة.\nترويساتُ السياق/التليمتري (X-Lynomia-*) **تضييقُ عرضٍ ووسمٌ لا تخويل** — راجع `x-context-headers`. المعرّفاتُ الخارجيّة (FCM/APNs/App-Attest/Play-Integrity/الروابط العالميّة/روابط المتجر) **NOT_CONFIGURED** — راجع `x-not-configured`."
     },
     "servers": [
@@ -791,6 +791,12 @@
                                                         }
                                                     }
                                                 },
+                                                "figures": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/AskFigureSet"
+                                                    }
+                                                },
                                                 "thread": {
                                                     "type": "string",
                                                     "nullable": true
@@ -1164,6 +1170,12 @@
                                                             "at": {
                                                                 "type": "string",
                                                                 "nullable": true
+                                                            },
+                                                            "figures": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "$ref": "#/components/schemas/AskFigureSet"
+                                                                }
                                                             }
                                                         }
                                                     }
@@ -8293,6 +8305,9 @@
                                                 },
                                                 "target": {
                                                     "$ref": "#/components/schemas/DeepLinkTarget"
+                                                },
+                                                "screen": {
+                                                    "$ref": "#/components/schemas/AppScreen"
                                                 }
                                             }
                                         },
@@ -8362,6 +8377,9 @@
                                                 },
                                                 "target": {
                                                     "$ref": "#/components/schemas/DeepLinkTarget"
+                                                },
+                                                "screen": {
+                                                    "$ref": "#/components/schemas/AppScreen"
                                                 },
                                                 "module": {
                                                     "type": "string",
@@ -9092,6 +9110,514 @@
                     },
                     "404": {
                         "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/sales": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "مبيعاتُ شركةٍ في فترةٍ مقابل نظيرتها: الرقمُ وتعريفُه ومن أين الفرق، وما يُتابَع. المبالغُ نصوصٌ عشريّة، والمجهولُ `state` بسببه لا صفر",
+                "operationId": "mobile_ops_sales",
+                "x-route-name": "mobile.ops.sales",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "metric",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "المؤشّر"
+                    },
+                    {
+                        "name": "period",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "month · last_month · days30 · quarter · year · custom"
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "compare",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "فترةُ المقارنة"
+                    },
+                    {
+                        "name": "by",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "product · channel"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "companies": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "metrics": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "periods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "comparisons": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "dimensions": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "filters": {
+                                                    "type": "object",
+                                                    "additionalProperties": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "filter_error": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "currency_label": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "answer": {
+                                                    "$ref": "#/components/schemas/OpsSalesAnswer"
+                                                },
+                                                "followup": {
+                                                    "$ref": "#/components/schemas/OpsSalesFollowUp"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/sales/evidence": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "المستنداتُ خلف الرقم (٥٠ للصفحة)؛ واسمُ العميل لمن يراه وحدَه",
+                "operationId": "mobile_ops_sales_evidence",
+                "x-route-name": "mobile.ops.sales.evidence",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "metric",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "المؤشّر"
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "أوّلُ يوم"
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "آخرُ يوم"
+                    },
+                    {
+                        "name": "by",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع group"
+                    },
+                    {
+                        "name": "group",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مفتاحُ مجموعة"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "الصفحة"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "label": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "total": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "currency_label": {
+                                                    "type": "string"
+                                                },
+                                                "customers_visible": {
+                                                    "type": "boolean"
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                },
+                                                "page": {
+                                                    "type": "integer"
+                                                },
+                                                "pages": {
+                                                    "type": "integer"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/sales/followup": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "مهمّةُ متابعةٍ واحدةٌ للانخفاض بقرار إنسان — والإعادةُ تعيد المهمّةَ نفسَها (`created: false`)",
+                "operationId": "mobile_ops_sales_followup",
+                "x-route-name": "mobile.ops.sales.followup",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "company": {
+                                        "type": "string"
+                                    },
+                                    "metric": {
+                                        "type": "string"
+                                    },
+                                    "from": {
+                                        "type": "string"
+                                    },
+                                    "to": {
+                                        "type": "string"
+                                    },
+                                    "compare": {
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "assignee_id": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "due": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "company",
+                                    "metric",
+                                    "from",
+                                    "to",
+                                    "compare"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "created": {
+                                                            "type": "boolean"
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/OpsSalesFollowUp"
+                                                }
+                                            ]
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/sales/followup/reject": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "رفضُ الاقتراح بسببه — ولا يعود للانخفاض نفسِه",
+                "operationId": "mobile_ops_sales_followup_reject",
+                "x-route-name": "mobile.ops.sales.followup_reject",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "company": {
+                                        "type": "string"
+                                    },
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "company",
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "rejected": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
                     },
                     "429": {
                         "$ref": "#/components/responses/429"
@@ -13624,6 +14150,228 @@
                     }
                 }
             },
+            "OpsSalesAnswer": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "type": "string"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "metric": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "definition": {
+                        "type": "string"
+                    },
+                    "company_id": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "decimals": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "period": {
+                        "type": "object",
+                        "properties": {
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "comparison": {
+                        "type": "object",
+                        "properties": {
+                            "mode": {
+                                "type": "string"
+                            },
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "current": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "previous": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "delta": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "pct": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "pct_reason": {
+                        "type": "object",
+                        "nullable": true,
+                        "additionalProperties": {
+                            "type": "string"
+                        }
+                    },
+                    "direction": {
+                        "type": "string",
+                        "enum": [
+                            "up",
+                            "down",
+                            "flat",
+                            "unknown"
+                        ]
+                    },
+                    "by": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "groups": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "count": {
+                                    "type": "integer"
+                                },
+                                "present_in": {
+                                    "type": "string"
+                                },
+                                "current": {
+                                    "type": "string"
+                                },
+                                "previous": {
+                                    "type": "string"
+                                },
+                                "delta": {
+                                    "type": "string"
+                                },
+                                "share": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
+                    },
+                    "groups_reason": {
+                        "type": "object",
+                        "nullable": true,
+                        "additionalProperties": {
+                            "type": "string"
+                        }
+                    },
+                    "complete_through": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "partial_day": {
+                        "type": "boolean"
+                    },
+                    "notes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "OpsSalesFollowUp": {
+                "type": "object",
+                "properties": {
+                    "task": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            },
+                            "status": {
+                                "type": "string"
+                            },
+                            "open": {
+                                "type": "boolean"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "taken": {
+                        "type": "boolean"
+                    },
+                    "proposed": {
+                        "type": "boolean"
+                    },
+                    "can_decide": {
+                        "type": "boolean"
+                    },
+                    "draft": {
+                        "type": "object",
+                        "properties": {
+                            "title": {
+                                "type": "string"
+                            },
+                            "due": {
+                                "type": "string"
+                            },
+                            "metric": {
+                                "type": "string"
+                            },
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            },
+                            "comparison": {
+                                "type": "string"
+                            },
+                            "body": {
+                                "type": "string"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "assignees": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "OpsActivity": {
                 "type": "object",
                 "properties": {
@@ -15488,10 +16236,81 @@
                     "target": {
                         "$ref": "#/components/schemas/DeepLinkTarget"
                     },
+                    "screen": {
+                        "$ref": "#/components/schemas/AppScreen"
+                    },
                     "created_at": {
                         "type": "string",
                         "format": "date-time",
                         "nullable": true
+                    }
+                }
+            },
+            "AskFigureSet": {
+                "type": "object",
+                "description": "ما قاسته أداةٌ وبُني عليه الجواب: تعريفُه وفترتُه وشاشتُه. و`value` فارغةٌ في الجواب المحفوظ",
+                "properties": {
+                    "screen": {
+                        "$ref": "#/components/schemas/AppScreen"
+                    },
+                    "can_follow_up": {
+                        "type": "boolean"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "label": {
+                                    "type": "string"
+                                },
+                                "value": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "unit": {
+                                    "type": "string"
+                                },
+                                "currency": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "definition": {
+                                    "type": "string"
+                                },
+                                "from": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "to": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "as_of": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "AppScreen": {
+                "type": "object",
+                "nullable": true,
+                "description": "شاشةٌ لا سجلَّ وراءها (مبيعاتُ شركةٍ في فترة) — وغيرُ المعروف منها يُعامَل كغيابها",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "enum": [
+                            "sales"
+                        ]
+                    },
+                    "params": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        }
                     }
                 }
             },

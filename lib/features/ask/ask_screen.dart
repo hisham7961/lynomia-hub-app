@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_envelope.dart';
 import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
@@ -14,6 +15,8 @@ import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../messages/chat_kit.dart';
+import '../modules/record_view.dart' show groupNum;
+import '../ops/sales_screens.dart' show ltr;
 
 class AskScreen extends StatefulWidget {
   const AskScreen({super.key, this.question});
@@ -231,6 +234,7 @@ class _Turn extends StatelessWidget {
               padding: const EdgeInsets.only(top: Gap.m),
               child: NoticeBar(l.askIncomplete, tone: Tone.warn),
             ),
+          for (final f in a.l('figures')) _Figures(f),
           if (a.l('sources').isNotEmpty) ...[
             const SizedBox(height: Gap.l),
             Text(l.askSources, style: context.text.labelMedium),
@@ -256,6 +260,65 @@ class _Turn extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// ما قاسه Hub وبُني عليه الجواب: كل رقم بتعريفه وفترته، وباب إلى شاشته.
+class _Figures extends StatelessWidget {
+  const _Figures(this.f);
+
+  final J f;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final path = screenPath(f.m['screen']);
+    return Padding(
+      padding: const EdgeInsets.only(top: Gap.m),
+      child: Panel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final m in f.l('items'))
+              Padding(
+                padding: const EdgeInsets.only(bottom: Gap.m),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      m.has('value')
+                          ? '${m.str('label')}: ${ltr('${groupNum(m.str('value'))}${m.str('unit') == 'percent' ? '%' : ''}')} ${m.str('currency')}'
+                          : m.str('label'),
+                      style: context.text.titleSmall,
+                    ),
+                    Text(
+                      [
+                        if (m.has('from'))
+                          l.salesFromTo(m.str('from'), m.str('to')),
+                        m.str('definition'),
+                      ].join('. '),
+                      style: context.text.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            if (path != null)
+              Wrap(
+                spacing: Gap.s,
+                runSpacing: Gap.s,
+                children: [
+                  FilledButton(
+                    onPressed: () => context.push(path),
+                    child: Text(
+                      f.b('can_follow_up') ? l.askFollowUp : l.askOpenFigures,
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
       ),
     );
   }

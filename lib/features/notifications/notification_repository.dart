@@ -11,6 +11,7 @@ class HubNotificationItem {
     this.text,
     required this.read,
     this.target,
+    this.screen,
     this.createdAt,
   });
 
@@ -21,6 +22,7 @@ class HubNotificationItem {
         text: j['text']?.toString(),
         read: j['read'] == true,
         target: DeepTarget.fromJson(j['target']),
+        screen: screenPath(j['screen']),
         createdAt: DateTime.tryParse(j['created_at']?.toString() ?? ''),
       );
 
@@ -31,7 +33,12 @@ class HubNotificationItem {
 
   /// الوجهة القانونية `{module,id,action}` أو null (يبقى في القائمة).
   final DeepTarget? target;
+
+  /// شاشة لا سجل وراءها (مبيعات شركة) — مسارها في التطبيق.
+  final String? screen;
   final DateTime? createdAt;
+
+  String? get path => target?.routePath ?? screen;
 }
 
 class NotificationsPage {
@@ -51,9 +58,9 @@ class NotificationsPage {
 /// نتيجة فتح إشعار: الوجهة القانونية (أو null ⇒ البقاء في القائمة) وعدّاد
 /// غير المقروء الخادمي بعد الفتح (null حين لم يُعِده الخادم).
 class NotificationOpenResult {
-  const NotificationOpenResult({this.target, this.unread});
+  const NotificationOpenResult({this.path, this.unread});
 
-  final DeepTarget? target;
+  final String? path;
   final int? unread;
 }
 
@@ -99,13 +106,20 @@ class NotificationRepository {
     String id, {
     required bool alreadyRead,
   }) async {
-    if (alreadyRead) return NotificationOpenResult(target: await target(id));
+    if (alreadyRead) {
+      return NotificationOpenResult(
+        path: _path(await api.getData('notifications/$id/target')),
+      );
+    }
     final data = await api.sendData('POST', 'notifications/$id/read');
     return NotificationOpenResult(
-      target: DeepTarget.fromJson(data['target']),
+      path: _path(data),
       unread: (data['unread'] as num?)?.toInt(),
     );
   }
+
+  static String? _path(Map<String, dynamic> d) =>
+      DeepTarget.fromJson(d['target'])?.routePath ?? screenPath(d['screen']);
 
   Future<DeepTarget?> target(String id) async => DeepTarget.fromJson(
     (await api.getData('notifications/$id/target'))['target'],

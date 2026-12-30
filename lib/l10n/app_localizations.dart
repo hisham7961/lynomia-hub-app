@@ -4279,6 +4279,252 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ليس في عهدة أحد الآن'**
   String get whyCustodyNotHeld;
+
+  /// No description provided for @salesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبيعات الشركة'**
+  String get salesTitle;
+
+  /// No description provided for @salesAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي تغيّر ومن أين'**
+  String get salesAbout;
+
+  /// No description provided for @salesUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} زادت'**
+  String salesUp(String name);
+
+  /// No description provided for @salesDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} نقصت'**
+  String salesDown(String name);
+
+  /// No description provided for @salesFlat.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} كما كانت'**
+  String salesFlat(String name);
+
+  /// No description provided for @salesUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name}: المقارنة غير متاحة'**
+  String salesUnknown(String name);
+
+  /// No description provided for @salesNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الفترة'**
+  String get salesNow;
+
+  /// No description provided for @salesBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'فترة المقارنة'**
+  String get salesBefore;
+
+  /// No description provided for @salesFromTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {from} إلى {to}'**
+  String salesFromTo(String from, String to);
+
+  /// No description provided for @salesWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي صنع الفرق'**
+  String get salesWhy;
+
+  /// No description provided for @salesNoGroups.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تفصيل لهذه الفترة'**
+  String get salesNoGroups;
+
+  /// No description provided for @salesCompany.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشركة'**
+  String get salesCompany;
+
+  /// No description provided for @salesPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة'**
+  String get salesPeriod;
+
+  /// No description provided for @salesCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقابل'**
+  String get salesCompare;
+
+  /// No description provided for @salesMetric.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤشر'**
+  String get salesMetric;
+
+  /// No description provided for @salesSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أين هذا الرقم'**
+  String get salesSource;
+
+  /// No description provided for @salesThrough.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل الاستيراد حتى {at}'**
+  String salesThrough(String at);
+
+  /// No description provided for @salesDocs.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات خلف الرقم'**
+  String get salesDocs;
+
+  /// No description provided for @salesDocsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مستندات في هذه الفترة'**
+  String get salesDocsEmpty;
+
+  /// No description provided for @salesDocsTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع من هذه المستندات'**
+  String get salesDocsTotal;
+
+  /// No description provided for @salesDocsNoRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع غير متاح: سعر صرف ناقص'**
+  String get salesDocsNoRate;
+
+  /// No description provided for @salesRefund.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتجع'**
+  String get salesRefund;
+
+  /// No description provided for @salesTaskOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتابعة جارية'**
+  String get salesTaskOpen;
+
+  /// No description provided for @salesTaskTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'لهذه الشركة مهمة متابعة مفتوحة عند زميل لك'**
+  String get salesTaskTaken;
+
+  /// No description provided for @salesProposed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة مقترحة تنتظر قرارك'**
+  String get salesProposed;
+
+  /// No description provided for @salesProposedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن الفترة من {from} إلى {to}. لا تُنشأ حتى تعتمدها.'**
+  String salesProposedNote(String from, String to);
+
+  /// No description provided for @salesOwnTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابِع هذا الانخفاض بمهمة'**
+  String get salesOwnTask;
+
+  /// No description provided for @salesReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجعها واعتمدها'**
+  String get salesReview;
+
+  /// No description provided for @salesCreateTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ المهمة'**
+  String get salesCreateTask;
+
+  /// No description provided for @salesReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفض الاقتراح'**
+  String get salesReject;
+
+  /// No description provided for @salesRejectWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الرفض'**
+  String get salesRejectWhy;
+
+  /// No description provided for @salesRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفض الاقتراح، ولن يعود لهذا الانخفاض نفسه'**
+  String get salesRejected;
+
+  /// No description provided for @salesTaskTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان المهمة'**
+  String get salesTaskTitle;
+
+  /// No description provided for @salesTaskWho.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسؤول'**
+  String get salesTaskWho;
+
+  /// No description provided for @salesTaskNobody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مسؤول بعد'**
+  String get salesTaskNobody;
+
+  /// No description provided for @salesTaskDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد: {date}'**
+  String salesTaskDue(String date);
+
+  /// No description provided for @salesTaskCreated.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنشئت مهمة المتابعة'**
+  String get salesTaskCreated;
+
+  /// No description provided for @salesTaskExists.
+  ///
+  /// In ar, this message translates to:
+  /// **'لهذا الانخفاض مهمة مفتوحة، وهذه هي'**
+  String get salesTaskExists;
+
+  /// No description provided for @salesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أرقام مبيعات لحسابك'**
+  String get salesNone;
+
+  /// No description provided for @askFollowUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع الأرقام وتابعها بمهمة'**
+  String get askFollowUp;
+
+  /// No description provided for @askOpenFigures.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الأرقام ومستنداتها'**
+  String get askOpenFigures;
 }
 
 class _AppLocalizationsDelegate

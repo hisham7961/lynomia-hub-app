@@ -153,6 +153,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           text: n.text,
           read: true,
           target: n.target,
+          screen: n.screen,
           createdAt: n.createdAt,
         );
         _unread = opened.unread ?? (_unread > 0 ? _unread - 1 : 0);
@@ -160,10 +161,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       }
     });
     if (!go) return;
-    final target = opened.target;
-    target == null
+    final path = opened.path;
+    path == null
         ? lynToast(context, context.l.notificationNoTarget)
-        : await context.push(target.routePath);
+        : await context.push(path);
   }
 
   Future<void> _markAll() async {
@@ -420,14 +421,14 @@ class _Tile extends StatelessWidget {
             ),
             if (open) ...[
               const SizedBox(height: Gap.m),
-              if (n.target == null)
+              if (n.path == null)
                 Text(l.notifNoTarget, style: context.text.bodySmall),
               Wrap(
                 spacing: Gap.s,
                 runSpacing: Gap.s,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  if (n.target != null)
+                  if (n.path != null)
                     FilledButton(onPressed: onGo, child: Text(l.actionOpen)),
                   if (!n.read)
                     TextButton(onPressed: onRead, child: Text(l.notifMarkRead)),

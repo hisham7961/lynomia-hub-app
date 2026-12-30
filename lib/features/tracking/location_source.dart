@@ -23,6 +23,9 @@ abstract interface class LocationSource {
   /// يطلب الإذن عند الحاجة — `false` ⇒ مرفوض (لا بدء).
   Future<bool> ensurePermission();
 
+  /// قراءة واحدة لحظة الضغط (الحضور) — ترمي إن تعذرت.
+  Future<LocationFix> current();
+
   /// بثّ القراءات أثناء الجلسة النشطة فقط (يُلغى بإنهائها).
   Stream<LocationFix> positions();
 }
@@ -42,18 +45,26 @@ class GeolocatorLocationSource implements LocationSource {
   }
 
   @override
-  Stream<LocationFix> positions() =>
-      Geolocator.getPositionStream(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          distanceFilter: 15,
-        ),
-      ).map(
-        (p) => LocationFix(
-          lat: p.latitude,
-          lng: p.longitude,
-          at: p.timestamp,
-          accuracy: p.accuracy,
-        ),
-      );
+  Future<LocationFix> current() async => _fix(
+    await Geolocator.getCurrentPosition(
+      locationSettings: const LocationSettings(
+        timeLimit: Duration(seconds: 20),
+      ),
+    ),
+  );
+
+  @override
+  Stream<LocationFix> positions() => Geolocator.getPositionStream(
+    locationSettings: const LocationSettings(
+      accuracy: LocationAccuracy.high,
+      distanceFilter: 15,
+    ),
+  ).map(_fix);
+
+  static LocationFix _fix(Position p) => LocationFix(
+    lat: p.latitude,
+    lng: p.longitude,
+    at: p.timestamp,
+    accuracy: p.accuracy,
+  );
 }

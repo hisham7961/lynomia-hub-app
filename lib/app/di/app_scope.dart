@@ -48,6 +48,7 @@ import '../../features/scanner/identity_repository.dart';
 import '../../features/search/search_repository.dart';
 import '../../features/tracking/location_source.dart';
 import '../../features/tracking/tracking_repository.dart';
+import '../../features/tracking/tracking_session.dart';
 import '../bootstrap/account_state.dart';
 import '../bootstrap/launch_controller.dart';
 import '../bootstrap/navigation_inbox.dart';
@@ -90,6 +91,7 @@ class AppContainer {
     files = FileRepository(api);
     identity = IdentityRepository(api);
     tracking = TrackingRepository(api);
+    trackingSession = TrackingSession(repo: tracking, location: location);
     serverPrefs = PrefsRepository(api);
     ops = OpsRepository(api);
     work = WorkRepository(api);
@@ -272,6 +274,9 @@ class AppContainer {
   late final FileRepository files;
   late final IdentityRepository identity;
   late final TrackingRepository tracking;
+
+  /// جلسة التتبع الواحدة — تبقى بنقاطها المعلقة بين زيارتين للشاشة.
+  late final TrackingSession trackingSession;
   late final PrefsRepository serverPrefs;
   late final OpsRepository ops;
   late final WorkRepository work;
@@ -293,6 +298,7 @@ class AppContainer {
   /// الجلسة أُبطلت أو انتهت (لا خروج بإرادة صاحبها): الجهاز يفقد ما خُبئ له
   /// كما يفقده بالخروج، ثم شاشة الدخول.
   Future<void> onSessionLost() async {
+    trackingSession.forget();
     syncScheduler.reset();
     await account.clearOnLogout();
     launch.onSignedOut();
@@ -300,6 +306,7 @@ class AppContainer {
 
   /// خروج كامل (§39): خادمياً ثم محلياً — دفع، رموز، خبيئة، سياق.
   Future<void> signOut({bool everywhere = false}) async {
+    await trackingSession.abandon();
     await push.unregisterQuietly();
     try {
       everywhere ? await auth.logoutAll() : await auth.logout();

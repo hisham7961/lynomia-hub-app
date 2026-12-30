@@ -2192,4 +2192,83 @@ class AppLocalizationsAr extends AppLocalizations {
   String stateOfflineSyncedAt(String when) {
     return 'آخر مزامنة $when';
   }
+
+  @override
+  String trackingUnsentTitle(int count) {
+    return 'نقاط لم تُرسل: $count';
+  }
+
+  @override
+  String get trackingUnsentBody =>
+      'تعذر الوصول إلى الخادم. الجمع متوقف، والنقاط باقية ما دام التطبيق مفتوحاً: أعد الإنهاء عند عودة الاتصال، أو أنهِ الآن دونها.';
+
+  @override
+  String get trackingEndWithout => 'الإنهاء دون إرسالها';
+
+  @override
+  String get trackingKeep => 'الاحتفاظ بها';
+
+  @override
+  String get trackingEnded => 'انتهت جلسة التتبع';
+
+  @override
+  String get trackingStopped => 'توقف الجمع، والجلسة لم تُغلق بعد';
+
+  @override
+  String get trackingClosed => 'أغلق الخادم الجلسة. ابدأ جلسة جديدة للمتابعة.';
+
+  @override
+  String get trackingNoSignal =>
+      'تعذرت قراءة الموقع. تحقق من خدمة الموقع في الجهاز.';
+
+  @override
+  String get workdayCheckedNoLocation => 'سُجل بلا موقع: تعذرت قراءته';
+
+  @override
+  String get attendanceAlreadyIn => 'سُجل حضورك اليوم مسبقاً';
+
+  @override
+  String get attendanceOpenShift =>
+      'لديك وردية مفتوحة من يوم سابق. سجل انصرافك منها أولاً.';
+
+  @override
+  String get attendanceNotIn => 'لم تسجل حضوراً بعد';
+
+  @override
+  String get attendanceAlreadyOut => 'سُجل انصرافك مسبقاً';
+
+  @override
+  String get attendanceConsentRequired => 'إرسال الموقع يتطلب موافقتك الصريحة';
+
+  @override
+  String get groupAddPeople => 'إضافة مشاركين';
+
+  @override
+  String get groupForkExplain =>
+      'تُنشأ مجموعة جديدة بالأعضاء الحاليين والجدد بلا سجل سابق، وتبقى هذه المجموعة كما هي.';
+
+  @override
+  String get groupForkAction => 'إنشاء المجموعة';
+
+  @override
+  String get groupForked => 'أُنشئت المجموعة الجديدة';
+
+  @override
+  String get whyLeaveDecided => 'حُسم هذا الطلب';
+
+  @override
+  String get whyLeaveSelf => 'طلبك أنت: يقرره مديرك أو الموارد البشرية';
+
+  @override
+  String get whyLeaveNotDecider =>
+      'يقرر هذا الطلب مدير الموظف أو الموارد البشرية';
+
+  @override
+  String get whyPaySettled => 'سُدد المبلغ كاملاً';
+
+  @override
+  String get whyPayDead => 'لا تُسجل دفعة على مستند ملغى أو مسودة';
+
+  @override
+  String get whyCustodyNotHeld => 'ليس في عهدة أحد الآن';
 }

@@ -1173,5 +1173,36 @@
         "type": "String"
       }
     }
-  }
+  },
+  "trackingUnsentTitle": "نقاط لم تُرسل: {count}",
+  "@trackingUnsentTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trackingUnsentBody": "تعذر الوصول إلى الخادم. الجمع متوقف، والنقاط باقية ما دام التطبيق مفتوحاً: أعد الإنهاء عند عودة الاتصال، أو أنهِ الآن دونها.",
+  "trackingEndWithout": "الإنهاء دون إرسالها",
+  "trackingKeep": "الاحتفاظ بها",
+  "trackingEnded": "انتهت جلسة التتبع",
+  "trackingStopped": "توقف الجمع، والجلسة لم تُغلق بعد",
+  "trackingClosed": "أغلق الخادم الجلسة. ابدأ جلسة جديدة للمتابعة.",
+  "trackingNoSignal": "تعذرت قراءة الموقع. تحقق من خدمة الموقع في الجهاز.",
+  "workdayCheckedNoLocation": "سُجل بلا موقع: تعذرت قراءته",
+  "attendanceAlreadyIn": "سُجل حضورك اليوم مسبقاً",
+  "attendanceOpenShift": "لديك وردية مفتوحة من يوم سابق. سجل انصرافك منها أولاً.",
+  "attendanceNotIn": "لم تسجل حضوراً بعد",
+  "attendanceAlreadyOut": "سُجل انصرافك مسبقاً",
+  "attendanceConsentRequired": "إرسال الموقع يتطلب موافقتك الصريحة",
+  "groupAddPeople": "إضافة مشاركين",
+  "groupForkExplain": "تُنشأ مجموعة جديدة بالأعضاء الحاليين والجدد بلا سجل سابق، وتبقى هذه المجموعة كما هي.",
+  "groupForkAction": "إنشاء المجموعة",
+  "groupForked": "أُنشئت المجموعة الجديدة",
+  "whyLeaveDecided": "حُسم هذا الطلب",
+  "whyLeaveSelf": "طلبك أنت: يقرره مديرك أو الموارد البشرية",
+  "whyLeaveNotDecider": "يقرر هذا الطلب مدير الموظف أو الموارد البشرية",
+  "whyPaySettled": "سُدد المبلغ كاملاً",
+  "whyPayDead": "لا تُسجل دفعة على مستند ملغى أو مسودة",
+  "whyCustodyNotHeld": "ليس في عهدة أحد الآن"
 }

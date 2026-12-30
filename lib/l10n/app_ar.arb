@@ -2307,5 +2307,6 @@
   "@riskAmount": {"placeholders": {"why": {"type": "String"}}},
   "contRtoIs": "زمن التعافي: {time}",
   "@contRtoIs": {"placeholders": {"time": {"type": "String"}}},
-  "exFoundForTask": "اكتب ما كشفه لتُفتح له مهمة"
+  "exFoundForTask": "اكتب ما كشفه لتُفتح له مهمة",
+  "customersListUnknown": "لا يُعرف من في هذه القائمة بعد"
 }

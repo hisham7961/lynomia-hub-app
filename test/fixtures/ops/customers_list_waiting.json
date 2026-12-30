@@ -1,0 +1,18 @@
+{
+    "data": {
+        "company": "65e55764-d5b8-42c2-acc9-fe0b13d0a7ae",
+        "items": [],
+        "count": 0,
+        "page": 1,
+        "pages": 1,
+        "names_visible": true,
+        "currency_label": "د.ك",
+        "kind": "lapsed",
+        "title": "توقّفوا عن الشراء بعد انتظام",
+        "currency": "KWD",
+        "window": null,
+        "state": "never_synced",
+        "reason": "لم يكتمل أوّلُ استيرادٍ من المصدر بعد، فالرقمُ مجهولٌ لا صفر. الناقص: أسماءُ العملاء وفروعُهم، فلا يُعرف أيُّهم فرعٌ لأيِّهم"
+    },
+    "request_id": "4aede99d-9e8a-4277-8b04-b7bea03f0c5f"
+}

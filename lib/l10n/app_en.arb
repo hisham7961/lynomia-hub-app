@@ -1792,5 +1792,6 @@
   "riskNow": "Score: {score}",
   "riskAmount": "Amount: {why}",
   "contRtoIs": "Recovery time: {time}",
-  "exFoundForTask": "Write what it revealed so a task can be opened"
+  "exFoundForTask": "Write what it revealed so a task can be opened",
+  "customersListUnknown": "Who is in this list is not known yet"
 }

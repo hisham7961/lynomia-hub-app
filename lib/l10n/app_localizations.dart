@@ -7195,6 +7195,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتب ما كشفه لتُفتح له مهمة'**
   String get exFoundForTask;
+
+  /// No description provided for @customersListUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُعرف من في هذه القائمة بعد'**
+  String get customersListUnknown;
 }
 
 class _AppLocalizationsDelegate

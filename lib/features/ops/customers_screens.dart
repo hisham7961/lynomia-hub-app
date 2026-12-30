@@ -507,6 +507,9 @@ class _CustomerListScreenState extends State<CustomerListScreen>
     return d;
   }
 
+  /// مصدر لم يكتمل: القائمة مجهولة بسببه لا فارغة.
+  static bool _known(J d) => (d.s('state') ?? 'ok') == 'ok';
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -514,9 +517,14 @@ class _CustomerListScreenState extends State<CustomerListScreen>
       appBar: AppBar(title: Text(_title ?? l.customersTitle)),
       body: LoadView<J>(
         load: _load,
-        emptyWhen: (d) => d.l('items').isEmpty,
+        emptyWhen: (d) => _known(d) && d.l('items').isEmpty,
         emptyMessage: l.customersListEmpty,
         builder: (context, d, _) {
+          if (!_known(d)) {
+            return LynList(
+              children: [UnknownPanel(l.customersListUnknown, d.s('reason'))],
+            );
+          }
           final items = itemsOf(d);
           final kind = d.str('kind');
           final window = d.o('window');

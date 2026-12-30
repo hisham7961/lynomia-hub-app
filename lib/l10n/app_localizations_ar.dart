@@ -4237,4 +4237,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exFoundForTask => 'اكتب ما كشفه لتُفتح له مهمة';
+
+  @override
+  String get customersListUnknown => 'لا يُعرف من في هذه القائمة بعد';
 }

@@ -1020,6 +1020,19 @@ void main() {
     });
   });
 
+  testWidgets('قائمة لم يكتمل مصدرها: سبب الخادم، لا «لا شيء» ولا منع', (
+    tester,
+  ) async {
+    await _open(tester, '/ops/customers/list?list=lapsed', {
+      'ops/customers/list': 'customers_list_waiting',
+    });
+    expect(find.text('لا يُعرف من في هذه القائمة بعد'), findsOneWidget);
+    expect(_has('لم يكتمل أوّلُ استيرادٍ من المصدر بعد'), findsOneWidget);
+    expect(find.text('لا شيء في هذه القائمة الآن.'), findsNothing);
+    expect(find.text('توقّفوا عن الشراء بعد انتظام'), findsOneWidget);
+    expect(find.text('0'), findsNothing);
+  });
+
   testWidgets('المبيعات بحسب العميل كما أتاحها الخادم', (tester) async {
     final h = await _open(tester, '/ops/sales?by=customer', {
       'ops/sales': 'sales_customer',
@@ -1094,6 +1107,7 @@ void main() {
       ('/ops/stock/item', 'ops/stock/item', 'stock_item'),
       ('/ops/customers', 'ops/customers', 'customers'),
       ('/ops/customers/list', 'ops/customers/list', 'customers_lapsed'),
+      ('/ops/customers/list', 'ops/customers/list', 'customers_list_waiting'),
       ('/ops/customers/list', 'ops/customers/list', 'customers_subs'),
       ('/ops/sales?by=customer', 'ops/sales', 'sales_customer'),
     ]) {

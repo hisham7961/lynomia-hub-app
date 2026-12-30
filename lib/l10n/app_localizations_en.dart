@@ -4237,4 +4237,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exFoundForTask => 'Write what it revealed so a task can be opened';
+
+  @override
+  String get customersListUnknown => 'Who is in this list is not known yet';
 }

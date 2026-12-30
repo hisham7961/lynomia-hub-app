@@ -1,0 +1,76 @@
+{
+ "data": {
+  "plan": {
+   "state_label": "لم تُعتمد",
+   "module": "policies",
+   "id": "e4f74241-39bc-44e7-98f8-3f3215641b00",
+   "title": "خطة غياب الفريق",
+   "state": "draft",
+   "version": null,
+   "covers": null,
+   "rto_hours": null,
+   "rpo_hours": null,
+   "every_days": null,
+   "deps": [],
+   "deps_hidden": 0,
+   "slower": 0,
+   "due": null,
+   "days": null,
+   "last": null
+  },
+  "exercises": [],
+  "can_record": true,
+  "can_open_task": true,
+  "kinds": [
+   {
+    "key": "tabletop",
+    "label": "على الطاولة"
+   },
+   {
+    "key": "restore",
+    "label": "استعادة جزئية"
+   },
+   {
+    "key": "full",
+    "label": "تمرين كامل"
+   }
+  ],
+  "outcomes": [
+   {
+    "key": "passed",
+    "label": "نجح"
+   },
+   {
+    "key": "partly",
+    "label": "نجح جزئيّاً"
+   },
+   {
+    "key": "failed",
+    "label": "لم ينجح"
+   }
+  ],
+  "assignees": [
+   {
+    "id": "a97e4172-649a-4830-96fe-7a6c7bd4aed2",
+    "name": "خالد العنزي"
+   },
+   {
+    "id": "32f656ff-50a6-43e4-b810-42be232523e5",
+    "name": "مريم الخالد"
+   },
+   {
+    "id": "f9f14dc1-01f7-4731-8d63-da95dc65406d",
+    "name": "مشاهد"
+   },
+   {
+    "id": "8b8aac51-6929-4bdf-94dc-791799ccc686",
+    "name": "موظفة"
+   },
+   {
+    "id": "387b53a3-e026-492d-9046-87907875b57c",
+    "name": "يوسف الراشد"
+   }
+  ]
+ },
+ "request_id": "af32514c-fbc4-4708-a9c9-56a3bbfcecab"
+}

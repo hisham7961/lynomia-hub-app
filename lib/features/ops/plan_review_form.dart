@@ -9,6 +9,7 @@ import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../core/ui/step_up_flow.dart';
+import '../../core/ui/writing.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -158,25 +159,8 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return PopScope(
-      canPop: !_dirty,
-      onPopInvokedWithResult: (popped, _) async {
-        if (popped) return;
-        if (await lynConfirm(
-              context,
-              title: l.formDiscardTitle,
-              body: l.formDiscardBody,
-              action: l.formDiscard,
-              cancel: l.formKeep,
-              danger: true,
-            ) &&
-            mounted) {
-          setState(() => _dirty = false);
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) this.context.pop();
-          });
-        }
-      },
+    return DraftGuard(
+      dirty: _dirty,
       child: Scaffold(
         appBar: AppBar(title: Text(l.planReviewTitle)),
         body: LoadView<J>(
@@ -199,106 +183,61 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
     final lines = {for (final x in d.l('lines')) x.str('key'): x};
     final asks = d.o('review').l('asks');
     final next = _next;
-    return Column(
+    return WritingPage(
+      save: SaveBar(l.planSave, saving: _saving, onSave: () => _save(d)),
       children: [
-        Expanded(
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xl),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: kReadable),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      serverText(context, d.str('name')),
-                      style: context.text.headlineSmall,
-                    ),
-                    const SizedBox(height: Gap.xs),
-                    Text(
-                      serverText(context, d.str('sentence')),
-                      style: context.text.bodyLarge,
-                    ),
-                    Text(l.planReviewNote, style: context.text.bodyMedium),
-                    if (asks.isNotEmpty)
-                      SectionHead(l.planLate, count: asks.length),
-                    for (final a in asks)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: Gap.m),
-                        child: Panel(
-                          padding: EdgeInsets.zero,
-                          child: PlanLine(
-                            lines[a.str('key')] ?? J({'name': a.str('label')}),
-                            today: d.str('as_of'),
-                            answer: _ask(context, a.str('key')),
-                          ),
-                        ),
-                      ),
-                    SectionHead(l.planSummary),
-                    TextField(
-                      controller: _note,
-                      minLines: 3,
-                      maxLines: null,
-                      maxLength: 3000,
-                      buildCounter: counterNear,
-                      onChanged: (_) => _touch(),
-                      decoration: InputDecoration(
-                        labelText: l.planSummaryHint,
-                        alignLabelWithHint: true,
-                      ),
-                    ),
-                    SectionHead(l.planNextHead),
-                    OutlinedButton.icon(
-                      onPressed: _pickNext,
-                      icon: const Icon(LynIcons.calendarDays, size: 18),
-                      label: Text(
-                        next == null ? l.planSetNext : context.date(next),
-                      ),
-                    ),
-                    if (_nextError case final e?)
-                      Padding(
-                        padding: const EdgeInsets.only(top: Gap.xs),
-                        child: Text(
-                          e,
-                          style: context.text.bodySmall!.copyWith(
-                            color: context.lyn.bad,
-                          ),
-                        ),
-                      ),
-                    if (next != null)
-                      TextButton(
-                        onPressed: () => setState(() {
-                          _next = null;
-                          _nextError = null;
-                          _dirty = true;
-                        }),
-                        child: Text(l.planNoNext),
-                      ),
-                  ],
-                ),
+        Text(
+          serverText(context, d.str('name')),
+          style: context.text.headlineSmall,
+        ),
+        const SizedBox(height: Gap.xs),
+        Text(
+          serverText(context, d.str('sentence')),
+          style: context.text.bodyLarge,
+        ),
+        Text(l.planReviewNote, style: context.text.bodyMedium),
+        if (asks.isNotEmpty) SectionHead(l.planLate, count: asks.length),
+        for (final a in asks)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.m),
+            child: Panel(
+              padding: EdgeInsets.zero,
+              child: PlanLine(
+                lines[a.str('key')] ?? J({'name': a.str('label')}),
+                today: d.str('as_of'),
+                answer: _ask(context, a.str('key')),
               ),
             ),
           ),
-        ),
-        SafeArea(
-          minimum: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.m),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: _saving ? null : () => _save(d),
-                child: _saving
-                    ? const SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(l.planSave),
-              ),
-            ),
+        SectionHead(l.planSummary),
+        TextField(
+          controller: _note,
+          minLines: 3,
+          maxLines: null,
+          maxLength: 3000,
+          buildCounter: counterNear,
+          onChanged: (_) => _touch(),
+          decoration: InputDecoration(
+            labelText: l.planSummaryHint,
+            alignLabelWithHint: true,
           ),
         ),
+        SectionHead(l.planNextHead),
+        OutlinedButton.icon(
+          onPressed: _pickNext,
+          icon: const Icon(LynIcons.calendarDays, size: 18),
+          label: Text(next == null ? l.planSetNext : context.date(next)),
+        ),
+        FieldError(_nextError),
+        if (next != null)
+          TextButton(
+            onPressed: () => setState(() {
+              _next = null;
+              _nextError = null;
+              _dirty = true;
+            }),
+            child: Text(l.planNoNext),
+          ),
       ],
     );
   }

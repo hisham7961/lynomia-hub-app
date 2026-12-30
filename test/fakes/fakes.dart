@@ -5,8 +5,10 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:lynomia_hub_app/app/di/app_scope.dart';
 import 'package:lynomia_hub_app/core/config/app_env.dart';
 import 'package:lynomia_hub_app/core/push/messaging_adapter.dart';
@@ -15,6 +17,7 @@ import 'package:lynomia_hub_app/core/push/push_registrar.dart';
 import 'package:lynomia_hub_app/core/security/biometric_gate.dart';
 import 'package:lynomia_hub_app/core/storage/secure_store.dart';
 import 'package:lynomia_hub_app/core/telemetry/app_info.dart';
+import 'package:lynomia_hub_app/features/files/file_source.dart';
 import 'package:lynomia_hub_app/features/tracking/location_source.dart';
 
 /// مخزن آمن في الذاكرة — بديل Keychain/Keystore للاختبار.
@@ -154,6 +157,24 @@ class FakeLocationSource implements LocationSource {
       (_live = StreamController<LocationFix>()).stream;
 }
 
+/// ملفات الجهاز بيد الاختبار: ما وُضع في [next] يُختار، والإذن قد يُرفض.
+class FakeFileSource implements FileSource {
+  PickedFile? next;
+  bool allowed = true;
+  final List<FileOrigin> asked = [];
+
+  void put(String name, List<int> bytes) => next = (
+    name: name,
+    data: XFile.fromData(Uint8List.fromList(bytes), path: name),
+  );
+
+  @override
+  Future<PickedFile?> pick(FileOrigin from) async {
+    asked.add(from);
+    return allowed ? next : throw StateError('الإذن مرفوض');
+  }
+}
+
 http.Response okData(
   Map<String, dynamic> data, {
   int status = 200,
@@ -259,6 +280,7 @@ class TestHarness {
     BiometricGate? biometricGate,
     PushTokenProvider? pushProvider,
     LocationSource? location,
+    FileSource? fileSource,
   }) {
     final transport = ScriptedHttpClient();
     final secureStore = InMemorySecureStore();
@@ -275,6 +297,7 @@ class TestHarness {
       biometricGate: biometricGate,
       pushProvider: pushProvider,
       location: location,
+      fileSource: fileSource,
     );
     return TestHarness._(container, transport, secureStore, tempDir);
   }

@@ -27,6 +27,7 @@ import '../../core/telemetry/app_info.dart';
 import '../../features/approvals/approval_repository.dart';
 import '../../features/comments/comment_repository.dart';
 import '../../features/files/file_repository.dart';
+import '../../features/files/file_source.dart';
 import '../../features/home/home_repository.dart';
 import '../../features/launch/app_config_repository.dart';
 import '../../features/activation/activation_repository.dart';
@@ -71,6 +72,7 @@ class AppContainer {
     required this.biometricPref,
     PushTokenProvider pushProvider = const NotConfiguredPushProvider(),
     this.location = const GeolocatorLocationSource(),
+    this.fileSource = const DeviceFileSource(),
   }) {
     auth = AuthRepository(api: api, installation: installation);
     // كسر الدور: التدوير ينفذه AuthRepository عبر العميل نفسه بلا اعتراض مصادقة.
@@ -204,6 +206,7 @@ class AppContainer {
     BiometricGate? biometricGate,
     PushTokenProvider? pushProvider,
     LocationSource? location,
+    FileSource? fileSource,
   }) {
     final log = RedactingLogger();
     final prefs = PrefsStore(rootDir);
@@ -239,6 +242,7 @@ class AppContainer {
       biometricPref: BiometricPreference(prefs),
       pushProvider: pushProvider ?? const NotConfiguredPushProvider(),
       location: location ?? const GeolocatorLocationSource(),
+      fileSource: fileSource ?? const DeviceFileSource(),
     );
   }
 
@@ -257,6 +261,9 @@ class AppContainer {
 
   /// مصدر الموقع — جلسة التتبع الصريحة فقط (§71).
   final LocationSource location;
+
+  /// الكاميرا ومكتبة الصور والمستندات (§68).
+  final FileSource fileSource;
 
   late final AuthRepository auth;
   late final AppConfigRepository appConfig;

@@ -2171,13 +2171,13 @@ abstract class AppLocalizations {
   /// No description provided for @daysLeft.
   ///
   /// In ar, this message translates to:
-  /// **'بعد {n} يوم'**
+  /// **'بعد {n, plural, one{يوم} two{يومين} few{{n} أيام} many{{n} يوماً} other{{n} يوم}}'**
   String daysLeft(int n);
 
   /// No description provided for @daysLate.
   ///
   /// In ar, this message translates to:
-  /// **'متأخر {n} يوم'**
+  /// **'متأخر {n, plural, one{يوماً} two{يومين} few{{n} أيام} many{{n} يوماً} other{{n} يوم}}'**
   String daysLate(int n);
 
   /// No description provided for @dueToday.
@@ -6421,6 +6421,780 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ما حولنا'**
   String get planAround;
+
+  /// No description provided for @hoursN.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{0 ساعة} one{ساعة واحدة} two{ساعتان} few{{n} ساعات} many{{n} ساعة} other{{n} ساعة}}'**
+  String hoursN(int n);
+
+  /// No description provided for @minutesN.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{0 دقيقة} one{دقيقة واحدة} two{دقيقتان} few{{n} دقائق} many{{n} دقيقة} other{{n} دقيقة}}'**
+  String minutesN(int n);
+
+  /// No description provided for @hoursMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{h} و{m}'**
+  String hoursMinutes(String h, String m);
+
+  /// No description provided for @dutiesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الامتثال والالتزامات'**
+  String get dutiesTitle;
+
+  /// No description provided for @dutiesAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما فات موعده، وما ينقصه دليل، والمخاطر'**
+  String get dutiesAbout;
+
+  /// No description provided for @dutyTabWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الأسبوع'**
+  String get dutyTabWeek;
+
+  /// No description provided for @dutyTabAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الالتزامات'**
+  String get dutyTabAll;
+
+  /// No description provided for @dutyTabRisks.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخاطر'**
+  String get dutyTabRisks;
+
+  /// No description provided for @dutyWeekHead.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج قراراً هذا الأسبوع'**
+  String get dutyWeekHead;
+
+  /// No description provided for @dutyWeekClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء متأخر ولا مستحق خلال أسبوع.'**
+  String get dutyWeekClear;
+
+  /// No description provided for @dutyWeekBlank.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولم يُسجَّل لهذه الشركة التزام ولا خطر بعد.'**
+  String get dutyWeekBlank;
+
+  /// No description provided for @dutyIncomplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما لم يكتمل'**
+  String get dutyIncomplete;
+
+  /// No description provided for @dutyAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطلوب: {act}'**
+  String dutyAsk(String act);
+
+  /// No description provided for @dutyOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسؤول: {name}'**
+  String dutyOwner(String name);
+
+  /// No description provided for @dutyAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get dutyAll;
+
+  /// No description provided for @dutyJudged.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحكم Hub بالحال من الدليل وسريانه والموعد، لا مما كُتب في السجل.'**
+  String get dutyJudged;
+
+  /// No description provided for @dutyNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا التزامات مسجَّلة لهذه الشركة.'**
+  String get dutyNone;
+
+  /// No description provided for @dutyNoneHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا التزام في هذه الحال.'**
+  String get dutyNoneHere;
+
+  /// No description provided for @dutyEvery.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتكرر {n, plural, one{كل شهر} two{كل شهرين} few{كل {n} أشهر} many{كل {n} شهراً} other{كل {n} شهر}}'**
+  String dutyEvery(int n);
+
+  /// No description provided for @dutyWebOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجراءات العمل والتقويم في Hub على الويب.'**
+  String get dutyWebOnly;
+
+  /// No description provided for @dutyOwnTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابِع ما يحتاج عملاً بمهمة'**
+  String get dutyOwnTask;
+
+  /// No description provided for @dutyProposedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترحها الراصد الصباحي مما في هذه الشاشة. لا تُنشأ حتى تعتمدها.'**
+  String get dutyProposedNote;
+
+  /// No description provided for @riskNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا خطر مفتوحاً مسجَّلاً لهذه الشركة.'**
+  String get riskNone;
+
+  /// No description provided for @riskExposure.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرض المعروف'**
+  String get riskExposure;
+
+  /// No description provided for @riskNoAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, one{خطر واحد لا يُعرف مبلغه.} two{خطران لا يُعرف مبلغهما.} few{{n} مخاطر لا يُعرف مبلغها.} many{{n} خطراً لا يُعرف مبلغها.} other{{n} خطر لا يُعرف مبلغها.}}'**
+  String riskNoAmount(int n);
+
+  /// No description provided for @riskApart.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل عملة وحدها، بلا تحويل.'**
+  String get riskApart;
+
+  /// No description provided for @riskScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} من 16، {band}'**
+  String riskScore(int n, String band);
+
+  /// No description provided for @riskUnscored.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُقيَّم'**
+  String get riskUnscored;
+
+  /// No description provided for @riskWeighed.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاحتمال {likelihood}، والأثر {severity}'**
+  String riskWeighed(String likelihood, String severity);
+
+  /// No description provided for @riskNoBasis.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا بيان مصدره'**
+  String get riskNoBasis;
+
+  /// No description provided for @riskControls.
+  ///
+  /// In ar, this message translates to:
+  /// **'الضوابط: {text}'**
+  String riskControls(String text);
+
+  /// No description provided for @riskReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعته {day}'**
+  String riskReview(String day);
+
+  /// No description provided for @riskReviewWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'كانت مراجعته {day}'**
+  String riskReviewWas(String day);
+
+  /// No description provided for @riskShown.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر {n} من {total}، والأعلى درجة أولاً.'**
+  String riskShown(int n, int total);
+
+  /// No description provided for @dutyPageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدليل والحالة'**
+  String get dutyPageTitle;
+
+  /// No description provided for @riskPageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يثبت معالجة الخطر'**
+  String get riskPageTitle;
+
+  /// No description provided for @dutyImpact.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يترتب على مخالفته'**
+  String get dutyImpact;
+
+  /// No description provided for @dutySource.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدره {text}'**
+  String dutySource(String text);
+
+  /// No description provided for @proofHead.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأدلة'**
+  String get proofHead;
+
+  /// No description provided for @proofNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسند إليه دليل بعد.'**
+  String get proofNone;
+
+  /// No description provided for @proofWithheld.
+  ///
+  /// In ar, this message translates to:
+  /// **'وله دليل لا تسمح صلاحيتك بعرضه.'**
+  String get proofWithheld;
+
+  /// No description provided for @proofDated.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤرخ {day}'**
+  String proofDated(String day);
+
+  /// No description provided for @proofAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُسند {day}'**
+  String proofAdded(String day);
+
+  /// No description provided for @proofValid.
+  ///
+  /// In ar, this message translates to:
+  /// **'سارٍ حتى {day}'**
+  String proofValid(String day);
+
+  /// No description provided for @proofNoEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا تاريخ انتهاء'**
+  String get proofNoEnd;
+
+  /// No description provided for @proofAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسند دليلاً'**
+  String get proofAdd;
+
+  /// No description provided for @proofOpenRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح السجل'**
+  String get proofOpenRecord;
+
+  /// No description provided for @proofWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب دليل، أو ربط سجل دليلاً، من Hub على الويب.'**
+  String get proofWeb;
+
+  /// No description provided for @riskClosure.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُغلق خطر بلا دليل على أنه زال أو خفّ.'**
+  String get riskClosure;
+
+  /// No description provided for @proofFormTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد دليل'**
+  String get proofFormTitle;
+
+  /// No description provided for @proofFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف'**
+  String get proofFile;
+
+  /// No description provided for @proofFileOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر غيره'**
+  String get proofFileOther;
+
+  /// No description provided for @proofFileMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الملف أولاً'**
+  String get proofFileMissing;
+
+  /// No description provided for @proofIssued.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الوثيقة'**
+  String get proofIssued;
+
+  /// No description provided for @proofUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'سارٍ حتى'**
+  String get proofUntil;
+
+  /// No description provided for @proofDatesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب أحدهما على الأقل: ملف بلا تاريخ لا يُعد دليلاً.'**
+  String get proofDatesHint;
+
+  /// No description provided for @proofDateMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر تاريخ الوثيقة أو تاريخ انتهائها'**
+  String get proofDateMissing;
+
+  /// No description provided for @proofIssuedLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يكون بعد اليوم'**
+  String get proofIssuedLate;
+
+  /// No description provided for @proofUntilPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى سريانه، فلا يُحتسب دليلاً سارياً.'**
+  String get proofUntilPast;
+
+  /// No description provided for @proofNextDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد القادم للالتزام'**
+  String get proofNextDue;
+
+  /// No description provided for @proofNextHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إن جدّدته: ينتقل موعد الالتزام إلى هذا اليوم.'**
+  String get proofNextHint;
+
+  /// No description provided for @proofNextLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'يكون بعد اليوم'**
+  String get proofNextLater;
+
+  /// No description provided for @proofNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة'**
+  String get proofNote;
+
+  /// No description provided for @proofSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسند الملف'**
+  String get proofSend;
+
+  /// No description provided for @proofSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُسند الملف دليلاً'**
+  String get proofSaved;
+
+  /// No description provided for @proofNoAccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر فتحها. تحقق من إذن التطبيق في إعدادات الجهاز.'**
+  String get proofNoAccess;
+
+  /// No description provided for @proofTooBig.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف أكبر مما يُرفع دفعة واحدة. اختر نسخة أصغر.'**
+  String get proofTooBig;
+
+  /// No description provided for @proofCannot.
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد الدليل ليس من صلاحيتك.'**
+  String get proofCannot;
+
+  /// No description provided for @contTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطط الاستمرارية'**
+  String get contTitle;
+
+  /// No description provided for @contAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يُفعل حين تتعطل خدمة، وآخر تمرين عليه'**
+  String get contAbout;
+
+  /// No description provided for @contNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا خطة استمرارية لهذه الشركة.'**
+  String get contNone;
+
+  /// No description provided for @contWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُكتب الخطة وتُعتمد في Hub على الويب.'**
+  String get contWeb;
+
+  /// No description provided for @contPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة الاستمرارية'**
+  String get contPlan;
+
+  /// No description provided for @contRto.
+  ///
+  /// In ar, this message translates to:
+  /// **'زمن التعافي'**
+  String get contRto;
+
+  /// No description provided for @contRpo.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقصى فقد للبيانات'**
+  String get contRpo;
+
+  /// No description provided for @contEvery.
+  ///
+  /// In ar, this message translates to:
+  /// **'بين تمرين وآخر'**
+  String get contEvery;
+
+  /// No description provided for @contNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التمرين القادم {day}'**
+  String contNext(String day);
+
+  /// No description provided for @contNextWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان موعد تمرينها {day}'**
+  String contNextWas(String day);
+
+  /// No description provided for @contLast.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تمرين {day}: {outcome}'**
+  String contLast(String day, String outcome);
+
+  /// No description provided for @contNever.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُتمرَّن بعد'**
+  String get contNever;
+
+  /// No description provided for @contDeps.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعتمد على'**
+  String get contDeps;
+
+  /// No description provided for @contDepsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشريط زمن تعافي كل اعتمادية، والعلامة زمن الخطة.'**
+  String get contDepsNote;
+
+  /// No description provided for @contSlower.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبطأ من الخطة'**
+  String get contSlower;
+
+  /// No description provided for @contDepNoTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'زمن تعافيها غير مكتوب'**
+  String get contDepNoTime;
+
+  /// No description provided for @contDepsHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, one{وواحدة لا تظهر لحسابك.} two{واثنتان لا تظهران لحسابك.} few{و{n} لا تظهر لحسابك.} many{و{n} لا تظهر لحسابك.} other{و{n} لا تظهر لحسابك.}}'**
+  String contDepsHidden(int n);
+
+  /// No description provided for @contDepsNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُربط بها شيء.'**
+  String get contDepsNone;
+
+  /// No description provided for @contSlowerN.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, one{اعتمادية واحدة أبطأ من الخطة} two{اعتماديتان أبطأ من الخطة} few{{n} اعتماديات أبطأ من الخطة} many{{n} اعتمادية أبطأ من الخطة} other{{n} اعتمادية أبطأ من الخطة}}'**
+  String contSlowerN(int n);
+
+  /// No description provided for @contHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'محجوب عنك'**
+  String get contHidden;
+
+  /// No description provided for @contExercises.
+  ///
+  /// In ar, this message translates to:
+  /// **'التمارين'**
+  String get contExercises;
+
+  /// No description provided for @contOnVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'على النسخة {n}'**
+  String contOnVersion(int n);
+
+  /// No description provided for @contTook.
+  ///
+  /// In ar, this message translates to:
+  /// **'زمن العودة: {time}'**
+  String contTook(String time);
+
+  /// No description provided for @contInTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضمن زمن الخطة'**
+  String get contInTime;
+
+  /// No description provided for @contOverTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبطأ من زمن الخطة'**
+  String get contOverTime;
+
+  /// No description provided for @contFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما كشفه: {text}'**
+  String contFound(String text);
+
+  /// No description provided for @contRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل تمريناً'**
+  String get contRecord;
+
+  /// No description provided for @contDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُعتمد بعد، فلا يُرجع إليها ولا يُسجَّل تمرين عليها.'**
+  String get contDraft;
+
+  /// No description provided for @exTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل تمرين'**
+  String get exTitle;
+
+  /// No description provided for @exDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم التمرين'**
+  String get exDay;
+
+  /// No description provided for @exKind.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get exKind;
+
+  /// No description provided for @exOutcome.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتيجة'**
+  String get exOutcome;
+
+  /// No description provided for @exKindMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر النوع'**
+  String get exKindMissing;
+
+  /// No description provided for @exOutcomeMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر النتيجة'**
+  String get exOutcomeMissing;
+
+  /// No description provided for @exTook.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد كم عاد العمل'**
+  String get exTook;
+
+  /// No description provided for @exTookHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتركه فارغاً إن لم يُقس.'**
+  String get exTookHint;
+
+  /// No description provided for @exHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات'**
+  String get exHours;
+
+  /// No description provided for @exMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقائق'**
+  String get exMinutes;
+
+  /// No description provided for @exTableNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمرين الطاولة لا يقيس زمن التعافي.'**
+  String get exTableNote;
+
+  /// No description provided for @exFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما كشفه'**
+  String get exFound;
+
+  /// No description provided for @exFoundMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب ما الذي لم ينجح'**
+  String get exFoundMissing;
+
+  /// No description provided for @exTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح مهمة لما كشفه'**
+  String get exTask;
+
+  /// No description provided for @exSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل النتيجة'**
+  String get exSave;
+
+  /// No description provided for @exSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّل التمرين'**
+  String get exSaved;
+
+  /// No description provided for @exSavedTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّل التمرين وفُتحت مهمة لما كشفه'**
+  String get exSavedTask;
+
+  /// No description provided for @exCannot.
+  ///
+  /// In ar, this message translates to:
+  /// **'يسجّل التمرين من يملك تعديل الخطة، بعد اعتمادها.'**
+  String get exCannot;
+
+  /// No description provided for @dutyNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاله الآن: {state}'**
+  String dutyNow(String state);
+
+  /// No description provided for @contNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالها الآن: {state}'**
+  String contNow(String state);
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'منذ {n, plural, one{يوم} two{يومين} few{{n} أيام} many{{n} يوماً} other{{n} يوم}}'**
+  String daysAgo(int n);
+
+  /// No description provided for @kindDuty.
+  ///
+  /// In ar, this message translates to:
+  /// **'التزام'**
+  String get kindDuty;
+
+  /// No description provided for @kindRisk.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطر'**
+  String get kindRisk;
+
+  /// No description provided for @kindApproval.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد'**
+  String get kindApproval;
+
+  /// No description provided for @kindContract.
+  ///
+  /// In ar, this message translates to:
+  /// **'عقد'**
+  String get kindContract;
+
+  /// No description provided for @contOwnTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابِع الخطط بمهمة'**
+  String get contOwnTask;
+
+  /// No description provided for @contVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخة المعتمدة'**
+  String get contVersion;
+
+  /// No description provided for @contUnwritten.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مكتوب'**
+  String get contUnwritten;
+
+  /// No description provided for @exTaskDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد المهمة'**
+  String get exTaskDue;
+
+  /// No description provided for @riskNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'درجته: {score}'**
+  String riskNow(String score);
+
+  /// No description provided for @riskAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبلغه: {why}'**
+  String riskAmount(String why);
+
+  /// No description provided for @contRtoIs.
+  ///
+  /// In ar, this message translates to:
+  /// **'زمن التعافي: {time}'**
+  String contRtoIs(String time);
+
+  /// No description provided for @exFoundForTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب ما كشفه لتُفتح له مهمة'**
+  String get exFoundForTask;
 }
 
 class _AppLocalizationsDelegate

@@ -95,6 +95,44 @@ class OpsRepository extends FeatureApi {
   Future<J> reviewPlan(String id, Map<String, dynamic> body) =>
       write('POST', 'ops/plans/$id/reviews', body);
 
+  /// الامتثال: الحال كما يحكم بها الخادم من الدليل والموعد، لا كما كُتبت.
+  Future<J> compliance(Map<String, String?> q) => read('ops/compliance', q);
+  Future<J> duty(String module, String id) =>
+      read('ops/compliance/$module/$id');
+
+  /// ملف يُسند دليلاً بتاريخه. و[key] مفتاح هذا الملف بحقوله هذه.
+  Future<J> attachEvidence(
+    String module,
+    String id, {
+    required String name,
+    required List<int> bytes,
+    required String key,
+    required Map<String, String> fields,
+  }) async => J(
+    await api.uploadFile(
+      'ops/compliance/$module/$id/evidence',
+      name: name,
+      bytes: bytes,
+      idempotencyKey: key,
+      fields: fields,
+    ),
+  );
+
+  Future<J> continuity(String company) =>
+      read('ops/continuity', {'company': company});
+  Future<J> continuityPlan(String id) => read('ops/continuity/$id');
+  Future<J> recordExercise(String plan, Map<String, dynamic> body) =>
+      write('POST', 'ops/continuity/$plan/exercises', body);
+
+  /// متابعة الالتزامات (`compliance`) أو الخطط (`continuity`) بمهمة.
+  Future<J> dutiesFollowUp(String what, Map<String, String?> body) =>
+      write('POST', 'ops/$what/followup', body);
+  Future<J> rejectDutiesFollowUp(String what, String company, String reason) =>
+      write('POST', 'ops/$what/followup/reject', {
+        'company': company,
+        'reason': reason,
+      });
+
   Future<J> freeze(String key, bool on) =>
       write('PUT', 'ops/security/freeze/$key', {'on': on});
   Future<J> revokeSession(String id) =>

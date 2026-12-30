@@ -1133,12 +1133,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String daysLeft(int n) {
-    return 'in $n days';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'in $n days',
+      one: 'in 1 day',
+    );
+    return '$_temp0';
   }
 
   @override
   String daysLate(int n) {
-    return '$n days late';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3713,4 +3725,516 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planAround => 'What is around us';
+
+  @override
+  String hoursN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours',
+      one: '1 hour',
+      zero: '0 hours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String minutesN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes',
+      one: '1 minute',
+      zero: '0 minutes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursMinutes(String h, String m) {
+    return '$h $m';
+  }
+
+  @override
+  String get dutiesTitle => 'Compliance';
+
+  @override
+  String get dutiesAbout =>
+      'What is overdue, what lacks evidence, and the risks';
+
+  @override
+  String get dutyTabWeek => 'This week';
+
+  @override
+  String get dutyTabAll => 'Obligations';
+
+  @override
+  String get dutyTabRisks => 'Risks';
+
+  @override
+  String get dutyWeekHead => 'Needs a decision this week';
+
+  @override
+  String get dutyWeekClear => 'Nothing is late or due within a week.';
+
+  @override
+  String get dutyWeekBlank =>
+      'No obligation or risk is recorded for this company yet.';
+
+  @override
+  String get dutyIncomplete => 'Incomplete';
+
+  @override
+  String dutyAsk(String act) {
+    return 'To do: $act';
+  }
+
+  @override
+  String dutyOwner(String name) {
+    return 'Owner: $name';
+  }
+
+  @override
+  String get dutyAll => 'All';
+
+  @override
+  String get dutyJudged =>
+      'Hub works out the status from the evidence, how long it is valid and the due date, not from what was written in the record.';
+
+  @override
+  String get dutyNone => 'No obligations are recorded for this company.';
+
+  @override
+  String get dutyNoneHere => 'No obligation has this status.';
+
+  @override
+  String dutyEvery(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'repeats every $n months',
+      one: 'repeats every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dutyWebOnly =>
+      'Procedures and the calendar are in Hub on the web.';
+
+  @override
+  String get dutyOwnTask => 'Follow up what needs work with a task';
+
+  @override
+  String get dutyProposedNote =>
+      'Proposed by the morning watch from what is on this screen. It is not created until you approve it.';
+
+  @override
+  String get riskNone => 'No open risk is recorded for this company.';
+
+  @override
+  String get riskExposure => 'Known exposure';
+
+  @override
+  String riskNoAmount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n risks have no known amount.',
+      one: '1 risk has no known amount.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get riskApart => 'Each currency on its own, not converted.';
+
+  @override
+  String riskScore(int n, String band) {
+    return '$n of 16, $band';
+  }
+
+  @override
+  String get riskUnscored => 'Not assessed';
+
+  @override
+  String riskWeighed(String likelihood, String severity) {
+    return 'Likelihood $likelihood, impact $severity';
+  }
+
+  @override
+  String get riskNoBasis => 'source not stated';
+
+  @override
+  String riskControls(String text) {
+    return 'Controls: $text';
+  }
+
+  @override
+  String riskReview(String day) {
+    return 'Review on $day';
+  }
+
+  @override
+  String riskReviewWas(String day) {
+    return 'Review was due $day';
+  }
+
+  @override
+  String riskShown(int n, int total) {
+    return 'Showing $n of $total, highest score first.';
+  }
+
+  @override
+  String get dutyPageTitle => 'Evidence';
+
+  @override
+  String get riskPageTitle => 'Risk evidence';
+
+  @override
+  String get dutyImpact => 'What a breach leads to';
+
+  @override
+  String dutySource(String text) {
+    return 'Source: $text';
+  }
+
+  @override
+  String get proofHead => 'Evidence';
+
+  @override
+  String get proofNone => 'No evidence attached yet.';
+
+  @override
+  String get proofWithheld =>
+      'There is also evidence your access does not let you see.';
+
+  @override
+  String proofDated(String day) {
+    return 'Dated $day';
+  }
+
+  @override
+  String proofAdded(String day) {
+    return 'Attached $day';
+  }
+
+  @override
+  String proofValid(String day) {
+    return 'Valid until $day';
+  }
+
+  @override
+  String get proofNoEnd => 'No end date';
+
+  @override
+  String get proofAdd => 'Attach evidence';
+
+  @override
+  String get proofOpenRecord => 'Open the record';
+
+  @override
+  String get proofWeb =>
+      'Withdraw evidence, or link a record as evidence, from Hub on the web.';
+
+  @override
+  String get riskClosure =>
+      'A risk is not closed without evidence that it is gone or reduced.';
+
+  @override
+  String get proofFormTitle => 'Attach evidence';
+
+  @override
+  String get proofFile => 'File';
+
+  @override
+  String get proofFileOther => 'Choose another';
+
+  @override
+  String get proofFileMissing => 'Choose the file first';
+
+  @override
+  String get proofIssued => 'Document date';
+
+  @override
+  String get proofUntil => 'Valid until';
+
+  @override
+  String get proofDatesHint =>
+      'Fill in at least one: a file with no date does not count as evidence.';
+
+  @override
+  String get proofDateMissing => 'Choose the document date or its end date';
+
+  @override
+  String get proofIssuedLate => 'It cannot be after today';
+
+  @override
+  String get proofUntilPast =>
+      'It has expired, so it will not count as valid evidence.';
+
+  @override
+  String get proofNextDue => 'Next due date';
+
+  @override
+  String get proofNextHint =>
+      'If you renewed it: the obligation’s due date moves to this day.';
+
+  @override
+  String get proofNextLater => 'It must be after today';
+
+  @override
+  String get proofNote => 'Note';
+
+  @override
+  String get proofSend => 'Attach file';
+
+  @override
+  String get proofSaved => 'File attached as evidence';
+
+  @override
+  String get proofNoAccess =>
+      'Could not open it. Check the app’s permission in your device settings.';
+
+  @override
+  String get proofTooBig =>
+      'The file is too large to send in one go. Choose a smaller copy.';
+
+  @override
+  String get proofCannot => 'Your access does not let you attach evidence.';
+
+  @override
+  String get contTitle => 'Continuity plans';
+
+  @override
+  String get contAbout =>
+      'What to do when a service stops, and its last exercise';
+
+  @override
+  String get contNone => 'This company has no continuity plan.';
+
+  @override
+  String get contWeb => 'Plans are written and approved in Hub on the web.';
+
+  @override
+  String get contPlan => 'Continuity plan';
+
+  @override
+  String get contRto => 'Recovery time';
+
+  @override
+  String get contRpo => 'Most data lost';
+
+  @override
+  String get contEvery => 'Between exercises';
+
+  @override
+  String contNext(String day) {
+    return 'Next exercise $day';
+  }
+
+  @override
+  String contNextWas(String day) {
+    return 'Exercise was due $day';
+  }
+
+  @override
+  String contLast(String day, String outcome) {
+    return 'Last exercise $day: $outcome';
+  }
+
+  @override
+  String get contNever => 'Not exercised yet';
+
+  @override
+  String get contDeps => 'Depends on';
+
+  @override
+  String get contDepsNote =>
+      'The bar is how long each one takes to recover. The mark is the plan’s own time.';
+
+  @override
+  String get contSlower => 'Slower than the plan';
+
+  @override
+  String get contDepNoTime => 'Recovery time not written';
+
+  @override
+  String contDepsHidden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more are hidden from your account.',
+      one: '1 more is hidden from your account.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contDepsNone => 'Nothing is linked to it.';
+
+  @override
+  String contSlowerN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dependencies are slower than the plan',
+      one: '1 dependency is slower than the plan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contHidden => 'Hidden from you';
+
+  @override
+  String get contExercises => 'Exercises';
+
+  @override
+  String contOnVersion(int n) {
+    return 'On version $n';
+  }
+
+  @override
+  String contTook(String time) {
+    return 'Time to recover: $time';
+  }
+
+  @override
+  String get contInTime => 'within the plan’s time';
+
+  @override
+  String get contOverTime => 'slower than the plan’s time';
+
+  @override
+  String contFound(String text) {
+    return 'What it revealed: $text';
+  }
+
+  @override
+  String get contRecord => 'Record an exercise';
+
+  @override
+  String get contDraft =>
+      'Not approved yet, so it is not relied on and no exercise is recorded for it.';
+
+  @override
+  String get exTitle => 'Record exercise';
+
+  @override
+  String get exDay => 'Exercise day';
+
+  @override
+  String get exKind => 'Type';
+
+  @override
+  String get exOutcome => 'Result';
+
+  @override
+  String get exKindMissing => 'Choose the type';
+
+  @override
+  String get exOutcomeMissing => 'Choose the result';
+
+  @override
+  String get exTook => 'How long until work was back';
+
+  @override
+  String get exTookHint => 'Leave it empty if it was not measured.';
+
+  @override
+  String get exHours => 'Hours';
+
+  @override
+  String get exMinutes => 'Minutes';
+
+  @override
+  String get exTableNote =>
+      'A tabletop exercise does not measure recovery time.';
+
+  @override
+  String get exFound => 'What it revealed';
+
+  @override
+  String get exFoundMissing => 'Write what did not work';
+
+  @override
+  String get exTask => 'Open a task for what it revealed';
+
+  @override
+  String get exSave => 'Record result';
+
+  @override
+  String get exSaved => 'Exercise recorded';
+
+  @override
+  String get exSavedTask =>
+      'Exercise recorded, and a task opened for what it revealed';
+
+  @override
+  String get exCannot =>
+      'Exercises are recorded by people who can edit the plan, once it is approved.';
+
+  @override
+  String dutyNow(String state) {
+    return 'Status now: $state';
+  }
+
+  @override
+  String contNow(String state) {
+    return 'Status now: $state';
+  }
+
+  @override
+  String daysAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kindDuty => 'Obligation';
+
+  @override
+  String get kindRisk => 'Risk';
+
+  @override
+  String get kindApproval => 'Approval';
+
+  @override
+  String get kindContract => 'Contract';
+
+  @override
+  String get contOwnTask => 'Follow up the plans with a task';
+
+  @override
+  String get contVersion => 'Approved version';
+
+  @override
+  String get contUnwritten => 'Not written';
+
+  @override
+  String get exTaskDue => 'Task due date';
+
+  @override
+  String riskNow(String score) {
+    return 'Score: $score';
+  }
+
+  @override
+  String riskAmount(String why) {
+    return 'Amount: $why';
+  }
+
+  @override
+  String contRtoIs(String time) {
+    return 'Recovery time: $time';
+  }
+
+  @override
+  String get exFoundForTask => 'Write what it revealed so a task can be opened';
 }

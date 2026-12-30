@@ -663,13 +663,16 @@ class Segmented<T> extends StatelessWidget {
           ),
           child: icon != null
               ? Icon(icon, size: 18, color: on ? c.onBrand : c.inkSoft)
-              : Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.text.labelMedium!.copyWith(
-                    color: on ? c.onBrand : c.inkSoft,
-                    fontWeight: on ? FontWeight.w600 : FontWeight.w500,
+              // ما ضاق مكانه يصغر ولا يُقص: «Obligations» كلمة لا «Obligat…».
+              : FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: context.text.labelMedium!.copyWith(
+                      color: on ? c.onBrand : c.inkSoft,
+                      fontWeight: on ? FontWeight.w600 : FontWeight.w500,
+                    ),
                   ),
                 ),
         ),

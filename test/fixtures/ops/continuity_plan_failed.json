@@ -1,0 +1,100 @@
+{
+ "data": {
+  "plan": {
+   "state_label": "آخر تمرينٍ لم ينجح",
+   "module": "policies",
+   "id": "d8d836d1-4f19-4595-a9b5-0957903d53fe",
+   "title": "خطة انقطاع الكهرباء",
+   "state": "failed",
+   "version": 1,
+   "covers": "المستودع والمكتب",
+   "rto_hours": 8,
+   "rpo_hours": 24,
+   "every_days": 365,
+   "deps": [],
+   "deps_hidden": 0,
+   "slower": 0,
+   "due": "2028-02-18",
+   "days": 345,
+   "last": {
+    "id": "06a14bee-a1b3-4e53-8f8d-c9981df427fa",
+    "day": "2027-02-18",
+    "kind": "restore",
+    "kind_label": "استعادة جزئية",
+    "outcome": "failed",
+    "outcome_label": "لم ينجح",
+    "took_minutes": 540,
+    "in_time": false,
+    "found": "المولد لم يعمل، ولا وقود احتياطياً في المستودع.",
+    "version": 1
+   }
+  },
+  "exercises": [
+   {
+    "id": "06a14bee-a1b3-4e53-8f8d-c9981df427fa",
+    "day": "2027-02-18",
+    "kind": "restore",
+    "kind_label": "استعادة جزئية",
+    "outcome": "failed",
+    "outcome_label": "لم ينجح",
+    "took_minutes": 540,
+    "in_time": false,
+    "found": "المولد لم يعمل، ولا وقود احتياطياً في المستودع.",
+    "version": 1
+   }
+  ],
+  "can_record": true,
+  "can_open_task": true,
+  "kinds": [
+   {
+    "key": "tabletop",
+    "label": "على الطاولة"
+   },
+   {
+    "key": "restore",
+    "label": "استعادة جزئية"
+   },
+   {
+    "key": "full",
+    "label": "تمرين كامل"
+   }
+  ],
+  "outcomes": [
+   {
+    "key": "passed",
+    "label": "نجح"
+   },
+   {
+    "key": "partly",
+    "label": "نجح جزئيّاً"
+   },
+   {
+    "key": "failed",
+    "label": "لم ينجح"
+   }
+  ],
+  "assignees": [
+   {
+    "id": "a97e4172-649a-4830-96fe-7a6c7bd4aed2",
+    "name": "خالد العنزي"
+   },
+   {
+    "id": "32f656ff-50a6-43e4-b810-42be232523e5",
+    "name": "مريم الخالد"
+   },
+   {
+    "id": "f9f14dc1-01f7-4731-8d63-da95dc65406d",
+    "name": "مشاهد"
+   },
+   {
+    "id": "8b8aac51-6929-4bdf-94dc-791799ccc686",
+    "name": "موظفة"
+   },
+   {
+    "id": "387b53a3-e026-492d-9046-87907875b57c",
+    "name": "يوسف الراشد"
+   }
+  ]
+ },
+ "request_id": "4d3ea10f-a6c8-4daa-b061-b0f6a7d2ea68"
+}

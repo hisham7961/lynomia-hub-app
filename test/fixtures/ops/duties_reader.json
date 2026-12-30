@@ -1,0 +1,229 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "b77c41ee-f849-4933-b53f-12e45e8cdc34",
+    "label": "صيدليات الواحة"
+   }
+  ],
+  "company": "b77c41ee-f849-4933-b53f-12e45e8cdc34",
+  "sections": [
+   "week",
+   "duties",
+   "calendar"
+  ],
+  "states": [
+   {
+    "key": "late",
+    "label": "متأخر"
+   },
+   {
+    "key": "soon",
+    "label": "ينتهي قريباً"
+   },
+   {
+    "key": "none",
+    "label": "بلا دليل"
+   },
+   {
+    "key": "unknown",
+    "label": "لا نعرف"
+   },
+   {
+    "key": "ok",
+    "label": "ملتزم"
+   },
+   {
+    "key": "closed",
+    "label": "خارج المتابعة"
+   }
+  ],
+  "counts": {
+   "late": 0,
+   "soon": 1,
+   "none": 1,
+   "unknown": 1,
+   "ok": 2,
+   "closed": 1
+  },
+  "week": [
+   {
+    "owner": "مريم الخالد",
+    "kind": "duty",
+    "tone": "wn",
+    "title": "إقرار ضريبي ربعي",
+    "why": "بلا تاريخ: لا تاريخَ وثيقةٍ ولا سريان",
+    "act": "أسنِد دليلَه قبل موعده",
+    "day": "2027-03-16",
+    "days": 6,
+    "module": "compliance",
+    "id": "83cf0632-132c-495d-be70-9333593d60ae",
+    "tab": "duties"
+   },
+   {
+    "owner": null,
+    "kind": "many",
+    "tone": "",
+    "title": "حالتُها غيرُ معروفة: التزام واحد",
+    "why": "ينقصها موعدٌ أو تاريخُ دليل",
+    "act": "أكمل ما ينقصها",
+    "day": null,
+    "days": null,
+    "module": null,
+    "id": null,
+    "tab": "duties"
+   }
+  ],
+  "items": [
+   {
+    "state_label": "ينتهي قريباً",
+    "owner": "خالد العنزي",
+    "module": "compliance",
+    "id": "c678cd55-b287-467d-8c27-2e280704f180",
+    "title": "السجل التجاري",
+    "kind": "ترخيص تجاري",
+    "authority": "وزارة التجارة",
+    "due": "2027-04-20",
+    "every": 12,
+    "source": null,
+    "written": "مطلوب إجراء",
+    "proofs": 1,
+    "impact": "إيقاف النشاط والتعاقد والفوترة باسم الشركة، وتعطّل تجديد الإقامات المرتبطة بها.",
+    "state": "soon",
+    "deadline": "2027-04-15",
+    "days": 36,
+    "why": "دليلُه ينتهي في 2027-04-15 قبل موعده",
+    "notes": [],
+    "claim": null
+   },
+   {
+    "state_label": "بلا دليل",
+    "owner": "مريم الخالد",
+    "module": "compliance",
+    "id": "83cf0632-132c-495d-be70-9333593d60ae",
+    "title": "إقرار ضريبي ربعي",
+    "kind": "ضريبة",
+    "authority": null,
+    "due": "2027-03-16",
+    "every": 3,
+    "source": null,
+    "written": "مطلوب إجراء",
+    "proofs": 1,
+    "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+    "state": "none",
+    "deadline": "2027-03-16",
+    "days": 6,
+    "why": "بلا تاريخ: لا تاريخَ وثيقةٍ ولا سريان",
+    "notes": [],
+    "claim": null
+   },
+   {
+    "state_label": "لا نعرف",
+    "owner": null,
+    "module": "compliance",
+    "id": "3769e79e-1fdd-4a07-89d1-0040aa774ab7",
+    "title": "سياسة حماية بيانات العملاء",
+    "kind": "حماية بيانات",
+    "authority": null,
+    "due": null,
+    "every": null,
+    "source": null,
+    "written": null,
+    "proofs": 0,
+    "impact": "غرامة قد تُحسب نسبةً من الإيراد، وأمرٌ بإيقاف المعالجة — أي إيقاف الخدمة نفسها.",
+    "state": "unknown",
+    "deadline": null,
+    "days": null,
+    "why": "لا موعدَ له ولا دليل",
+    "notes": [],
+    "claim": null
+   },
+   {
+    "state_label": "ملتزم",
+    "owner": "مريم الخالد",
+    "module": "compliance",
+    "id": "96bd1ac4-b9bc-41a3-bc83-65a6481b7a86",
+    "title": "اشتراكات التأمينات",
+    "kind": "تأمينات اجتماعية",
+    "authority": "التأمينات الاجتماعية",
+    "due": "2027-11-30",
+    "every": null,
+    "source": null,
+    "written": "مطلوب إجراء",
+    "proofs": 1,
+    "impact": "مطالبات بأثرٍ رجعيّ على الاشتراكات، ومنع تجديد الإقامات وإصدار التصاريح.",
+    "state": "ok",
+    "deadline": "2027-11-30",
+    "days": 265,
+    "why": "دليلُه سارٍ حتى 2028-01-31",
+    "notes": [],
+    "claim": null
+   },
+   {
+    "state_label": "ملتزم",
+    "owner": "مريم الخالد",
+    "module": "compliance",
+    "id": "f23a880a-2925-4a63-8b40-30d9a25ec3ae",
+    "title": "رخصة البلدية",
+    "kind": "اشتراطات بلدية",
+    "authority": "بلدية الكويت",
+    "due": "2028-03-01",
+    "every": 12,
+    "source": null,
+    "written": "ملتزم",
+    "proofs": 2,
+    "impact": "إغلاق إداريّ للمقرّ حتى التصحيح، وغرامة عن كل يوم مخالفة.",
+    "state": "ok",
+    "deadline": "2028-02-29",
+    "days": 356,
+    "why": "دليلُه ينتهي في 2028-02-29 قبل موعده",
+    "notes": [],
+    "claim": null
+   },
+   {
+    "state_label": "خارج المتابعة",
+    "owner": null,
+    "module": "compliance",
+    "id": "04bb9aae-9e01-4fe0-8055-386bdae3e6a8",
+    "title": "شهادة الآيزو",
+    "kind": "شهادة مهنية",
+    "authority": null,
+    "due": "2027-01-15",
+    "every": null,
+    "source": null,
+    "written": "معفى",
+    "proofs": 0,
+    "impact": "سقوط الأهلية في العطاءات والاعتمادات التي تشترطها، وردّ العروض شكلاً.",
+    "claim": "مكتوبٌ «معفى» بلا دليلٍ يثبته",
+    "state": "closed",
+    "deadline": null,
+    "days": null,
+    "why": "كُتب «معفى»",
+    "notes": []
+   }
+  ],
+  "count": 6,
+  "page": 1,
+  "pages": 1,
+  "risks": [],
+  "risks_count": 0,
+  "exposure": {
+   "known": [],
+   "unknown": 0
+  },
+  "followup": {
+   "task": {
+    "id": "71878b71-0632-4f2a-ae33-3dea7a9f2418",
+    "title": "🛠 معالجة: التزاماتٌ ومخاطرُ تحتاج عملاً في صيدليات الواحة",
+    "status": "جديدة",
+    "open": true
+   },
+   "taken": false,
+   "proposed": false,
+   "can_decide": false,
+   "draft": null,
+   "assignees": []
+  }
+ },
+ "request_id": "2b75c49e-6201-42c1-8a3c-777c1e7f9207"
+}

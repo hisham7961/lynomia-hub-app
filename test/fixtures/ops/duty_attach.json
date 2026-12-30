@@ -1,0 +1,44 @@
+{
+ "data": {
+  "module": "compliance",
+  "id": "83cf0632-132c-495d-be70-9333593d60ae",
+  "duty": {
+   "state_label": "بلا دليل",
+   "module": "compliance",
+   "id": "83cf0632-132c-495d-be70-9333593d60ae",
+   "title": "إقرار ضريبي ربعي",
+   "kind": "ضريبة",
+   "authority": null,
+   "due": "2027-03-16",
+   "every": 3,
+   "owner_id": "44b3c7ff-196e-4345-93e3-42c25c4b8784",
+   "source": null,
+   "written": "مطلوب إجراء",
+   "proofs": 1,
+   "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+   "state": "none",
+   "deadline": "2027-03-16",
+   "days": 6,
+   "why": "بلا تاريخ: لا تاريخَ وثيقةٍ ولا سريان",
+   "notes": [],
+   "claim": null
+  },
+  "risk": null,
+  "evidence": [
+   {
+    "id": "de7b31b1-8fd3-4dc0-bb8a-26f7836bbfde",
+    "kind": "file",
+    "label": "إيصال.pdf",
+    "statement": null,
+    "dated": null,
+    "added": "2027-03-10",
+    "valid_until": null,
+    "stale": "بلا تاريخ: لا تاريخَ وثيقةٍ ولا سريان"
+   }
+  ],
+  "evidence_withheld": false,
+  "can_attach": true,
+  "can_move_due": false
+ },
+ "request_id": "15313d15-80d2-40b4-9e7a-89f00d439a45"
+}

@@ -23,6 +23,7 @@ import '../modules/faces.g.dart';
 import '../modules/module_repository.dart';
 import '../modules/module_schema.dart';
 import '../modules/record_view.dart';
+import '../ops/compliance_screens.dart' show JudgedPanel;
 import '../ops/workforce_screens.dart';
 import 'field_display.dart';
 import 'record_extras.dart';
@@ -493,6 +494,8 @@ class _FieldsTabState extends State<_FieldsTab>
 
     final first = <Widget>[
       if (v.digital) DigitalWorkPanel(v.rec.id, onChanged: widget.onChanged),
+      if (JudgedPanel.modules.contains(v.module))
+        JudgedPanel(v.module, v.rec.id),
       if (at >= 0 && stages.length > 1) ...[
         SectionHead(l.recordStage),
         Panel(

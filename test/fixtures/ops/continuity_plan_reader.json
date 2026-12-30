@@ -1,0 +1,91 @@
+{
+ "data": {
+  "plan": {
+   "state_label": "تمرّنت في مدّتها",
+   "module": "policies",
+   "id": "ffb84578-a8d5-4b76-89fa-aff85b6ed2c2",
+   "title": "خطة تعطل المتجر",
+   "state": "ok",
+   "version": 1,
+   "covers": "الطلب والدفع والتوصيل من المتجر",
+   "rto_hours": 4,
+   "rpo_hours": 1,
+   "every_days": 90,
+   "deps": [],
+   "deps_hidden": 3,
+   "slower": 0,
+   "due": "2027-06-08",
+   "days": 90,
+   "last": {
+    "id": "dc913a04-a4d4-480b-b9d7-69966caff642",
+    "day": "2027-03-10",
+    "kind": "full",
+    "kind_label": "تمرين كامل",
+    "outcome": "partly",
+    "outcome_label": "نجح جزئيّاً",
+    "took_minutes": 400,
+    "in_time": false,
+    "found": "بوابة الدفع عادت بعد ست ساعات.",
+    "version": 1
+   }
+  },
+  "exercises": [
+   {
+    "id": "dc913a04-a4d4-480b-b9d7-69966caff642",
+    "day": "2027-03-10",
+    "kind": "full",
+    "kind_label": "تمرين كامل",
+    "outcome": "partly",
+    "outcome_label": "نجح جزئيّاً",
+    "took_minutes": 400,
+    "in_time": false,
+    "found": "بوابة الدفع عادت بعد ست ساعات.",
+    "version": 1
+   },
+   {
+    "id": "de48376f-fe71-4c09-a492-dcf9997c6b83",
+    "day": "2026-11-15",
+    "kind": "full",
+    "kind_label": "تمرين كامل",
+    "outcome": "passed",
+    "outcome_label": "نجح",
+    "took_minutes": 210,
+    "in_time": true,
+    "found": null,
+    "version": 1
+   }
+  ],
+  "can_record": false,
+  "can_open_task": false,
+  "kinds": [
+   {
+    "key": "tabletop",
+    "label": "على الطاولة"
+   },
+   {
+    "key": "restore",
+    "label": "استعادة جزئية"
+   },
+   {
+    "key": "full",
+    "label": "تمرين كامل"
+   }
+  ],
+  "outcomes": [
+   {
+    "key": "passed",
+    "label": "نجح"
+   },
+   {
+    "key": "partly",
+    "label": "نجح جزئيّاً"
+   },
+   {
+    "key": "failed",
+    "label": "لم ينجح"
+   }
+  ],
+  "assignees": []
+ },
+ "request_id": "faab3fc9-d6e2-41a8-b854-c2c69dbe51aa"
+}

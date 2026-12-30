@@ -1004,7 +1004,9 @@ class _Draft extends StatelessWidget {
 
   final String text;
 
-  static final _mark = RegExp(r'\[#(\d+)\]|\[بلا مصدر\]');
+  /// علامة الخادم على فقرة بلا مصدر: تُقابَل هنا ولا تُعرض.
+  static const _bare = '[بلا مصدر]';
+  static final _mark = RegExp(r'\[#(\d+)\]|' + RegExp.escape(_bare));
 
   @override
   Widget build(BuildContext context) {

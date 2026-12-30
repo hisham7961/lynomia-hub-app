@@ -1,0 +1,119 @@
+{
+ "data": {
+  "plan": {
+   "state_label": "لم تُتمرَّن في مدّتها",
+   "module": "policies",
+   "id": "ffb84578-a8d5-4b76-89fa-aff85b6ed2c2",
+   "title": "خطة تعطل المتجر",
+   "state": "late",
+   "version": 1,
+   "covers": "الطلب والدفع والتوصيل من المتجر",
+   "rto_hours": 4,
+   "rpo_hours": 1,
+   "every_days": 90,
+   "deps": [
+    {
+     "id": "03757bcf-1a4b-4b1e-af64-139d9e14ca0a",
+     "title": "بوابة الدفع",
+     "rto_hours": 12,
+     "slower": true
+    },
+    {
+     "id": "2ece28ea-377f-484c-a9e1-270a26f99c8e",
+     "title": "خادم المتجر",
+     "rto_hours": 2,
+     "slower": false
+    },
+    {
+     "id": "6b1c8f3f-ba4f-407a-b437-50fd1859cbf4",
+     "title": "شركة التوصيل",
+     "rto_hours": null,
+     "slower": false
+    }
+   ],
+   "deps_hidden": 0,
+   "slower": 1,
+   "due": "2027-02-13",
+   "days": -25,
+   "last": {
+    "id": "de48376f-fe71-4c09-a492-dcf9997c6b83",
+    "day": "2026-11-15",
+    "kind": "full",
+    "kind_label": "تمرين كامل",
+    "outcome": "passed",
+    "outcome_label": "نجح",
+    "took_minutes": 210,
+    "in_time": true,
+    "found": null,
+    "version": 1
+   }
+  },
+  "exercises": [
+   {
+    "id": "de48376f-fe71-4c09-a492-dcf9997c6b83",
+    "day": "2026-11-15",
+    "kind": "full",
+    "kind_label": "تمرين كامل",
+    "outcome": "passed",
+    "outcome_label": "نجح",
+    "took_minutes": 210,
+    "in_time": true,
+    "found": null,
+    "version": 1
+   }
+  ],
+  "can_record": true,
+  "can_open_task": true,
+  "kinds": [
+   {
+    "key": "tabletop",
+    "label": "على الطاولة"
+   },
+   {
+    "key": "restore",
+    "label": "استعادة جزئية"
+   },
+   {
+    "key": "full",
+    "label": "تمرين كامل"
+   }
+  ],
+  "outcomes": [
+   {
+    "key": "passed",
+    "label": "نجح"
+   },
+   {
+    "key": "partly",
+    "label": "نجح جزئيّاً"
+   },
+   {
+    "key": "failed",
+    "label": "لم ينجح"
+   }
+  ],
+  "assignees": [
+   {
+    "id": "a97e4172-649a-4830-96fe-7a6c7bd4aed2",
+    "name": "خالد العنزي"
+   },
+   {
+    "id": "32f656ff-50a6-43e4-b810-42be232523e5",
+    "name": "مريم الخالد"
+   },
+   {
+    "id": "f9f14dc1-01f7-4731-8d63-da95dc65406d",
+    "name": "مشاهد"
+   },
+   {
+    "id": "8b8aac51-6929-4bdf-94dc-791799ccc686",
+    "name": "موظفة"
+   },
+   {
+    "id": "387b53a3-e026-492d-9046-87907875b57c",
+    "name": "يوسف الراشد"
+   }
+  ]
+ },
+ "request_id": "59f3a497-9eb6-460f-9eb1-b27c3f88fefe"
+}

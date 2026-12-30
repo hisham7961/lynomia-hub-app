@@ -50,10 +50,12 @@ Future<TestHarness> openOps(
   String path,
   Map<String, String> answers, {
   void Function(ScriptedHttpClient t)? wire,
+  TestHarness? harness,
 }) async {
   final h = await openAt(
     tester,
     path,
+    harness: harness,
     wire: (t) {
       for (final e in answers.entries) {
         t.on('GET ${e.key}', (_) => fx(e.value));

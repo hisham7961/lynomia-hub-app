@@ -1,0 +1,44 @@
+{
+ "data": {
+  "module": "compliance",
+  "id": "f23a880a-2925-4a63-8b40-30d9a25ec3ae",
+  "duty": {
+   "state_label": "متأخر",
+   "module": "compliance",
+   "id": "f23a880a-2925-4a63-8b40-30d9a25ec3ae",
+   "title": "رخصة البلدية",
+   "kind": "اشتراطات بلدية",
+   "authority": "بلدية الكويت",
+   "due": "2027-03-01",
+   "every": 12,
+   "owner_id": "44b3c7ff-196e-4345-93e3-42c25c4b8784",
+   "source": null,
+   "written": "ملتزم",
+   "proofs": 1,
+   "impact": "إغلاق إداريّ للمقرّ حتى التصحيح، وغرامة عن كل يوم مخالفة.",
+   "state": "late",
+   "deadline": "2027-03-01",
+   "days": -9,
+   "why": "فات موعدُه ولا دليلَ سارٍ يغطّيه",
+   "notes": [],
+   "claim": "مكتوبٌ «ملتزم» بلا دليلٍ يثبته"
+  },
+  "risk": null,
+  "evidence": [
+   {
+    "id": "9683ad1d-103f-4bc6-a396-71579f90fdb6",
+    "kind": "file",
+    "label": "رخصة 2026.pdf",
+    "statement": "النسخة المختومة",
+    "dated": "2026-03-01",
+    "added": "2026-03-02",
+    "valid_until": "2027-02-28",
+    "stale": "انتهت صلاحيته في 2027-02-28"
+   }
+  ],
+  "evidence_withheld": false,
+  "can_attach": true,
+  "can_move_due": true
+ },
+ "request_id": "e2100558-2d29-4127-bd5a-5850d1e15bcf"
+}

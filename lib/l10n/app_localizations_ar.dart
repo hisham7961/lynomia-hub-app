@@ -1124,12 +1124,30 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String daysLeft(int n) {
-    return 'بعد $n يوم';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n يوم',
+      many: '$n يوماً',
+      few: '$n أيام',
+      two: 'يومين',
+      one: 'يوم',
+    );
+    return 'بعد $_temp0';
   }
 
   @override
   String daysLate(int n) {
-    return 'متأخر $n يوم';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n يوم',
+      many: '$n يوماً',
+      few: '$n أيام',
+      two: 'يومين',
+      one: 'يوماً',
+    );
+    return 'متأخر $_temp0';
   }
 
   @override
@@ -3699,4 +3717,524 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get planAround => 'ما حولنا';
+
+  @override
+  String hoursN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ساعة',
+      many: '$n ساعة',
+      few: '$n ساعات',
+      two: 'ساعتان',
+      one: 'ساعة واحدة',
+      zero: '0 ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String minutesN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دقيقة',
+      many: '$n دقيقة',
+      few: '$n دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة واحدة',
+      zero: '0 دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursMinutes(String h, String m) {
+    return '$h و$m';
+  }
+
+  @override
+  String get dutiesTitle => 'الامتثال والالتزامات';
+
+  @override
+  String get dutiesAbout => 'ما فات موعده، وما ينقصه دليل، والمخاطر';
+
+  @override
+  String get dutyTabWeek => 'هذا الأسبوع';
+
+  @override
+  String get dutyTabAll => 'الالتزامات';
+
+  @override
+  String get dutyTabRisks => 'المخاطر';
+
+  @override
+  String get dutyWeekHead => 'يحتاج قراراً هذا الأسبوع';
+
+  @override
+  String get dutyWeekClear => 'لا شيء متأخر ولا مستحق خلال أسبوع.';
+
+  @override
+  String get dutyWeekBlank => 'ولم يُسجَّل لهذه الشركة التزام ولا خطر بعد.';
+
+  @override
+  String get dutyIncomplete => 'ما لم يكتمل';
+
+  @override
+  String dutyAsk(String act) {
+    return 'المطلوب: $act';
+  }
+
+  @override
+  String dutyOwner(String name) {
+    return 'المسؤول: $name';
+  }
+
+  @override
+  String get dutyAll => 'الكل';
+
+  @override
+  String get dutyJudged =>
+      'يحكم Hub بالحال من الدليل وسريانه والموعد، لا مما كُتب في السجل.';
+
+  @override
+  String get dutyNone => 'لا التزامات مسجَّلة لهذه الشركة.';
+
+  @override
+  String get dutyNoneHere => 'لا التزام في هذه الحال.';
+
+  @override
+  String dutyEvery(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'كل $n شهر',
+      many: 'كل $n شهراً',
+      few: 'كل $n أشهر',
+      two: 'كل شهرين',
+      one: 'كل شهر',
+    );
+    return 'يتكرر $_temp0';
+  }
+
+  @override
+  String get dutyWebOnly => 'إجراءات العمل والتقويم في Hub على الويب.';
+
+  @override
+  String get dutyOwnTask => 'تابِع ما يحتاج عملاً بمهمة';
+
+  @override
+  String get dutyProposedNote =>
+      'اقترحها الراصد الصباحي مما في هذه الشاشة. لا تُنشأ حتى تعتمدها.';
+
+  @override
+  String get riskNone => 'لا خطر مفتوحاً مسجَّلاً لهذه الشركة.';
+
+  @override
+  String get riskExposure => 'التعرض المعروف';
+
+  @override
+  String riskNoAmount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n خطر لا يُعرف مبلغها.',
+      many: '$n خطراً لا يُعرف مبلغها.',
+      few: '$n مخاطر لا يُعرف مبلغها.',
+      two: 'خطران لا يُعرف مبلغهما.',
+      one: 'خطر واحد لا يُعرف مبلغه.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get riskApart => 'كل عملة وحدها، بلا تحويل.';
+
+  @override
+  String riskScore(int n, String band) {
+    return '$n من 16، $band';
+  }
+
+  @override
+  String get riskUnscored => 'لم يُقيَّم';
+
+  @override
+  String riskWeighed(String likelihood, String severity) {
+    return 'الاحتمال $likelihood، والأثر $severity';
+  }
+
+  @override
+  String get riskNoBasis => 'بلا بيان مصدره';
+
+  @override
+  String riskControls(String text) {
+    return 'الضوابط: $text';
+  }
+
+  @override
+  String riskReview(String day) {
+    return 'مراجعته $day';
+  }
+
+  @override
+  String riskReviewWas(String day) {
+    return 'كانت مراجعته $day';
+  }
+
+  @override
+  String riskShown(int n, int total) {
+    return 'يظهر $n من $total، والأعلى درجة أولاً.';
+  }
+
+  @override
+  String get dutyPageTitle => 'الدليل والحالة';
+
+  @override
+  String get riskPageTitle => 'ما يثبت معالجة الخطر';
+
+  @override
+  String get dutyImpact => 'ما يترتب على مخالفته';
+
+  @override
+  String dutySource(String text) {
+    return 'مصدره $text';
+  }
+
+  @override
+  String get proofHead => 'الأدلة';
+
+  @override
+  String get proofNone => 'لم يُسند إليه دليل بعد.';
+
+  @override
+  String get proofWithheld => 'وله دليل لا تسمح صلاحيتك بعرضه.';
+
+  @override
+  String proofDated(String day) {
+    return 'مؤرخ $day';
+  }
+
+  @override
+  String proofAdded(String day) {
+    return 'أُسند $day';
+  }
+
+  @override
+  String proofValid(String day) {
+    return 'سارٍ حتى $day';
+  }
+
+  @override
+  String get proofNoEnd => 'بلا تاريخ انتهاء';
+
+  @override
+  String get proofAdd => 'أسند دليلاً';
+
+  @override
+  String get proofOpenRecord => 'افتح السجل';
+
+  @override
+  String get proofWeb => 'سحب دليل، أو ربط سجل دليلاً، من Hub على الويب.';
+
+  @override
+  String get riskClosure => 'لا يُغلق خطر بلا دليل على أنه زال أو خفّ.';
+
+  @override
+  String get proofFormTitle => 'إسناد دليل';
+
+  @override
+  String get proofFile => 'الملف';
+
+  @override
+  String get proofFileOther => 'اختر غيره';
+
+  @override
+  String get proofFileMissing => 'اختر الملف أولاً';
+
+  @override
+  String get proofIssued => 'تاريخ الوثيقة';
+
+  @override
+  String get proofUntil => 'سارٍ حتى';
+
+  @override
+  String get proofDatesHint =>
+      'اكتب أحدهما على الأقل: ملف بلا تاريخ لا يُعد دليلاً.';
+
+  @override
+  String get proofDateMissing => 'اختر تاريخ الوثيقة أو تاريخ انتهائها';
+
+  @override
+  String get proofIssuedLate => 'لا يكون بعد اليوم';
+
+  @override
+  String get proofUntilPast => 'انتهى سريانه، فلا يُحتسب دليلاً سارياً.';
+
+  @override
+  String get proofNextDue => 'الموعد القادم للالتزام';
+
+  @override
+  String get proofNextHint => 'إن جدّدته: ينتقل موعد الالتزام إلى هذا اليوم.';
+
+  @override
+  String get proofNextLater => 'يكون بعد اليوم';
+
+  @override
+  String get proofNote => 'ملاحظة';
+
+  @override
+  String get proofSend => 'أسند الملف';
+
+  @override
+  String get proofSaved => 'أُسند الملف دليلاً';
+
+  @override
+  String get proofNoAccess =>
+      'تعذر فتحها. تحقق من إذن التطبيق في إعدادات الجهاز.';
+
+  @override
+  String get proofTooBig => 'الملف أكبر مما يُرفع دفعة واحدة. اختر نسخة أصغر.';
+
+  @override
+  String get proofCannot => 'إسناد الدليل ليس من صلاحيتك.';
+
+  @override
+  String get contTitle => 'خطط الاستمرارية';
+
+  @override
+  String get contAbout => 'ما يُفعل حين تتعطل خدمة، وآخر تمرين عليه';
+
+  @override
+  String get contNone => 'لا خطة استمرارية لهذه الشركة.';
+
+  @override
+  String get contWeb => 'تُكتب الخطة وتُعتمد في Hub على الويب.';
+
+  @override
+  String get contPlan => 'خطة الاستمرارية';
+
+  @override
+  String get contRto => 'زمن التعافي';
+
+  @override
+  String get contRpo => 'أقصى فقد للبيانات';
+
+  @override
+  String get contEvery => 'بين تمرين وآخر';
+
+  @override
+  String contNext(String day) {
+    return 'التمرين القادم $day';
+  }
+
+  @override
+  String contNextWas(String day) {
+    return 'كان موعد تمرينها $day';
+  }
+
+  @override
+  String contLast(String day, String outcome) {
+    return 'آخر تمرين $day: $outcome';
+  }
+
+  @override
+  String get contNever => 'لم تُتمرَّن بعد';
+
+  @override
+  String get contDeps => 'تعتمد على';
+
+  @override
+  String get contDepsNote =>
+      'الشريط زمن تعافي كل اعتمادية، والعلامة زمن الخطة.';
+
+  @override
+  String get contSlower => 'أبطأ من الخطة';
+
+  @override
+  String get contDepNoTime => 'زمن تعافيها غير مكتوب';
+
+  @override
+  String contDepsHidden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'و$n لا تظهر لحسابك.',
+      many: 'و$n لا تظهر لحسابك.',
+      few: 'و$n لا تظهر لحسابك.',
+      two: 'واثنتان لا تظهران لحسابك.',
+      one: 'وواحدة لا تظهر لحسابك.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contDepsNone => 'لم يُربط بها شيء.';
+
+  @override
+  String contSlowerN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n اعتمادية أبطأ من الخطة',
+      many: '$n اعتمادية أبطأ من الخطة',
+      few: '$n اعتماديات أبطأ من الخطة',
+      two: 'اعتماديتان أبطأ من الخطة',
+      one: 'اعتمادية واحدة أبطأ من الخطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contHidden => 'محجوب عنك';
+
+  @override
+  String get contExercises => 'التمارين';
+
+  @override
+  String contOnVersion(int n) {
+    return 'على النسخة $n';
+  }
+
+  @override
+  String contTook(String time) {
+    return 'زمن العودة: $time';
+  }
+
+  @override
+  String get contInTime => 'ضمن زمن الخطة';
+
+  @override
+  String get contOverTime => 'أبطأ من زمن الخطة';
+
+  @override
+  String contFound(String text) {
+    return 'ما كشفه: $text';
+  }
+
+  @override
+  String get contRecord => 'سجّل تمريناً';
+
+  @override
+  String get contDraft =>
+      'لم تُعتمد بعد، فلا يُرجع إليها ولا يُسجَّل تمرين عليها.';
+
+  @override
+  String get exTitle => 'تسجيل تمرين';
+
+  @override
+  String get exDay => 'يوم التمرين';
+
+  @override
+  String get exKind => 'النوع';
+
+  @override
+  String get exOutcome => 'النتيجة';
+
+  @override
+  String get exKindMissing => 'اختر النوع';
+
+  @override
+  String get exOutcomeMissing => 'اختر النتيجة';
+
+  @override
+  String get exTook => 'بعد كم عاد العمل';
+
+  @override
+  String get exTookHint => 'اتركه فارغاً إن لم يُقس.';
+
+  @override
+  String get exHours => 'ساعات';
+
+  @override
+  String get exMinutes => 'دقائق';
+
+  @override
+  String get exTableNote => 'تمرين الطاولة لا يقيس زمن التعافي.';
+
+  @override
+  String get exFound => 'ما كشفه';
+
+  @override
+  String get exFoundMissing => 'اكتب ما الذي لم ينجح';
+
+  @override
+  String get exTask => 'افتح مهمة لما كشفه';
+
+  @override
+  String get exSave => 'سجّل النتيجة';
+
+  @override
+  String get exSaved => 'سُجّل التمرين';
+
+  @override
+  String get exSavedTask => 'سُجّل التمرين وفُتحت مهمة لما كشفه';
+
+  @override
+  String get exCannot => 'يسجّل التمرين من يملك تعديل الخطة، بعد اعتمادها.';
+
+  @override
+  String dutyNow(String state) {
+    return 'حاله الآن: $state';
+  }
+
+  @override
+  String contNow(String state) {
+    return 'حالها الآن: $state';
+  }
+
+  @override
+  String daysAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n يوم',
+      many: '$n يوماً',
+      few: '$n أيام',
+      two: 'يومين',
+      one: 'يوم',
+    );
+    return 'منذ $_temp0';
+  }
+
+  @override
+  String get kindDuty => 'التزام';
+
+  @override
+  String get kindRisk => 'خطر';
+
+  @override
+  String get kindApproval => 'اعتماد';
+
+  @override
+  String get kindContract => 'عقد';
+
+  @override
+  String get contOwnTask => 'تابِع الخطط بمهمة';
+
+  @override
+  String get contVersion => 'النسخة المعتمدة';
+
+  @override
+  String get contUnwritten => 'غير مكتوب';
+
+  @override
+  String get exTaskDue => 'موعد المهمة';
+
+  @override
+  String riskNow(String score) {
+    return 'درجته: $score';
+  }
+
+  @override
+  String riskAmount(String why) {
+    return 'مبلغه: $why';
+  }
+
+  @override
+  String contRtoIs(String time) {
+    return 'زمن التعافي: $time';
+  }
+
+  @override
+  String get exFoundForTask => 'اكتب ما كشفه لتُفتح له مهمة';
 }

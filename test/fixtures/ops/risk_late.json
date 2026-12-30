@@ -1,0 +1,31 @@
+{
+ "data": {
+  "module": "issues",
+  "id": "02ae5649-9bcc-4bf3-a1d2-2280d4eaf310",
+  "duty": null,
+  "risk": {
+   "module": "issues",
+   "id": "02ae5649-9bcc-4bf3-a1d2-2280d4eaf310",
+   "title": "انقطاع بوابة الدفع",
+   "score": 9,
+   "band": "عالية",
+   "tone": "wn",
+   "likelihood": "مرجّح",
+   "severity": "عالية",
+   "amount": "5000.500",
+   "currency": "USD",
+   "amount_why": null,
+   "basis": null,
+   "controls": "بوابة ثانية جاهزة للتحويل خلال ساعة",
+   "owner_id": "827c0630-ac17-4248-8166-efb9a05f256f",
+   "review_on": "2027-02-20",
+   "needs": "فات موعدُ مراجعته في 2027-02-20",
+   "late": true
+  },
+  "evidence": [],
+  "evidence_withheld": false,
+  "can_attach": true,
+  "can_move_due": false
+ },
+ "request_id": "8cf43065-b8bd-4c00-93e1-fb5448130116"
+}

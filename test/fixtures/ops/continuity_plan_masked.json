@@ -1,0 +1,79 @@
+{
+ "data": {
+  "plan": {
+   "state_label": "آخر تمرينٍ لم ينجح",
+   "module": "policies",
+   "id": "d8d836d1-4f19-4595-a9b5-0957903d53fe",
+   "title": "خطة انقطاع الكهرباء",
+   "state": "failed",
+   "version": 1,
+   "covers": null,
+   "rto_hours": null,
+   "rpo_hours": null,
+   "every_days": 365,
+   "deps": [],
+   "deps_hidden": 0,
+   "slower": 0,
+   "due": "2028-02-18",
+   "days": 345,
+   "last": {
+    "id": "06a14bee-a1b3-4e53-8f8d-c9981df427fa",
+    "day": "2027-02-18",
+    "kind": "restore",
+    "kind_label": "استعادة جزئية",
+    "outcome": "failed",
+    "outcome_label": "لم ينجح",
+    "took_minutes": 540,
+    "in_time": false,
+    "found": "•••",
+    "version": 1
+   }
+  },
+  "exercises": [
+   {
+    "id": "06a14bee-a1b3-4e53-8f8d-c9981df427fa",
+    "day": "2027-02-18",
+    "kind": "restore",
+    "kind_label": "استعادة جزئية",
+    "outcome": "failed",
+    "outcome_label": "لم ينجح",
+    "took_minutes": 540,
+    "in_time": null,
+    "found": "•••",
+    "version": 1
+   }
+  ],
+  "can_record": false,
+  "can_open_task": false,
+  "kinds": [
+   {
+    "key": "tabletop",
+    "label": "على الطاولة"
+   },
+   {
+    "key": "restore",
+    "label": "استعادة جزئية"
+   },
+   {
+    "key": "full",
+    "label": "تمرين كامل"
+   }
+  ],
+  "outcomes": [
+   {
+    "key": "passed",
+    "label": "نجح"
+   },
+   {
+    "key": "partly",
+    "label": "نجح جزئيّاً"
+   },
+   {
+    "key": "failed",
+    "label": "لم ينجح"
+   }
+  ],
+  "assignees": []
+ },
+ "request_id": "34fe4c5c-439e-483a-884d-0445a4522f6a"
+}

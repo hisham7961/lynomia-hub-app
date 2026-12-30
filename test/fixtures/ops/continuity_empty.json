@@ -1,0 +1,38 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "c60f2b74-20b8-4526-9011-03b9bb325568",
+    "label": "صيدليات الواحة"
+   }
+  ],
+  "company": "c60f2b74-20b8-4526-9011-03b9bb325568",
+  "items": [],
+  "followup": {
+   "task": null,
+   "taken": false,
+   "proposed": false,
+   "can_decide": true,
+   "draft": null,
+   "assignees": [
+    {
+     "id": "a845f000-3114-41d5-9d11-bf3be2b7df23",
+     "name": "شخص W1xd"
+    },
+    {
+     "id": "2c0e2b63-9a0b-4d55-bd31-fbcfe89c4d14",
+     "name": "مشاهد"
+    },
+    {
+     "id": "1a27fbd1-dca1-4f4f-ac5a-b69ed3328a22",
+     "name": "موظفة"
+    },
+    {
+     "id": "9e1dab29-7a2b-484f-959d-d0e5fcfccf28",
+     "name": "يوسف الراشد"
+    }
+   ]
+  }
+ },
+ "request_id": "b6536a91-3d7a-4bf6-a002-208ddc12a899"
+}

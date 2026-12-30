@@ -479,6 +479,31 @@ class ApiClient {
     ),
   )).dataMap;
 
+  /// ملف وحقوله في طلب واحد. المفتاح يملكه من اختار الملف: إعادة الإرسال بعد
+  /// رد ضائع لا ترفعه مرتين.
+  Future<Map<String, dynamic>> uploadFile(
+    String path, {
+    required String name,
+    required List<int> bytes,
+    required String idempotencyKey,
+    Map<String, String> fields = const {},
+  }) async {
+    final form = http.MultipartRequest('POST', _uri(ApiRequest('POST', path)))
+      ..fields.addAll(fields)
+      ..files.add(http.MultipartFile.fromBytes('file', bytes, filename: name));
+    final body = await form.finalize().toBytes();
+    return (await send(
+      ApiRequest(
+        'POST',
+        path,
+        bodyBytes: body,
+        contentType: form.headers['content-type'],
+        idempotencyKey: idempotencyKey,
+        timeout: const Duration(minutes: 5),
+      ),
+    )).dataMap;
+  }
+
   /// قائمة مرقمة قياسية.
   Future<ListPage<T>> getList<T>(
     String path,

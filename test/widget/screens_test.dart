@@ -218,6 +218,51 @@ void main() {
     expect(h.transport.sent('DELETE attachments/f1'), hasLength(1));
   });
 
+  testWidgets('رفع مرفق: أجزاؤه بترتيبها كما في الجهاز، والإذن المرفوض يُقال', (
+    tester,
+  ) async {
+    final files = FakeFileSource()..allowed = false;
+    final bytes = List.generate(150 * 1024, (i) => i % 251);
+    const session = 'files/upload-session';
+    final h = await openAt(
+      tester,
+      '/r/tasks/t1',
+      harness: TestHarness.create(fileSource: files),
+      wire: (t) => t
+        ..onData('GET attachments', {'files': <dynamic>[]})
+        ..onData('POST $session', {'token': 'u1', 'chunk_size': 1024})
+        ..onData('PUT $session/u1/chunk', {'received': true})
+        ..onData('POST $session/u1/complete', {'files': <dynamic>[]}),
+    );
+    await tester.ensureVisible(find.text('المرفقات'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('المرفقات'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الكاميرا'));
+    await tester.pumpAndSettle();
+    expect(find.text('تعذر الرفع'), findsOneWidget);
+    expect(h.transport.sent('POST $session'), isEmpty);
+
+    files
+      ..allowed = true
+      ..put('عرض.pdf', bytes);
+    await tester.tap(find.text('المستندات'));
+    await tester.pumpAndSettle();
+    final start = h.transport.sent('POST $session').single.jsonBody;
+    expect(start['filename'], 'عرض.pdf');
+    expect(start['size'], bytes.length);
+    final parts = h.transport.sent('PUT $session/u1/chunk');
+    expect(
+      [for (final p in parts) p.url.queryParameters['i']],
+      ['0', '1', '2'],
+    );
+    expect([for (final p in parts) ...p.bodyBytes], bytes);
+    expect(
+      h.transport.sent('POST $session/u1/complete').single.jsonBody['parts'],
+      3,
+    );
+  });
+
   testWidgets('قائمة الوحدة: مرشح الحالة يُسأل عنه الخادم لا الصفحة المحلية', (
     tester,
   ) async {

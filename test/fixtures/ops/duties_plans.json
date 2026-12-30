@@ -1,0 +1,134 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "7859c843-1e3d-4594-b196-a3881bedb8d2",
+    "label": "صيدليات الواحة"
+   }
+  ],
+  "company": "7859c843-1e3d-4594-b196-a3881bedb8d2",
+  "sections": [
+   "week",
+   "duties",
+   "risks",
+   "plans",
+   "procedures",
+   "calendar"
+  ],
+  "states": [
+   {
+    "key": "late",
+    "label": "متأخر"
+   },
+   {
+    "key": "soon",
+    "label": "ينتهي قريباً"
+   },
+   {
+    "key": "none",
+    "label": "بلا دليل"
+   },
+   {
+    "key": "unknown",
+    "label": "لا نعرف"
+   },
+   {
+    "key": "ok",
+    "label": "ملتزم"
+   },
+   {
+    "key": "closed",
+    "label": "خارج المتابعة"
+   }
+  ],
+  "counts": {
+   "late": 0,
+   "soon": 0,
+   "none": 0,
+   "unknown": 0,
+   "ok": 0,
+   "closed": 0
+  },
+  "week": [
+   {
+    "owner": "مريم الخالد",
+    "kind": "plan",
+    "tone": "bad",
+    "title": "خطة تعطل المتجر",
+    "why": "آخرُ تمرينٍ في 2026-11-15",
+    "act": "مرّنها وسجّل النتيجة",
+    "day": "2027-02-13",
+    "days": -25,
+    "module": "policies",
+    "id": "ffb84578-a8d5-4b76-89fa-aff85b6ed2c2",
+    "tab": "plans"
+   },
+   {
+    "owner": "مريم الخالد",
+    "kind": "plan",
+    "tone": "bad",
+    "title": "خطة انقطاع الكهرباء",
+    "why": "آخرُ تمرينٍ في 2027-02-18 لم ينجح",
+    "act": "عالج ما كُشف ثم أعد التمرين",
+    "day": null,
+    "days": null,
+    "module": "policies",
+    "id": "d8d836d1-4f19-4595-a9b5-0957903d53fe",
+    "tab": "plans"
+   },
+   {
+    "owner": null,
+    "kind": "many",
+    "tone": "",
+    "title": "بلا نسخةٍ معتمدة: خطّة واحدة",
+    "why": "خطّةٌ لم تُعتمد لا يُرجع إليها يومَ العطل",
+    "act": "أكملها وأرسلها للاعتماد",
+    "day": null,
+    "days": null,
+    "module": null,
+    "id": null,
+    "tab": "plans"
+   }
+  ],
+  "items": [],
+  "count": 0,
+  "page": 1,
+  "pages": 1,
+  "risks": [],
+  "risks_count": 0,
+  "exposure": {
+   "known": [],
+   "unknown": 0
+  },
+  "followup": {
+   "task": null,
+   "taken": false,
+   "proposed": false,
+   "can_decide": true,
+   "draft": null,
+   "assignees": [
+    {
+     "id": "a97e4172-649a-4830-96fe-7a6c7bd4aed2",
+     "name": "خالد العنزي"
+    },
+    {
+     "id": "32f656ff-50a6-43e4-b810-42be232523e5",
+     "name": "مريم الخالد"
+    },
+    {
+     "id": "f9f14dc1-01f7-4731-8d63-da95dc65406d",
+     "name": "مشاهد"
+    },
+    {
+     "id": "8b8aac51-6929-4bdf-94dc-791799ccc686",
+     "name": "موظفة"
+    },
+    {
+     "id": "387b53a3-e026-492d-9046-87907875b57c",
+     "name": "يوسف الراشد"
+    }
+   ]
+  }
+ },
+ "request_id": "1cf5d4ce-3616-4c97-9415-0c8445828282"
+}

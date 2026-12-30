@@ -7,13 +7,9 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-
-import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../app/di/app_scope.dart';
 import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
@@ -21,10 +17,10 @@ import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
-import '../../l10n/app_localizations.dart';
 import '../modules/module_repository.dart';
 import '../modules/module_schema.dart';
 import 'file_opener.dart';
+import 'file_source.dart';
 
 class AttachmentsPanel extends StatefulWidget {
   const AttachmentsPanel({
@@ -48,51 +44,27 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
   final _view = GlobalKey<LoadViewState<List<J>>>();
   _UploadJob? _job;
 
-  Future<void> _pickAndUpload(_PickSource source) async {
-    final l = AppLocalizations.of(context)!;
-    File? file;
-    String? name;
+  Future<void> _pickAndUpload(FileOrigin from) async {
+    final PickedFile? file;
     try {
-      switch (source) {
-        case _PickSource.camera:
-        case _PickSource.gallery:
-          final picked = await ImagePicker().pickImage(
-            source: source == _PickSource.camera
-                ? ImageSource.camera
-                : ImageSource.gallery,
-          );
-          if (picked != null) {
-            file = File(picked.path);
-            name = picked.name;
-          }
-        case _PickSource.document:
-          final res = await FilePicker.platform.pickFiles();
-          final path = res?.files.single.path;
-          if (path != null) {
-            file = File(path);
-            name = res!.files.single.name;
-          }
-      }
+      file = await context.hub.fileSource.pick(from);
     } on Object {
-      // إذن مرفوض/منصة بلا قناة — لا انهيار.
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l.filesUploadFailed)));
-      }
+      // إذن مرفوض أو منصة بلا منتقٍ: يُقال ولا ينهار شيء.
+      if (mounted) lynToast(context, context.l.filesUploadFailed, error: true);
       return;
     }
-    if (file == null || name == null || !mounted) return;
-    await _upload(file, name);
+    if (file != null && mounted) await _upload(file);
   }
 
-  Future<void> _upload(File file, String name) async {
-    final c = AppScope.of(context);
-    final l = AppLocalizations.of(context)!;
-    final size = await file.length();
+  Future<void> _upload(PickedFile file) async {
+    final c = context.hub;
+    final l = context.l;
+    final name = file.name;
     final job = _UploadJob(name: name);
     setState(() => _job = job);
 
     try {
+      final size = await file.data.length();
       final session = await c.files.startUploadSession(
         module: widget.module,
         recordId: widget.recordId,
@@ -101,22 +73,15 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
         size: size,
       );
       final chunkSize = max(64 * 1024, session.chunkSize);
-      final raf = await file.open();
       var index = 0;
       var sent = 0;
-      try {
-        while (sent < size) {
-          if (job.cancelled) return;
-          final len = min(chunkSize, size - sent);
-          final bytes = Uint8List(len);
-          await raf.readInto(bytes);
-          await c.files.uploadChunk(session.token, index, bytes);
-          sent += len;
-          index += 1;
-          if (mounted) setState(() => job.progress = sent / size);
-        }
-      } finally {
-        await raf.close();
+      while (sent < size) {
+        if (job.cancelled) return;
+        final bytes = await _part(file, sent, min(sent + chunkSize, size));
+        await c.files.uploadChunk(session.token, index, bytes);
+        sent += bytes.length;
+        index += 1;
+        if (mounted) setState(() => job.progress = sent / size);
       }
       // الإتمام idempotent — المفتاح ثابت لهذه الرفعة (§58).
       await c.files.completeUpload(
@@ -127,22 +92,30 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
       if (!mounted) return;
       setState(() => _job = null);
       await _view.currentState?.reload();
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.filesUploadDone)));
+      if (mounted) lynToast(context, l.filesUploadDone);
     } on Object catch (e) {
       if (!mounted) return;
       setState(() => job.failed = true);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(describeError(context, e)),
-          action: SnackBarAction(
-            label: l.actionRetry,
-            onPressed: () => _upload(file, name),
-          ),
+      lynToast(
+        context,
+        describeError(context, e),
+        error: true,
+        action: SnackBarAction(
+          label: l.actionRetry,
+          onPressed: () => _upload(file),
         ),
       );
     }
+  }
+
+  static Future<Uint8List> _part(PickedFile file, int from, int to) async {
+    final out = BytesBuilder(copy: false);
+    await for (final b in file.data.openRead(from, to)) {
+      out.add(b);
+    }
+    // ملف تقلّص بعد اختياره لا يُنتظر بقيته إلى الأبد.
+    if (out.isEmpty) throw FileSystemException('file ended early');
+    return out.takeBytes();
   }
 
   String _mimeOf(String name) {
@@ -191,10 +164,10 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
 
   Widget _sources(BuildContext context) {
     final l = context.l;
-    Widget source(IconData icon, String label, _PickSource s) => Expanded(
+    Widget source(IconData icon, String label, FileOrigin from) => Expanded(
       child: Panel(
         padding: const EdgeInsets.symmetric(vertical: Gap.m, horizontal: 6),
-        onTap: () => _pickAndUpload(s),
+        onTap: () => _pickAndUpload(from),
         child: Column(
           children: [
             Icon(icon, size: 22),
@@ -211,11 +184,11 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
     );
     return Row(
       children: [
-        source(LynIcons.camera, l.filesCamera, _PickSource.camera),
+        source(LynIcons.camera, l.filesCamera, FileOrigin.camera),
         const SizedBox(width: Gap.s),
-        source(LynIcons.image, l.filesGallery, _PickSource.gallery),
+        source(LynIcons.image, l.filesGallery, FileOrigin.gallery),
         const SizedBox(width: Gap.s),
-        source(LynIcons.folder, l.filesDocument, _PickSource.document),
+        source(LynIcons.folder, l.filesDocument, FileOrigin.document),
       ],
     );
   }
@@ -311,7 +284,7 @@ class _FileCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  name,
+                  fileText(name),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.titleSmall,
@@ -359,8 +332,6 @@ class _FileCard extends StatelessWidget {
     );
   }
 }
-
-enum _PickSource { camera, gallery, document }
 
 class _UploadJob {
   _UploadJob({required this.name});

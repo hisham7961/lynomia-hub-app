@@ -1,0 +1,102 @@
+{
+ "data": {
+  "exercise_id": "a805b043-8ca8-47c3-8716-254ea3672d40",
+  "task_id": null,
+  "plan": {
+   "state_label": "تمرّنت في مدّتها",
+   "module": "policies",
+   "id": "60142f00-340c-4506-b133-a741957d1bc9",
+   "title": "خطة فقد الدفاتر",
+   "state": "ok",
+   "version": 1,
+   "covers": "الدفاتر والمستندات",
+   "rto_hours": 12,
+   "rpo_hours": 24,
+   "every_days": 180,
+   "deps": [],
+   "deps_hidden": 0,
+   "slower": 0,
+   "due": "2027-09-06",
+   "days": 180,
+   "last": {
+    "id": "a805b043-8ca8-47c3-8716-254ea3672d40",
+    "day": "2027-03-10",
+    "kind": "tabletop",
+    "kind_label": "على الطاولة",
+    "outcome": "passed",
+    "outcome_label": "نجح",
+    "took_minutes": null,
+    "in_time": null,
+    "found": null,
+    "version": 1
+   }
+  },
+  "exercises": [
+   {
+    "id": "a805b043-8ca8-47c3-8716-254ea3672d40",
+    "day": "2027-03-10",
+    "kind": "tabletop",
+    "kind_label": "على الطاولة",
+    "outcome": "passed",
+    "outcome_label": "نجح",
+    "took_minutes": null,
+    "in_time": null,
+    "found": null,
+    "version": 1
+   }
+  ],
+  "can_record": true,
+  "can_open_task": true,
+  "kinds": [
+   {
+    "key": "tabletop",
+    "label": "على الطاولة"
+   },
+   {
+    "key": "restore",
+    "label": "استعادة جزئية"
+   },
+   {
+    "key": "full",
+    "label": "تمرين كامل"
+   }
+  ],
+  "outcomes": [
+   {
+    "key": "passed",
+    "label": "نجح"
+   },
+   {
+    "key": "partly",
+    "label": "نجح جزئيّاً"
+   },
+   {
+    "key": "failed",
+    "label": "لم ينجح"
+   }
+  ],
+  "assignees": [
+   {
+    "id": "a97e4172-649a-4830-96fe-7a6c7bd4aed2",
+    "name": "خالد العنزي"
+   },
+   {
+    "id": "32f656ff-50a6-43e4-b810-42be232523e5",
+    "name": "مريم الخالد"
+   },
+   {
+    "id": "f9f14dc1-01f7-4731-8d63-da95dc65406d",
+    "name": "مشاهد"
+   },
+   {
+    "id": "8b8aac51-6929-4bdf-94dc-791799ccc686",
+    "name": "موظفة"
+   },
+   {
+    "id": "387b53a3-e026-492d-9046-87907875b57c",
+    "name": "يوسف الراشد"
+   }
+  ]
+ },
+ "request_id": "573ea6fd-ee74-4994-9f55-7afa6a7d5377"
+}

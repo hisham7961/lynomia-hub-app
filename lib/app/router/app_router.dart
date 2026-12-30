@@ -23,7 +23,10 @@ import '../../features/modules/module_list_screen.dart';
 import '../../features/my_work/my_work_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/ops/books_screens.dart';
+import '../../features/ops/compliance_screens.dart';
+import '../../features/ops/continuity_screens.dart';
 import '../../features/ops/customers_screens.dart';
+import '../../features/ops/evidence_form.dart';
 import '../../features/ops/flow_screens.dart';
 import '../../features/ops/ops_screens.dart';
 import '../../features/ops/plan_review_form.dart';
@@ -455,6 +458,48 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           path: ':id',
           builder: (context, state) =>
               WorkforceEmployeeScreen(id: state.pathParameters['id']!),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/compliance',
+      builder: (context, state) =>
+          ComplianceScreen(initial: state.uri.queryParameters),
+      routes: [
+        GoRoute(
+          path: ':module/:id',
+          builder: (context, state) => DutyScreen(
+            module: state.pathParameters['module']!,
+            id: state.pathParameters['id']!,
+          ),
+          routes: [
+            GoRoute(
+              path: 'evidence',
+              builder: (context, state) => EvidenceForm(
+                module: state.pathParameters['module']!,
+                id: state.pathParameters['id']!,
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/continuity',
+      builder: (context, state) =>
+          ContinuityScreen(initial: state.uri.queryParameters),
+      routes: [
+        GoRoute(
+          path: ':id',
+          builder: (context, state) =>
+              ContinuityPlanScreen(id: state.pathParameters['id']!),
+          routes: [
+            GoRoute(
+              path: 'exercise',
+              builder: (context, state) =>
+                  ExerciseForm(plan: state.pathParameters['id']!),
+            ),
+          ],
         ),
       ],
     ),

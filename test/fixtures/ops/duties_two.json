@@ -1,0 +1,134 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "c60f2b74-20b8-4526-9011-03b9bb325568",
+    "label": "صيدليات الواحة"
+   },
+   {
+    "key": "b9eff4e9-99ab-4a28-a9a4-9dbc0c7f60b8",
+    "label": "متاجر ليان"
+   }
+  ],
+  "company": "b9eff4e9-99ab-4a28-a9a4-9dbc0c7f60b8",
+  "sections": [
+   "week",
+   "duties",
+   "risks",
+   "plans",
+   "procedures",
+   "calendar"
+  ],
+  "states": [
+   {
+    "key": "late",
+    "label": "متأخر"
+   },
+   {
+    "key": "soon",
+    "label": "ينتهي قريباً"
+   },
+   {
+    "key": "none",
+    "label": "بلا دليل"
+   },
+   {
+    "key": "unknown",
+    "label": "لا نعرف"
+   },
+   {
+    "key": "ok",
+    "label": "ملتزم"
+   },
+   {
+    "key": "closed",
+    "label": "خارج المتابعة"
+   }
+  ],
+  "counts": {
+   "late": 1,
+   "soon": 0,
+   "none": 0,
+   "unknown": 0,
+   "ok": 0,
+   "closed": 0
+  },
+  "week": [
+   {
+    "owner": null,
+    "kind": "duty",
+    "tone": "bad",
+    "title": "رخصة المتجر",
+    "why": "فات موعدُه ولا دليلَ عليه",
+    "act": "جدّده وأسنِد دليلَه",
+    "day": "2027-03-01",
+    "days": -9,
+    "module": "compliance",
+    "id": "f6612964-6a63-473d-afac-549abb4c8cac",
+    "tab": "duties"
+   }
+  ],
+  "items": [
+   {
+    "state_label": "متأخر",
+    "owner": null,
+    "module": "compliance",
+    "id": "f6612964-6a63-473d-afac-549abb4c8cac",
+    "title": "رخصة المتجر",
+    "kind": "ضريبة",
+    "authority": null,
+    "due": "2027-03-01",
+    "every": null,
+    "source": null,
+    "written": "مطلوب إجراء",
+    "proofs": 0,
+    "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+    "state": "late",
+    "deadline": "2027-03-01",
+    "days": -9,
+    "why": "فات موعدُه ولا دليلَ عليه",
+    "notes": [],
+    "claim": null
+   }
+  ],
+  "count": 1,
+  "page": 1,
+  "pages": 1,
+  "risks": [],
+  "risks_count": 0,
+  "exposure": {
+   "known": [],
+   "unknown": 0
+  },
+  "followup": {
+   "task": null,
+   "taken": false,
+   "proposed": false,
+   "can_decide": true,
+   "draft": {
+    "title": "التزاماتٌ ومخاطرُ تحتاج عملاً في متاجر ليان",
+    "due": "2027-03-13",
+    "body": "- التزاماتٌ متأخّرة: 1\n\nالتفاصيلُ في شاشة الامتثال. المتأخّرُ يُجدَّد ثم يُسند دليلُه بتاريخ سريانه."
+   },
+   "assignees": [
+    {
+     "id": "77ce2fca-a46f-4636-b52c-f92492f68241",
+     "name": "شخص KkFT"
+    },
+    {
+     "id": "2c0e2b63-9a0b-4d55-bd31-fbcfe89c4d14",
+     "name": "مشاهد"
+    },
+    {
+     "id": "1a27fbd1-dca1-4f4f-ac5a-b69ed3328a22",
+     "name": "موظفة"
+    },
+    {
+     "id": "9e1dab29-7a2b-484f-959d-d0e5fcfccf28",
+     "name": "يوسف الراشد"
+    }
+   ]
+  }
+ },
+ "request_id": "5356ceba-1a0b-4ff9-9014-0c09538d2e19"
+}

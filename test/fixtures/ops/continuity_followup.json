@@ -1,0 +1,17 @@
+{
+ "data": {
+  "created": true,
+  "task": {
+   "id": "0ac634ce-a9f6-4b73-920b-643231d88131",
+   "title": "🛠 معالجة: تمرينُ خطط الاستمرارية في صيدليات الواحة",
+   "status": "جديدة",
+   "open": true
+  },
+  "taken": false,
+  "proposed": false,
+  "can_decide": false,
+  "draft": null,
+  "assignees": []
+ },
+ "request_id": "19e25b1a-bb2a-46ec-9e99-b7f300f46129"
+}

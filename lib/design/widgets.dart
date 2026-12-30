@@ -155,7 +155,6 @@ class StatusPill extends StatelessWidget {
   }
 }
 
-/// سطر قائمة — أيقونة أو حرف، عنوان، سياق، حالة، وسهم حيث توجد وجهة.
 /// أجزاء «أ · ب · ج» كل في اتجاهه — فلا تخلط العربية أرقام جارتها الإنجليزية.
 String isolateParts(String s) => s.contains(' · ')
     ? s.split(' · ').map((p) => '\u2068$p\u2069').join(' · ')
@@ -167,6 +166,13 @@ String isolateDays(String s) => s.replaceAllMapped(
   (m) => '\u2066${m[0]}\u2069',
 );
 
+/// اسم ملف في سطر: «رخصة 2026.pdf» لا «رخصة pdf.2026».
+String fileText(String name) => name.replaceFirstMapped(
+  RegExp(r'[\w.\-()]+\.\w{1,8}$'),
+  (m) => '\u2066${m[0]}\u2069',
+);
+
+/// سطر قائمة — أيقونة أو حرف، عنوان، سياق، حالة، وسهم حيث توجد وجهة.
 class LynRow extends StatelessWidget {
   const LynRow({
     super.key,

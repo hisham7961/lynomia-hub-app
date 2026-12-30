@@ -15,6 +15,7 @@ import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../modules/faces.g.dart';
+import '../ops/compliance_screens.dart' show kContinuity, kDuty;
 import '../ops/plans_screens.dart' show kPlan;
 import '../ops/workforce_screens.dart' show kRobot;
 import '../shell/app_shell.dart';
@@ -83,6 +84,10 @@ class _DomainsScreenState extends State<DomainsScreen> {
           '/ops/customers',
         ),
       if (can('plans')) (kPlan, l.planTitle, l.planAbout, '/ops/plans'),
+      if (can('compliance'))
+        (kDuty, l.dutiesTitle, l.dutiesAbout, '/ops/compliance'),
+      if (can('continuity'))
+        (kContinuity, l.contTitle, l.contAbout, '/ops/continuity'),
       if (can('workforce')) (kRobot, l.wfTitle, l.wfAbout, '/ops/workforce'),
       if (can('kpis')) (LynIcons.target, l.kpisTitle, l.kpisAbout, '/ops/kpis'),
       if (can('team')) (LynIcons.users, l.teamTitle, l.teamAbout, '/ops/team'),
@@ -297,6 +302,7 @@ class DestinationTile extends StatelessWidget {
     'companystock.index': '/ops/stock',
     'companycustomers.index': '/ops/customers',
     'strategy.index': '/ops/plans',
+    'compliance.board': '/ops/compliance',
     'audit.index': '/ops/activity',
     'team.index': '/ops/team',
     'approvals.index': '/approvals',

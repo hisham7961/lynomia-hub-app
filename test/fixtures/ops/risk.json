@@ -1,0 +1,31 @@
+{
+ "data": {
+  "module": "issues",
+  "id": "b1a866fb-64b8-4b8d-8e66-214ff7d5fd70",
+  "duty": null,
+  "risk": {
+   "module": "issues",
+   "id": "b1a866fb-64b8-4b8d-8e66-214ff7d5fd70",
+   "title": "توقف مورّد الكريمات الوحيد",
+   "score": 12,
+   "band": "حرجة",
+   "tone": "bad",
+   "likelihood": "مرجّح",
+   "severity": "حرجة",
+   "amount": "12000.000",
+   "currency": "KWD",
+   "amount_why": null,
+   "basis": "مبيعات شهر من الكريمات",
+   "controls": null,
+   "owner_id": "44b3c7ff-196e-4345-93e3-42c25c4b8784",
+   "review_on": "2027-05-01",
+   "needs": "درجتُه عاليةٌ ولا ضابطَ مكتوباً له",
+   "late": false
+  },
+  "evidence": [],
+  "evidence_withheld": false,
+  "can_attach": true,
+  "can_move_due": false
+ },
+ "request_id": "091cad44-79cb-42cf-892a-a0ab9ec3dac8"
+}

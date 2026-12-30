@@ -1,0 +1,273 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "b77c41ee-f849-4933-b53f-12e45e8cdc34",
+    "label": "صيدليات الواحة"
+   }
+  ],
+  "company": "b77c41ee-f849-4933-b53f-12e45e8cdc34",
+  "sections": [
+   "week",
+   "duties",
+   "risks",
+   "plans",
+   "procedures",
+   "calendar"
+  ],
+  "states": [
+   {
+    "key": "late",
+    "label": "متأخر"
+   },
+   {
+    "key": "soon",
+    "label": "ينتهي قريباً"
+   },
+   {
+    "key": "none",
+    "label": "بلا دليل"
+   },
+   {
+    "key": "unknown",
+    "label": "لا نعرف"
+   },
+   {
+    "key": "ok",
+    "label": "ملتزم"
+   },
+   {
+    "key": "closed",
+    "label": "خارج المتابعة"
+   }
+  ],
+  "counts": {
+   "late": 1,
+   "soon": 1,
+   "none": 2,
+   "unknown": 1,
+   "ok": 1,
+   "closed": 1
+  },
+  "week": [
+   {
+    "owner": "خالد العنزي",
+    "kind": "risk",
+    "tone": "bad",
+    "title": "انقطاع بوابة الدفع",
+    "why": "فات موعدُ مراجعته في 2027-02-20",
+    "act": "راجعه وحدّد موعداً تالياً",
+    "day": "2027-02-20",
+    "days": -18,
+    "module": "issues",
+    "id": "02ae5649-9bcc-4bf3-a1d2-2280d4eaf310",
+    "tab": "risks"
+   },
+   {
+    "owner": "مريم الخالد",
+    "kind": "duty",
+    "tone": "bad",
+    "title": "رخصة البلدية",
+    "why": "فات موعدُه ولا دليلَ سارٍ يغطّيه",
+    "act": "جدّده وأسنِد دليلَه",
+    "day": "2027-03-01",
+    "days": -9,
+    "module": "compliance",
+    "id": "f23a880a-2925-4a63-8b40-30d9a25ec3ae",
+    "tab": "duties"
+   },
+   {
+    "owner": "مريم الخالد",
+    "kind": "risk",
+    "tone": "bad",
+    "title": "توقف مورّد الكريمات الوحيد",
+    "why": "درجتُه عاليةٌ ولا ضابطَ مكتوباً له",
+    "act": "اكتب ضابطاً ومسؤولاً",
+    "day": "2027-05-01",
+    "days": 52,
+    "module": "issues",
+    "id": "b1a866fb-64b8-4b8d-8e66-214ff7d5fd70",
+    "tab": "risks"
+   },
+   {
+    "owner": "مريم الخالد",
+    "kind": "duty",
+    "tone": "wn",
+    "title": "إقرار ضريبي ربعي",
+    "why": "لم يُسند إليه دليل",
+    "act": "أسنِد دليلَه قبل موعده",
+    "day": "2027-03-16",
+    "days": 6,
+    "module": "compliance",
+    "id": "83cf0632-132c-495d-be70-9333593d60ae",
+    "tab": "duties"
+   },
+   {
+    "owner": null,
+    "kind": "many",
+    "tone": "",
+    "title": "وغيرُها بلا دليل: التزام واحد",
+    "why": "ما كُتب عنها قولٌ لا يُبرَز لأحد",
+    "act": "أسنِد أدلّتَها",
+    "day": null,
+    "days": null,
+    "module": null,
+    "id": null,
+    "tab": "duties"
+   },
+   {
+    "owner": null,
+    "kind": "many",
+    "tone": "",
+    "title": "حالتُها غيرُ معروفة: التزام واحد",
+    "why": "ينقصها موعدٌ أو تاريخُ دليل",
+    "act": "أكمل ما ينقصها",
+    "day": null,
+    "days": null,
+    "module": null,
+    "id": null,
+    "tab": "duties"
+   },
+   {
+    "owner": null,
+    "kind": "many",
+    "tone": "",
+    "title": "بلا تقييمٍ أو موعد مراجعة: خطر واحد",
+    "why": "لا يُرتَّب خطرٌ بلا احتمالٍ وأثر",
+    "act": "أكمل تقييمَها",
+    "day": null,
+    "days": null,
+    "module": null,
+    "id": null,
+    "tab": "risks"
+   }
+  ],
+  "items": [
+   {
+    "state_label": "متأخر",
+    "owner": "مريم الخالد",
+    "module": "compliance",
+    "id": "f23a880a-2925-4a63-8b40-30d9a25ec3ae",
+    "title": "رخصة البلدية",
+    "kind": "اشتراطات بلدية",
+    "authority": "بلدية الكويت",
+    "due": "2027-03-01",
+    "every": 12,
+    "source": null,
+    "written": "ملتزم",
+    "proofs": 1,
+    "impact": "إغلاق إداريّ للمقرّ حتى التصحيح، وغرامة عن كل يوم مخالفة.",
+    "state": "late",
+    "deadline": "2027-03-01",
+    "days": -9,
+    "why": "فات موعدُه ولا دليلَ سارٍ يغطّيه",
+    "notes": [],
+    "claim": "مكتوبٌ «ملتزم» بلا دليلٍ يثبته"
+   }
+  ],
+  "count": 1,
+  "page": 1,
+  "pages": 1,
+  "risks": [
+   {
+    "owner": "مريم الخالد",
+    "module": "issues",
+    "id": "b1a866fb-64b8-4b8d-8e66-214ff7d5fd70",
+    "title": "توقف مورّد الكريمات الوحيد",
+    "score": 12,
+    "band": "حرجة",
+    "tone": "bad",
+    "likelihood": "مرجّح",
+    "severity": "حرجة",
+    "amount": "12000.000",
+    "currency": "KWD",
+    "amount_why": null,
+    "basis": "مبيعات شهر من الكريمات",
+    "controls": null,
+    "review_on": "2027-05-01",
+    "needs": "درجتُه عاليةٌ ولا ضابطَ مكتوباً له",
+    "late": false
+   },
+   {
+    "owner": "خالد العنزي",
+    "module": "issues",
+    "id": "02ae5649-9bcc-4bf3-a1d2-2280d4eaf310",
+    "title": "انقطاع بوابة الدفع",
+    "score": 9,
+    "band": "عالية",
+    "tone": "wn",
+    "likelihood": "مرجّح",
+    "severity": "عالية",
+    "amount": "5000.500",
+    "currency": "USD",
+    "amount_why": null,
+    "basis": null,
+    "controls": "بوابة ثانية جاهزة للتحويل خلال ساعة",
+    "review_on": "2027-02-20",
+    "needs": "فات موعدُ مراجعته في 2027-02-20",
+    "late": true
+   },
+   {
+    "owner": null,
+    "module": "issues",
+    "id": "ca65eae9-b9b3-48ea-8097-afdfd6fec8fe",
+    "title": "تسرب بيانات عميل",
+    "score": null,
+    "band": null,
+    "tone": "",
+    "likelihood": null,
+    "severity": null,
+    "amount": null,
+    "currency": null,
+    "amount_why": "غير معروف",
+    "basis": null,
+    "controls": null,
+    "review_on": null,
+    "needs": "لم يُقيَّم: ينقصه الاحتمالُ أو الأثر",
+    "late": false
+   }
+  ],
+  "risks_count": 3,
+  "exposure": {
+   "known": {
+    "KWD": "12000.000",
+    "USD": "5000.500"
+   },
+   "unknown": 1
+  },
+  "followup": {
+   "task": null,
+   "taken": false,
+   "proposed": true,
+   "can_decide": true,
+   "draft": {
+    "title": "التزاماتٌ ومخاطرُ تحتاج عملاً في صيدليات الواحة",
+    "due": "2027-03-13",
+    "body": "- التزاماتٌ متأخّرة: 1\n- التزاماتٌ يقترب موعدُها بلا دليل: 1\n- التزاماتٌ ينتهي دليلُها أو يقترب موعدُها: 1\n- مخاطرُ تحتاج مراجعةً أو ضابطاً: 2\n\nالتفاصيلُ في شاشة الامتثال. المتأخّرُ يُجدَّد ثم يُسند دليلُه بتاريخ سريانه."
+   },
+   "assignees": [
+    {
+     "id": "827c0630-ac17-4248-8166-efb9a05f256f",
+     "name": "خالد العنزي"
+    },
+    {
+     "id": "44b3c7ff-196e-4345-93e3-42c25c4b8784",
+     "name": "مريم الخالد"
+    },
+    {
+     "id": "c38f3f22-a7bd-465b-9acf-7dbbffb4fb7f",
+     "name": "مشاهد"
+    },
+    {
+     "id": "2ae7f8f2-f5df-4e45-b557-65f309ac0e4e",
+     "name": "موظفة"
+    },
+    {
+     "id": "c7b4494c-4ece-4e10-8037-d5bbcad30250",
+     "name": "يوسف الراشد"
+    }
+   ]
+  }
+ },
+ "request_id": "e69971d7-3412-4156-949a-7ef962981105"
+}

@@ -10,6 +10,7 @@ import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../core/ui/step_up_flow.dart';
+import '../../core/ui/writing.dart';
 import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
@@ -250,25 +251,8 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
       (f.required || i < 4 ? main : more).add(f);
     }
 
-    return PopScope(
-      canPop: !_dirty,
-      onPopInvokedWithResult: (popped, _) async {
-        if (popped) return;
-        if (await lynConfirm(
-              context,
-              title: l.formDiscardTitle,
-              body: l.formDiscardBody,
-              action: l.formDiscard,
-              cancel: l.formKeep,
-              danger: true,
-            ) &&
-            mounted) {
-          setState(() => _dirty = false);
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) this.context.pop();
-          });
-        }
-      },
+    return DraftGuard(
+      dirty: _dirty,
       child: Scaffold(
         appBar: AppBar(
           title: Text(
@@ -276,26 +260,10 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
           ),
         ),
         // الحفظ في متناول الإبهام، ثابت مهما طال النموذج.
-        bottomNavigationBar: SafeArea(
-          minimum: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.m),
-          child: Center(
-            heightFactor: 1,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: _saving ? null : _save,
-                  child: _saving
-                      ? const SizedBox.square(
-                          dimension: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(l.actionSave),
-                ),
-              ),
-            ),
-          ),
+        bottomNavigationBar: SaveBar(
+          l.actionSave,
+          saving: _saving,
+          onSave: _save,
         ),
         body: Form(
           key: _form,

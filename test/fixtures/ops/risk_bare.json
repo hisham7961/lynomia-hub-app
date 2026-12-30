@@ -1,0 +1,31 @@
+{
+ "data": {
+  "module": "issues",
+  "id": "ca65eae9-b9b3-48ea-8097-afdfd6fec8fe",
+  "duty": null,
+  "risk": {
+   "module": "issues",
+   "id": "ca65eae9-b9b3-48ea-8097-afdfd6fec8fe",
+   "title": "تسرب بيانات عميل",
+   "score": null,
+   "band": null,
+   "tone": "",
+   "likelihood": null,
+   "severity": null,
+   "amount": null,
+   "currency": null,
+   "amount_why": "غير معروف",
+   "basis": null,
+   "controls": null,
+   "owner_id": null,
+   "review_on": null,
+   "needs": "لم يُقيَّم: ينقصه الاحتمالُ أو الأثر",
+   "late": false
+  },
+  "evidence": [],
+  "evidence_withheld": false,
+  "can_attach": true,
+  "can_move_due": false
+ },
+ "request_id": "1b632e25-3bf7-450c-afc4-77c1f14e15bc"
+}

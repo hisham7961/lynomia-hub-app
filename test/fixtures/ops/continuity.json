@@ -1,0 +1,207 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "7859c843-1e3d-4594-b196-a3881bedb8d2",
+    "label": "صيدليات الواحة"
+   }
+  ],
+  "company": "7859c843-1e3d-4594-b196-a3881bedb8d2",
+  "items": [
+   {
+    "state_label": "لم تُتمرَّن في مدّتها",
+    "module": "policies",
+    "id": "ffb84578-a8d5-4b76-89fa-aff85b6ed2c2",
+    "title": "خطة تعطل المتجر",
+    "state": "late",
+    "version": 1,
+    "covers": "الطلب والدفع والتوصيل من المتجر",
+    "rto_hours": 4,
+    "rpo_hours": 1,
+    "every_days": 90,
+    "deps": [
+     {
+      "id": "03757bcf-1a4b-4b1e-af64-139d9e14ca0a",
+      "title": "بوابة الدفع",
+      "rto_hours": 12,
+      "slower": true
+     },
+     {
+      "id": "2ece28ea-377f-484c-a9e1-270a26f99c8e",
+      "title": "خادم المتجر",
+      "rto_hours": 2,
+      "slower": false
+     },
+     {
+      "id": "6b1c8f3f-ba4f-407a-b437-50fd1859cbf4",
+      "title": "شركة التوصيل",
+      "rto_hours": null,
+      "slower": false
+     }
+    ],
+    "deps_hidden": 0,
+    "slower": 1,
+    "due": "2027-02-13",
+    "days": -25,
+    "last": {
+     "id": "de48376f-fe71-4c09-a492-dcf9997c6b83",
+     "day": "2026-11-15",
+     "kind": "full",
+     "kind_label": "تمرين كامل",
+     "outcome": "passed",
+     "outcome_label": "نجح",
+     "took_minutes": 210,
+     "in_time": true,
+     "found": null,
+     "version": 1
+    }
+   },
+   {
+    "state_label": "آخر تمرينٍ لم ينجح",
+    "module": "policies",
+    "id": "d8d836d1-4f19-4595-a9b5-0957903d53fe",
+    "title": "خطة انقطاع الكهرباء",
+    "state": "failed",
+    "version": 1,
+    "covers": "المستودع والمكتب",
+    "rto_hours": 8,
+    "rpo_hours": 24,
+    "every_days": 365,
+    "deps": [],
+    "deps_hidden": 0,
+    "slower": 0,
+    "due": "2028-02-18",
+    "days": 345,
+    "last": {
+     "id": "06a14bee-a1b3-4e53-8f8d-c9981df427fa",
+     "day": "2027-02-18",
+     "kind": "restore",
+     "kind_label": "استعادة جزئية",
+     "outcome": "failed",
+     "outcome_label": "لم ينجح",
+     "took_minutes": 540,
+     "in_time": false,
+     "found": "المولد لم يعمل، ولا وقود احتياطياً في المستودع.",
+     "version": 1
+    }
+   },
+   {
+    "state_label": "لم تُعتمد",
+    "module": "policies",
+    "id": "e4f74241-39bc-44e7-98f8-3f3215641b00",
+    "title": "خطة غياب الفريق",
+    "state": "draft",
+    "version": null,
+    "covers": null,
+    "rto_hours": null,
+    "rpo_hours": null,
+    "every_days": null,
+    "deps": [],
+    "deps_hidden": 0,
+    "slower": 0,
+    "due": null,
+    "days": null,
+    "last": null
+   },
+   {
+    "state_label": "تمرينها قريب",
+    "module": "policies",
+    "id": "bf646eea-d4a9-4585-abe5-4c0a37572fec",
+    "title": "خطة تعذر الوصول إلى المستودع",
+    "state": "soon",
+    "version": 1,
+    "covers": "الصرف والاستلام",
+    "rto_hours": 24,
+    "rpo_hours": 24,
+    "every_days": 90,
+    "deps": [],
+    "deps_hidden": 0,
+    "slower": 0,
+    "due": "2027-03-20",
+    "days": 10,
+    "last": null
+   },
+   {
+    "state_label": "لم تُتمرَّن بعد",
+    "module": "policies",
+    "id": "60142f00-340c-4506-b133-a741957d1bc9",
+    "title": "خطة فقد الدفاتر",
+    "state": "untried",
+    "version": 1,
+    "covers": "الدفاتر والمستندات",
+    "rto_hours": 12,
+    "rpo_hours": 24,
+    "every_days": 180,
+    "deps": [],
+    "deps_hidden": 0,
+    "slower": 0,
+    "due": "2027-07-31",
+    "days": 143,
+    "last": null
+   },
+   {
+    "state_label": "تمرّنت في مدّتها",
+    "module": "policies",
+    "id": "52846a7c-0506-44ff-90e3-ff911c26684e",
+    "title": "خطة انقطاع الإنترنت",
+    "state": "ok",
+    "version": 1,
+    "covers": "المكتب",
+    "rto_hours": 2,
+    "rpo_hours": 1,
+    "every_days": 180,
+    "deps": [],
+    "deps_hidden": 0,
+    "slower": 0,
+    "due": "2027-08-17",
+    "days": 160,
+    "last": {
+     "id": "253e848e-e87b-4d0b-8c2d-99ab8ed2f1c3",
+     "day": "2027-02-18",
+     "kind": "tabletop",
+     "kind_label": "على الطاولة",
+     "outcome": "passed",
+     "outcome_label": "نجح",
+     "took_minutes": null,
+     "in_time": null,
+     "found": null,
+     "version": 1
+    }
+   }
+  ],
+  "followup": {
+   "task": null,
+   "taken": false,
+   "proposed": true,
+   "can_decide": true,
+   "draft": {
+    "title": "تمرينُ خطط الاستمرارية في صيدليات الواحة",
+    "due": "2027-03-13",
+    "body": "تحتاج عملاً: خطّتان.\n\nتُتمرَّن الخطّة ثم تُسجَّل نتيجتُها وما كشفته في صفحتها."
+   },
+   "assignees": [
+    {
+     "id": "a97e4172-649a-4830-96fe-7a6c7bd4aed2",
+     "name": "خالد العنزي"
+    },
+    {
+     "id": "32f656ff-50a6-43e4-b810-42be232523e5",
+     "name": "مريم الخالد"
+    },
+    {
+     "id": "f9f14dc1-01f7-4731-8d63-da95dc65406d",
+     "name": "مشاهد"
+    },
+    {
+     "id": "8b8aac51-6929-4bdf-94dc-791799ccc686",
+     "name": "موظفة"
+    },
+    {
+     "id": "387b53a3-e026-492d-9046-87907875b57c",
+     "name": "يوسف الراشد"
+    }
+   ]
+  }
+ },
+ "request_id": "389233a6-2fcd-49dd-a367-793b1fadd03f"
+}

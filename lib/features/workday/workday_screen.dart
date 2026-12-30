@@ -3,7 +3,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/json.dart';
@@ -14,6 +13,7 @@ import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../../l10n/app_localizations.dart';
 
 typedef _Day = ({J? att, J? work});
 
@@ -45,44 +45,77 @@ class _WorkdayScreenState extends State<WorkdayScreen> {
     }
   }
 
-  Future<Map<String, dynamic>> _location() async {
-    if (!_share) return const {};
-    var p = await Geolocator.checkPermission();
-    if (p == LocationPermission.denied) {
-      p = await Geolocator.requestPermission();
+  /// قراءة واحدة لحظة الضغط، أو null إن رُفض الإذن أو تعذرت.
+  Future<Map<String, dynamic>?> _location() async {
+    final source = context.hub.location;
+    try {
+      if (!await source.ensurePermission()) return null;
+      final at = await source.current();
+      return {
+        'lat': at.lat,
+        'lng': at.lng,
+        'accuracy': ?at.accuracy,
+        'location_consent': true,
+      };
+    } on Object {
+      return null;
     }
-    if (p == LocationPermission.denied ||
-        p == LocationPermission.deniedForever) {
-      if (mounted) {
-        lynToast(context, context.l.trackingPermissionDenied, error: true);
-      }
-      return const {};
-    }
-    final at = await Geolocator.getCurrentPosition();
-    return {
-      'lat': at.latitude,
-      'lng': at.longitude,
-      'accuracy': at.accuracy,
-      'location_consent': true,
-    };
   }
 
   Future<void> _punch(bool into) async {
-    setState(() => _busy = true);
+    final l = context.l;
+    final w = context.hub.work;
+    final asked = _share;
+    // الموافقة لهذه الضغطة وحدها — تُطفأ قبل إرسالها نجحت أم لا.
+    setState(() {
+      _busy = true;
+      _share = false;
+    });
     try {
-      final body = {if (into) 'mode': ?_mode, ...await _location()};
+      final at = asked ? await _location() : null;
       if (!mounted) return;
-      final w = context.hub.work;
-      if (await lynRun(
+      final body = {if (into) 'mode': ?_mode, ...?at};
+      await lynRun(
         context,
-        () => into ? w.checkIn(body) : w.checkOut(body),
-        done: context.l.workdayChecked,
-      )) {
-        await _view.currentState?.reload();
-      }
+        () async {
+          try {
+            await (into ? w.checkIn(body) : w.checkOut(body));
+          } on ApiException catch (e) {
+            throw _refusal(l, e);
+          }
+        },
+        done: asked && at == null
+            ? l.workdayCheckedNoLocation
+            : l.workdayChecked,
+      );
+      // ومع الرفض أيضاً: «سُجل مسبقاً» تعني أن الشاشة قديمة.
+      if (mounted) await _view.currentState?.reload();
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// سبب الرفض برمزه الآلي (`details.reason`) بلغة الواجهة، لا بنص الخادم.
+  static ApiException _refusal(AppLocalizations l, ApiException e) {
+    final text = switch (e.details['reason']) {
+      'already_checked_in' => l.attendanceAlreadyIn,
+      'open_shift_previous_day' => l.attendanceOpenShift,
+      'not_checked_in' => l.attendanceNotIn,
+      'already_checked_out' => l.attendanceAlreadyOut,
+      'location_consent_required' => l.attendanceConsentRequired,
+      'no_employee_profile' => l.workdayNoProfile,
+      _ => null,
+    };
+    return text == null
+        ? e
+        : ApiException(
+            code: e.code,
+            httpStatus: e.httpStatus,
+            message: text,
+            details: e.details,
+            requestId: e.requestId,
+            rawCode: e.rawCode,
+          );
   }
 
   @override

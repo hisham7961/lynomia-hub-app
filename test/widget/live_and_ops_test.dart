@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lynomia_hub_app/design/icons.dart';
 import 'package:lynomia_hub_app/design/viz.dart';
 import 'package:lynomia_hub_app/design/widgets.dart';
+import 'package:lynomia_hub_app/features/workday/work_repository.dart';
 
 import '../fakes/fakes.dart';
 import 'screens_test.dart' show openAt;
@@ -436,6 +437,7 @@ void main() {
             ..onData('GET custody/a1/abilities', {
               'can_handover': handover,
               'can_recover': recover,
+              'reason': recover ? null : 'not_held',
             })
             ..onData('GET ops/options/users', {
               'items': [
@@ -454,12 +456,17 @@ void main() {
     testWidgets('التسليم: المستلم المختار وحده، وبعد التأكيد', (tester) async {
       final h = await asset(tester, handover: true, recover: false);
       expect(find.text('استرجاع العهدة'), findsNothing);
+      expect(find.text('ليس في عهدة أحد الآن'), findsOneWidget);
       await _tap(tester, _button('تسليم لموظف آخر'));
       await _tap(tester, find.text('نورة'));
       expect(h.transport.sent('POST custody/a1/handover'), isEmpty);
       await _tap(tester, find.text('تأكيد'));
       final sent = h.transport.sent('POST custody/a1/handover').single;
-      expect(sent.jsonBody, {'user_id': 'u5'});
+      // `at` شرط الخادم (CustodyHandover::handoverRules).
+      expect(sent.jsonBody, {
+        'user_id': 'u5',
+        'at': WorkRepository.ymd(DateTime.now()),
+      });
       expect(
         sent.headers.keys.map((k) => k.toLowerCase()),
         contains('idempotency-key'),
@@ -474,7 +481,10 @@ void main() {
       await _tap(tester, _button('استرجاع العهدة'));
       expect(h.transport.sent('POST custody/a1/recover'), isEmpty);
       await _tap(tester, _button('استرجاع العهدة').last);
-      expect(h.transport.sent('POST custody/a1/recover'), hasLength(1));
+      expect(
+        h.transport.sent('POST custody/a1/recover').single.jsonBody['at'],
+        WorkRepository.ymd(DateTime.now()),
+      );
       await tester.pumpWidget(const SizedBox());
 
       final none = await asset(tester, handover: false, recover: false);

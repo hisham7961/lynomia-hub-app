@@ -31,6 +31,10 @@ class ChannelRepository extends FeatureApi {
         'title': title,
         'body': body,
       });
+
+  /// الإضافة إلى مجموعة تنشئ مجموعة جديدة بلا سجل سابق (أمن الجمهور).
+  Future<J> fork(String id, List<String> people) =>
+      write('POST', 'groups/$id/participants', {'participants': people});
   Future<J> join(String id) => write('POST', 'conversations/$id/join');
   Future<J> favorite(String id) => write('POST', 'conversations/$id/favorite');
   Future<J> archive(String id) => write('POST', 'conversations/$id/archive');

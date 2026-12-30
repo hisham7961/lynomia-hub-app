@@ -12,8 +12,31 @@ import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../l10n/app_localizations.dart';
 
+/// مصدر الرموز: الكاميرا، أو بديل يُحقن في الاختبار.
+typedef ScanView = Widget Function(
+  MobileScannerController controller,
+  void Function(String code) onCode,
+);
+
+Widget _camera(
+  MobileScannerController controller,
+  void Function(String code) onCode,
+) => MobileScanner(
+  controller: controller,
+  onDetect: (capture) {
+    final code = capture.barcodes
+        .map((b) => b.rawValue)
+        .whereType<String>()
+        .where((v) => v.isNotEmpty)
+        .firstOrNull;
+    if (code != null) onCode(code);
+  },
+);
+
 class ScannerScreen extends StatefulWidget {
-  const ScannerScreen({super.key, this.pick = false});
+  const ScannerScreen({super.key, this.pick = false, this.view = _camera});
+
+  final ScanView view;
 
   /// يعيد الرمز الخام للمستدعي (مسح الجرد) بدل حله وفتح سجله.
   final bool pick;
@@ -33,14 +56,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
     super.dispose();
   }
 
-  Future<void> _onDetect(BarcodeCapture capture) async {
+  Future<void> _onCode(String code) async {
     if (_resolving) return;
-    final code = capture.barcodes
-        .map((b) => b.rawValue)
-        .whereType<String>()
-        .where((v) => v.isNotEmpty)
-        .firstOrNull;
-    if (code == null) return;
     if (widget.pick) {
       _resolving = true;
       Navigator.of(context).pop(code);
@@ -106,7 +123,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          MobileScanner(controller: _controller, onDetect: _onDetect),
+          widget.view(_controller, _onCode),
           // نافذة المسح: إطار بزوايا الإشارة، والباقي معتم.
           IgnorePointer(
             child: CustomPaint(

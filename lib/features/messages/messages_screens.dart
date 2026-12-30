@@ -2,14 +2,13 @@
 /// ما دامت مفتوحة، والإرسال idempotent، وختم القراءة عند الفتح.
 library;
 
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
+import '../../core/ui/visible_poller.dart';
 import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
@@ -18,6 +17,7 @@ import '../channels/channel_screens.dart';
 import '../files/file_opener.dart';
 import '../records/ref_picker.dart';
 import 'chat_kit.dart';
+import 'conversation_poller.dart';
 import 'dm_repository.dart';
 
 typedef _Box = ({List<DmThread> dms, J? rail});
@@ -199,27 +199,33 @@ class _DmChatScreenState extends State<DmChatScreen> {
   late String _name = widget.otherName;
   List<DmMessage>? _messages;
   Object? _error;
-  Timer? _tick;
+  late final _live = ConversationPoller(
+    since: (cursor) => context.hub.dm.since(widget.otherUserId, cursor),
+    reload: _load,
+    isVisible: () => routeIsCurrent(context),
+  );
 
   @override
   void initState() {
     super.initState();
     _load();
-    // تحديث ما دامت الشاشة مفتوحة — لا قناة دفع حي على الجوال بعد.
-    _tick = Timer.periodic(const Duration(seconds: 12), (_) => _load());
+    _live.start();
   }
 
   @override
   void dispose() {
-    _tick?.cancel();
+    _live.dispose();
     super.dispose();
   }
 
   Future<void> _load() async {
     final c = context.hub;
     try {
-      final (:name, messages: msgs) = await c.dm.open(widget.otherUserId);
+      final (:name, messages: msgs, :cursor) = await c.dm.open(
+        widget.otherUserId,
+      );
       if (!mounted) return;
+      _live.loaded(cursor);
       setState(() {
         if (name.isNotEmpty) _name = name;
         _messages = msgs;

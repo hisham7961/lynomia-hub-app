@@ -3,8 +3,6 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/api/api_client.dart';
 
 class CommentReaction {
@@ -96,15 +94,25 @@ class CommentRepository {
 
   final ApiClient api;
 
-  Future<List<RecordComment>> forRecord(String module, String recordId) async {
+  Future<List<RecordComment>> forRecord(String module, String recordId) async =>
+      (await thread(module, recordId)).comments;
+
+  /// الخيط ومؤشر ذيله (للقنوات وحدها) — منه يبدأ سؤال «ما الجديد؟».
+  Future<({List<RecordComment> comments, String? cursor})> thread(
+    String module,
+    String recordId,
+  ) async {
     final data = await api.getData(
       'comments',
       query: {'module': module, 'record': recordId},
     );
-    return (data['comments'] as List? ?? const [])
-        .whereType<Map>()
-        .map((e) => RecordComment.fromJson(e.cast<String, dynamic>()))
-        .toList();
+    return (
+      comments: (data['comments'] as List? ?? const [])
+          .whereType<Map>()
+          .map((e) => RecordComment.fromJson(e.cast<String, dynamic>()))
+          .toList(),
+      cursor: data['cursor']?.toString(),
+    );
   }
 
   Future<RecordComment> post({
@@ -116,7 +124,7 @@ class CommentRepository {
     bool internal = false,
     String? idempotencyKey,
   }) async {
-    final data = await api.sendData(
+    final data = await api.sendOnce(
       'POST',
       'comments',
       body: {
@@ -127,7 +135,7 @@ class CommentRepository {
         if (mentions.isNotEmpty) 'mention': mentions,
         if (internal) 'internal': true,
       },
-      idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+      idempotencyKey: idempotencyKey,
     );
     return RecordComment.fromJson(
       (data['comment'] as Map?)?.cast<String, dynamic>() ?? const {},
@@ -149,11 +157,7 @@ class CommentRepository {
 
   /// يحوّل التعليق مهمة ويعيد معرّفها.
   Future<String?> toTask(String id) async =>
-      ((await api.sendData(
-                'POST',
-                'comments/$id/to-task',
-                idempotencyKey: const Uuid().v4(),
-              ))['task']
+      ((await api.sendOnce('POST', 'comments/$id/to-task'))['task']
               as Map?)?['id']
           ?.toString();
 

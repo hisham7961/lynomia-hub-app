@@ -23,12 +23,13 @@ Future<TestHarness> openAt(
   String path, {
   void Function(ScriptedHttpClient t)? wire,
   bool client = false,
+  TestHarness? harness,
 }) async {
   tester.view
     ..devicePixelRatio = 1
     ..physicalSize = const ui.Size(420, 1600);
   addTearDown(tester.view.reset);
-  final h = TestHarness.create();
+  final h = harness ?? TestHarness.create();
   addTearDown(h.dispose);
   await h.seedSession();
   if (client) {

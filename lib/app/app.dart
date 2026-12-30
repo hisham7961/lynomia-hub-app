@@ -1,6 +1,8 @@
 /// جذر التطبيق — عربي RTL أولاً (§23 §24): الاتجاه يقوده locale لا قسر.
 library;
 
+import 'dart:async';
+
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -48,7 +50,7 @@ class _LynomiaAppState extends State<LynomiaApp> {
     // انتهاء/إبطال الجلسة أثناء الاستخدام ⇒ عودة للدخول (§38 §90).
     widget.container.session.endEvents.listen((reason) {
       if (reason != SessionEndReason.loggedOut) {
-        widget.container.launch.onSignedOut();
+        unawaited(widget.container.onSessionLost());
       }
     });
   }

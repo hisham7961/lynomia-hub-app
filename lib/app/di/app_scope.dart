@@ -244,6 +244,13 @@ class AppContainer {
   late final SyncEngine sync;
   late final LaunchController launch;
 
+  /// الجلسة أُبطلت أو انتهت (لا خروج بإرادة صاحبها): الجهاز يفقد ما خُبئ له
+  /// كما يفقده بالخروج، ثم شاشة الدخول.
+  Future<void> onSessionLost() async {
+    await account.clearOnLogout();
+    launch.onSignedOut();
+  }
+
   /// خروج كامل (§39): خادمياً ثم محلياً — دفع، رموز، خبيئة، سياق.
   Future<void> signOut({bool everywhere = false}) async {
     await push.unregisterQuietly();

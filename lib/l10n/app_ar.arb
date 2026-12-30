@@ -532,6 +532,7 @@
     }
   },
   "workdayChecked": "سُجل",
+  "workdayCheckedNoLocation": "سُجل بلا موقع: تعذرت قراءته",
   "reportsTitle": "تقارير الفريق",
   "reportsAbout": "مراجعة ما أُنجز اليوم",
   "reportsMine": "تقاريري",

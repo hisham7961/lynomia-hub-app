@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lynomia_hub_app/features/workday/work_repository.dart';
 import 'package:lynomia_hub_app/design/icons.dart';
 import 'package:lynomia_hub_app/design/viz.dart';
 import 'package:lynomia_hub_app/design/widgets.dart';
@@ -459,7 +460,11 @@ void main() {
       expect(h.transport.sent('POST custody/a1/handover'), isEmpty);
       await _tap(tester, find.text('تأكيد'));
       final sent = h.transport.sent('POST custody/a1/handover').single;
-      expect(sent.jsonBody, {'user_id': 'u5'});
+      // `at` شرط الخادم (CustodyHandover::handoverRules).
+      expect(sent.jsonBody, {
+        'user_id': 'u5',
+        'at': WorkRepository.ymd(DateTime.now()),
+      });
       expect(
         sent.headers.keys.map((k) => k.toLowerCase()),
         contains('idempotency-key'),

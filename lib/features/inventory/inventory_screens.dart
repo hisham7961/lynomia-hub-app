@@ -193,7 +193,7 @@ class _InventorySessionState extends State<InventorySessionScreen> {
     final s = d.o('session');
     final counts = s.o('counts');
     final can = d.o('can');
-    final total = d.i('total');
+    final total = s.i('total');
     final found = counts.i('موجود');
     final items = [...d.l('items'), ..._more];
     final result = _last?.str('result_key');
@@ -274,7 +274,7 @@ class _InventorySessionState extends State<InventorySessionScreen> {
               LynRow(
                 title: x.str('code'),
                 subtitle: [
-                  x.str('by'),
+                  x.o('by').str('name'),
                   context.ago(x.at('at')),
                 ].where((t) => t.isNotEmpty).join(' · '),
                 trailing: StatusPill(x.str('result')),

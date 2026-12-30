@@ -19,14 +19,18 @@ extension type const J(Map<String, dynamic> m) {
   };
   bool has(String k) => m[k] != null;
   bool b(String k) => m[k] == true || m[k] == 1 || m[k] == '1';
-  J o(String k) => J((m[k] as Map?)?.cast<String, dynamic>() ?? const {});
+  J o(String k) => switch (m[k]) {
+    final Map v => J(v.cast<String, dynamic>()),
+    _ => const J({}), // وخريطة PHP الفارغة تصل `[]`
+  };
+  List<dynamic> _list(String k) => switch (m[k]) {
+    final List v => v,
+    _ => const [],
+  };
   List<J> l(String k) => [
-    for (final e in (m[k] as List? ?? const []).whereType<Map>())
-      J(e.cast<String, dynamic>()),
+    for (final e in _list(k).whereType<Map>()) J(e.cast<String, dynamic>()),
   ];
-  List<String> strings(String k) => [
-    for (final e in m[k] as List? ?? const []) e.toString(),
-  ];
+  List<String> strings(String k) => [for (final e in _list(k)) e.toString()];
   DateTime? at(String k) => DateTime.tryParse(str(k))?.toLocal();
   DeepTarget? target([String k = 'target']) => DeepTarget.fromJson(m[k]);
 }

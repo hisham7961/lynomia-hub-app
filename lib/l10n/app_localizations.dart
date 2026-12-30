@@ -2036,6 +2036,12 @@ abstract class AppLocalizations {
   /// **'سُجل'**
   String get workdayChecked;
 
+  /// No description provided for @workdayCheckedNoLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجل بلا موقع: تعذرت قراءته'**
+  String get workdayCheckedNoLocation;
+
   /// No description provided for @reportsTitle.
   ///
   /// In ar, this message translates to:

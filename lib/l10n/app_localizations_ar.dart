@@ -1055,6 +1055,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get workdayChecked => 'سُجل';
 
   @override
+  String get workdayCheckedNoLocation => 'سُجل بلا موقع: تعذرت قراءته';
+
+  @override
   String get reportsTitle => 'تقارير الفريق';
 
   @override

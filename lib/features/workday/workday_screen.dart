@@ -45,38 +45,49 @@ class _WorkdayScreenState extends State<WorkdayScreen> {
     }
   }
 
-  Future<Map<String, dynamic>> _location() async {
-    if (!_share) return const {};
-    var p = await Geolocator.checkPermission();
-    if (p == LocationPermission.denied) {
-      p = await Geolocator.requestPermission();
-    }
-    if (p == LocationPermission.denied ||
-        p == LocationPermission.deniedForever) {
-      if (mounted) {
-        lynToast(context, context.l.trackingPermissionDenied, error: true);
+  /// قراءة واحدة لحظة الضغط، أو null إن رُفض الإذن أو تعذر الموقع — والحضور
+  /// يُسجَّل في الحالين ويُقال أنه بلا موقع.
+  Future<Map<String, dynamic>?> _location() async {
+    try {
+      var p = await Geolocator.checkPermission();
+      if (p == LocationPermission.denied) {
+        p = await Geolocator.requestPermission();
       }
-      return const {};
+      if (p == LocationPermission.denied ||
+          p == LocationPermission.deniedForever) {
+        return null;
+      }
+      final at = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          timeLimit: Duration(seconds: 15),
+        ),
+      );
+      return {
+        'lat': at.latitude,
+        'lng': at.longitude,
+        'accuracy': at.accuracy,
+        'location_consent': true,
+      };
+    } on Object {
+      return null;
     }
-    final at = await Geolocator.getCurrentPosition();
-    return {
-      'lat': at.latitude,
-      'lng': at.longitude,
-      'accuracy': at.accuracy,
-      'location_consent': true,
-    };
   }
 
   Future<void> _punch(bool into) async {
     setState(() => _busy = true);
     try {
-      final body = {if (into) 'mode': ?_mode, ...await _location()};
+      final asked = _share;
+      final at = asked ? await _location() : null;
       if (!mounted) return;
+      final l = context.l;
+      final body = {if (into) 'mode': ?_mode, ...?at};
       final w = context.hub.work;
       if (await lynRun(
         context,
         () => into ? w.checkIn(body) : w.checkOut(body),
-        done: context.l.workdayChecked,
+        done: asked && at == null
+            ? l.workdayCheckedNoLocation
+            : l.workdayChecked,
       )) {
         await _view.currentState?.reload();
       }

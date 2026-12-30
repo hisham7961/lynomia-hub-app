@@ -78,7 +78,10 @@ class _RecordExtrasState extends State<RecordExtras> {
   }
 
   Future<void> _do(Future<void> Function() op, String done) async {
-    if (await lynRun(context, op, done: done)) await widget.onChanged();
+    // فشل لا يُعرف مصيره (ضاع الرد): المتبقي والأهلية يُقرآن من جديد.
+    await lynRun(context, op, done: done)
+        ? await widget.onChanged()
+        : await _ask();
   }
 
   @override

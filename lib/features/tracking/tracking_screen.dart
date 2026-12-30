@@ -103,18 +103,34 @@ class _TrackingScreenState extends State<TrackingScreen> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _flush() async {
+  /// إرسال واحد في كل لحظة: دفعتان متداخلتان ترسلان النقاط نفسها مرتين.
+  Future<void>? _sending;
+  Future<void> _flush() => _sending ??= _send().whenComplete(() {
+    _sending = null;
+    // ما وصل أثناء الإرسال وبلغ دفعة لا ينتظر المؤقت.
+    if (_lastOk && _pending.length >= 20 && mounted) unawaited(_flush());
+  });
+
+  /// دفعة لم يُعرف مصيرها تُعاد كما هي بمفتاحها — لا تكبر فتصير دفعة أخرى (§58).
+  ({List<TrackPoint> points, String key})? _batch;
+  bool _lastOk = true;
+
+  Future<void> _send() async {
     final id = _sessionId;
     if (id == null || _pending.isEmpty) return;
-    final batch = List<TrackPoint>.from(_pending);
-    // مفتاح ثابت للدفعة — فشل الإرسال يعيد الدفعة نفسها بلا مضاعفة (§58).
-    final key = const Uuid().v4();
+    final (:points, :key) = _batch ??= (
+      points: List<TrackPoint>.from(_pending),
+      key: const Uuid().v4(),
+    );
     try {
-      await context.hub.tracking.sendPoints(id, batch, idempotencyKey: key);
-      _pending.removeRange(0, batch.length);
-      _sent += batch.length;
+      await context.hub.tracking.sendPoints(id, points, idempotencyKey: key);
+      _pending.removeRange(0, points.length);
+      _sent += points.length;
+      _batch = null;
+      _lastOk = true;
       if (mounted) setState(() {});
     } on Object {
+      _lastOk = false;
       // فشل قابل للاسترداد — الدفعة تبقى للمحاولة القادمة (§118).
     }
   }
@@ -127,7 +143,11 @@ class _TrackingScreenState extends State<TrackingScreen> {
     await _positions?.cancel();
     _flushTimer?.cancel();
     try {
+      // الجارية ثم ما بقي بعدها.
       await _flush();
+      while (_lastOk && _pending.isNotEmpty) {
+        await _flush();
+      }
       await tracking.end(id);
     } on Object catch (e) {
       if (mounted) {
@@ -139,6 +159,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
           _sessionId = null;
           _busy = false;
           _pending.clear();
+          _batch = null;
         });
       }
     }

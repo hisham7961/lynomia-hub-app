@@ -1064,6 +1064,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workdayChecked => 'Recorded';
 
   @override
+  String get workdayCheckedNoLocation =>
+      'Recorded without location: it could not be read';
+
+  @override
   String get reportsTitle => 'Team reports';
 
   @override

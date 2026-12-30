@@ -185,8 +185,13 @@ class FieldEditor extends StatelessWidget {
 
   Widget _singleSelect(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final options = field.options ?? const [];
-    final current = initialValue?.toString();
+    final current = initialValue?.toString() ?? '';
+    // قيمة محفوظة خارج الخيارات الحالية تبقى معروضة — وإلا محاها حفظ لا يخصها.
+    final options = [
+      if (current.isNotEmpty && !(field.options ?? const []).contains(current))
+        current,
+      ...?field.options,
+    ];
     return DropdownButtonFormField<String>(
       initialValue: options.contains(current) ? current : null,
       decoration: _decoration(context),
@@ -224,10 +229,30 @@ class _DateEditor extends StatefulWidget {
 class _DateEditorState extends State<_DateEditor> {
   DateTime? _value;
 
+  /// ما لم يُلمس يعود كما جاء من الخادم — لا صيغة أخرى للحظة نفسها.
+  bool _touched = false;
+
   @override
   void initState() {
     super.initState();
-    _value = DateTime.tryParse(widget.initialValue?.toString() ?? '');
+    final at = DateTime.tryParse(widget.initialValue?.toString() ?? '');
+    _value = widget.withTime ? at?.toLocal() : at;
+  }
+
+  void _set(DateTime? value) {
+    setState(() {
+      _value = value;
+      _touched = true;
+    });
+    const FieldTouched().dispatch(context);
+  }
+
+  /// لحظة بمنطقتها صراحة — الخادم لا يخمّن منطقة الجهاز.
+  static String _instant(DateTime d) {
+    final off = d.timeZoneOffset, m = off.inMinutes.abs();
+    String two(int n) => '$n'.padLeft(2, '0');
+    return '${d.toIso8601String().split('.').first}'
+        '${off.isNegative ? '-' : '+'}${two(m ~/ 60)}:${two(m % 60)}';
   }
 
   Future<void> _pick() async {
@@ -244,19 +269,16 @@ class _DateEditorState extends State<_DateEditor> {
         context: context,
         initialTime: TimeOfDay.fromDateTime(_value ?? DateTime.now()),
       );
-      if (time != null) {
-        result = DateTime(
-          date.year,
-          date.month,
-          date.day,
-          time.hour,
-          time.minute,
-        );
-      }
+      if (time == null) return;
+      result = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        time.hour,
+        time.minute,
+      );
     }
-    if (!mounted) return;
-    setState(() => _value = result);
-    const FieldTouched().dispatch(context);
+    if (mounted) _set(result);
   }
 
   @override
@@ -267,10 +289,12 @@ class _DateEditorState extends State<_DateEditor> {
           ? l.fieldRequired(widget.field.label)
           : null,
       onSaved: (_) {
-        if (_value == null) {
+        if (!_touched) {
+          widget.onSaved(widget.initialValue);
+        } else if (_value == null) {
           widget.onSaved(null);
         } else if (widget.withTime) {
-          widget.onSaved(_value!.toIso8601String());
+          widget.onSaved(_instant(_value!));
         } else {
           final d = _value!;
           widget.onSaved(
@@ -288,18 +312,14 @@ class _DateEditorState extends State<_DateEditor> {
                 : IconButton(
                     tooltip: l.fieldClear,
                     icon: const Icon(LynIcons.close, size: 18),
-                    onPressed: () {
-                      setState(() => _value = null);
-                      const FieldTouched().dispatch(context);
-                    },
+                    onPressed: () => _set(null),
                   ),
           ),
           child: Text(
             _value == null
                 ? l.fieldPickDate
                 : widget.withTime
-                ? '${context.date(_value!.toLocal())} · '
-                      '${context.clock(_value!.toLocal())}'
+                ? '${context.date(_value!)} · ${context.clock(_value!)}'
                 : context.date(_value!),
           ),
         ),

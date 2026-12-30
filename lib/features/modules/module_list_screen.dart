@@ -74,14 +74,13 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
   Future<void> _load({bool reset = true, bool quiet = false}) async {
     final c = context.hub;
     final gen = ++_gen;
-    if (quiet) {
-      _page = 1;
-    } else if (reset) {
+    // الرقم يتقدم بعد وصول صفحته — فشل لا يقفز فوقها.
+    final wanted = reset ? 1 : _page + 1;
+    if (reset && !quiet) {
       setState(() {
         _loading = true;
         _error = null;
         _cachedFallback = null;
-        _page = 1;
       });
     }
     try {
@@ -96,7 +95,7 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
           _sort == null && natural != null && schema?.field(natural) != null;
       final page = await c.modules.list(
         widget.module,
-        page: _page,
+        page: wanted,
         q: _query,
         status: _status,
         sort: _sort ?? (useNatural ? natural : null),
@@ -111,6 +110,7 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
         _schema = schema;
         if (reset) _records.clear();
         _records.addAll(page.items);
+        _page = wanted;
         _hasMore = page.hasMore;
         _loading = false;
         _loadingMore = false;
@@ -135,10 +135,7 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
   void _maybeLoadMore() {
     if (!_hasMore || _loadingMore || _loading) return;
     if (_scroll.position.extentAfter > 400) return;
-    setState(() {
-      _loadingMore = true;
-      _page += 1;
-    });
+    setState(() => _loadingMore = true);
     _load(reset: false);
   }
 

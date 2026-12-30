@@ -3,6 +3,7 @@ library;
 
 import '../../core/api/feature_api.dart';
 import '../../core/api/json.dart';
+import '../workday/work_repository.dart';
 
 class RecordExtrasRepository extends FeatureApi {
   RecordExtrasRepository(super.api);
@@ -24,10 +25,18 @@ class RecordExtrasRepository extends FeatureApi {
       write('POST', 'purchases/$id/receive');
 
   Future<J> custodyAbilities(String id) => read('custody/$id/abilities');
-  Future<J> handover(String id, String userId, String? note) =>
-      write('POST', 'custody/$id/handover', {'user_id': userId, 'note': note});
-  Future<J> recover(String id, String? note) =>
-      write('POST', 'custody/$id/recover', {'note': note});
+
+  /// `at` إلزامي خادمياً للتسليم والاسترداد — يوم الفعل.
+  Future<J> handover(String id, String userId, String? note) => write(
+    'POST',
+    'custody/$id/handover',
+    {'user_id': userId, 'at': WorkRepository.ymd(DateTime.now()), 'note': note},
+  );
+  Future<J> recover(String id, String? note) => write(
+    'POST',
+    'custody/$id/recover',
+    {'at': WorkRepository.ymd(DateTime.now()), 'note': note},
+  );
 
   Future<J> versions(String module, String id) => read('$module/$id/versions');
 }

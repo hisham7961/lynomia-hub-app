@@ -393,6 +393,7 @@
   "workdayPast": "Past due",
   "workdayHours": "{value} h",
   "workdayChecked": "Recorded",
+  "workdayCheckedNoLocation": "Recorded without location: it could not be read",
   "reportsTitle": "Team reports",
   "reportsAbout": "Review what got done",
   "reportsMine": "Mine",

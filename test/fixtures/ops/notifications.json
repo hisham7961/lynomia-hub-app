@@ -1,0 +1,82 @@
+{
+ "data": {
+  "notifications": [
+   {
+    "id": "d26cb28a-3084-459c-b88f-ee503b3ade11",
+    "kind": "alert",
+    "text": "🔔 ينفد قبل وصول التوريد «كريم الشمس 50 مل» — المتاحُ 11، والبيعُ نحو 2 كلَّ يوم، فيكفي 5 يوماً.",
+    "read": false,
+    "module": "stock",
+    "record_id": null,
+    "target": null,
+    "screen": {
+     "name": "stock_item",
+     "params": {
+      "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+      "item": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:11"
+     }
+    },
+    "created_at": "2026-12-31T08:25:00+03:00"
+   },
+   {
+    "id": "7b7b5850-a0b4-4ad0-922f-48fecc33b3a2",
+    "kind": "alert",
+    "text": "🔔 نفد «شامبو جونسون للأطفال» — المتاحُ 0، والبيعُ نحو 1 كلَّ يوم، ولا رصيدَ متاحاً الآن.",
+    "read": false,
+    "module": "stock",
+    "record_id": null,
+    "target": null,
+    "screen": {
+     "name": "stock_item",
+     "params": {
+      "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+      "item": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:12"
+     }
+    },
+    "created_at": "2026-12-31T08:25:00+03:00"
+   },
+   {
+    "id": "487b2dff-5025-4c1f-b2fb-e2fde9df408a",
+    "kind": "alert",
+    "text": "🔔 ذممٌ متأخّرة في دفاتر شركة ألف: 33.5% من المستحقّ لنا — ما تأخّر أكثرَ من ٦٠ يوماً بلغ 33.5% من المستحقّ لنا في نهاية 2026-12-30، والعتبةُ 25%. افتح الأعمارَ لترى على من ومنذ متى.",
+    "read": false,
+    "module": "entries",
+    "record_id": null,
+    "target": null,
+    "screen": {
+     "name": "books",
+     "params": {
+      "view": "aging",
+      "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+      "side": "receivable",
+      "day": "2026-12-30"
+     }
+    },
+    "created_at": "2026-12-31T08:25:00+03:00"
+   },
+   {
+    "id": "04a0edae-a9dc-4ba5-8167-68171ce28ba8",
+    "kind": "alert",
+    "text": "🔔 توقّف عن الشراء «صيدلية الواحة» — آخرُ أمرٍ مؤكّد 2026-11-01، أي قبل 59 يوماً. وكان يشتري كلَّ 10 يوماً تقريباً.",
+    "read": false,
+    "module": "fin",
+    "record_id": null,
+    "target": null,
+    "screen": {
+     "name": "customers",
+     "params": {
+      "company": "66ca94a7-55b9-4e62-9398-66fc9be04842"
+     }
+    },
+    "created_at": "2026-12-31T08:25:00+03:00"
+   }
+  ],
+  "unread": 4,
+  "cursor": {
+   "next": null,
+   "has_more": false,
+   "per": 25
+  }
+ },
+ "request_id": "1c2c0a21-4017-40fd-b0d3-8ee71cf50781"
+}

@@ -1,0 +1,52 @@
+{
+ "data": {
+  "receipts": {
+   "current": "0.000",
+   "previous": "0.000",
+   "count": 0,
+   "unclassified": 0,
+   "delta": "0.000",
+   "pct": null,
+   "direction": "flat",
+   "pct_reason": "لا شيءَ في الفترتين",
+   "state": "ok",
+   "reason": null,
+   "kind": "receipts",
+   "label": "التحصيل",
+   "definition": "دفعاتٌ واردةٌ من العملاء، مرحّلةٌ أو مدفوعة، بيوم الدفع. لا تدخلها التحويلاتُ بين حسابات الشركة، ولا يُطرح منها ما رُدّ إلى العملاء.",
+   "company_id": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "comparison": {
+    "mode": "previous",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "days": 30
+   },
+   "comparison_reason": null
+  },
+  "items": [],
+  "count": 0,
+  "page": 1,
+  "pages": 1,
+  "filters": {
+   "company": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "b7b154a0-30cc-45d4-bde7-9123b54663a9"
+}

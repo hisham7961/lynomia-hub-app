@@ -1,0 +1,115 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+    "label": "شركة ألف"
+   }
+  ],
+  "company": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+  "states": [
+   {
+    "key": "needs",
+    "label": "يحتاج قراراً"
+   },
+   {
+    "key": "out",
+    "label": "نفد"
+   },
+   {
+    "key": "short",
+    "label": "ينفد قبل وصول التوريد"
+   },
+   {
+    "key": "reorder",
+    "label": "حان طلبُه"
+   },
+   {
+    "key": "ok",
+    "label": "يكفي"
+   },
+   {
+    "key": "idle",
+    "label": "لا بيعَ حديثاً"
+   },
+   {
+    "key": "unknown",
+    "label": "غيرُ معلوم"
+   },
+   {
+    "key": "all",
+    "label": "كلُّ الأصناف"
+   }
+  ],
+  "items": [],
+  "count": 0,
+  "page": 1,
+  "pages": 1,
+  "followup": {
+   "task": null,
+   "taken": false,
+   "proposed": false,
+   "can_decide": true,
+   "draft": null,
+   "assignees": [
+    {
+     "id": "a168491f-cc1e-4862-8f50-2eaa67d727ff",
+     "name": "المالك"
+    },
+    {
+     "id": "80fd2fcc-2f14-49c4-af07-0044b6394a0c",
+     "name": "قارئ"
+    },
+    {
+     "id": "bb7e5654-d775-444b-9474-b92e75c69fcd",
+     "name": "مشاهد"
+    },
+    {
+     "id": "1b0c9b3b-11ca-4733-ab06-7400b672b470",
+     "name": "موظفة"
+    }
+   ]
+  },
+  "state": "never_synced",
+  "reason": "لم يكتمل أوّلُ استيرادٍ من المصدر بعد، فالرقمُ مجهولٌ لا صفر",
+  "stock": {
+   "state": "never_synced",
+   "reason": "لم يكتمل أوّلُ استيرادٍ من المصدر بعد، فالرقمُ مجهولٌ لا صفر",
+   "as_of": null,
+   "complete_through": null,
+   "notes": []
+  },
+  "sales": {
+   "state": "never_synced",
+   "reason": "لم يكتمل أوّلُ استيرادٍ من المصدر بعد، فالرقمُ مجهولٌ لا صفر",
+   "as_of": null,
+   "complete_through": null,
+   "notes": []
+  },
+  "purchases": {
+   "state": "never_synced",
+   "reason": "لم يكتمل أوّلُ استيرادٍ من المصدر بعد، فالرقمُ مجهولٌ لا صفر",
+   "as_of": null,
+   "complete_through": null,
+   "notes": []
+  },
+  "policy": {
+   "lead": 10,
+   "safety": 7,
+   "order": 30
+  },
+  "unclassified": 0,
+  "counts": {
+   "needs": 0,
+   "out": 0,
+   "short": 0,
+   "reorder": 0,
+   "ok": 0,
+   "idle": 0,
+   "unknown": 0,
+   "all": 0
+  },
+  "filter": "needs"
+ },
+ "request_id": "3e8ab376-d3f1-44bc-bc6c-6e4e94e4381b"
+}

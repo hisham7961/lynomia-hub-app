@@ -1,0 +1,73 @@
+{
+ "data": {
+  "receipts": {
+   "current": "1350.000",
+   "previous": null,
+   "count": 2,
+   "unclassified": 1,
+   "delta": null,
+   "pct": null,
+   "direction": "unknown",
+   "pct_reason": "الفترةُ تبدأ قبل أوّلِ يومٍ مستورد",
+   "state": "ok",
+   "reason": null,
+   "kind": "receipts",
+   "label": "التحصيل",
+   "definition": "دفعاتٌ واردةٌ من العملاء، مرحّلةٌ أو مدفوعة، بيوم الدفع. لا تدخلها التحويلاتُ بين حسابات الشركة، ولا يُطرح منها ما رُدّ إلى العملاء.",
+   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [
+    "لا يُعرف عن 1 منها أهي تحويلٌ داخليٌّ أم لا، فعُدّت تحصيلاً."
+   ],
+   "comparison": {
+    "mode": "previous",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "days": 30
+   },
+   "comparison_reason": "المقارنةُ تبدأ 2026-11-01 وأوّلُ يومٍ مستورد 2026-11-18"
+  },
+  "items": [
+   {
+    "name": "PAY9214",
+    "day": "2026-12-22",
+    "amount": "150.000",
+    "currency": "KWD",
+    "journal": null,
+    "unclassified": true,
+    "party": "متجر ليان"
+   },
+   {
+    "name": "PAY9213",
+    "day": "2026-12-15",
+    "amount": "1200.000",
+    "currency": "KWD",
+    "journal": null,
+    "unclassified": false,
+    "party": "صيدلية الواحة"
+   }
+  ],
+  "count": 2,
+  "page": 1,
+  "pages": 1,
+  "filters": {
+   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "c20bd026-eebf-470b-8f47-702d4f74d19f"
+}

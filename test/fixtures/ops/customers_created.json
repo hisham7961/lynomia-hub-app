@@ -1,0 +1,17 @@
+{
+ "data": {
+  "created": true,
+  "task": {
+   "id": "2bc84e9d-b835-4ee2-bc0d-8757f1eae650",
+   "title": "🛠 معالجة: متابعة عملاء مهمّين توقّفوا عن الشراء في شركة ألف (1)",
+   "status": "جديدة",
+   "open": true
+  },
+  "taken": false,
+  "proposed": false,
+  "can_decide": false,
+  "draft": null,
+  "assignees": []
+ },
+ "request_id": "aaac6f39-3d23-433a-bb28-35af8459a67c"
+}

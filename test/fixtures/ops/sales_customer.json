@@ -1,0 +1,195 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+    "label": "شركة ألف"
+   }
+  ],
+  "metrics": [
+   {
+    "key": "sales.confirmed",
+    "label": "المبيعات المؤكدة",
+    "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
+    "by": [
+     "product",
+     "channel",
+     "customer"
+    ]
+   },
+   {
+    "key": "sales.invoiced",
+    "label": "صافي المبيعات المفوترة",
+    "definition": "الفواتيرُ المرحّلة ناقصَ المرتجعات قبل الضريبة، بتاريخ الفاتورة، بلا إيصالات البيع.",
+    "by": [
+     "product",
+     "customer"
+    ]
+   }
+  ],
+  "periods": [
+   {
+    "key": "month",
+    "label": "الشهر حتى أمس"
+   },
+   {
+    "key": "last_month",
+    "label": "الشهر الماضي كاملاً"
+   },
+   {
+    "key": "days30",
+    "label": "آخر ٣٠ يوماً"
+   },
+   {
+    "key": "quarter",
+    "label": "الربع حتى أمس"
+   },
+   {
+    "key": "year",
+    "label": "السنة حتى أمس"
+   },
+   {
+    "key": "custom",
+    "label": "فترة أحدّدها"
+   }
+  ],
+  "comparisons": [
+   {
+    "key": "previous",
+    "label": "الفترة السابقة"
+   },
+   {
+    "key": "last_year",
+    "label": "الفترة نفسها من العام الماضي"
+   }
+  ],
+  "dimensions": [
+   {
+    "key": "product",
+    "label": "المنتج"
+   },
+   {
+    "key": "channel",
+    "label": "القناة"
+   },
+   {
+    "key": "customer",
+    "label": "العميل"
+   }
+  ],
+  "filters": {
+   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "metric": "sales.confirmed",
+   "period": "month",
+   "compare": "previous",
+   "by": "customer",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "answer": {
+   "state": "ok",
+   "reason": null,
+   "metric": "sales.confirmed",
+   "label": "المبيعات المؤكدة",
+   "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
+   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "comparison": {
+    "mode": "previous",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "days": 30
+   },
+   "current": "4460.000",
+   "previous": "5000.000",
+   "delta": "-540.000",
+   "pct": "-10.80",
+   "pct_reason": null,
+   "direction": "down",
+   "by": "customer",
+   "groups": [
+    {
+     "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:7",
+     "label": "صيدلية الواحة",
+     "kind": "group",
+     "count": 1,
+     "present_in": "previous",
+     "current": "0.000",
+     "previous": "5000.000",
+     "delta": "-5000.000",
+     "share": "925.9"
+    },
+    {
+     "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:9",
+     "label": "مجمع السالمية الطبي",
+     "kind": "group",
+     "count": 1,
+     "present_in": "current",
+     "current": "3610.000",
+     "previous": "0.000",
+     "delta": "3610.000",
+     "share": "-668.5"
+    },
+    {
+     "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:21",
+     "label": "متجر ليان",
+     "kind": "group",
+     "count": 1,
+     "present_in": "current",
+     "current": "850.000",
+     "previous": "0.000",
+     "delta": "850.000",
+     "share": "-157.4"
+    }
+   ],
+   "groups_reason": null,
+   "complete_through": "2026-12-31T23:59:59+03:00",
+   "partial_day": false,
+   "notes": []
+  },
+  "followup": {
+   "task": null,
+   "taken": false,
+   "proposed": false,
+   "can_decide": true,
+   "draft": {
+    "title": "انخفاض مبيعات شركة ألف 10.8%",
+    "due": "2027-01-03",
+    "metric": "sales.confirmed",
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "comparison": "previous",
+    "span": "month",
+    "body": "المبيعات المؤكدة من 2026-12-01 إلى 2026-12-30 مقابل 2026-11-01 إلى 2026-11-30. أكبرُ ما نقص: «صيدلية الواحة» (توقّف بيعُه).\n\nلم يُقَس السبب. ممّا يُفحص: توفّرُ المنتج في المخزون، وسعرُه، وتوقّفُ عميلٍ أو قناة، والموسمُ مقابل العام الماضي."
+   },
+   "assignees": [
+    {
+     "id": "8dc1379e-5343-4411-9bb4-5bb5fe1872d4",
+     "name": "المالك"
+    },
+    {
+     "id": "615bdebc-8417-4349-9b9e-a6cac4661cb1",
+     "name": "قارئ"
+    },
+    {
+     "id": "2e15d480-fc7e-4a4a-bcb2-c23dfcfad5f3",
+     "name": "مشاهد"
+    },
+    {
+     "id": "b777d0b6-b6fb-412d-9c80-f550ac1adefe",
+     "name": "موظفة"
+    }
+   ]
+  }
+ },
+ "request_id": "0d15abea-799c-4534-b342-49b4a8c776ee"
+}

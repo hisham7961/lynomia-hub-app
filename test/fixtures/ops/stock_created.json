@@ -1,0 +1,17 @@
+{
+ "data": {
+  "created": true,
+  "task": {
+   "id": "e3b1090a-9875-415a-9547-710b13b8077b",
+   "title": "🛠 معالجة: اتصل بالمورّد",
+   "status": "جديدة",
+   "open": true
+  },
+  "taken": false,
+  "proposed": false,
+  "can_decide": false,
+  "draft": null,
+  "assignees": []
+ },
+ "request_id": "82c34033-6142-469a-8cde-6d9df72cfcc1"
+}

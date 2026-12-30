@@ -1,0 +1,266 @@
+{
+ "data": {
+  "statement": {
+   "figures": {
+    "opening": "0.000",
+    "debit": "24996.250",
+    "credit": "24996.250",
+    "closing": "0.000"
+   },
+   "gaps": [
+    {
+     "code": "unplaced",
+     "amount": "75.000",
+     "open": null,
+     "text": "حسابٌ واحدٌ بلا موضعٍ في القوائم، ومجموعُها 75.000 د.ك (مدين − دائن)، فلا تدخل قائمةَ الدخل ولا جانباً من الميزانية."
+    }
+   ],
+   "lines": [
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:10",
+     "level": "account",
+     "label": "بنك الكويت الوطني",
+     "code": "1010",
+     "note": "النقد في الصندوق والبنوك",
+     "amounts": {
+      "opening": "40104.500",
+      "debit": "7950.000",
+      "credit": "6005.500",
+      "closing": "42049.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:10",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:11",
+     "level": "account",
+     "label": "صندوق المعرض",
+     "code": "1020",
+     "note": "النقد في الصندوق والبنوك",
+     "amounts": {
+      "opening": "14080.000",
+      "debit": "1760.000",
+      "credit": "0.000",
+      "closing": "15840.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:11",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:12",
+     "level": "account",
+     "label": "العملاء",
+     "code": "1200",
+     "note": "ذمم العملاء",
+     "amounts": {
+      "opening": "3390.000",
+      "debit": "6180.750",
+      "credit": "1350.000",
+      "closing": "8220.750"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:12",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:21",
+     "level": "account",
+     "label": "المورّدون",
+     "code": "2100",
+     "note": "ذمم المورّدين",
+     "amounts": {
+      "opening": "-900.000",
+      "debit": "0.000",
+      "credit": "3100.000",
+      "closing": "-4000.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:21",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:30",
+     "level": "account",
+     "label": "رأس المال",
+     "code": "3000",
+     "note": "رأس المال والاحتياطيّات",
+     "amounts": {
+      "opening": "-40000.000",
+      "debit": "0.000",
+      "credit": "0.000",
+      "closing": "-40000.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:30",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:40",
+     "level": "account",
+     "label": "مبيعات الجملة",
+     "code": "4000",
+     "note": "إيرادات النشاط",
+     "amounts": {
+      "opening": "-56190.000",
+      "debit": "0.000",
+      "credit": "12780.750",
+      "closing": "-68970.750"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:40",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:41",
+     "level": "account",
+     "label": "مبيعات المتجر",
+     "code": "4010",
+     "note": "إيرادات النشاط",
+     "amounts": {
+      "opening": "-14080.000",
+      "debit": "0.000",
+      "credit": "1760.000",
+      "closing": "-15840.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:41",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:50",
+     "level": "account",
+     "label": "تكلفة البضاعة المباعة",
+     "code": "5000",
+     "note": "تكلفة المبيعات",
+     "amounts": {
+      "opening": "34340.000",
+      "debit": "7280.000",
+      "credit": "0.000",
+      "closing": "41620.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:50",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:60",
+     "level": "account",
+     "label": "إيجار المعرض والمخزن",
+     "code": "6000",
+     "note": "مصروفات تشغيليّة",
+     "amounts": {
+      "opening": "7150.000",
+      "debit": "650.000",
+      "credit": "0.000",
+      "closing": "7800.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:60",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:61",
+     "level": "account",
+     "label": "رواتب",
+     "code": "6100",
+     "note": "مصروفات تشغيليّة",
+     "amounts": {
+      "opening": "12105.500",
+      "debit": "1100.500",
+      "credit": "0.000",
+      "closing": "13206.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:61",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:90",
+     "level": "account",
+     "label": "حساب قديم",
+     "code": "9999",
+     "note": "بلا نوعٍ في أودو",
+     "amounts": {
+      "opening": "0.000",
+      "debit": "75.000",
+      "credit": "0.000",
+      "closing": "75.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:90",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "total",
+     "level": "total",
+     "label": "المجموع",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "opening": "0.000",
+      "debit": "24996.250",
+      "credit": "24996.250",
+      "closing": "0.000"
+     },
+     "open": null
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "trial",
+   "label": "ميزان المراجعة",
+   "definition": "لكلِّ حسابٍ رصيدُه أوّلَ الفترة وما تحرّك فيها ورصيدُه آخرَها. الرصيدُ مدينٌ ناقص دائن، فالدائنُ سالب.",
+   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "columns": {
+    "opening": "رصيد أوّل الفترة",
+    "debit": "مدين",
+    "credit": "دائن",
+    "closing": "رصيد آخر الفترة"
+   }
+  },
+  "filters": {
+   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "907a1401-5b48-4ecc-8635-83ff29588bea"
+}

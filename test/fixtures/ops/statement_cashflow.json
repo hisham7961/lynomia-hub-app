@@ -1,0 +1,211 @@
+{
+ "data": {
+  "statement": {
+   "figures": {
+    "opening": "54184.500",
+    "net": "3704.500",
+    "closing": "57889.000",
+    "operating": "3779.500",
+    "investing": "0.000",
+    "financing": "0.000",
+    "unplaced": "-75.000"
+   },
+   "gaps": [
+    {
+     "code": "unplaced",
+     "amount": "-75.000",
+     "text": "حركةُ نقدٍ مقابلَ حساباتٍ بلا موضعٍ صافيها −75.000 د.ك.",
+     "open": null
+    }
+   ],
+   "lines": [
+    {
+     "key": "opening",
+     "level": "total",
+     "label": "النقد في الدفتر أوّلَ الفترة",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "54184.500"
+     },
+     "open": null
+    },
+    {
+     "key": "heading:operating",
+     "level": "heading",
+     "label": "التشغيل",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "from:asset_receivable",
+     "level": "account",
+     "label": "من العملاء",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "1350.000"
+     },
+     "open": {
+      "section": "kind:asset_receivable",
+      "cash": "1",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "from:income",
+     "level": "account",
+     "label": "إيرادات قُبضت مباشرة",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "8360.000"
+     },
+     "open": {
+      "section": "kind:income",
+      "cash": "1",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "from:expense_direct_cost",
+     "level": "account",
+     "label": "تكلفة مبيعات دُفعت مباشرة",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "-4180.000"
+     },
+     "open": {
+      "section": "kind:expense_direct_cost",
+      "cash": "1",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "from:expense",
+     "level": "account",
+     "label": "مصروفات دُفعت مباشرة",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "-1750.500"
+     },
+     "open": {
+      "section": "kind:expense",
+      "cash": "1",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "total:operating",
+     "level": "total",
+     "label": "صافي التشغيل",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "3779.500"
+     },
+     "open": null
+    },
+    {
+     "key": "heading:unplaced",
+     "level": "heading",
+     "label": "غير مصنَّفة",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "from:none",
+     "level": "account",
+     "label": "بلا نوعٍ في أودو",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "-75.000"
+     },
+     "open": {
+      "section": "unplaced",
+      "cash": "1",
+      "from": "2026-12-01",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "total:unplaced",
+     "level": "total",
+     "label": "صافي غير مصنَّفة",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "-75.000"
+     },
+     "open": null
+    },
+    {
+     "key": "net",
+     "level": "total",
+     "label": "صافي الحركة",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "3704.500"
+     },
+     "open": null
+    },
+    {
+     "key": "closing",
+     "level": "total",
+     "label": "النقد في الدفتر آخرَ الفترة",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "57889.000"
+     },
+     "open": {
+      "section": "kind:asset_cash",
+      "to": "2026-12-30"
+     }
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "cashflow",
+   "label": "حركة النقد",
+   "definition": "الأطرافُ الأخرى لكلِّ قيدٍ مسَّ حسابَ نقدٍ في الفترة. والتحويلُ بين حسابَي نقدٍ للشركة لا طرفَ له فلا يظهر.",
+   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "columns": {
+    "amount": "المبلغ"
+   }
+  },
+  "filters": {
+   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "7dbce692-6fcb-4982-a899-81422e00fbc8"
+}

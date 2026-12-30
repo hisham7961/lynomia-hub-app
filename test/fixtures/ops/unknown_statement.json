@@ -1,0 +1,47 @@
+{
+ "data": {
+  "statement": {
+   "state": "never_synced",
+   "reason": "لم يكتمل أوّلُ استيرادٍ من المصدر بعد، فالرقمُ مجهولٌ لا صفر",
+   "kind": "profit",
+   "label": "الربح في الدفاتر",
+   "definition": "إيرادُ الدفاتر ناقصَ التكلفة والمصروفات، من القيود المرحّلة وحدها وبتاريخ القيد، بعملة دفاتر الشركة. وليس ما قُبض.",
+   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": null,
+   "notes": [],
+   "columns": {
+    "amount": "هذه الفترة",
+    "previous": "الفترة السابقة"
+   },
+   "comparison": {
+    "mode": "previous",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "days": 30
+   },
+   "comparison_reason": null,
+   "figures": null,
+   "gaps": [],
+   "lines": []
+  },
+  "filters": {
+   "company": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "8d19e058-d1d5-4884-8472-5f517ec027b0"
+}

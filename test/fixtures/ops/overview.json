@@ -1,0 +1,47 @@
+{
+ "data": {
+  "counts": [
+   {
+    "module": "clients",
+    "label": "العملاء (CRM)",
+    "count": 0,
+    "new_this_week": 0,
+    "trend_pct": null
+   },
+   {
+    "module": "tasks",
+    "label": "المهام",
+    "count": 0,
+    "new_this_week": 0,
+    "trend_pct": null
+   },
+   {
+    "module": "fin",
+    "label": "المحاسبة والفواتير",
+    "count": 0,
+    "new_this_week": 0,
+    "trend_pct": null
+   }
+  ],
+  "tasks_by_status": [],
+  "inbox": {
+   "total": 0,
+   "late": 0,
+   "items": []
+  },
+  "automation": null,
+  "access": {
+   "flows": false,
+   "integrations": false,
+   "security": false,
+   "kpis": false,
+   "team": false,
+   "activity": true,
+   "sales": true,
+   "books": true,
+   "stock": true,
+   "customers": true
+  }
+ },
+ "request_id": "554d52ce-a9d4-42a5-8f70-fd46c228ea85"
+}

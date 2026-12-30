@@ -1,0 +1,89 @@
+{
+ "data": {
+  "summary": {
+   "total": "8220.750",
+   "overdue": "6240.250",
+   "unapplied": "-150.000",
+   "documents": 5,
+   "parties": 5,
+   "gaps": [],
+   "buckets": [
+    {
+     "key": "current",
+     "label": "غير مستحقّ",
+     "amount": "1980.500",
+     "documents": 1
+    },
+    {
+     "key": "d30",
+     "label": "1 إلى 30 يوماً",
+     "amount": "2850.250",
+     "documents": 2
+    },
+    {
+     "key": "d60",
+     "label": "31 إلى 60 يوماً",
+     "amount": "640.000",
+     "documents": 1
+    },
+    {
+     "key": "d90",
+     "label": "61 إلى 90 يوماً",
+     "amount": "0.000",
+     "documents": 0
+    },
+    {
+     "key": "older",
+     "label": "أكثر من 90 يوماً",
+     "amount": "2750.000",
+     "documents": 1
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "receivable",
+   "label": "المستحقُّ لنا",
+   "definition": "المتبقّي من سطور حسابات ذمم العملاء بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
+   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "days": 1
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "side": "receivable",
+   "as_of": "2026-12-30"
+  },
+  "by": "documents",
+  "items": [
+   {
+    "name": "MOV9192",
+    "party": "مجمع السالمية الطبي",
+    "entry_day": "2026-09-10",
+    "due_day": "2026-09-20",
+    "days_late": 101,
+    "amount": "2750.000",
+    "residual": "2750.000",
+    "source": "مصدر شركة ألف"
+   }
+  ],
+  "count": 1,
+  "page": 1,
+  "pages": 1,
+  "filters": {
+   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "6dc341a6-14c9-4781-8103-846df83e0cd2"
+}

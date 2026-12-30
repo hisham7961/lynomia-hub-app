@@ -1,0 +1,274 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+    "label": "شركة ألف"
+   }
+  ],
+  "company": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+  "lists": [
+   {
+    "key": "champions",
+    "label": "الأفضل"
+   },
+   {
+    "key": "cannot_lose",
+    "label": "لا يُحتمل فقدُهم"
+   },
+   {
+    "key": "loyal",
+    "label": "الأوفياء"
+   },
+   {
+    "key": "new",
+    "label": "جدد"
+   },
+   {
+    "key": "big_spender",
+    "label": "قليلو الأوامر كبارُها"
+   },
+   {
+    "key": "potential",
+    "label": "وفاءٌ محتمل"
+   },
+   {
+    "key": "attention",
+    "label": "يحتاجون متابعة"
+   },
+   {
+    "key": "at_risk",
+    "label": "معرَّضون للفقد"
+   },
+   {
+    "key": "lost",
+    "label": "مفقودون"
+   },
+   {
+    "key": "hibernating",
+    "label": "خاملون"
+   },
+   {
+    "key": "lapsed",
+    "label": "توقّفوا عن الشراء بعد انتظام"
+   },
+   {
+    "key": "subs_active",
+    "label": "اشتراكات أودو: الجارية"
+   },
+   {
+    "key": "subs_renewing",
+    "label": "اشتراكات أودو: تنتهي مدّتُها قريباً"
+   },
+   {
+    "key": "subs_overdue",
+    "label": "اشتراكات أودو: فات موعدُ فاتورتها"
+   },
+   {
+    "key": "subs_started",
+    "label": "اشتراكات أودو: بدأت أو جُدّدت"
+   },
+   {
+    "key": "subs_ended",
+    "label": "اشتراكات أودو: انتهت"
+   },
+   {
+    "key": "subs_paused",
+    "label": "اشتراكات أودو: موقوفةٌ مؤقّتاً"
+   }
+  ],
+  "names_visible": true,
+  "as_of": "2026-12-30",
+  "notes": [],
+  "segments": {
+   "currency_label": "د.ك",
+   "window": {
+    "from": "2025-12-31",
+    "to": "2026-12-30",
+    "days": 365
+   },
+   "customers": 0,
+   "total": "0.000",
+   "segments": [
+    {
+     "key": "champions",
+     "label": "الأفضل",
+     "says": "اشتروا قريباً، ويشترون كثيراً، وينفقون الأكثر",
+     "condition": "آخرُ أمرٍ قبل 60 يوماً فأقلّ، الأوامر أكثرُ من 4، القيمة أكثرُ من 20,000 د.ك",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    },
+    {
+     "key": "cannot_lose",
+     "label": "لا يُحتمل فقدُهم",
+     "says": "كانوا من أفضل المشترين ولم يطلبوا منذ مدّةٍ طويلة",
+     "condition": "آخرُ أمرٍ قبل 121 يوماً فأكثر، الأوامر أكثرُ من 4، القيمة أكثرُ من 20,000 د.ك",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    },
+    {
+     "key": "loyal",
+     "label": "الأوفياء",
+     "says": "يطلبون بانتظام، وآخرُ أمرٍ قريبٌ بما يكفي",
+     "condition": "آخرُ أمرٍ قبل 120 يوماً فأقلّ، الأوامر أكثرُ من 2",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    },
+    {
+     "key": "new",
+     "label": "جدد",
+     "says": "أمرٌ واحدٌ في المدّة، وقريب",
+     "condition": "آخرُ أمرٍ قبل 30 يوماً فأقلّ، الأوامر 1 فأقلّ",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    },
+    {
+     "key": "big_spender",
+     "label": "قليلو الأوامر كبارُها",
+     "says": "أوامرُ قليلةٌ كبيرة، وما زالوا نشطين",
+     "condition": "آخرُ أمرٍ قبل 120 يوماً فأقلّ، الأوامر 2 فأقلّ، القيمة أكثرُ من 20,000 د.ك",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    },
+    {
+     "key": "potential",
+     "label": "وفاءٌ محتمل",
+     "says": "طلبوا قريباً لكن ليس كثيراً بعد",
+     "condition": "آخرُ أمرٍ قبل 60 يوماً فأقلّ، الأوامر 2 فأقلّ، القيمة 20,000 د.ك فأقلّ",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    },
+    {
+     "key": "attention",
+     "label": "يحتاجون متابعة",
+     "says": "آخرُ أمرٍ بدأ يتقادم، ولم تكن الأوامرُ كثيرة",
+     "condition": "آخرُ أمرٍ قبل 61 إلى 120 يوماً، الأوامر 2 فأقلّ، القيمة 20,000 د.ك فأقلّ",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    },
+    {
+     "key": "at_risk",
+     "label": "معرَّضون للفقد",
+     "says": "كانوا يطلبون بانتظام، ولا شيءَ قريباً",
+     "condition": "آخرُ أمرٍ قبل 121 يوماً فأكثر، الأوامر أكثرُ من 2",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    },
+    {
+     "key": "lost",
+     "label": "مفقودون",
+     "says": "أمرٌ واحدٌ منذ مدّةٍ طويلة",
+     "condition": "آخرُ أمرٍ قبل 241 يوماً فأكثر، الأوامر 1 فأقلّ",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    },
+    {
+     "key": "hibernating",
+     "label": "خاملون",
+     "says": "أوامرُ قليلةٌ ولا شيءَ منها قريب",
+     "condition": "آخرُ أمرٍ قبل 121 يوماً فأكثر، الأوامر 2 فأقلّ",
+     "customers": 0,
+     "amount": "0.000",
+     "share": null
+    }
+   ],
+   "unnamed": null,
+   "cuts": {
+    "days": [
+     "30",
+     "60",
+     "120",
+     "240"
+    ],
+    "orders": [
+     "1",
+     "2",
+     "4",
+     "8"
+    ],
+    "amounts": [
+     "1000",
+     "5000",
+     "20000",
+     "50000"
+    ]
+   },
+   "state": "ok",
+   "reason": null,
+   "currency": "KWD",
+   "cuts_currency": "KWD"
+  },
+  "lapsed": {
+   "currency_label": "د.ك",
+   "count": 0,
+   "important": 0,
+   "rows": [],
+   "window": {
+    "from": "2024-12-31",
+    "to": "2026-12-30",
+    "days": 730
+   },
+   "regular": 0,
+   "irregular": 0,
+   "state": "ok",
+   "reason": null,
+   "currency": "KWD"
+  },
+  "subscriptions": {
+   "currency_label": null,
+   "state": "none",
+   "reason": "قاعدةُ أودو لهذه الشركة لا تعلن اشتراكات: تطبيقُ الاشتراكات غيرُ مثبّتٍ في المصدر، أو لم يُقرأ حقلُه بعد",
+   "name": "اشتراكات أودو شهرياً",
+   "currency": null,
+   "monthly": null,
+   "monthly_reason": null,
+   "unpriced": 0,
+   "closed_undated": 0,
+   "period": null,
+   "soon_until": null,
+   "counts": {
+    "active": 0,
+    "renewing": 0,
+    "overdue": 0,
+    "started": 0,
+    "ended": 0,
+    "paused": 0
+   }
+  },
+  "followup": {
+   "task": null,
+   "taken": false,
+   "proposed": false,
+   "can_decide": true,
+   "draft": null,
+   "assignees": [
+    {
+     "id": "9bac15ab-53f1-49f8-8e9a-051ffc412b02",
+     "name": "المالك"
+    },
+    {
+     "id": "4fc7b1de-498a-4cff-8db3-e7fea8b2c345",
+     "name": "قارئ"
+    },
+    {
+     "id": "8f2558dd-7bdb-4e8a-9245-0cdc8a63e44f",
+     "name": "مشاهد"
+    },
+    {
+     "id": "29fae8c1-f8ed-4fae-8909-08545c7a62c9",
+     "name": "موظفة"
+    }
+   ]
+  }
+ },
+ "request_id": "0c08b930-aa68-4f4a-83c6-47eb663b3fae"
+}

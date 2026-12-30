@@ -1,0 +1,62 @@
+{
+ "data": {
+  "statement": {
+   "figures": {
+    "opening": "0.000",
+    "debit": "0.000",
+    "credit": "0.000",
+    "closing": "0.000"
+   },
+   "gaps": [],
+   "lines": [
+    {
+     "key": "total",
+     "level": "total",
+     "label": "المجموع",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "opening": "0.000",
+      "debit": "0.000",
+      "credit": "0.000",
+      "closing": "0.000"
+     },
+     "open": null
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "trial",
+   "label": "ميزان المراجعة",
+   "definition": "لكلِّ حسابٍ رصيدُه أوّلَ الفترة وما تحرّك فيها ورصيدُه آخرَها. الرصيدُ مدينٌ ناقص دائن، فالدائنُ سالب.",
+   "company_id": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "columns": {
+    "opening": "رصيد أوّل الفترة",
+    "debit": "مدين",
+    "credit": "دائن",
+    "closing": "رصيد آخر الفترة"
+   }
+  },
+  "filters": {
+   "company": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "98fb3860-5025-44aa-9c34-9f1a9a49e5ee"
+}

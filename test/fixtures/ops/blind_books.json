@@ -1,0 +1,376 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+    "label": "شركة ألف"
+   }
+  ],
+  "periods": [
+   {
+    "key": "month",
+    "label": "الشهر حتى أمس"
+   },
+   {
+    "key": "last_month",
+    "label": "الشهر الماضي كاملاً"
+   },
+   {
+    "key": "days30",
+    "label": "آخر ٣٠ يوماً"
+   },
+   {
+    "key": "quarter",
+    "label": "الربع حتى أمس"
+   },
+   {
+    "key": "year",
+    "label": "السنة حتى أمس"
+   },
+   {
+    "key": "custom",
+    "label": "فترة أحدّدها"
+   }
+  ],
+  "comparisons": [
+   {
+    "key": "previous",
+    "label": "الفترة السابقة"
+   },
+   {
+    "key": "last_year",
+    "label": "الفترة نفسها من العام الماضي"
+   }
+  ],
+  "statements": [
+   {
+    "key": "profit",
+    "label": "قائمة الدخل",
+    "about": "من أين جاء الربحُ وأين ذهب"
+   },
+   {
+    "key": "balance",
+    "label": "الميزانية العموميّة",
+    "about": "ما للشركة وما عليها في نهاية يوم"
+   },
+   {
+    "key": "trial",
+    "label": "ميزان المراجعة",
+    "about": "كلُّ حسابٍ: رصيدُه وما تحرّك فيه"
+   },
+   {
+    "key": "cashflow",
+    "label": "حركة النقد",
+    "about": "ما الذي زاد النقدَ وما الذي نقّصه"
+   }
+  ],
+  "profit": {
+   "figures": {
+    "income": "14540.750",
+    "cost_of_sales": "7280.000",
+    "expenses": "1750.500",
+    "gross": "7260.750",
+    "net": "5510.250",
+    "previous": {
+     "income": "8620.000",
+     "cost_of_sales": "3990.000",
+     "expenses": "1750.500",
+     "net": "2879.500"
+    },
+    "delta": "2630.750",
+    "pct": "91.36",
+    "direction": "up",
+    "pct_reason": null
+   },
+   "gaps": [
+    {
+     "code": "unplaced",
+     "amount": "75.000",
+     "open": null,
+     "text": "حسابٌ واحدٌ بلا موضعٍ في القوائم، ومجموعُها 75.000 د.ك (مدين − دائن)، فإن كانت إيراداً أو مصروفاً تغيّر الربحُ بقدرها."
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "profit",
+   "label": "الربح في الدفاتر",
+   "definition": "إيرادُ الدفاتر ناقصَ التكلفة والمصروفات، من القيود المرحّلة وحدها وبتاريخ القيد، بعملة دفاتر الشركة. وليس ما قُبض.",
+   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "comparison": {
+    "mode": "previous",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "days": 30
+   },
+   "comparison_reason": null
+  },
+  "receipts": {
+   "current": "1350.000",
+   "previous": null,
+   "count": 2,
+   "unclassified": 1,
+   "delta": null,
+   "pct": null,
+   "direction": "unknown",
+   "pct_reason": "الفترةُ تبدأ قبل أوّلِ يومٍ مستورد",
+   "state": "ok",
+   "reason": null,
+   "kind": "receipts",
+   "label": "التحصيل",
+   "definition": "دفعاتٌ واردةٌ من العملاء، مرحّلةٌ أو مدفوعة، بيوم الدفع. لا تدخلها التحويلاتُ بين حسابات الشركة، ولا يُطرح منها ما رُدّ إلى العملاء.",
+   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "days": 30
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [
+    "لا يُعرف عن 1 منها أهي تحويلٌ داخليٌّ أم لا، فعُدّت تحصيلاً."
+   ],
+   "comparison": {
+    "mode": "previous",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "days": 30
+   },
+   "comparison_reason": "المقارنةُ تبدأ 2026-11-01 وأوّلُ يومٍ مستورد 2026-11-18"
+  },
+  "cash": {
+   "total": "57889.000",
+   "accounts": [
+    {
+     "key": "7868dabb-8bd3-49d5-a0eb-3f81b7b93f88:10",
+     "code": "1010",
+     "name": "بنك الكويت الوطني",
+     "amount": "42049.000",
+     "open": {
+      "account": "7868dabb-8bd3-49d5-a0eb-3f81b7b93f88:10",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "7868dabb-8bd3-49d5-a0eb-3f81b7b93f88:11",
+     "code": "1020",
+     "name": "صندوق المعرض",
+     "amount": "15840.000",
+     "open": {
+      "account": "7868dabb-8bd3-49d5-a0eb-3f81b7b93f88:11",
+      "to": "2026-12-30"
+     }
+    }
+   ],
+   "weeks": [
+    {
+     "day": "2026-10-07",
+     "amount": "55895.500"
+    },
+    {
+     "day": "2026-10-14",
+     "amount": "53695.500"
+    },
+    {
+     "day": "2026-10-21",
+     "amount": "53695.500"
+    },
+    {
+     "day": "2026-10-28",
+     "amount": "51945.000"
+    },
+    {
+     "day": "2026-11-04",
+     "amount": "51945.000"
+    },
+    {
+     "day": "2026-11-11",
+     "amount": "55935.000"
+    },
+    {
+     "day": "2026-11-18",
+     "amount": "55935.000"
+    },
+    {
+     "day": "2026-11-25",
+     "amount": "55285.000"
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "54184.500"
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "58364.500"
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "59489.500"
+    },
+    {
+     "day": "2026-12-23",
+     "amount": "59639.500"
+    },
+    {
+     "day": "2026-12-30",
+     "amount": "57889.000"
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "cash",
+   "label": "النقد في الدفتر",
+   "definition": "أرصدةُ حسابات الصندوق والبنوك كما هي في الدفتر، لا كما يقول كشفُ البنك.",
+   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "days": 1
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "as_of": "2026-12-30"
+  },
+  "receivable": {
+   "total": "8220.750",
+   "overdue": "6240.250",
+   "unapplied": "-150.000",
+   "documents": 5,
+   "parties": 5,
+   "gaps": [],
+   "buckets": [
+    {
+     "key": "current",
+     "label": "غير مستحقّ",
+     "amount": "1980.500",
+     "documents": 1
+    },
+    {
+     "key": "d30",
+     "label": "1 إلى 30 يوماً",
+     "amount": "2850.250",
+     "documents": 2
+    },
+    {
+     "key": "d60",
+     "label": "31 إلى 60 يوماً",
+     "amount": "640.000",
+     "documents": 1
+    },
+    {
+     "key": "d90",
+     "label": "61 إلى 90 يوماً",
+     "amount": "0.000",
+     "documents": 0
+    },
+    {
+     "key": "older",
+     "label": "أكثر من 90 يوماً",
+     "amount": "2750.000",
+     "documents": 1
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "receivable",
+   "label": "المستحقُّ لنا",
+   "definition": "المتبقّي من سطور حسابات ذمم العملاء بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
+   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "days": 1
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "side": "receivable",
+   "as_of": "2026-12-30",
+   "names": false,
+   "top": null
+  },
+  "payable": {
+   "total": "4000.000",
+   "overdue": "900.000",
+   "unapplied": "0.000",
+   "documents": 2,
+   "parties": 2,
+   "gaps": [],
+   "buckets": [
+    {
+     "key": "current",
+     "label": "غير مستحقّ",
+     "amount": "3100.000",
+     "documents": 1
+    },
+    {
+     "key": "d30",
+     "label": "1 إلى 30 يوماً",
+     "amount": "0.000",
+     "documents": 0
+    },
+    {
+     "key": "d60",
+     "label": "31 إلى 60 يوماً",
+     "amount": "0.000",
+     "documents": 0
+    },
+    {
+     "key": "d90",
+     "label": "61 إلى 90 يوماً",
+     "amount": "900.000",
+     "documents": 1
+    },
+    {
+     "key": "older",
+     "label": "أكثر من 90 يوماً",
+     "amount": "0.000",
+     "documents": 0
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "payable",
+   "label": "المستحقُّ علينا",
+   "definition": "المتبقّي من سطور حسابات ذمم المورّدين بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
+   "company_id": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "days": 1
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "side": "payable",
+   "as_of": "2026-12-30",
+   "names": false,
+   "top": null
+  },
+  "filters": {
+   "company": "ae1f99ed-37b6-4821-8063-b244977b5bc6",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": false
+ },
+ "request_id": "0b796468-bc82-4dac-bbdd-5533d54684d2"
+}

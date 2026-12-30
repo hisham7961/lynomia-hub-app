@@ -1,0 +1,24 @@
+{
+ "data": {
+  "label": "الإيرادات",
+  "debit": "0.000",
+  "credit": "0.000",
+  "total": "0.000",
+  "items": [],
+  "count": 0,
+  "page": 1,
+  "pages": 1,
+  "filters": {
+   "company": "57d57b41-6cd0-4674-b656-1b0aab97d508",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "ed0df673-5be9-4959-9727-e8b6753a28a1"
+}

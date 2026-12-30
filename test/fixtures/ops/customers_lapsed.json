@@ -1,0 +1,49 @@
+{
+ "data": {
+  "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+  "items": [
+   {
+    "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:7",
+    "name": "صيدلية الواحة",
+    "orders": 4,
+    "visits": 4,
+    "first": "2026-10-02",
+    "last": "2026-11-01",
+    "silent": 59,
+    "every": "10",
+    "longest": 10,
+    "missed": "5.9",
+    "amount": "20000.000",
+    "important": true
+   },
+   {
+    "key": "c:00f2678c-2302-4bf0-bdb1-5e87d9d75104:8",
+    "name": "عيادة النور للجلدية",
+    "orders": 4,
+    "visits": 4,
+    "first": "2026-07-01",
+    "last": "2026-08-30",
+    "silent": 122,
+    "every": "20",
+    "longest": 20,
+    "missed": "6.1",
+    "amount": "1200.000",
+    "important": false
+   }
+  ],
+  "count": 2,
+  "page": 1,
+  "pages": 1,
+  "names_visible": true,
+  "currency_label": "د.ك",
+  "kind": "lapsed",
+  "title": "توقّفوا عن الشراء بعد انتظام",
+  "currency": "KWD",
+  "window": {
+   "from": "2024-12-31",
+   "to": "2026-12-30",
+   "days": 730
+  }
+ },
+ "request_id": "4867352e-d9c0-4139-9c31-2956ba9ec440"
+}

@@ -1,0 +1,241 @@
+{
+ "data": {
+  "statement": {
+   "figures": {
+    "assets": "66109.750",
+    "liabilities": "4000.000",
+    "equity": "62184.750",
+    "claims": "66184.750",
+    "result_before": "0.000",
+    "result_of_year": "22184.750"
+   },
+   "gaps": [
+    {
+     "code": "unplaced",
+     "amount": "75.000",
+     "open": null,
+     "text": "حسابٌ واحدٌ بلا موضعٍ في القوائم، ومجموعُها 75.000 د.ك (مدين − دائن)، فيختلف جانبا الميزانية بقدرها."
+    }
+   ],
+   "lines": [
+    {
+     "key": "heading:assets",
+     "level": "heading",
+     "label": "الأصول",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:10",
+     "level": "account",
+     "label": "بنك الكويت الوطني",
+     "code": "1010",
+     "note": "النقد في الصندوق والبنوك",
+     "amounts": {
+      "amount": "42049.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:10",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:11",
+     "level": "account",
+     "label": "صندوق المعرض",
+     "code": "1020",
+     "note": "النقد في الصندوق والبنوك",
+     "amounts": {
+      "amount": "15840.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:11",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:12",
+     "level": "account",
+     "label": "العملاء",
+     "code": "1200",
+     "note": "ذمم العملاء",
+     "amounts": {
+      "amount": "8220.750"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:12",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "total:assets",
+     "level": "total",
+     "label": "مجموع الأصول",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "66109.750"
+     },
+     "open": null
+    },
+    {
+     "key": "heading:liabilities",
+     "level": "heading",
+     "label": "الالتزامات",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:21",
+     "level": "account",
+     "label": "المورّدون",
+     "code": "2100",
+     "note": "ذمم المورّدين",
+     "amounts": {
+      "amount": "4000.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:21",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "total:liabilities",
+     "level": "total",
+     "label": "مجموع الالتزامات",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "4000.000"
+     },
+     "open": null
+    },
+    {
+     "key": "heading:equity",
+     "level": "heading",
+     "label": "حقوق الملكيّة",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:30",
+     "level": "account",
+     "label": "رأس المال",
+     "code": "3000",
+     "note": "رأس المال والاحتياطيّات",
+     "amounts": {
+      "amount": "40000.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:30",
+      "to": "2026-12-30"
+     }
+    },
+    {
+     "key": "result_before",
+     "level": "account",
+     "label": "أرباحُ ما قبل السنة الماليّة غيرُ الموزّعة",
+     "code": null,
+     "note": "حتى ما قبل 2026-01-01",
+     "amounts": {
+      "amount": "0.000"
+     },
+     "open": null
+    },
+    {
+     "key": "result_of_year",
+     "level": "account",
+     "label": "ربحُ السنة الماليّة الجارية",
+     "code": null,
+     "note": "من 2026-01-01 إلى 2026-12-30",
+     "amounts": {
+      "amount": "22184.750"
+     },
+     "open": null
+    },
+    {
+     "key": "total:equity",
+     "level": "total",
+     "label": "مجموع حقوق الملكيّة",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "62184.750"
+     },
+     "open": null
+    },
+    {
+     "key": "total:claims",
+     "level": "total",
+     "label": "مجموع الالتزامات وحقوق الملكيّة",
+     "code": null,
+     "note": null,
+     "amounts": {
+      "amount": "66184.750"
+     },
+     "open": null
+    },
+    {
+     "key": "heading:unplaced",
+     "level": "heading",
+     "label": "حساباتٌ بلا موضع",
+     "code": null,
+     "note": null,
+     "amounts": [],
+     "open": null
+    },
+    {
+     "key": "account:d89b8131-750e-42ba-9a28-e091537c9380:90",
+     "level": "account",
+     "label": "حساب قديم",
+     "code": "9999",
+     "note": "بلا نوعٍ في أودو",
+     "amounts": {
+      "amount": "75.000"
+     },
+     "open": {
+      "account": "d89b8131-750e-42ba-9a28-e091537c9380:90",
+      "to": "2026-12-30"
+     }
+    }
+   ],
+   "state": "ok",
+   "reason": null,
+   "kind": "balance",
+   "label": "الميزانية العموميّة",
+   "definition": "أرصدةُ الحسابات من أوّل قيدٍ حتى نهاية اليوم. وأودو لا يُقفل السنةَ بقيد، فنتيجةُ الإيرادات والمصروفات تدخل حقوقَ الملكيّة بسطرين: ما قبل السنة الماليّة وما فيها.",
+   "company_id": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "days": 1
+   },
+   "complete_through": "2026-12-31T08:00:00+03:00",
+   "notes": [],
+   "columns": {
+    "amount": "الرصيد"
+   },
+   "year_start": "2026-01-01"
+  },
+  "filters": {
+   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "38dd74c8-c9ee-4da7-b6cf-e93cb012e78f"
+}

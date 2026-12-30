@@ -1,0 +1,192 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+    "label": "شركة ألف"
+   }
+  ],
+  "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+  "states": [
+   {
+    "key": "needs",
+    "label": "يحتاج قراراً"
+   },
+   {
+    "key": "out",
+    "label": "نفد"
+   },
+   {
+    "key": "short",
+    "label": "ينفد قبل وصول التوريد"
+   },
+   {
+    "key": "reorder",
+    "label": "حان طلبُه"
+   },
+   {
+    "key": "ok",
+    "label": "يكفي"
+   },
+   {
+    "key": "idle",
+    "label": "لا بيعَ حديثاً"
+   },
+   {
+    "key": "unknown",
+    "label": "غيرُ معلوم"
+   },
+   {
+    "key": "all",
+    "label": "كلُّ الأصناف"
+   }
+  ],
+  "items": [
+   {
+    "key": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:12",
+    "name": "شامبو جونسون للأطفال",
+    "class": "B",
+    "state": "out",
+    "why": null,
+    "on_hand": "0",
+    "reserved": "0",
+    "free": "0",
+    "rate": "1",
+    "rate_days": 90,
+    "sold": "90",
+    "cover": 0,
+    "runs_out": "2026-12-31",
+    "incoming": "0",
+    "dead": null,
+    "arrives": null,
+    "late": false,
+    "lead": 10,
+    "lead_from": "setting",
+    "lead_orders": 0,
+    "suggest": "47",
+    "suggest_why": null
+   },
+   {
+    "key": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:11",
+    "name": "كريم الشمس 50 مل",
+    "class": "B",
+    "state": "short",
+    "why": null,
+    "on_hand": "15",
+    "reserved": "4",
+    "free": "11",
+    "rate": "2",
+    "rate_days": 90,
+    "sold": "180",
+    "cover": 5,
+    "runs_out": "2027-01-05",
+    "incoming": "200",
+    "dead": "60",
+    "arrives": "2027-01-15",
+    "late": false,
+    "lead": 10,
+    "lead_from": "setting",
+    "lead_orders": 0,
+    "suggest": null,
+    "suggest_why": "ما في الطريق يكفي إن وصل"
+   },
+   {
+    "key": "p:00f2678c-2302-4bf0-bdb1-5e87d9d75104:13",
+    "name": "سيروم فيتامين سي",
+    "class": "B",
+    "state": "reorder",
+    "why": null,
+    "on_hand": "7",
+    "reserved": "0",
+    "free": "7",
+    "rate": "0.5",
+    "rate_days": 90,
+    "sold": "45",
+    "cover": 14,
+    "runs_out": "2027-01-14",
+    "incoming": "0",
+    "dead": null,
+    "arrives": null,
+    "late": false,
+    "lead": 10,
+    "lead_from": "setting",
+    "lead_orders": 0,
+    "suggest": "17",
+    "suggest_why": null
+   }
+  ],
+  "count": 3,
+  "page": 1,
+  "pages": 1,
+  "followup": {
+   "task": null,
+   "taken": false,
+   "proposed": true,
+   "can_decide": true,
+   "draft": {
+    "title": "توفير أصناف تنفد في شركة ألف (2)",
+    "due": "2027-01-03",
+    "body": "أصنافٌ تنفد بمعدّل بيعها قبل أن يصل توريدُها:\n- شامبو جونسون للأطفال: نفد\n- كريم الشمس 50 مل: يكفي 5 يوماً\n\nممّا يُفحص: أمرُ شراءٍ قائمٌ تأخّر، والكميّةُ المقترحةُ في الشاشة، ووحدةُ القياس في البيع والشراء. ولا ينشئ Hub أمرَ شراء."
+   },
+   "assignees": [
+    {
+     "id": "8dc1379e-5343-4411-9bb4-5bb5fe1872d4",
+     "name": "المالك"
+    },
+    {
+     "id": "615bdebc-8417-4349-9b9e-a6cac4661cb1",
+     "name": "قارئ"
+    },
+    {
+     "id": "2e15d480-fc7e-4a4a-bcb2-c23dfcfad5f3",
+     "name": "مشاهد"
+    },
+    {
+     "id": "b777d0b6-b6fb-412d-9c80-f550ac1adefe",
+     "name": "موظفة"
+    }
+   ]
+  },
+  "state": "ok",
+  "reason": null,
+  "stock": {
+   "state": "ok",
+   "reason": null,
+   "as_of": "2026-12-30",
+   "complete_through": "2026-12-31T23:59:59+03:00",
+   "notes": []
+  },
+  "sales": {
+   "state": "ok",
+   "reason": null,
+   "as_of": "2026-12-30",
+   "complete_through": "2026-12-31T23:59:59+03:00",
+   "notes": []
+  },
+  "purchases": {
+   "state": "ok",
+   "reason": null,
+   "as_of": "2026-12-30",
+   "complete_through": "2026-12-31T23:59:59+03:00",
+   "notes": []
+  },
+  "policy": {
+   "lead": 10,
+   "safety": 7,
+   "order": 30
+  },
+  "unclassified": 1,
+  "counts": {
+   "needs": 3,
+   "out": 1,
+   "short": 1,
+   "reorder": 1,
+   "ok": 1,
+   "idle": 1,
+   "unknown": 1,
+   "all": 6
+  },
+  "filter": "needs"
+ },
+ "request_id": "5dca7b19-9386-4b2d-a466-feb202ee120c"
+}

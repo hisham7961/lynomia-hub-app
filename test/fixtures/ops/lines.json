@@ -1,0 +1,61 @@
+{
+ "data": {
+  "label": "الإيرادات",
+  "debit": "0.000",
+  "credit": "14540.750",
+  "total": "-14540.750",
+  "items": [
+   {
+    "name": "MOV9195",
+    "type": "out_invoice",
+    "day": "2026-12-18",
+    "account": "4000 مبيعات الجملة",
+    "debit": "0.000",
+    "credit": "1980.500",
+    "party": null
+   },
+   {
+    "name": "MOV9173",
+    "type": "entry",
+    "day": "2026-12-08",
+    "account": "4010 مبيعات المتجر",
+    "debit": "0.000",
+    "credit": "1760.000",
+    "party": null
+   },
+   {
+    "name": "MOV9170",
+    "type": "entry",
+    "day": "2026-12-06",
+    "account": "4000 مبيعات الجملة",
+    "debit": "0.000",
+    "credit": "6600.000",
+    "party": null
+   },
+   {
+    "name": "MOV9185",
+    "type": "out_invoice",
+    "day": "2026-12-02",
+    "account": "4000 مبيعات الجملة",
+    "debit": "0.000",
+    "credit": "4200.250",
+    "party": null
+   }
+  ],
+  "count": 4,
+  "page": 1,
+  "pages": 1,
+  "filters": {
+   "company": "66ca94a7-55b9-4e62-9398-66fc9be04842",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "76d595cb-ed8c-4e4e-bc50-b2cb7811416b"
+}

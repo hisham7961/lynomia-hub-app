@@ -1,0 +1,47 @@
+{
+ "data": {
+  "summary": {
+   "state": "never_synced",
+   "reason": "لم يكتمل أوّلُ استيرادٍ من المصدر بعد، فالرقمُ مجهولٌ لا صفر",
+   "kind": "receivable",
+   "label": "المستحقُّ لنا",
+   "definition": "المتبقّي من سطور حسابات ذمم العملاء بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
+   "company_id": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "currency": "KWD",
+   "decimals": 3,
+   "period": {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "days": 1
+   },
+   "complete_through": null,
+   "notes": [],
+   "side": "receivable",
+   "as_of": "2026-12-30",
+   "total": null,
+   "overdue": null,
+   "unapplied": null,
+   "documents": null,
+   "parties": null,
+   "buckets": [],
+   "gaps": []
+  },
+  "by": "parties",
+  "items": [],
+  "count": 0,
+  "page": 1,
+  "pages": 1,
+  "filters": {
+   "company": "2de092a1-5230-4cfa-bbc0-98cdd89e82ca",
+   "period": "month",
+   "compare": "previous",
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "span": "month"
+  },
+  "filter_error": null,
+  "currency_label": "د.ك",
+  "names_visible": true
+ },
+ "request_id": "5947cc7e-1d2a-49dc-a144-c70016bb27e0"
+}

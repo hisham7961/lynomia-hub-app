@@ -3,7 +3,7 @@
     "info": {
         "title": "Lynomia Hub — Mobile API",
         "version": "1",
-        "x-hub-version": "2.636.1",
+        "x-hub-version": "2.637.0",
         "description": "سطحُ الجوال الأصيل (first-party) لتطبيق iOS/Android — **مستقلٌّ عن `/api/v1`** (مفتاح التكامل) ولا يمسّه.\nالمصادقةُ جلسةٌ من زوجِ رمزَين: وصولٌ قصيرُ الأجل (Bearer) + تحديثٌ متجدّدٌ لمرّة، كلاهما مُجزّأٌ خادميّاً ومربوطٌ بالجهاز.\nكلُّ ردٍّ يحمل `X-Request-Id` و`X-API-Version`، وكلُّ خطأٍ يحمل `code` آليّاً (لا يُطالَب العميلُ بقراءة العربية) و`request_id`.\nالقفلُ التفاؤليّ عبر `If-Match` (نسخةُ السجل) ⇒ `VERSION_CONFLICT`، وعدمُ الأثرِ عبر `Idempotency-Key` على كلِّ جانبٍ قابلٍ للإعادة.\nترويساتُ السياق/التليمتري (X-Lynomia-*) **تضييقُ عرضٍ ووسمٌ لا تخويل** — راجع `x-context-headers`. المعرّفاتُ الخارجيّة (FCM/APNs/App-Attest/Play-Integrity/الروابط العالميّة/روابط المتجر) **NOT_CONFIGURED** — راجع `x-not-configured`."
     },
     "servers": [
@@ -8524,6 +8524,1317 @@
                 }
             }
         },
+        "/api/mobile/v1/ops/books": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "دفاترُ شركةٍ كما استُوردت من أودو: الربحُ مقابل فترةٍ مماثلة، وما لنا وما علينا بأعماره، والنقدُ الدفتريّ، والتحصيل. وأسماءُ الأطراف (`top`) لمن يراها، وإلا null",
+                "operationId": "mobile_ops_books",
+                "x-route-name": "mobile.ops.books",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "period",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "month · last_month · days30 · quarter · year (الماليّة) · custom"
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "compare",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "previous · last_year"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "companies": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "periods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "comparisons": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "statements": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            },
+                                                            "about": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "profit": {
+                                                    "$ref": "#/components/schemas/OpsBooksStatement"
+                                                },
+                                                "receivable": {
+                                                    "$ref": "#/components/schemas/OpsBooksAging"
+                                                },
+                                                "payable": {
+                                                    "$ref": "#/components/schemas/OpsBooksAging"
+                                                },
+                                                "cash": {
+                                                    "$ref": "#/components/schemas/OpsBooksCash"
+                                                },
+                                                "receipts": {
+                                                    "$ref": "#/components/schemas/OpsBooksReceipts"
+                                                },
+                                                "filters": {
+                                                    "type": "object",
+                                                    "additionalProperties": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "filter_error": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "currency_label": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "names_visible": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/books/aging": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "أعمارُ الذمم في نهاية يوم: بالأطراف لمن يرى أسماءَها، وبالمستندات لغيره ولمن اختار طرفاً أو شريحة (٥٠ للصفحة)",
+                "operationId": "mobile_ops_books_aging",
+                "x-route-name": "mobile.ops.books.aging",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "period",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "month · last_month · days30 · quarter · year (الماليّة) · custom"
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "compare",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "previous · last_year"
+                    },
+                    {
+                        "name": "side",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "receivable (لنا) · payable (علينا)"
+                    },
+                    {
+                        "name": "day",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "نهايةُ أيِّ يوم؛ وإلا فآخرُ الفترة"
+                    },
+                    {
+                        "name": "by",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "parties · documents"
+                    },
+                    {
+                        "name": "party",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مفتاحُ طرف"
+                    },
+                    {
+                        "name": "bucket",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "current · d30 · d60 · d90 · older"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "الصفحة"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "summary": {
+                                                    "$ref": "#/components/schemas/OpsBooksAging"
+                                                },
+                                                "by": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "parties",
+                                                        "documents"
+                                                    ]
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                },
+                                                "page": {
+                                                    "type": "integer"
+                                                },
+                                                "pages": {
+                                                    "type": "integer"
+                                                },
+                                                "filters": {
+                                                    "type": "object",
+                                                    "additionalProperties": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "filter_error": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "currency_label": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "names_visible": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/books/lines": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "سطورُ الدفتر خلف رقم (٥٠ للصفحة): وسائطُه من `open` في سطر القائمة",
+                "operationId": "mobile_ops_books_lines",
+                "x-route-name": "mobile.ops.books.lines",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "account",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مفتاحُ حساب، أو"
+                    },
+                    {
+                        "name": "section",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "قسم"
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "غيابُه = من أوّل قيد"
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "آخرُ يوم، لازم"
+                    },
+                    {
+                        "name": "cash",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "1 = الأطرافُ المقابلة لقيود النقد"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "الصفحة"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "label": {
+                                                    "type": "string"
+                                                },
+                                                "debit": {
+                                                    "type": "string"
+                                                },
+                                                "credit": {
+                                                    "type": "string"
+                                                },
+                                                "total": {
+                                                    "type": "string",
+                                                    "description": "مدينٌ ناقص دائن"
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                },
+                                                "page": {
+                                                    "type": "integer"
+                                                },
+                                                "pages": {
+                                                    "type": "integer"
+                                                },
+                                                "filters": {
+                                                    "type": "object",
+                                                    "additionalProperties": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "filter_error": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "currency_label": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "names_visible": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/books/receipts": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "التحصيلُ من العملاء في فترةٍ ومقابلُها، والدفعاتُ خلفه (٥٠ للصفحة)",
+                "operationId": "mobile_ops_books_receipts",
+                "x-route-name": "mobile.ops.books.receipts",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "period",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "month · last_month · days30 · quarter · year (الماليّة) · custom"
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "compare",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "previous · last_year"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "الصفحة"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "receipts": {
+                                                    "$ref": "#/components/schemas/OpsBooksReceipts"
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                },
+                                                "page": {
+                                                    "type": "integer"
+                                                },
+                                                "pages": {
+                                                    "type": "integer"
+                                                },
+                                                "filters": {
+                                                    "type": "object",
+                                                    "additionalProperties": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "filter_error": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "currency_label": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "names_visible": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/books/statement/{kind}": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "قائمةٌ بسطورها: `kind` = profit (الدخل) · balance (الميزانية في آخر يومٍ من الفترة) · trial (ميزان المراجعة) · cashflow (حركة النقد)",
+                "operationId": "mobile_ops_books_statement",
+                "x-route-name": "mobile.ops.books.statement",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "kind",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": ""
+                    },
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "period",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "month · last_month · days30 · quarter · year (الماليّة) · custom"
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مع custom"
+                    },
+                    {
+                        "name": "compare",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "previous · last_year"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "statement": {
+                                                    "$ref": "#/components/schemas/OpsBooksStatement"
+                                                },
+                                                "filters": {
+                                                    "type": "object",
+                                                    "additionalProperties": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "filter_error": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "currency_label": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "names_visible": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/customers": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "من عملاؤنا ومن نخسره: الشرائحُ بتعريفها، ومن توقّف بعد انتظام، واشتراكاتُ أودو. وبلا حقِّ الأسماء أعدادٌ ومجاميع",
+                "operationId": "mobile_ops_customers",
+                "x-route-name": "mobile.ops.customers",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "companies": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "company": {
+                                                    "type": "string"
+                                                },
+                                                "lists": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "names_visible": {
+                                                    "type": "boolean"
+                                                },
+                                                "as_of": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "notes": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "segments": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "state": {
+                                                            "type": "string"
+                                                        },
+                                                        "reason": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        },
+                                                        "window": {
+                                                            "type": "object",
+                                                            "additionalProperties": true,
+                                                            "nullable": true
+                                                        },
+                                                        "currency": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        },
+                                                        "currency_label": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        },
+                                                        "customers": {
+                                                            "type": "integer"
+                                                        },
+                                                        "total": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        },
+                                                        "segments": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "$ref": "#/components/schemas/OpsCustomerSegment"
+                                                            }
+                                                        },
+                                                        "unnamed": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "amount": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "nullable": true
+                                                        },
+                                                        "cuts": {
+                                                            "type": "object",
+                                                            "additionalProperties": true,
+                                                            "nullable": true
+                                                        },
+                                                        "cuts_currency": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        }
+                                                    }
+                                                },
+                                                "lapsed": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "state": {
+                                                            "type": "string"
+                                                        },
+                                                        "reason": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        },
+                                                        "window": {
+                                                            "type": "object",
+                                                            "additionalProperties": true,
+                                                            "nullable": true
+                                                        },
+                                                        "currency": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        },
+                                                        "currency_label": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        },
+                                                        "regular": {
+                                                            "type": "integer"
+                                                        },
+                                                        "irregular": {
+                                                            "type": "integer"
+                                                        },
+                                                        "count": {
+                                                            "type": "integer"
+                                                        },
+                                                        "important": {
+                                                            "type": "integer"
+                                                        },
+                                                        "rows": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "$ref": "#/components/schemas/OpsLapsedCustomer"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "subscriptions": {
+                                                    "type": "object",
+                                                    "additionalProperties": true
+                                                },
+                                                "followup": {
+                                                    "$ref": "#/components/schemas/OpsCaseFollowUp"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/customers/followup": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "مهمّةٌ واحدةٌ لمن توقّف بقرار إنسان — بلا أسماءٍ في نصِّها",
+                "operationId": "mobile_ops_customers_followup",
+                "x-route-name": "mobile.ops.customers.followup",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "company": {
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "assignee_id": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "due": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "company"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "created": {
+                                                            "type": "boolean"
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/OpsCaseFollowUp"
+                                                }
+                                            ]
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/customers/followup/reject": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "رفضُ اقتراح العملاء بسببه — ولا يعود للحالات نفسِها",
+                "operationId": "mobile_ops_customers_followup_reject",
+                "x-route-name": "mobile.ops.customers.followup_reject",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "company": {
+                                        "type": "string"
+                                    },
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "company",
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "rejected": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/customers/list": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "القائمةُ خلف عددٍ: شريحةٌ أو من توقّف (لمن يرى الأسماء) أو اشتراكاتُ أودو — ٥٠ للصفحة",
+                "operationId": "mobile_ops_customers_list",
+                "x-route-name": "mobile.ops.customers.list",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "list",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مفتاحٌ من `lists`"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "الصفحة"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "company": {
+                                                    "type": "string"
+                                                },
+                                                "kind": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "segment",
+                                                        "lapsed",
+                                                        "subscriptions"
+                                                    ]
+                                                },
+                                                "title": {
+                                                    "type": "string"
+                                                },
+                                                "names_visible": {
+                                                    "type": "boolean"
+                                                },
+                                                "currency": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "currency_label": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "window": {
+                                                    "type": "object",
+                                                    "additionalProperties": true,
+                                                    "nullable": true
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                },
+                                                "page": {
+                                                    "type": "integer"
+                                                },
+                                                "pages": {
+                                                    "type": "integer"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
         "/api/mobile/v1/ops/flows": {
             "get": {
                 "tags": [
@@ -9185,7 +10496,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "product · channel"
+                        "description": "product · channel · customer (لمن يرى أسماء العملاء، وإلا product)"
                     }
                 ],
                 "responses": {
@@ -9860,6 +11171,515 @@
                                                     "type": "boolean"
                                                 }
                                             }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/stock": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "ماذا سينفد ومتى: المتاحُ والبيعُ اليوميّ وأيّامُ التغطية وما هو قادم والكميّةُ المقترحة. كميّاتٌ نصوصٌ عشريّة بلا قيمةٍ ماليّة، والمجهولُ `null` بسببه",
+                "operationId": "mobile_ops_stock",
+                "x-route-name": "mobile.ops.stock",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "state",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "needs · out · short · reorder · ok · idle · unknown · all"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "الصفحة (٥٠)"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "companies": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "company": {
+                                                    "type": "string"
+                                                },
+                                                "states": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                },
+                                                "state": {
+                                                    "type": "string"
+                                                },
+                                                "reason": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "stock": {
+                                                    "$ref": "#/components/schemas/OpsCoverage"
+                                                },
+                                                "sales": {
+                                                    "$ref": "#/components/schemas/OpsCoverage"
+                                                },
+                                                "purchases": {
+                                                    "$ref": "#/components/schemas/OpsCoverage"
+                                                },
+                                                "policy": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "lead": {
+                                                            "type": "integer",
+                                                            "nullable": true
+                                                        },
+                                                        "safety": {
+                                                            "type": "integer"
+                                                        },
+                                                        "order": {
+                                                            "type": "integer"
+                                                        }
+                                                    }
+                                                },
+                                                "unclassified": {
+                                                    "type": "integer"
+                                                },
+                                                "counts": {
+                                                    "type": "object",
+                                                    "additionalProperties": {
+                                                        "type": "integer"
+                                                    }
+                                                },
+                                                "filter": {
+                                                    "type": "string"
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsStockRow"
+                                                    }
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                },
+                                                "page": {
+                                                    "type": "integer"
+                                                },
+                                                "pages": {
+                                                    "type": "integer"
+                                                },
+                                                "followup": {
+                                                    "$ref": "#/components/schemas/OpsCaseFollowUp"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/stock/followup": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "مهمّةٌ واحدةٌ لما ينفد بقرار إنسان — والإعادةُ تعيد المهمّةَ نفسَها. لا أمرَ شراء",
+                "operationId": "mobile_ops_stock_followup",
+                "x-route-name": "mobile.ops.stock.followup",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "company": {
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "assignee_id": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "due": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "company"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "created": {
+                                                            "type": "boolean"
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/OpsCaseFollowUp"
+                                                }
+                                            ]
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/stock/followup/reject": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "رفضُ اقتراح المخزون بسببه — ولا يعود للحالات نفسِها",
+                "operationId": "mobile_ops_stock_followup_reject",
+                "x-route-name": "mobile.ops.stock.followup_reject",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "company": {
+                                        "type": "string"
+                                    },
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "company",
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "rejected": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/stock/item": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "صنفٌ واحدٌ وسجلاتُه: رصيدُه في كلِّ موقع وأوامرُ شرائه التي لم تصل. واسمُ المورّد لمن يرى الأسماء",
+                "operationId": "mobile_ops_stock_item",
+                "x-route-name": "mobile.ops.stock.item",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "item",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مفتاحُ الصنف كما في القائمة"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/OpsStockRow"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "company": {
+                                                            "type": "string"
+                                                        },
+                                                        "state_label": {
+                                                            "type": "string"
+                                                        },
+                                                        "sold_in": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "from": {
+                                                                    "type": "string"
+                                                                },
+                                                                "to": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "nullable": true
+                                                        },
+                                                        "policy": {
+                                                            "type": "object",
+                                                            "additionalProperties": true
+                                                        },
+                                                        "stock": {
+                                                            "$ref": "#/components/schemas/OpsCoverage"
+                                                        },
+                                                        "sales": {
+                                                            "$ref": "#/components/schemas/OpsCoverage"
+                                                        },
+                                                        "purchases": {
+                                                            "$ref": "#/components/schemas/OpsCoverage"
+                                                        },
+                                                        "records": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "levels": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "location": {
+                                                                                "type": "string",
+                                                                                "nullable": true
+                                                                            },
+                                                                            "quantity": {
+                                                                                "type": "string",
+                                                                                "nullable": true
+                                                                            },
+                                                                            "reserved": {
+                                                                                "type": "string",
+                                                                                "nullable": true
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "vendors": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "purchases": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "name": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "day": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "planned": {
+                                                                                "type": "string",
+                                                                                "nullable": true
+                                                                            },
+                                                                            "quantity": {
+                                                                                "type": "string",
+                                                                                "nullable": true
+                                                                            },
+                                                                            "received": {
+                                                                                "type": "string",
+                                                                                "nullable": true
+                                                                            },
+                                                                            "vendor": {
+                                                                                "type": "string",
+                                                                                "nullable": true
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            ]
                                         },
                                         "request_id": {
                                             "type": "string",
@@ -13867,6 +15687,584 @@
             }
         },
         "schemas": {
+            "OpsBooksStatement": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "type": "string",
+                        "description": "`ok` أو سببُ ألّا رقم"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "definition": {
+                        "type": "string"
+                    },
+                    "company_id": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "decimals": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "period": {
+                        "type": "object",
+                        "properties": {
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            },
+                            "days": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "complete_through": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "notes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "columns": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        }
+                    },
+                    "comparison": {
+                        "type": "object",
+                        "properties": {
+                            "mode": {
+                                "type": "string"
+                            },
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            },
+                            "days": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "comparison_reason": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "year_start": {
+                        "type": "string"
+                    },
+                    "figures": {
+                        "type": "object",
+                        "nullable": true,
+                        "additionalProperties": true
+                    },
+                    "gaps": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "code": {
+                                    "type": "string",
+                                    "enum": [
+                                        "unplaced",
+                                        "unbalanced",
+                                        "aging_difference",
+                                        "undated_reconciles"
+                                    ]
+                                },
+                                "amount": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "text": {
+                                    "type": "string"
+                                },
+                                "open": {
+                                    "type": "object",
+                                    "nullable": true,
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "description": "وسائطُ `ops/books/lines` كما هي، أو null إن كان السطرُ حسبةً لا سطورَ خلفها"
+                                }
+                            }
+                        }
+                    },
+                    "lines": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "level": {
+                                    "type": "string",
+                                    "enum": [
+                                        "heading",
+                                        "account",
+                                        "total",
+                                        "gap"
+                                    ]
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "code": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "note": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "amounts": {
+                                    "type": "object",
+                                    "nullable": true,
+                                    "additionalProperties": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "description": "مبالغُ عشريّة. و`null` = مجهولٌ أو بلا أساس، لا صفر"
+                                },
+                                "open": {
+                                    "type": "object",
+                                    "nullable": true,
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "description": "وسائطُ `ops/books/lines` كما هي، أو null إن كان السطرُ حسبةً لا سطورَ خلفها"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "OpsBooksAging": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "type": "string",
+                        "description": "`ok` أو سببُ ألّا رقم"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "definition": {
+                        "type": "string"
+                    },
+                    "company_id": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "decimals": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "period": {
+                        "type": "object",
+                        "properties": {
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            },
+                            "days": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "complete_through": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "notes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "side": {
+                        "type": "string",
+                        "enum": [
+                            "receivable",
+                            "payable"
+                        ]
+                    },
+                    "as_of": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "overdue": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "unapplied": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "documents": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "parties": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "buckets": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string",
+                                    "enum": [
+                                        "current",
+                                        "d30",
+                                        "d60",
+                                        "d90",
+                                        "older"
+                                    ]
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "amount": {
+                                    "type": "string"
+                                },
+                                "documents": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "gaps": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "code": {
+                                    "type": "string",
+                                    "enum": [
+                                        "unplaced",
+                                        "unbalanced",
+                                        "aging_difference",
+                                        "undated_reconciles"
+                                    ]
+                                },
+                                "amount": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "text": {
+                                    "type": "string"
+                                },
+                                "open": {
+                                    "type": "object",
+                                    "nullable": true,
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "description": "وسائطُ `ops/books/lines` كما هي، أو null إن كان السطرُ حسبةً لا سطورَ خلفها"
+                                }
+                            }
+                        }
+                    },
+                    "names": {
+                        "type": "boolean"
+                    },
+                    "top": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "documents": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "string"
+                                },
+                                "oldest_due": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "days_late": {
+                                    "type": "integer"
+                                },
+                                "buckets": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "nullable": true
+                    }
+                }
+            },
+            "OpsBooksCash": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "type": "string",
+                        "description": "`ok` أو سببُ ألّا رقم"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "definition": {
+                        "type": "string"
+                    },
+                    "company_id": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "decimals": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "period": {
+                        "type": "object",
+                        "properties": {
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            },
+                            "days": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "complete_through": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "notes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "as_of": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "accounts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "code": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "amount": {
+                                    "type": "string"
+                                },
+                                "open": {
+                                    "type": "object",
+                                    "nullable": true,
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "description": "وسائطُ `ops/books/lines` كما هي، أو null إن كان السطرُ حسبةً لا سطورَ خلفها"
+                                }
+                            }
+                        }
+                    },
+                    "weeks": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "day": {
+                                    "type": "string"
+                                },
+                                "amount": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "OpsBooksReceipts": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "type": "string",
+                        "description": "`ok` أو سببُ ألّا رقم"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "definition": {
+                        "type": "string"
+                    },
+                    "company_id": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "decimals": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "period": {
+                        "type": "object",
+                        "properties": {
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            },
+                            "days": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "complete_through": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "notes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "comparison": {
+                        "type": "object",
+                        "properties": {
+                            "mode": {
+                                "type": "string"
+                            },
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            },
+                            "days": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "comparison_reason": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "current": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "previous": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "delta": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "pct": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "pct_reason": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "direction": {
+                        "type": "string",
+                        "enum": [
+                            "up",
+                            "down",
+                            "flat",
+                            "unknown"
+                        ]
+                    },
+                    "count": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "unclassified": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "دفعاتٌ لا يُعرف أهي تحويلٌ داخليّ، وقد عُدّت"
+                    }
+                }
+            },
             "OpsDaily": {
                 "type": "object",
                 "properties": {
@@ -14369,6 +16767,257 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "OpsCoverage": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "type": "string"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "as_of": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "complete_through": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "notes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "OpsStockRow": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "class": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "out",
+                            "short",
+                            "reorder",
+                            "ok",
+                            "idle",
+                            "unknown"
+                        ]
+                    },
+                    "why": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "on_hand": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "reserved": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "free": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "rate": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "rate_days": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "sold": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "cover": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "runs_out": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "incoming": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "dead": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "arrives": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "late": {
+                        "type": "boolean"
+                    },
+                    "lead": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "lead_from": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "lead_orders": {
+                        "type": "integer"
+                    },
+                    "suggest": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "suggest_why": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                }
+            },
+            "OpsCaseFollowUp": {
+                "type": "object",
+                "properties": {
+                    "task": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            },
+                            "status": {
+                                "type": "string"
+                            },
+                            "open": {
+                                "type": "boolean"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "taken": {
+                        "type": "boolean"
+                    },
+                    "proposed": {
+                        "type": "boolean"
+                    },
+                    "can_decide": {
+                        "type": "boolean"
+                    },
+                    "draft": {
+                        "type": "object",
+                        "properties": {
+                            "title": {
+                                "type": "string"
+                            },
+                            "due": {
+                                "type": "string"
+                            },
+                            "body": {
+                                "type": "string"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "assignees": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "OpsLapsedCustomer": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "orders": {
+                        "type": "integer"
+                    },
+                    "visits": {
+                        "type": "integer"
+                    },
+                    "first": {
+                        "type": "string"
+                    },
+                    "last": {
+                        "type": "string"
+                    },
+                    "silent": {
+                        "type": "integer"
+                    },
+                    "every": {
+                        "type": "string"
+                    },
+                    "longest": {
+                        "type": "integer"
+                    },
+                    "missed": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "type": "string"
+                    },
+                    "important": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "OpsCustomerSegment": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "says": {
+                        "type": "string"
+                    },
+                    "condition": {
+                        "type": "string"
+                    },
+                    "customers": {
+                        "type": "integer"
+                    },
+                    "amount": {
+                        "type": "string"
+                    },
+                    "share": {
+                        "type": "string",
+                        "nullable": true
                     }
                 }
             },
@@ -16298,12 +18947,16 @@
             "AppScreen": {
                 "type": "object",
                 "nullable": true,
-                "description": "شاشةٌ لا سجلَّ وراءها (مبيعاتُ شركةٍ في فترة) — وغيرُ المعروف منها يُعامَل كغيابها",
+                "description": "شاشةٌ لا سجلَّ وراءها (مبيعاتُ شركةٍ في فترة، أو دفاترُها و`params.view` أيُّ شاشاتها، أو مخزونُها أو صنفٌ منه، أو عملاؤها) — وغيرُ المعروف منها يُعامَل كغيابها",
                 "properties": {
                     "name": {
                         "type": "string",
                         "enum": [
-                            "sales"
+                            "sales",
+                            "books",
+                            "stock",
+                            "stock_item",
+                            "customers"
                         ]
                     },
                     "params": {
@@ -16344,6 +18997,13 @@
                     },
                     "resolved": {
                         "type": "boolean"
+                    },
+                    "edited": {
+                        "type": "boolean"
+                    },
+                    "task_id": {
+                        "type": "string",
+                        "nullable": true
                     },
                     "has_attachment": {
                         "type": "boolean"

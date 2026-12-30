@@ -5,7 +5,6 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
@@ -43,10 +42,6 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
   bool _saving = false;
   bool _dirty = false;
   bool _more = false;
-
-  /// مفتاح idempotency ثابت لعملية الحفظ الواحدة عبر إعادة المحاولة (§58)؛
-  /// يتجدد بعد نجاح أو تعديل جديد.
-  String _opKey = const Uuid().v4();
 
   bool get isEdit => widget.recordId != null;
 
@@ -151,10 +146,9 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
                 body,
                 ifMatchVersion: _existing?.version,
               )
-            : c.modules.create(widget.module, body, idempotencyKey: _opKey),
+            : c.modules.create(widget.module, body),
       );
       if (!mounted) return;
-      _opKey = const Uuid().v4();
       _dirty = false;
       lynToast(context, isEdit ? l.recordSaved : l.recordCreated);
       context.pop();
@@ -198,7 +192,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
       }
     } on NetworkException {
       if (!mounted) return;
-      // المفتاح نفسه يبقى — إعادة المحاولة لا تنشئ سجلين (§58).
+      // إعادة الحفظ نفسه تحمل مفتاحه (`sendOnce`) — لا سجلين (§58).
       lynToast(context, l.errNetwork, error: true);
     } finally {
       if (mounted) setState(() => _saving = false);

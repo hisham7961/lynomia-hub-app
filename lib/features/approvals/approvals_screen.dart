@@ -5,7 +5,6 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../core/api/api_envelope.dart';
 import '../../core/errors/api_exception.dart';
@@ -184,9 +183,6 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
   /// القرار الذي سجله الخادم الآن — يُختم على الورقة.
   bool? _decided;
 
-  /// مفتاح ثابت للقرار الواحد — إعادة المحاولة لا تحسم مرتين (§58).
-  String _decisionKey = const Uuid().v4();
-
   Future<void> _decide(bool approve) async {
     final l = context.l;
     final c = context.hub;
@@ -206,15 +202,9 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
     try {
       await runWithStepUp(
         context,
-        () => c.approvals.decide(
-          widget.id,
-          approve: approve,
-          note: note,
-          idempotencyKey: _decisionKey,
-        ),
+        () => c.approvals.decide(widget.id, approve: approve, note: note),
       );
       if (!mounted) return;
-      _decisionKey = const Uuid().v4();
       HapticFeedback.mediumImpact();
       setState(() => _decided = approve);
       await _view.currentState?.reload();
@@ -222,7 +212,6 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
       if (!mounted) return;
       if (e.code == ApiErrorCode.versionConflict) {
         // الطلب تقادم — السجل تغير بعد التقديم (§54): تحديث ثم قرار جديد.
-        _decisionKey = const Uuid().v4();
         lynToast(context, l.approvalStale, error: true);
         await _view.currentState?.reload();
       } else {

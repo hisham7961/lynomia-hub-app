@@ -111,6 +111,43 @@ class ScriptedHttpClient extends http.BaseClient {
   }
 }
 
+/// رد بلا غلاف `data` — كما ترد `tracking/*` و`identity/resolve`.
+http.Response rawJson(Map<String, dynamic> body, [int status = 200]) =>
+    http.Response.bytes(
+      utf8.encode(jsonEncode(body)),
+      status,
+      headers: {'content-type': 'application/json; charset=utf-8'},
+    );
+
+/// موقع يُبث بيد الاختبار.
+class FakeLocationSource implements LocationSource {
+  bool allowed = true;
+  LocationFix? here;
+  StreamController<LocationFix>? _live;
+
+  bool get listening => _live?.hasListener ?? false;
+
+  void move(int i) => _live!.add(fix(i));
+  void lose() => _live!.addError(StateError('خدمة الموقع مطفأة'));
+
+  static LocationFix fix(int i) => LocationFix(
+    lat: 29 + i / 1000,
+    lng: 48,
+    at: DateTime.utc(2026, 9, 8, 10, 0, i),
+    accuracy: 8,
+  );
+
+  @override
+  Future<bool> ensurePermission() async => allowed;
+
+  @override
+  Future<LocationFix> current() async => here ?? (throw StateError('لا موقع'));
+
+  @override
+  Stream<LocationFix> positions() =>
+      (_live = StreamController<LocationFix>()).stream;
+}
+
 http.Response okData(
   Map<String, dynamic> data, {
   int status = 200,

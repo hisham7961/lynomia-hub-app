@@ -4,8 +4,6 @@
 /// والتطبيق يعرضه كما هو — لا بيانات مختلقة عند خلاء الخادم.
 library;
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/api/api_client.dart';
 import '../../core/api/json.dart';
 import 'portal_models.dart';
@@ -81,9 +79,9 @@ class PortalRepository {
     String? project,
     String? client,
     bool force = false,
-    required String idempotencyKey,
+    String? idempotencyKey,
   }) async => J(
-    await api.sendData(
+    await api.sendOnce(
       'POST',
       'portal/tickets',
       body: {
@@ -98,12 +96,8 @@ class PortalRepository {
     ),
   );
 
-  Future<void> replyTicket(String id, String body) => api.sendData(
-    'POST',
-    'portal/tickets/$id/reply',
-    body: {'body': body},
-    idempotencyKey: const Uuid().v4(),
-  );
+  Future<void> replyTicket(String id, String body) =>
+      api.sendOnce('POST', 'portal/tickets/$id/reply', body: {'body': body});
 
   Future<List<T>> _list<T>(
     String path,

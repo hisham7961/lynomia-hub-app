@@ -274,6 +274,58 @@ void main() {
     });
   });
 
+  group('مفتاح الفعل لا المحاولة (§58)', () {
+    test(
+      'انقطاع ثم إعادة الفعل نفسه: المفتاح نفسه؛ وبعد النجاح جديد',
+      () async {
+        await h.seedSession();
+        var down = true;
+        h.transport.on('POST fin/1/pay', (_) {
+          if (down) throw http.ClientException('timeout');
+          return okData({'ok': true});
+        });
+        Future<void> pay(String amount) =>
+            h.container.extras.pay('1', {'amount': amount});
+        List<String?> keys() => [
+          for (final r in h.transport.sent('POST fin/1/pay'))
+            r.headers['Idempotency-Key'],
+        ];
+
+        await expectLater(pay('10'), throwsA(isA<NetworkException>()));
+        await expectLater(pay('10'), throwsA(isA<NetworkException>()));
+        down = false;
+        await pay('10');
+        expect(keys().toSet(), hasLength(1), reason: 'دفعة واحدة مهما أعيدت');
+
+        await pay('10');
+        await pay('12');
+        expect(keys().toSet(), hasLength(3), reason: 'فعل جديد بمفتاح جديد');
+      },
+    );
+
+    test('رفض معلوم يُسقط المفتاح، والعطل الغامض يبقيه', () async {
+      await h.seedSession();
+      final keys = <String?>[];
+      var status = 422;
+      h.transport.on('POST x', (r) {
+        keys.add(r.headers['Idempotency-Key']);
+        return apiError('VALIDATION_FAILED', status);
+      });
+      Future<void> send() => expectLater(
+        h.container.api.sendOnce('POST', 'x', body: {'a': 1}),
+        throwsA(isA<ApiException>()),
+      );
+      await send();
+      await send();
+      expect(keys.toSet(), hasLength(2));
+      keys.clear();
+      status = 500;
+      await send();
+      await send();
+      expect(keys.toSet(), hasLength(1));
+    });
+  });
+
   group('ETag (§44)', () {
     test('304 تعاد notModified بلا حمولة', () async {
       await h.seedSession();

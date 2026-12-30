@@ -4,7 +4,6 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../core/api/json.dart';
 import '../../core/errors/api_exception.dart';
@@ -106,7 +105,6 @@ class _NewTicketState extends State<_NewTicket> {
   String? _project, _client;
   bool _busy = false;
   J? _twin;
-  String _key = const Uuid().v4();
 
   @override
   void dispose() {
@@ -126,7 +124,6 @@ class _NewTicketState extends State<_NewTicket> {
         project: _project,
         client: _client,
         force: force,
-        idempotencyKey: _key,
       );
       if (!mounted) return;
       lynToast(context, context.l.ticketsSent);
@@ -134,8 +131,6 @@ class _NewTicketState extends State<_NewTicket> {
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.details['reason'] == 'duplicate_ticket') {
-        // التأكيد طلب جديد بحمولة أخرى — مفتاح جديد.
-        _key = const Uuid().v4();
         setState(
           () => _twin = J(e.details.cast<String, dynamic>()).o('duplicate'),
         );

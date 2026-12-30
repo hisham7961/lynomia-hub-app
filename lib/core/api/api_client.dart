@@ -97,10 +97,10 @@ class ApiRawResponse {
 
   Map<String, dynamic> get dataMap {
     final j = json;
-    if (j is Map && j['data'] is Map) {
-      return (j['data'] as Map).cast<String, dynamic>();
-    }
-    return const {};
+    if (j is! Map) return const {};
+    if (j['data'] is Map) return (j['data'] as Map).cast<String, dynamic>();
+    // نقاط ترد بلا غلاف `data` خلاف المواصفة: `tracking/*` و`identity/resolve`.
+    return j.containsKey('data') ? const {} : j.cast<String, dynamic>();
   }
 
   List<dynamic> get dataList {
@@ -413,6 +413,43 @@ class ApiClient {
     AuthMode auth = AuthMode.required,
   }) async =>
       (await send(ApiRequest('GET', path, query: query, auth: auth))).dataMap;
+
+  /// كتابات انقطعت قبل ردها: قد تكون نُفذت، فإعادتها نفسها تحمل مفتاحها نفسه.
+  final Map<String, ({String key, DateTime at})> _unsettled = {};
+  static const _unsettledFor = Duration(minutes: 15);
+
+  /// كتابة بمفتاح idempotency يخص **الفعل** لا المحاولة (§58): ضغط الزر ثانية
+  /// بعد مهلة لا يدفع مرتين ولا يرسل الرسالة مرتين. ومتى عُرف المصير سقط المفتاح.
+  Future<Map<String, dynamic>> sendOnce(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+    String? idempotencyKey,
+  }) async {
+    if (idempotencyKey != null) {
+      return sendData(method, path, body: body, idempotencyKey: idempotencyKey);
+    }
+    final now = DateTime.now();
+    _unsettled.removeWhere((_, v) => now.difference(v.at) > _unsettledFor);
+    final what = '$method $path ${jsonEncode(body)}';
+    final key = _unsettled[what]?.key ?? const Uuid().v4();
+    _unsettled[what] = (key: key, at: now);
+    try {
+      final data = await sendData(
+        method,
+        path,
+        body: body,
+        idempotencyKey: key,
+      );
+      _unsettled.remove(what);
+      return data;
+    } on ApiException catch (e) {
+      if (e.httpStatus < 500 && e.code != ApiErrorCode.idempotencyInProgress) {
+        _unsettled.remove(what);
+      }
+      rethrow;
+    }
+  }
 
   /// POST/PUT يعيد كائن `data`.
   Future<Map<String, dynamic>> sendData(

@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter/services.dart';
 
 import 'icons.dart';
@@ -173,6 +174,7 @@ class LynRow extends StatelessWidget {
     this.trailing,
     this.onTap,
     this.titleLines = 1,
+    this.subtitleLines = 2,
     this.strong = false,
     this.hue,
   });
@@ -189,6 +191,7 @@ class LynRow extends StatelessWidget {
   final Widget? trailing;
   final VoidCallback? onTap;
   final int titleLines;
+  final int subtitleLines;
   final bool strong;
   final Hue? hue;
 
@@ -224,7 +227,7 @@ class LynRow extends StatelessWidget {
                     if (subtitle?.isNotEmpty ?? false)
                       Text(
                         isolateParts(subtitle!),
-                        maxLines: 2,
+                        maxLines: subtitleLines,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.bodySmall,
                       ),
@@ -491,7 +494,7 @@ class KpiStrip extends StatelessWidget {
 }
 
 /// شرائح ترشيح أفقية.
-class FilterChips<T> extends StatelessWidget {
+class FilterChips<T> extends StatefulWidget {
   const FilterChips({
     super.key,
     required this.items,
@@ -506,20 +509,47 @@ class FilterChips<T> extends StatelessWidget {
   final ValueChanged<T> onChanged;
 
   @override
+  State<FilterChips<T>> createState() => _FilterChipsState<T>();
+}
+
+class _FilterChipsState<T> extends State<FilterChips<T>> {
+  final _selected = GlobalKey();
+  late final T _first = widget.value;
+
+  /// المختار من رابط قد يقع خارج العرض: الصف وحده يتحرك إليه عند الفتح.
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final chip = _selected.currentContext;
+      final at = chip == null
+          ? null
+          : Scrollable.maybeOf(chip, axis: Axis.horizontal)?.position;
+      if (at == null) return;
+      final box = chip!.findRenderObject()!;
+      final to = RenderAbstractViewport.of(box).getOffsetToReveal(box, 1);
+      if (to.offset > at.pixels) {
+        at.jumpTo(to.offset.clamp(0, at.maxScrollExtent));
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    padding: padding,
+    padding: widget.padding,
     child: Row(
       children: [
-        for (final (v, label) in items)
+        for (final (v, label) in widget.items)
           Padding(
+            key: v == _first ? _selected : null,
             padding: const EdgeInsetsDirectional.only(end: Gap.s),
             child: ChoiceChip(
               label: Text(label),
-              selected: v == value,
+              selected: v == widget.value,
               onSelected: (_) {
                 HapticFeedback.selectionClick();
-                onChanged(v);
+                widget.onChanged(v);
               },
             ),
           ),

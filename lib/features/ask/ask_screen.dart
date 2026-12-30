@@ -290,13 +290,13 @@ class _Figures extends StatelessWidget {
                     Text(
                       m.has('value')
                           ? '${m.str('label')}: ${ltr('${groupNum(m.str('value'))}${m.str('unit') == 'percent' ? '%' : ''}')} ${m.str('currency')}'
-                          : m.str('label'),
+                          : '${m.str('label')}: ${l.stockUnknown}',
                       style: context.text.titleSmall,
                     ),
                     Text(
                       [
                         if (m.has('from'))
-                          l.salesFromTo(m.str('from'), m.str('to')),
+                          l.salesFromTo(ltr(m.str('from')), ltr(m.str('to'))),
                         m.str('definition'),
                       ].join('. '),
                       style: context.text.bodySmall,

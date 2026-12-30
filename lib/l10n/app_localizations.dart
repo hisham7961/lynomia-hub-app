@@ -4525,6 +4525,984 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'افتح الأرقام ومستنداتها'**
   String get askOpenFigures;
+
+  /// No description provided for @daysN.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{0 يوم} one{يوم واحد} two{يومان} few{{n} أيام} many{{n} يوماً} other{{n} يوم}}'**
+  String daysN(int n);
+
+  /// No description provided for @figuresSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أين هذه الأرقام'**
+  String get figuresSource;
+
+  /// No description provided for @figuresNotThrough.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يكتمل الاستيراد بعد'**
+  String get figuresNotThrough;
+
+  /// No description provided for @figuresAsOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر يوم مكتمل: {day}'**
+  String figuresAsOf(String day);
+
+  /// No description provided for @figuresOneTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُنشأ مهمة واحدة لهذه الشركة، ورابطها يعود إلى هذه الأرقام.'**
+  String get figuresOneTask;
+
+  /// No description provided for @figuresLastTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتابعة السابقة'**
+  String get figuresLastTask;
+
+  /// No description provided for @figuresTaskExists.
+  ///
+  /// In ar, this message translates to:
+  /// **'لهذه الشركة مهمة متابعة مفتوحة، وهذه هي'**
+  String get figuresTaskExists;
+
+  /// No description provided for @booksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفاتر الشركة'**
+  String get booksTitle;
+
+  /// No description provided for @booksAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'الربح، وما لنا وما علينا، والنقد'**
+  String get booksAbout;
+
+  /// No description provided for @booksProfit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الربح في الدفاتر'**
+  String get booksProfit;
+
+  /// No description provided for @booksLoss.
+  ///
+  /// In ar, this message translates to:
+  /// **'خسارة في الدفاتر'**
+  String get booksLoss;
+
+  /// No description provided for @booksUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name}: غير متاح'**
+  String booksUnavailable(String name);
+
+  /// No description provided for @booksNoCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مقارنة: {why}'**
+  String booksNoCompare(String why);
+
+  /// No description provided for @booksAgainst.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقابل {from} إلى {to}'**
+  String booksAgainst(String from, String to);
+
+  /// No description provided for @booksWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان {v}'**
+  String booksWas(String v);
+
+  /// No description provided for @booksIncome.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيراد الدفاتر'**
+  String get booksIncome;
+
+  /// No description provided for @booksCost.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكلفة المبيعات'**
+  String get booksCost;
+
+  /// No description provided for @booksExpenses.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصروفات'**
+  String get booksExpenses;
+
+  /// No description provided for @booksNet.
+  ///
+  /// In ar, this message translates to:
+  /// **'الربح'**
+  String get booksNet;
+
+  /// No description provided for @booksNetLoss.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخسارة'**
+  String get booksNetLoss;
+
+  /// No description provided for @booksNoGross.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تكلفة مبيعات مرحّلة في هذه الفترة، فلا يُحسب ربح إجمالي.'**
+  String get booksNoGross;
+
+  /// No description provided for @booksUs.
+  ///
+  /// In ar, this message translates to:
+  /// **'لنا'**
+  String get booksUs;
+
+  /// No description provided for @booksThem.
+  ///
+  /// In ar, this message translates to:
+  /// **'علينا'**
+  String get booksThem;
+
+  /// No description provided for @booksReceivable.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستحق لنا'**
+  String get booksReceivable;
+
+  /// No description provided for @booksPayable.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستحق علينا'**
+  String get booksPayable;
+
+  /// No description provided for @booksDayEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'في نهاية {day}'**
+  String booksDayEnd(String day);
+
+  /// No description provided for @booksOverdue.
+  ///
+  /// In ar, this message translates to:
+  /// **'منها متأخر {v}'**
+  String booksOverdue(String v);
+
+  /// No description provided for @booksUnapplied.
+  ///
+  /// In ar, this message translates to:
+  /// **'منها {v} دفعات وإشعارات لم تُطابق بفواتيرها بعد.'**
+  String booksUnapplied(String v);
+
+  /// No description provided for @booksLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'متأخر منذ {days}'**
+  String booksLate(String days);
+
+  /// No description provided for @booksNotDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يستحق بعد'**
+  String get booksNotDue;
+
+  /// No description provided for @booksCredit.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفعات لم تُطابق بعد'**
+  String get booksCredit;
+
+  /// No description provided for @booksAllParties.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الأطراف ({n})'**
+  String booksAllParties(int n);
+
+  /// No description provided for @booksOpenDocs.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح المستندات ({n})'**
+  String booksOpenDocs(int n);
+
+  /// No description provided for @booksNamesHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسماء الأطراف لا تظهر لحسابك.'**
+  String get booksNamesHidden;
+
+  /// No description provided for @booksNothingUs.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء مستحق لنا في ذلك اليوم.'**
+  String get booksNothingUs;
+
+  /// No description provided for @booksNothingThem.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء مستحق علينا في ذلك اليوم.'**
+  String get booksNothingThem;
+
+  /// No description provided for @booksNothingHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء مفتوح بهذا الشرط في ذلك اليوم.'**
+  String get booksNothingHere;
+
+  /// No description provided for @booksCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقد في الدفتر'**
+  String get booksCash;
+
+  /// No description provided for @booksReceipts.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحصيل من العملاء'**
+  String get booksReceipts;
+
+  /// No description provided for @booksStatements.
+  ///
+  /// In ar, this message translates to:
+  /// **'القوائم'**
+  String get booksStatements;
+
+  /// No description provided for @booksStProfit.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة الدخل'**
+  String get booksStProfit;
+
+  /// No description provided for @booksStBalance.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميزانية العمومية'**
+  String get booksStBalance;
+
+  /// No description provided for @booksStTrial.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزان المراجعة'**
+  String get booksStTrial;
+
+  /// No description provided for @booksStCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'حركة النقد'**
+  String get booksStCash;
+
+  /// No description provided for @booksIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبالغ بـ{cur}'**
+  String booksIn(String cur);
+
+  /// No description provided for @booksTrialEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا حساب عليه رصيد أو حركة حتى هذا اليوم.'**
+  String get booksTrialEmpty;
+
+  /// No description provided for @booksLines.
+  ///
+  /// In ar, this message translates to:
+  /// **'سطور الدفتر'**
+  String get booksLines;
+
+  /// No description provided for @booksLinesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا سطور مرحّلة بهذه الشروط.'**
+  String get booksLinesEmpty;
+
+  /// No description provided for @booksFromStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أول قيد حتى {to}'**
+  String booksFromStart(String to);
+
+  /// No description provided for @booksCashSides.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطراف المقابلة لقيود النقد'**
+  String get booksCashSides;
+
+  /// No description provided for @booksDebit.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدين'**
+  String get booksDebit;
+
+  /// No description provided for @booksCredit2.
+  ///
+  /// In ar, this message translates to:
+  /// **'دائن'**
+  String get booksCredit2;
+
+  /// No description provided for @booksDebitLessCredit.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدين ناقص دائن'**
+  String get booksDebitLessCredit;
+
+  /// No description provided for @booksShown.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعروض: {what}'**
+  String booksShown(String what);
+
+  /// No description provided for @booksShowAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get booksShowAll;
+
+  /// No description provided for @booksParties.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطراف'**
+  String get booksParties;
+
+  /// No description provided for @booksDocuments.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات'**
+  String get booksDocuments;
+
+  /// No description provided for @booksAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get booksAll;
+
+  /// No description provided for @booksDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستحقاق {day}'**
+  String booksDue(String day);
+
+  /// No description provided for @booksOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أصل {v}'**
+  String booksOf(String v);
+
+  /// No description provided for @booksNegative.
+  ///
+  /// In ar, this message translates to:
+  /// **'السالب دفعة أو إشعار لم يُطابق بفاتورته بعد.'**
+  String get booksNegative;
+
+  /// No description provided for @booksReceiptsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا دفعة من عميل في هذه الفترة. هذا صفر مقروء من المصدر.'**
+  String get booksReceiptsEmpty;
+
+  /// No description provided for @booksUnclear.
+  ///
+  /// In ar, this message translates to:
+  /// **'قد تكون تحويلاً داخلياً'**
+  String get booksUnclear;
+
+  /// No description provided for @booksSourceNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'القيود المرحّلة كما استُوردت من أودو للقراءة. لا يدخل فيها قيد مسجل في Hub.'**
+  String get booksSourceNote;
+
+  /// No description provided for @stockTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا سينفد ومتى'**
+  String get stockTitle;
+
+  /// No description provided for @stockAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'من مخزون أودو وأوامر بيعه وشرائه'**
+  String get stockAbout;
+
+  /// No description provided for @stockNeeds.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{لا صنف يحتاج قراراً الآن} one{صنف واحد يحتاج قراراً} two{صنفان يحتاجان قراراً} few{{n} أصناف تحتاج قراراً} many{{n} صنفاً يحتاج قراراً} other{{n} صنف يحتاج قراراً}}'**
+  String stockNeeds(int n);
+
+  /// No description provided for @stockQtyUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكميات غير معلومة'**
+  String get stockQtyUnknown;
+
+  /// No description provided for @stockRateUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'معدل البيع غير معلوم: {why}. المعروض الكميات وحدها.'**
+  String stockRateUnknown(String why);
+
+  /// No description provided for @stockOrdersUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما طُلب من الموردين غير معلوم: {why}. فلا تُقترح كمية، ولا يُحكم على صنف قد يكون توريده في الطريق.'**
+  String stockOrdersUnknown(String why);
+
+  /// No description provided for @stockNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أصناف مخزنية في المصدر لهذه الشركة.'**
+  String get stockNone;
+
+  /// No description provided for @stockNoneState.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا صنف في هذه الحال.'**
+  String get stockNoneState;
+
+  /// No description provided for @stockNotJudged.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير معلومة ولم يُحكم عليها: {n}'**
+  String stockNotJudged(int n);
+
+  /// No description provided for @stockScale.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشريط أيام يكفيها المتاح، والعلامة موعد وصول التوريد أو مهلة طلب جديد. المقياس 60 يوماً.'**
+  String get stockScale;
+
+  /// No description provided for @stockFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتاح {v}'**
+  String stockFree(String v);
+
+  /// No description provided for @stockRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُباع {v} كل يوم'**
+  String stockRate(String v);
+
+  /// No description provided for @stockComing.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الطريق {v}'**
+  String stockComing(String v);
+
+  /// No description provided for @stockComingOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الطريق {v} تصل {day}'**
+  String stockComingOn(String v, String day);
+
+  /// No description provided for @stockComingLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الطريق {v} فات موعدها'**
+  String stockComingLate(String v);
+
+  /// No description provided for @stockClass.
+  ///
+  /// In ar, this message translates to:
+  /// **'{c, select, A{فئة أ} B{فئة ب} C{فئة ج} other{بلا مساهمة}}'**
+  String stockClass(String c);
+
+  /// No description provided for @stockOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا رصيد'**
+  String get stockOut;
+
+  /// No description provided for @stockNoSales.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا بيع في 90 يوماً'**
+  String get stockNoSales;
+
+  /// No description provided for @stockOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب نحو {v}'**
+  String stockOrder(String v);
+
+  /// No description provided for @stockOwnTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابِع ما ينفد بمهمة'**
+  String get stockOwnTask;
+
+  /// No description provided for @stockProposedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترحها راصد المخزون من الأصناف التي تنفد قبل توريدها. لا تُنشأ حتى تعتمدها.'**
+  String get stockProposedNote;
+
+  /// No description provided for @stockRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفض الاقتراح، ولن يعود للأصناف نفسها'**
+  String get stockRejected;
+
+  /// No description provided for @stockHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تُحسب'**
+  String get stockHow;
+
+  /// No description provided for @stockHowFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتاح: مجموع المواقع الداخلية ناقص المحجوز.'**
+  String get stockHowFree;
+
+  /// No description provided for @stockHowRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيع اليومي: كمية الأوامر المؤكدة في آخر 90 يوماً مكتملاً على أيامها. وأيام النفاد تُنزل المعدل عن الطلب الحقيقي.'**
+  String get stockHowRate;
+
+  /// No description provided for @stockHowLead.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهلة التوريد: من يوم الطلب إلى الموعد المخطط في ثلاثة أوامر وصلت كاملة، وإلا فمن الإعدادات: {v}.'**
+  String stockHowLead(String v);
+
+  /// No description provided for @stockLeadUnset.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُدخل'**
+  String get stockLeadUnset;
+
+  /// No description provided for @stockHowSuggest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاقتراح: ما يكفي المهلة واحتياطاً {safety} ومدة طلب {order}، ناقص المتاح وما في الطريق. ولا يُنشأ من هنا أمر شراء.'**
+  String stockHowSuggest(String safety, String order);
+
+  /// No description provided for @stockUnclassified.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصناف بيعت ولم يقل المصدر أهي مخزون، فهي خارج القائمة: {n}'**
+  String stockUnclassified(int n);
+
+  /// No description provided for @stockRunsOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينفد نحو {day}'**
+  String stockRunsOut(String day);
+
+  /// No description provided for @stockOutNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا رصيد متاحاً الآن'**
+  String get stockOutNow;
+
+  /// No description provided for @stockWhenUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى ينفد: غير معلوم'**
+  String get stockWhenUnknown;
+
+  /// No description provided for @stockLasts.
+  ///
+  /// In ar, this message translates to:
+  /// **'يكفيها المتاح'**
+  String get stockLasts;
+
+  /// No description provided for @stockGap.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days} بلا رصيد قبل وصول التوريد'**
+  String stockGap(String days);
+
+  /// No description provided for @stockArrivesOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصل التوريد {day}'**
+  String stockArrivesOn(String day);
+
+  /// No description provided for @stockIfOrdered.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو طُلب اليوم وصل بعد {days}'**
+  String stockIfOrdered(String days);
+
+  /// No description provided for @stockSuggestWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكفي مهلة التوريد {lead} واحتياطاً {safety} ومدة طلب {order}، بعد طرح المتاح وما في الطريق.'**
+  String stockSuggestWhy(String lead, String safety, String order);
+
+  /// No description provided for @stockNoSuggest.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا كمية مقترحة: {why}.'**
+  String stockNoSuggest(String why);
+
+  /// No description provided for @stockOnHand.
+  ///
+  /// In ar, this message translates to:
+  /// **'في المواقع الداخلية'**
+  String get stockOnHand;
+
+  /// No description provided for @stockReserved.
+  ///
+  /// In ar, this message translates to:
+  /// **'محجوز منها'**
+  String get stockReserved;
+
+  /// No description provided for @stockAvailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتاح'**
+  String get stockAvailable;
+
+  /// No description provided for @stockSold.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيع في {days}'**
+  String stockSold(String days);
+
+  /// No description provided for @stockDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيع اليومي'**
+  String get stockDaily;
+
+  /// No description provided for @stockIncoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'طُلب ولم يصل'**
+  String get stockIncoming;
+
+  /// No description provided for @stockLead.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهلة التوريد المخططة'**
+  String get stockLead;
+
+  /// No description provided for @stockLeadItem.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أوامر شراء لهذا الصنف وصلت كاملة: {n}'**
+  String stockLeadItem(int n);
+
+  /// No description provided for @stockLeadVendor.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أوامر شراء من مورده الأخير وصلت كاملة: {n}'**
+  String stockLeadVendor(int n);
+
+  /// No description provided for @stockLeadSetting.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الإعدادات'**
+  String get stockLeadSetting;
+
+  /// No description provided for @stockUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير معلوم'**
+  String get stockUnknown;
+
+  /// No description provided for @stockPurchases.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوامر الشراء التي لم تصل كاملة'**
+  String get stockPurchases;
+
+  /// No description provided for @stockPurchasesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أمر شراء مؤكداً ينتظر الوصول.'**
+  String get stockPurchasesNone;
+
+  /// No description provided for @stockDead.
+  ///
+  /// In ar, this message translates to:
+  /// **'منها {v} فات موعدها بأكثر من 60 يوماً، فلا يُعوّل عليها في الحساب.'**
+  String stockDead(String v);
+
+  /// No description provided for @stockReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل {a} من {b}'**
+  String stockReceived(String a, String b);
+
+  /// No description provided for @stockPlanned.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد {day}'**
+  String stockPlanned(String day);
+
+  /// No description provided for @stockNoPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا موعد'**
+  String get stockNoPlan;
+
+  /// No description provided for @stockWhere.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين هو'**
+  String get stockWhere;
+
+  /// No description provided for @stockWhereNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا رصيد له في أي موقع. وهو صنف مخزني، فرصيده صفر.'**
+  String get stockWhereNone;
+
+  /// No description provided for @stockNoPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقع بلا اسم'**
+  String get stockNoPlace;
+
+  /// No description provided for @stockHeld.
+  ///
+  /// In ar, this message translates to:
+  /// **'محجوز {v}'**
+  String stockHeld(String v);
+
+  /// No description provided for @stockSalesDocs.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوامر البيع خلف هذا المعدل'**
+  String get stockSalesDocs;
+
+  /// No description provided for @customersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عملاؤنا ومن نخسره'**
+  String get customersTitle;
+
+  /// No description provided for @customersAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشرائح ومن توقف عن الشراء'**
+  String get customersAbout;
+
+  /// No description provided for @customersHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسماء العملاء محجوبة عن حسابك، فتظهر هنا الأعداد والمجاميع وحدها.'**
+  String get customersHidden;
+
+  /// No description provided for @customersLapsed.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{لم يتوقف أحد ممن يشترون بانتظام} one{عميل واحد توقف عن الشراء بعد انتظام} two{عميلان توقفا عن الشراء بعد انتظام} few{{n} عملاء توقفوا عن الشراء بعد انتظام} many{{n} عميلاً توقفوا عن الشراء بعد انتظام} other{{n} عميل توقفوا عن الشراء بعد انتظام}}'**
+  String customersLapsed(int n);
+
+  /// No description provided for @customersImportant.
+  ///
+  /// In ar, this message translates to:
+  /// **'منهم {n} من الأكبر شراءً'**
+  String customersImportant(int n);
+
+  /// No description provided for @customersLapsedUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'من توقف عن الشراء: غير معلوم'**
+  String get customersLapsedUnknown;
+
+  /// No description provided for @customersRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُقاس كل عميل بإيقاعه: مضى على آخر أمر ثلاثة أضعاف فجوته المعتادة، وأسبوعان على الأقل، وأكثر من أطول انقطاع سابق له.'**
+  String get customersRule;
+
+  /// No description provided for @customersBase.
+  ///
+  /// In ar, this message translates to:
+  /// **'يشترون بانتظام في آخر سنتين: {r}. وبلا إيقاع يُحكم به: {i}.'**
+  String customersBase(int r, int i);
+
+  /// No description provided for @customersEvery.
+  ///
+  /// In ar, this message translates to:
+  /// **'وكان كل {days}'**
+  String customersEvery(String days);
+
+  /// No description provided for @customersSilentShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا شراء'**
+  String get customersSilentShort;
+
+  /// No description provided for @customersBig.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الأكبر شراءً'**
+  String get customersBig;
+
+  /// No description provided for @customersBought.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشترى {v} في سنتين'**
+  String customersBought(String v);
+
+  /// No description provided for @customersBars.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشريط أيام الصمت، والعلامة فجوته المعتادة. والتوقف لا يعني أن العميل رحل: قد يكون أمره لم يُؤكد بعد، أو اشترى عبر شركة أخرى.'**
+  String get customersBars;
+
+  /// No description provided for @customersAllLapsed.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل من توقف ({n})'**
+  String customersAllLapsed(int n);
+
+  /// No description provided for @customersOwnTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابِع من توقف بمهمة'**
+  String get customersOwnTask;
+
+  /// No description provided for @customersProposedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترحها راصد العملاء من الحالات المفتوحة. لا تُنشأ حتى تعتمدها.'**
+  String get customersProposedNote;
+
+  /// No description provided for @customersRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفض الاقتراح، ولن يعود للحالات نفسها'**
+  String get customersRejected;
+
+  /// No description provided for @customersYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{لم يشترِ أحد في السنة} one{عميل واحد اشترى في السنة} two{عميلان اشتريا في السنة} few{{n} عملاء اشتروا في السنة} many{{n} عميلاً اشتروا في السنة} other{{n} عميل اشتروا في السنة}}'**
+  String customersYear(int n);
+
+  /// No description provided for @customersSegUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'شرائح العملاء: غير متاحة'**
+  String get customersSegUnknown;
+
+  /// No description provided for @customersSegNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أوامر بيع مؤكدة باسم عميل في السنة الماضية. هذا صفر مقروء من المصدر.'**
+  String get customersSegNone;
+
+  /// No description provided for @customersSegNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {from} إلى {to}، والمجموع {v} قبل الضريبة. الشريط حصة الشريحة من المبيعات.'**
+  String customersSegNote(String from, String to, String v);
+
+  /// No description provided for @customersUnnamed.
+  ///
+  /// In ar, this message translates to:
+  /// **'منه {v} بلا عميل مسجل.'**
+  String customersUnnamed(String v);
+
+  /// No description provided for @customersCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{0 عميل} one{عميل واحد} two{عميلان} few{{n} عملاء} many{{n} عميلاً} other{{n} عميل}}'**
+  String customersCount(int n);
+
+  /// No description provided for @customersSegEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا عملاء الآن: {names}'**
+  String customersSegEmpty(String names);
+
+  /// No description provided for @customersSubsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يحسبه أودو شهرياً على الاشتراكات الجارية. ليس «الإيراد المتكرر» في Hub ولا يُجمع معه.'**
+  String get customersSubsNote;
+
+  /// No description provided for @customersUnpriced.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارية بلا مبلغ في المصدر، خارج المجموع: {n}'**
+  String customersUnpriced(int n);
+
+  /// No description provided for @customersUndated.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُغلقت بلا يوم نهاية في المصدر، فلا تدخل في «انتهت»: {n}'**
+  String customersUndated(int n);
+
+  /// No description provided for @customersSourceNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوامر البيع المؤكدة كما استُوردت من أودو للقراءة، بلا ضريبة. لا يدخل فيها مستند مسجل في Hub.'**
+  String get customersSourceNote;
+
+  /// No description provided for @customersSales.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبيعات الشركة بحسب العميل'**
+  String get customersSales;
+
+  /// No description provided for @customersLast.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر أمر {day}'**
+  String customersLast(String day);
+
+  /// No description provided for @customersOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{0 أمر} one{أمر واحد} two{أمران} few{{n} أوامر} many{{n} أمراً} other{{n} أمر}}'**
+  String customersOrders(int n);
+
+  /// No description provided for @customersListEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء في هذه القائمة الآن.'**
+  String get customersListEmpty;
+
+  /// No description provided for @subsStarts.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأ {day}'**
+  String subsStarts(String day);
+
+  /// No description provided for @subsEnds.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتهي {day}'**
+  String subsEnds(String day);
+
+  /// No description provided for @subsNoEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا نهاية'**
+  String get subsNoEnd;
+
+  /// No description provided for @subsNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفاتورة القادمة {day}'**
+  String subsNext(String day);
+
+  /// No description provided for @subsMonthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهرياً'**
+  String get subsMonthly;
+
+  /// No description provided for @booksPayments.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{لا دفعات} one{دفعة واحدة} two{دفعتان} few{{n} دفعات} many{{n} دفعة} other{{n} دفعة}}'**
+  String booksPayments(int n);
+
+  /// No description provided for @booksDocsN.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{بلا مستندات} one{مستند واحد} two{مستندان} few{{n} مستندات} many{{n} مستنداً} other{{n} مستند}}'**
+  String booksDocsN(int n);
 }
 
 class _AppLocalizationsDelegate

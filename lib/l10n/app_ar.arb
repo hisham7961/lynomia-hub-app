@@ -1307,5 +1307,643 @@
   "salesTaskExists": "لهذا الانخفاض مهمة مفتوحة، وهذه هي",
   "salesNone": "لا أرقام مبيعات لحسابك",
   "askFollowUp": "راجع الأرقام وتابعها بمهمة",
-  "askOpenFigures": "افتح الأرقام ومستنداتها"
+  "askOpenFigures": "افتح الأرقام ومستنداتها",
+  "daysN": "{n, plural, =0{0 يوم} one{يوم واحد} two{يومان} few{{n} أيام} many{{n} يوماً} other{{n} يوم}}",
+  "figuresSource": "من أين هذه الأرقام",
+  "figuresNotThrough": "لم يكتمل الاستيراد بعد",
+  "figuresAsOf": "آخر يوم مكتمل: {day}",
+  "figuresOneTask": "تُنشأ مهمة واحدة لهذه الشركة، ورابطها يعود إلى هذه الأرقام.",
+  "figuresLastTask": "المتابعة السابقة",
+  "figuresTaskExists": "لهذه الشركة مهمة متابعة مفتوحة، وهذه هي",
+  "booksTitle": "دفاتر الشركة",
+  "booksAbout": "الربح، وما لنا وما علينا، والنقد",
+  "booksProfit": "الربح في الدفاتر",
+  "booksLoss": "خسارة في الدفاتر",
+  "booksUnavailable": "{name}: غير متاح",
+  "booksNoCompare": "بلا مقارنة: {why}",
+  "booksAgainst": "مقابل {from} إلى {to}",
+  "booksWas": "كان {v}",
+  "booksIncome": "إيراد الدفاتر",
+  "booksCost": "تكلفة المبيعات",
+  "booksExpenses": "المصروفات",
+  "booksNet": "الربح",
+  "booksNetLoss": "الخسارة",
+  "booksNoGross": "لا تكلفة مبيعات مرحّلة في هذه الفترة، فلا يُحسب ربح إجمالي.",
+  "booksUs": "لنا",
+  "booksThem": "علينا",
+  "booksReceivable": "المستحق لنا",
+  "booksPayable": "المستحق علينا",
+  "booksDayEnd": "في نهاية {day}",
+  "booksOverdue": "منها متأخر {v}",
+  "booksUnapplied": "منها {v} دفعات وإشعارات لم تُطابق بفواتيرها بعد.",
+  "booksLate": "متأخر منذ {days}",
+  "booksNotDue": "لم يستحق بعد",
+  "booksCredit": "دفعات لم تُطابق بعد",
+  "booksAllParties": "كل الأطراف ({n})",
+  "booksOpenDocs": "افتح المستندات ({n})",
+  "booksNamesHidden": "أسماء الأطراف لا تظهر لحسابك.",
+  "booksNothingUs": "لا شيء مستحق لنا في ذلك اليوم.",
+  "booksNothingThem": "لا شيء مستحق علينا في ذلك اليوم.",
+  "booksNothingHere": "لا شيء مفتوح بهذا الشرط في ذلك اليوم.",
+  "booksCash": "النقد في الدفتر",
+  "booksReceipts": "التحصيل من العملاء",
+  "booksStatements": "القوائم",
+  "booksStProfit": "قائمة الدخل",
+  "booksStBalance": "الميزانية العمومية",
+  "booksStTrial": "ميزان المراجعة",
+  "booksStCash": "حركة النقد",
+  "booksIn": "المبالغ بـ{cur}",
+  "booksTrialEmpty": "لا حساب عليه رصيد أو حركة حتى هذا اليوم.",
+  "booksLines": "سطور الدفتر",
+  "booksLinesEmpty": "لا سطور مرحّلة بهذه الشروط.",
+  "booksFromStart": "من أول قيد حتى {to}",
+  "booksCashSides": "الأطراف المقابلة لقيود النقد",
+  "booksDebit": "مدين",
+  "booksCredit2": "دائن",
+  "booksDebitLessCredit": "مدين ناقص دائن",
+  "booksShown": "المعروض: {what}",
+  "booksShowAll": "عرض الكل",
+  "booksParties": "الأطراف",
+  "booksDocuments": "المستندات",
+  "booksAll": "الكل",
+  "booksDue": "الاستحقاق {day}",
+  "booksOf": "من أصل {v}",
+  "booksNegative": "السالب دفعة أو إشعار لم يُطابق بفاتورته بعد.",
+  "booksReceiptsEmpty": "لا دفعة من عميل في هذه الفترة. هذا صفر مقروء من المصدر.",
+  "booksUnclear": "قد تكون تحويلاً داخلياً",
+  "booksSourceNote": "القيود المرحّلة كما استُوردت من أودو للقراءة. لا يدخل فيها قيد مسجل في Hub.",
+  "stockTitle": "ماذا سينفد ومتى",
+  "stockAbout": "من مخزون أودو وأوامر بيعه وشرائه",
+  "stockNeeds": "{n, plural, =0{لا صنف يحتاج قراراً الآن} one{صنف واحد يحتاج قراراً} two{صنفان يحتاجان قراراً} few{{n} أصناف تحتاج قراراً} many{{n} صنفاً يحتاج قراراً} other{{n} صنف يحتاج قراراً}}",
+  "stockQtyUnknown": "الكميات غير معلومة",
+  "stockRateUnknown": "معدل البيع غير معلوم: {why}. المعروض الكميات وحدها.",
+  "stockOrdersUnknown": "ما طُلب من الموردين غير معلوم: {why}. فلا تُقترح كمية، ولا يُحكم على صنف قد يكون توريده في الطريق.",
+  "stockNone": "لا أصناف مخزنية في المصدر لهذه الشركة.",
+  "stockNoneState": "لا صنف في هذه الحال.",
+  "stockNotJudged": "غير معلومة ولم يُحكم عليها: {n}",
+  "stockScale": "الشريط أيام يكفيها المتاح، والعلامة موعد وصول التوريد أو مهلة طلب جديد. المقياس 60 يوماً.",
+  "stockFree": "المتاح {v}",
+  "stockRate": "يُباع {v} كل يوم",
+  "stockComing": "في الطريق {v}",
+  "stockComingOn": "في الطريق {v} تصل {day}",
+  "stockComingLate": "في الطريق {v} فات موعدها",
+  "stockClass": "{c, select, A{فئة أ} B{فئة ب} C{فئة ج} other{بلا مساهمة}}",
+  "stockOut": "لا رصيد",
+  "stockNoSales": "لا بيع في 90 يوماً",
+  "stockOrder": "اطلب نحو {v}",
+  "stockOwnTask": "تابِع ما ينفد بمهمة",
+  "stockProposedNote": "اقترحها راصد المخزون من الأصناف التي تنفد قبل توريدها. لا تُنشأ حتى تعتمدها.",
+  "stockRejected": "رُفض الاقتراح، ولن يعود للأصناف نفسها",
+  "stockHow": "كيف تُحسب",
+  "stockHowFree": "المتاح: مجموع المواقع الداخلية ناقص المحجوز.",
+  "stockHowRate": "البيع اليومي: كمية الأوامر المؤكدة في آخر 90 يوماً مكتملاً على أيامها. وأيام النفاد تُنزل المعدل عن الطلب الحقيقي.",
+  "stockHowLead": "مهلة التوريد: من يوم الطلب إلى الموعد المخطط في ثلاثة أوامر وصلت كاملة، وإلا فمن الإعدادات: {v}.",
+  "stockLeadUnset": "لم تُدخل",
+  "stockHowSuggest": "الاقتراح: ما يكفي المهلة واحتياطاً {safety} ومدة طلب {order}، ناقص المتاح وما في الطريق. ولا يُنشأ من هنا أمر شراء.",
+  "stockUnclassified": "أصناف بيعت ولم يقل المصدر أهي مخزون، فهي خارج القائمة: {n}",
+  "stockRunsOut": "ينفد نحو {day}",
+  "stockOutNow": "لا رصيد متاحاً الآن",
+  "stockWhenUnknown": "متى ينفد: غير معلوم",
+  "stockLasts": "يكفيها المتاح",
+  "stockGap": "{days} بلا رصيد قبل وصول التوريد",
+  "stockArrivesOn": "يصل التوريد {day}",
+  "stockIfOrdered": "لو طُلب اليوم وصل بعد {days}",
+  "stockSuggestWhy": "تكفي مهلة التوريد {lead} واحتياطاً {safety} ومدة طلب {order}، بعد طرح المتاح وما في الطريق.",
+  "stockNoSuggest": "لا كمية مقترحة: {why}.",
+  "stockOnHand": "في المواقع الداخلية",
+  "stockReserved": "محجوز منها",
+  "stockAvailable": "المتاح",
+  "stockSold": "بيع في {days}",
+  "stockDaily": "البيع اليومي",
+  "stockIncoming": "طُلب ولم يصل",
+  "stockLead": "مهلة التوريد المخططة",
+  "stockLeadItem": "من أوامر شراء لهذا الصنف وصلت كاملة: {n}",
+  "stockLeadVendor": "من أوامر شراء من مورده الأخير وصلت كاملة: {n}",
+  "stockLeadSetting": "من الإعدادات",
+  "stockUnknown": "غير معلوم",
+  "stockPurchases": "أوامر الشراء التي لم تصل كاملة",
+  "stockPurchasesNone": "لا أمر شراء مؤكداً ينتظر الوصول.",
+  "stockDead": "منها {v} فات موعدها بأكثر من 60 يوماً، فلا يُعوّل عليها في الحساب.",
+  "stockReceived": "وصل {a} من {b}",
+  "stockPlanned": "الموعد {day}",
+  "stockNoPlan": "بلا موعد",
+  "stockWhere": "أين هو",
+  "stockWhereNone": "لا رصيد له في أي موقع. وهو صنف مخزني، فرصيده صفر.",
+  "stockNoPlace": "موقع بلا اسم",
+  "stockHeld": "محجوز {v}",
+  "stockSalesDocs": "أوامر البيع خلف هذا المعدل",
+  "customersTitle": "عملاؤنا ومن نخسره",
+  "customersAbout": "الشرائح ومن توقف عن الشراء",
+  "customersHidden": "أسماء العملاء محجوبة عن حسابك، فتظهر هنا الأعداد والمجاميع وحدها.",
+  "customersLapsed": "{n, plural, =0{لم يتوقف أحد ممن يشترون بانتظام} one{عميل واحد توقف عن الشراء بعد انتظام} two{عميلان توقفا عن الشراء بعد انتظام} few{{n} عملاء توقفوا عن الشراء بعد انتظام} many{{n} عميلاً توقفوا عن الشراء بعد انتظام} other{{n} عميل توقفوا عن الشراء بعد انتظام}}",
+  "customersImportant": "منهم {n} من الأكبر شراءً",
+  "customersLapsedUnknown": "من توقف عن الشراء: غير معلوم",
+  "customersRule": "يُقاس كل عميل بإيقاعه: مضى على آخر أمر ثلاثة أضعاف فجوته المعتادة، وأسبوعان على الأقل، وأكثر من أطول انقطاع سابق له.",
+  "customersBase": "يشترون بانتظام في آخر سنتين: {r}. وبلا إيقاع يُحكم به: {i}.",
+  "customersEvery": "وكان كل {days}",
+  "customersSilentShort": "بلا شراء",
+  "customersBig": "من الأكبر شراءً",
+  "customersBought": "اشترى {v} في سنتين",
+  "customersBars": "الشريط أيام الصمت، والعلامة فجوته المعتادة. والتوقف لا يعني أن العميل رحل: قد يكون أمره لم يُؤكد بعد، أو اشترى عبر شركة أخرى.",
+  "customersAllLapsed": "كل من توقف ({n})",
+  "customersOwnTask": "تابِع من توقف بمهمة",
+  "customersProposedNote": "اقترحها راصد العملاء من الحالات المفتوحة. لا تُنشأ حتى تعتمدها.",
+  "customersRejected": "رُفض الاقتراح، ولن يعود للحالات نفسها",
+  "customersYear": "{n, plural, =0{لم يشترِ أحد في السنة} one{عميل واحد اشترى في السنة} two{عميلان اشتريا في السنة} few{{n} عملاء اشتروا في السنة} many{{n} عميلاً اشتروا في السنة} other{{n} عميل اشتروا في السنة}}",
+  "customersSegUnknown": "شرائح العملاء: غير متاحة",
+  "customersSegNone": "لا أوامر بيع مؤكدة باسم عميل في السنة الماضية. هذا صفر مقروء من المصدر.",
+  "customersSegNote": "من {from} إلى {to}، والمجموع {v} قبل الضريبة. الشريط حصة الشريحة من المبيعات.",
+  "customersUnnamed": "منه {v} بلا عميل مسجل.",
+  "customersCount": "{n, plural, =0{0 عميل} one{عميل واحد} two{عميلان} few{{n} عملاء} many{{n} عميلاً} other{{n} عميل}}",
+  "customersSegEmpty": "بلا عملاء الآن: {names}",
+  "customersSubsNote": "ما يحسبه أودو شهرياً على الاشتراكات الجارية. ليس «الإيراد المتكرر» في Hub ولا يُجمع معه.",
+  "customersUnpriced": "جارية بلا مبلغ في المصدر، خارج المجموع: {n}",
+  "customersUndated": "أُغلقت بلا يوم نهاية في المصدر، فلا تدخل في «انتهت»: {n}",
+  "customersSourceNote": "أوامر البيع المؤكدة كما استُوردت من أودو للقراءة، بلا ضريبة. لا يدخل فيها مستند مسجل في Hub.",
+  "customersSales": "مبيعات الشركة بحسب العميل",
+  "customersLast": "آخر أمر {day}",
+  "customersOrders": "{n, plural, =0{0 أمر} one{أمر واحد} two{أمران} few{{n} أوامر} many{{n} أمراً} other{{n} أمر}}",
+  "customersListEmpty": "لا شيء في هذه القائمة الآن.",
+  "subsStarts": "بدأ {day}",
+  "subsEnds": "ينتهي {day}",
+  "subsNoEnd": "بلا نهاية",
+  "subsNext": "الفاتورة القادمة {day}",
+  "subsMonthly": "شهرياً",
+  "booksPayments": "{n, plural, =0{لا دفعات} one{دفعة واحدة} two{دفعتان} few{{n} دفعات} many{{n} دفعة} other{{n} دفعة}}",
+  "booksDocsN": "{n, plural, =0{بلا مستندات} one{مستند واحد} two{مستندان} few{{n} مستندات} many{{n} مستنداً} other{{n} مستند}}",
+  "@daysN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@figuresAsOf": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksUnavailable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksNoCompare": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksAgainst": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksWas": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksDayEnd": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksOverdue": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksUnapplied": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksLate": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksAllParties": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@booksOpenDocs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@booksIn": {
+    "placeholders": {
+      "cur": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksFromStart": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksShown": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksDue": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksOf": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksPayments": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@booksDocsN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockNeeds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockRateUnknown": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockOrdersUnknown": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockNotJudged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockFree": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockRate": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockComing": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockComingOn": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockComingLate": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockClass": {
+    "placeholders": {
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockOrder": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockHowLead": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockHowSuggest": {
+    "placeholders": {
+      "safety": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockUnclassified": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockRunsOut": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockGap": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockArrivesOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockIfOrdered": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockSuggestWhy": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "safety": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockNoSuggest": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockSold": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockLeadItem": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockLeadVendor": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockDead": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockReceived": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockPlanned": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockHeld": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersLapsed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersImportant": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersBase": {
+    "placeholders": {
+      "r": {
+        "type": "int"
+      },
+      "i": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersEvery": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersBought": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersAllLapsed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersYear": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersSegNote": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersUnnamed": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersSegEmpty": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersUnpriced": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersUndated": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersLast": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersOrders": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@subsStarts": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@subsEnds": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@subsNext": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  }
 }

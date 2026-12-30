@@ -68,16 +68,37 @@ class DeepTarget {
   String get routePath => '/r/$module/$id';
 }
 
-/// مسار شاشة لا سجل وراءها (`screen`: مبيعات شركة في فترة). اسم لا يعرفه هذا
-/// الإصدار يعود null كغيابه.
+/// مسار شاشة لا سجل وراءها (`screen`: مبيعات شركة، دفاترها، مخزونها، عملاؤها).
+/// اسم أو قسم لا يعرفه هذا الإصدار يعود null كغيابه.
 String? screenPath(Object? json) {
-  if (json is! Map || json['name'] != 'sales') return null;
+  if (json is! Map) return null;
+  final raw = json['params'];
   final params = {
-    for (final e in (json['params'] as Map? ?? const {}).entries)
-      '${e.key}': '${e.value}',
+    if (raw is Map)
+      for (final e in raw.entries)
+        if (e.value != null) '${e.key}': '${e.value}',
   };
+  final path = switch (json['name']) {
+    'sales' => '/ops/sales',
+    'books' => switch (params.remove('view') ?? 'index') {
+      'index' => '/ops/books',
+      final v && ('aging' || 'lines' || 'receipts') => '/ops/books/$v',
+      final v &&
+          ('statement/profit' ||
+              'statement/balance' ||
+              'statement/trial' ||
+              'statement/cashflow') =>
+        '/ops/books/$v',
+      _ => null,
+    },
+    'stock' => '/ops/stock',
+    'stock_item' => '/ops/stock/item',
+    'customers' => '/ops/customers',
+    _ => null,
+  };
+  if (path == null) return null;
   return Uri(
-    path: '/ops/sales',
+    path: path,
     queryParameters: params.isEmpty ? null : params,
   ).toString();
 }

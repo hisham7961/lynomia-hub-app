@@ -39,6 +39,39 @@ class OpsRepository extends FeatureApi {
     {'company': company, 'reason': reason},
   );
 
+  /// دفاتر الشركة كما رُحّلت — للقراءة. الأسماء لمن يراها على الخادم.
+  Future<J> books(Map<String, String?> q) => read('ops/books', q);
+  Future<J> booksStatement(String kind, Map<String, String?> q) =>
+      read('ops/books/statement/$kind', q);
+  Future<J> booksAging(Map<String, String?> q) => read('ops/books/aging', q);
+  Future<J> booksLines(Map<String, String?> q) => read('ops/books/lines', q);
+  Future<J> booksReceipts(Map<String, String?> q) =>
+      read('ops/books/receipts', q);
+
+  /// ما سينفد ومتى.
+  Future<J> stock(Map<String, String?> q) => read('ops/stock', q);
+  Future<J> stockItem(String company, String item) =>
+      read('ops/stock/item', {'company': company, 'item': item});
+  Future<J> stockFollowUp(Map<String, String?> body) =>
+      write('POST', 'ops/stock/followup', body);
+  Future<J> rejectStockFollowUp(String company, String reason) => write(
+    'POST',
+    'ops/stock/followup/reject',
+    {'company': company, 'reason': reason},
+  );
+
+  /// الشرائح ومن توقف، والقائمة خلف كل عدد.
+  Future<J> customers(Map<String, String?> q) => read('ops/customers', q);
+  Future<J> customerList(Map<String, String?> q) =>
+      read('ops/customers/list', q);
+  Future<J> customersFollowUp(Map<String, String?> body) =>
+      write('POST', 'ops/customers/followup', body);
+  Future<J> rejectCustomersFollowUp(String company, String reason) => write(
+    'POST',
+    'ops/customers/followup/reject',
+    {'company': company, 'reason': reason},
+  );
+
   Future<J> freeze(String key, bool on) =>
       write('PUT', 'ops/security/freeze/$key', {'on': on});
   Future<J> revokeSession(String id) =>

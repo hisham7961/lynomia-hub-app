@@ -2434,4 +2434,706 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askOpenFigures => 'Open the figures and documents';
+
+  @override
+  String daysN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+      zero: '0 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get figuresSource => 'Where these figures come from';
+
+  @override
+  String get figuresNotThrough => 'The import is not complete yet';
+
+  @override
+  String figuresAsOf(String day) {
+    return 'Last complete day: $day';
+  }
+
+  @override
+  String get figuresOneTask =>
+      'One task is created for this company, and it links back to these figures.';
+
+  @override
+  String get figuresLastTask => 'Previous follow-up';
+
+  @override
+  String get figuresTaskExists =>
+      'This company already has an open follow-up; here it is';
+
+  @override
+  String get booksTitle => 'Company books';
+
+  @override
+  String get booksAbout => 'Profit, what we are owed and owe, and cash';
+
+  @override
+  String get booksProfit => 'Profit in the books';
+
+  @override
+  String get booksLoss => 'Loss in the books';
+
+  @override
+  String booksUnavailable(String name) {
+    return '$name: not available';
+  }
+
+  @override
+  String booksNoCompare(String why) {
+    return 'No comparison: $why';
+  }
+
+  @override
+  String booksAgainst(String from, String to) {
+    return 'Against $from to $to';
+  }
+
+  @override
+  String booksWas(String v) {
+    return 'Was $v';
+  }
+
+  @override
+  String get booksIncome => 'Income in the books';
+
+  @override
+  String get booksCost => 'Cost of sales';
+
+  @override
+  String get booksExpenses => 'Expenses';
+
+  @override
+  String get booksNet => 'Profit';
+
+  @override
+  String get booksNetLoss => 'Loss';
+
+  @override
+  String get booksNoGross =>
+      'No cost of sales is posted in this period, so no gross profit is worked out.';
+
+  @override
+  String get booksUs => 'Owed to us';
+
+  @override
+  String get booksThem => 'We owe';
+
+  @override
+  String get booksReceivable => 'Receivables';
+
+  @override
+  String get booksPayable => 'Payables';
+
+  @override
+  String booksDayEnd(String day) {
+    return 'At the end of $day';
+  }
+
+  @override
+  String booksOverdue(String v) {
+    return 'Of which overdue $v';
+  }
+
+  @override
+  String booksUnapplied(String v) {
+    return 'Includes $v of payments and credit notes not matched to their invoices yet.';
+  }
+
+  @override
+  String booksLate(String days) {
+    return 'Overdue for $days';
+  }
+
+  @override
+  String get booksNotDue => 'Not due yet';
+
+  @override
+  String get booksCredit => 'Payments not matched yet';
+
+  @override
+  String booksAllParties(int n) {
+    return 'All parties ($n)';
+  }
+
+  @override
+  String booksOpenDocs(int n) {
+    return 'Open the documents ($n)';
+  }
+
+  @override
+  String get booksNamesHidden => 'Party names are not shown to your account.';
+
+  @override
+  String get booksNothingUs => 'Nothing was owed to us on that day.';
+
+  @override
+  String get booksNothingThem => 'We owed nothing on that day.';
+
+  @override
+  String get booksNothingHere =>
+      'Nothing is open under this condition on that day.';
+
+  @override
+  String get booksCash => 'Cash in the books';
+
+  @override
+  String get booksReceipts => 'Collected from customers';
+
+  @override
+  String get booksStatements => 'Statements';
+
+  @override
+  String get booksStProfit => 'Income statement';
+
+  @override
+  String get booksStBalance => 'Balance sheet';
+
+  @override
+  String get booksStTrial => 'Trial balance';
+
+  @override
+  String get booksStCash => 'Cash movement';
+
+  @override
+  String booksIn(String cur) {
+    return 'Amounts in $cur';
+  }
+
+  @override
+  String get booksTrialEmpty =>
+      'No account has a balance or movement up to this day.';
+
+  @override
+  String get booksLines => 'Ledger lines';
+
+  @override
+  String get booksLinesEmpty => 'No posted lines under these conditions.';
+
+  @override
+  String booksFromStart(String to) {
+    return 'From the first entry to $to';
+  }
+
+  @override
+  String get booksCashSides => 'The other side of cash entries';
+
+  @override
+  String get booksDebit => 'Debit';
+
+  @override
+  String get booksCredit2 => 'Credit';
+
+  @override
+  String get booksDebitLessCredit => 'Debit less credit';
+
+  @override
+  String booksShown(String what) {
+    return 'Showing: $what';
+  }
+
+  @override
+  String get booksShowAll => 'Show all';
+
+  @override
+  String get booksParties => 'Parties';
+
+  @override
+  String get booksDocuments => 'Documents';
+
+  @override
+  String get booksAll => 'All';
+
+  @override
+  String booksDue(String day) {
+    return 'Due $day';
+  }
+
+  @override
+  String booksOf(String v) {
+    return 'Out of $v';
+  }
+
+  @override
+  String get booksNegative =>
+      'A negative figure is a payment or credit note not matched to its invoice yet.';
+
+  @override
+  String get booksReceiptsEmpty =>
+      'No customer payment in this period. This zero was read from the source.';
+
+  @override
+  String get booksUnclear => 'May be an internal transfer';
+
+  @override
+  String get booksSourceNote =>
+      'Posted entries as imported from Odoo, read only. Entries recorded in Hub are not included.';
+
+  @override
+  String get stockTitle => 'What will run out, and when';
+
+  @override
+  String get stockAbout => 'From Odoo stock, sales and purchase orders';
+
+  @override
+  String stockNeeds(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items need a decision',
+      one: '1 item needs a decision',
+      zero: 'No item needs a decision now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockQtyUnknown => 'Quantities are unknown';
+
+  @override
+  String stockRateUnknown(String why) {
+    return 'Selling rate is unknown: $why. Only quantities are shown.';
+  }
+
+  @override
+  String stockOrdersUnknown(String why) {
+    return 'What was ordered from suppliers is unknown: $why. So no quantity is suggested, and items that may be on the way are not judged.';
+  }
+
+  @override
+  String get stockNone => 'The source has no stocked items for this company.';
+
+  @override
+  String get stockNoneState => 'No item is in this state.';
+
+  @override
+  String stockNotJudged(int n) {
+    return 'Unknown, not judged: $n';
+  }
+
+  @override
+  String get stockScale =>
+      'The bar is how many days stock will last; the mark is when supply arrives, or the lead time of a new order. The scale is 60 days.';
+
+  @override
+  String stockFree(String v) {
+    return 'Available $v';
+  }
+
+  @override
+  String stockRate(String v) {
+    return 'Sells $v a day';
+  }
+
+  @override
+  String stockComing(String v) {
+    return 'On the way $v';
+  }
+
+  @override
+  String stockComingOn(String v, String day) {
+    return '$v on the way, arriving $day';
+  }
+
+  @override
+  String stockComingLate(String v) {
+    return '$v on the way, past its date';
+  }
+
+  @override
+  String stockClass(String c) {
+    String _temp0 = intl.Intl.selectLogic(c, {
+      'A': 'Class A',
+      'B': 'Class B',
+      'C': 'Class C',
+      'other': 'No contribution',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOut => 'No stock';
+
+  @override
+  String get stockNoSales => 'No sales in 90 days';
+
+  @override
+  String stockOrder(String v) {
+    return 'Order about $v';
+  }
+
+  @override
+  String get stockOwnTask => 'Follow up what is running out';
+
+  @override
+  String get stockProposedNote =>
+      'Proposed by the stock watch from items that run out before supply arrives. It is not created until you approve it.';
+
+  @override
+  String get stockRejected =>
+      'Proposal rejected. It will not return for the same items';
+
+  @override
+  String get stockHow => 'How it is worked out';
+
+  @override
+  String get stockHowFree =>
+      'Available: all internal locations less what is reserved.';
+
+  @override
+  String get stockHowRate =>
+      'Daily sales: quantity on confirmed orders over the last 90 complete days. Days without stock pull the rate below real demand.';
+
+  @override
+  String stockHowLead(String v) {
+    return 'Lead time: from order day to planned day on three fully received orders, otherwise from settings: $v.';
+  }
+
+  @override
+  String get stockLeadUnset => 'not set';
+
+  @override
+  String stockHowSuggest(String safety, String order) {
+    return 'Suggestion: enough for the lead time, a reserve of $safety and an order period of $order, less available stock and what is on the way. No purchase order is created here.';
+  }
+
+  @override
+  String stockUnclassified(int n) {
+    return 'Sold, but the source does not say if stocked, so not listed: $n';
+  }
+
+  @override
+  String stockRunsOut(String day) {
+    return 'Runs out around $day';
+  }
+
+  @override
+  String get stockOutNow => 'Nothing available now';
+
+  @override
+  String get stockWhenUnknown => 'When it runs out: unknown';
+
+  @override
+  String get stockLasts => 'of stock left';
+
+  @override
+  String stockGap(String days) {
+    return '$days without stock before supply arrives';
+  }
+
+  @override
+  String stockArrivesOn(String day) {
+    return 'Supply arrives $day';
+  }
+
+  @override
+  String stockIfOrdered(String days) {
+    return 'If ordered today it arrives in $days';
+  }
+
+  @override
+  String stockSuggestWhy(String lead, String safety, String order) {
+    return 'Covers a lead time of $lead, a reserve of $safety and an order period of $order, after available stock and what is on the way.';
+  }
+
+  @override
+  String stockNoSuggest(String why) {
+    return 'No suggested quantity: $why.';
+  }
+
+  @override
+  String get stockOnHand => 'In internal locations';
+
+  @override
+  String get stockReserved => 'Reserved';
+
+  @override
+  String get stockAvailable => 'Available';
+
+  @override
+  String stockSold(String days) {
+    return 'Sold in $days';
+  }
+
+  @override
+  String get stockDaily => 'Daily sales';
+
+  @override
+  String get stockIncoming => 'Ordered, not received';
+
+  @override
+  String get stockLead => 'Planned lead time';
+
+  @override
+  String stockLeadItem(int n) {
+    return 'From fully received orders for this item: $n';
+  }
+
+  @override
+  String stockLeadVendor(int n) {
+    return 'From fully received orders from its last supplier: $n';
+  }
+
+  @override
+  String get stockLeadSetting => 'From settings';
+
+  @override
+  String get stockUnknown => 'Unknown';
+
+  @override
+  String get stockPurchases => 'Purchase orders not fully received';
+
+  @override
+  String get stockPurchasesNone =>
+      'No confirmed purchase order is waiting to arrive.';
+
+  @override
+  String stockDead(String v) {
+    return '$v of these are more than 60 days past their date, so they are not counted on.';
+  }
+
+  @override
+  String stockReceived(String a, String b) {
+    return '$a of $b received';
+  }
+
+  @override
+  String stockPlanned(String day) {
+    return 'Planned $day';
+  }
+
+  @override
+  String get stockNoPlan => 'No planned day';
+
+  @override
+  String get stockWhere => 'Where it is';
+
+  @override
+  String get stockWhereNone =>
+      'It has no stock in any location. It is a stocked item, so its balance is zero.';
+
+  @override
+  String get stockNoPlace => 'Unnamed location';
+
+  @override
+  String stockHeld(String v) {
+    return '$v reserved';
+  }
+
+  @override
+  String get stockSalesDocs => 'Sales orders behind this rate';
+
+  @override
+  String get customersTitle => 'Our customers, and who we are losing';
+
+  @override
+  String get customersAbout => 'Segments, and who stopped buying';
+
+  @override
+  String get customersHidden =>
+      'Customer names are hidden from your account, so only counts and totals are shown.';
+
+  @override
+  String customersLapsed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n regular customers stopped buying',
+      one: '1 regular customer stopped buying',
+      zero: 'No regular customer has stopped buying',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String customersImportant(int n) {
+    return '$n of them among the biggest buyers';
+  }
+
+  @override
+  String get customersLapsedUnknown => 'Who stopped buying: unknown';
+
+  @override
+  String get customersRule =>
+      'Each customer is measured by their own rhythm: three times their usual gap since the last order, at least two weeks, and longer than any earlier break.';
+
+  @override
+  String customersBase(int r, int i) {
+    return 'Regular buyers in the last two years: $r. Too few orders to judge: $i.';
+  }
+
+  @override
+  String customersEvery(String days) {
+    return 'Usually every $days';
+  }
+
+  @override
+  String get customersSilentShort => 'without buying';
+
+  @override
+  String get customersBig => 'Among the biggest buyers';
+
+  @override
+  String customersBought(String v) {
+    return 'Bought $v in two years';
+  }
+
+  @override
+  String get customersBars =>
+      'The bar is days of silence; the mark is the usual gap. Silence does not mean the customer left: an order may not be confirmed yet, or they bought through another company.';
+
+  @override
+  String customersAllLapsed(int n) {
+    return 'Everyone who stopped ($n)';
+  }
+
+  @override
+  String get customersOwnTask => 'Follow up who stopped';
+
+  @override
+  String get customersProposedNote =>
+      'Proposed by the customer watch from open cases. It is not created until you approve it.';
+
+  @override
+  String get customersRejected =>
+      'Proposal rejected. It will not return for the same cases';
+
+  @override
+  String customersYear(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n customers bought in the year',
+      one: '1 customer bought in the year',
+      zero: 'No one bought this year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customersSegUnknown => 'Customer segments: not available';
+
+  @override
+  String get customersSegNone =>
+      'No confirmed orders under a customer name in the past year. This zero was read from the source.';
+
+  @override
+  String customersSegNote(String from, String to, String v) {
+    return 'From $from to $to, $v in total before tax. The bar is the segment’s share of sales.';
+  }
+
+  @override
+  String customersUnnamed(String v) {
+    return '$v of it has no customer recorded.';
+  }
+
+  @override
+  String customersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n customers',
+      one: '1 customer',
+      zero: '0 customers',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String customersSegEmpty(String names) {
+    return 'No customers now: $names';
+  }
+
+  @override
+  String get customersSubsNote =>
+      'What Odoo works out per month on running subscriptions. It is not Hub’s recurring revenue and is not added to it.';
+
+  @override
+  String customersUnpriced(int n) {
+    return 'Running without an amount in the source, not in the total: $n';
+  }
+
+  @override
+  String customersUndated(int n) {
+    return 'Closed without an end day in the source, so not under “ended”: $n';
+  }
+
+  @override
+  String get customersSourceNote =>
+      'Confirmed sales orders as imported from Odoo, read only, before tax. Documents recorded in Hub are not included.';
+
+  @override
+  String get customersSales => 'Company sales by customer';
+
+  @override
+  String customersLast(String day) {
+    return 'Last order $day';
+  }
+
+  @override
+  String customersOrders(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n orders',
+      one: '1 order',
+      zero: '0 orders',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customersListEmpty => 'Nothing in this list now.';
+
+  @override
+  String subsStarts(String day) {
+    return 'Started $day';
+  }
+
+  @override
+  String subsEnds(String day) {
+    return 'Ends $day';
+  }
+
+  @override
+  String get subsNoEnd => 'No end date';
+
+  @override
+  String subsNext(String day) {
+    return 'Next invoice $day';
+  }
+
+  @override
+  String get subsMonthly => 'a month';
+
+  @override
+  String booksPayments(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n payments',
+      one: '1 payment',
+      zero: 'no payments',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String booksDocsN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n documents',
+      one: '1 document',
+      zero: 'no documents',
+    );
+    return '$_temp0';
+  }
 }

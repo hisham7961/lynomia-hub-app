@@ -22,9 +22,12 @@ import '../../features/messages/messages_screens.dart';
 import '../../features/modules/module_list_screen.dart';
 import '../../features/my_work/my_work_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
+import '../../features/ops/books_screens.dart';
+import '../../features/ops/customers_screens.dart';
 import '../../features/ops/flow_screens.dart';
 import '../../features/ops/ops_screens.dart';
 import '../../features/ops/sales_screens.dart';
+import '../../features/ops/stock_screens.dart';
 import '../../features/portal/client_home_screen.dart';
 import '../../features/portal/client_shell.dart';
 import '../../features/portal/portal_screens.dart';
@@ -378,6 +381,61 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           path: 'evidence',
           builder: (context, state) =>
               SalesEvidenceScreen(query: state.uri.queryParameters),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/books',
+      builder: (context, state) =>
+          BooksScreen(initial: state.uri.queryParameters),
+      routes: [
+        GoRoute(
+          path: 'statement/:kind',
+          builder: (context, state) => BooksStatementScreen(
+            kind: state.pathParameters['kind']!,
+            initial: state.uri.queryParameters,
+          ),
+        ),
+        GoRoute(
+          path: 'aging',
+          builder: (context, state) =>
+              BooksAgingScreen(initial: state.uri.queryParameters),
+        ),
+        GoRoute(
+          path: 'lines',
+          builder: (context, state) =>
+              BooksLinesScreen(query: state.uri.queryParameters),
+        ),
+        GoRoute(
+          path: 'receipts',
+          builder: (context, state) =>
+              BooksReceiptsScreen(query: state.uri.queryParameters),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/stock',
+      builder: (context, state) =>
+          StockScreen(initial: state.uri.queryParameters),
+      routes: [
+        GoRoute(
+          path: 'item',
+          builder: (context, state) => StockItemScreen(
+            company: state.uri.queryParameters['company'] ?? '',
+            item: state.uri.queryParameters['item'] ?? '',
+          ),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/customers',
+      builder: (context, state) =>
+          CustomersScreen(initial: state.uri.queryParameters),
+      routes: [
+        GoRoute(
+          path: 'list',
+          builder: (context, state) =>
+              CustomerListScreen(query: state.uri.queryParameters),
         ),
       ],
     ),

@@ -2410,4 +2410,722 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get askOpenFigures => 'افتح الأرقام ومستنداتها';
+
+  @override
+  String daysN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n يوم',
+      many: '$n يوماً',
+      few: '$n أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get figuresSource => 'من أين هذه الأرقام';
+
+  @override
+  String get figuresNotThrough => 'لم يكتمل الاستيراد بعد';
+
+  @override
+  String figuresAsOf(String day) {
+    return 'آخر يوم مكتمل: $day';
+  }
+
+  @override
+  String get figuresOneTask =>
+      'تُنشأ مهمة واحدة لهذه الشركة، ورابطها يعود إلى هذه الأرقام.';
+
+  @override
+  String get figuresLastTask => 'المتابعة السابقة';
+
+  @override
+  String get figuresTaskExists => 'لهذه الشركة مهمة متابعة مفتوحة، وهذه هي';
+
+  @override
+  String get booksTitle => 'دفاتر الشركة';
+
+  @override
+  String get booksAbout => 'الربح، وما لنا وما علينا، والنقد';
+
+  @override
+  String get booksProfit => 'الربح في الدفاتر';
+
+  @override
+  String get booksLoss => 'خسارة في الدفاتر';
+
+  @override
+  String booksUnavailable(String name) {
+    return '$name: غير متاح';
+  }
+
+  @override
+  String booksNoCompare(String why) {
+    return 'بلا مقارنة: $why';
+  }
+
+  @override
+  String booksAgainst(String from, String to) {
+    return 'مقابل $from إلى $to';
+  }
+
+  @override
+  String booksWas(String v) {
+    return 'كان $v';
+  }
+
+  @override
+  String get booksIncome => 'إيراد الدفاتر';
+
+  @override
+  String get booksCost => 'تكلفة المبيعات';
+
+  @override
+  String get booksExpenses => 'المصروفات';
+
+  @override
+  String get booksNet => 'الربح';
+
+  @override
+  String get booksNetLoss => 'الخسارة';
+
+  @override
+  String get booksNoGross =>
+      'لا تكلفة مبيعات مرحّلة في هذه الفترة، فلا يُحسب ربح إجمالي.';
+
+  @override
+  String get booksUs => 'لنا';
+
+  @override
+  String get booksThem => 'علينا';
+
+  @override
+  String get booksReceivable => 'المستحق لنا';
+
+  @override
+  String get booksPayable => 'المستحق علينا';
+
+  @override
+  String booksDayEnd(String day) {
+    return 'في نهاية $day';
+  }
+
+  @override
+  String booksOverdue(String v) {
+    return 'منها متأخر $v';
+  }
+
+  @override
+  String booksUnapplied(String v) {
+    return 'منها $v دفعات وإشعارات لم تُطابق بفواتيرها بعد.';
+  }
+
+  @override
+  String booksLate(String days) {
+    return 'متأخر منذ $days';
+  }
+
+  @override
+  String get booksNotDue => 'لم يستحق بعد';
+
+  @override
+  String get booksCredit => 'دفعات لم تُطابق بعد';
+
+  @override
+  String booksAllParties(int n) {
+    return 'كل الأطراف ($n)';
+  }
+
+  @override
+  String booksOpenDocs(int n) {
+    return 'افتح المستندات ($n)';
+  }
+
+  @override
+  String get booksNamesHidden => 'أسماء الأطراف لا تظهر لحسابك.';
+
+  @override
+  String get booksNothingUs => 'لا شيء مستحق لنا في ذلك اليوم.';
+
+  @override
+  String get booksNothingThem => 'لا شيء مستحق علينا في ذلك اليوم.';
+
+  @override
+  String get booksNothingHere => 'لا شيء مفتوح بهذا الشرط في ذلك اليوم.';
+
+  @override
+  String get booksCash => 'النقد في الدفتر';
+
+  @override
+  String get booksReceipts => 'التحصيل من العملاء';
+
+  @override
+  String get booksStatements => 'القوائم';
+
+  @override
+  String get booksStProfit => 'قائمة الدخل';
+
+  @override
+  String get booksStBalance => 'الميزانية العمومية';
+
+  @override
+  String get booksStTrial => 'ميزان المراجعة';
+
+  @override
+  String get booksStCash => 'حركة النقد';
+
+  @override
+  String booksIn(String cur) {
+    return 'المبالغ بـ$cur';
+  }
+
+  @override
+  String get booksTrialEmpty => 'لا حساب عليه رصيد أو حركة حتى هذا اليوم.';
+
+  @override
+  String get booksLines => 'سطور الدفتر';
+
+  @override
+  String get booksLinesEmpty => 'لا سطور مرحّلة بهذه الشروط.';
+
+  @override
+  String booksFromStart(String to) {
+    return 'من أول قيد حتى $to';
+  }
+
+  @override
+  String get booksCashSides => 'الأطراف المقابلة لقيود النقد';
+
+  @override
+  String get booksDebit => 'مدين';
+
+  @override
+  String get booksCredit2 => 'دائن';
+
+  @override
+  String get booksDebitLessCredit => 'مدين ناقص دائن';
+
+  @override
+  String booksShown(String what) {
+    return 'المعروض: $what';
+  }
+
+  @override
+  String get booksShowAll => 'عرض الكل';
+
+  @override
+  String get booksParties => 'الأطراف';
+
+  @override
+  String get booksDocuments => 'المستندات';
+
+  @override
+  String get booksAll => 'الكل';
+
+  @override
+  String booksDue(String day) {
+    return 'الاستحقاق $day';
+  }
+
+  @override
+  String booksOf(String v) {
+    return 'من أصل $v';
+  }
+
+  @override
+  String get booksNegative => 'السالب دفعة أو إشعار لم يُطابق بفاتورته بعد.';
+
+  @override
+  String get booksReceiptsEmpty =>
+      'لا دفعة من عميل في هذه الفترة. هذا صفر مقروء من المصدر.';
+
+  @override
+  String get booksUnclear => 'قد تكون تحويلاً داخلياً';
+
+  @override
+  String get booksSourceNote =>
+      'القيود المرحّلة كما استُوردت من أودو للقراءة. لا يدخل فيها قيد مسجل في Hub.';
+
+  @override
+  String get stockTitle => 'ماذا سينفد ومتى';
+
+  @override
+  String get stockAbout => 'من مخزون أودو وأوامر بيعه وشرائه';
+
+  @override
+  String stockNeeds(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n صنف يحتاج قراراً',
+      many: '$n صنفاً يحتاج قراراً',
+      few: '$n أصناف تحتاج قراراً',
+      two: 'صنفان يحتاجان قراراً',
+      one: 'صنف واحد يحتاج قراراً',
+      zero: 'لا صنف يحتاج قراراً الآن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockQtyUnknown => 'الكميات غير معلومة';
+
+  @override
+  String stockRateUnknown(String why) {
+    return 'معدل البيع غير معلوم: $why. المعروض الكميات وحدها.';
+  }
+
+  @override
+  String stockOrdersUnknown(String why) {
+    return 'ما طُلب من الموردين غير معلوم: $why. فلا تُقترح كمية، ولا يُحكم على صنف قد يكون توريده في الطريق.';
+  }
+
+  @override
+  String get stockNone => 'لا أصناف مخزنية في المصدر لهذه الشركة.';
+
+  @override
+  String get stockNoneState => 'لا صنف في هذه الحال.';
+
+  @override
+  String stockNotJudged(int n) {
+    return 'غير معلومة ولم يُحكم عليها: $n';
+  }
+
+  @override
+  String get stockScale =>
+      'الشريط أيام يكفيها المتاح، والعلامة موعد وصول التوريد أو مهلة طلب جديد. المقياس 60 يوماً.';
+
+  @override
+  String stockFree(String v) {
+    return 'المتاح $v';
+  }
+
+  @override
+  String stockRate(String v) {
+    return 'يُباع $v كل يوم';
+  }
+
+  @override
+  String stockComing(String v) {
+    return 'في الطريق $v';
+  }
+
+  @override
+  String stockComingOn(String v, String day) {
+    return 'في الطريق $v تصل $day';
+  }
+
+  @override
+  String stockComingLate(String v) {
+    return 'في الطريق $v فات موعدها';
+  }
+
+  @override
+  String stockClass(String c) {
+    String _temp0 = intl.Intl.selectLogic(c, {
+      'A': 'فئة أ',
+      'B': 'فئة ب',
+      'C': 'فئة ج',
+      'other': 'بلا مساهمة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOut => 'لا رصيد';
+
+  @override
+  String get stockNoSales => 'لا بيع في 90 يوماً';
+
+  @override
+  String stockOrder(String v) {
+    return 'اطلب نحو $v';
+  }
+
+  @override
+  String get stockOwnTask => 'تابِع ما ينفد بمهمة';
+
+  @override
+  String get stockProposedNote =>
+      'اقترحها راصد المخزون من الأصناف التي تنفد قبل توريدها. لا تُنشأ حتى تعتمدها.';
+
+  @override
+  String get stockRejected => 'رُفض الاقتراح، ولن يعود للأصناف نفسها';
+
+  @override
+  String get stockHow => 'كيف تُحسب';
+
+  @override
+  String get stockHowFree => 'المتاح: مجموع المواقع الداخلية ناقص المحجوز.';
+
+  @override
+  String get stockHowRate =>
+      'البيع اليومي: كمية الأوامر المؤكدة في آخر 90 يوماً مكتملاً على أيامها. وأيام النفاد تُنزل المعدل عن الطلب الحقيقي.';
+
+  @override
+  String stockHowLead(String v) {
+    return 'مهلة التوريد: من يوم الطلب إلى الموعد المخطط في ثلاثة أوامر وصلت كاملة، وإلا فمن الإعدادات: $v.';
+  }
+
+  @override
+  String get stockLeadUnset => 'لم تُدخل';
+
+  @override
+  String stockHowSuggest(String safety, String order) {
+    return 'الاقتراح: ما يكفي المهلة واحتياطاً $safety ومدة طلب $order، ناقص المتاح وما في الطريق. ولا يُنشأ من هنا أمر شراء.';
+  }
+
+  @override
+  String stockUnclassified(int n) {
+    return 'أصناف بيعت ولم يقل المصدر أهي مخزون، فهي خارج القائمة: $n';
+  }
+
+  @override
+  String stockRunsOut(String day) {
+    return 'ينفد نحو $day';
+  }
+
+  @override
+  String get stockOutNow => 'لا رصيد متاحاً الآن';
+
+  @override
+  String get stockWhenUnknown => 'متى ينفد: غير معلوم';
+
+  @override
+  String get stockLasts => 'يكفيها المتاح';
+
+  @override
+  String stockGap(String days) {
+    return '$days بلا رصيد قبل وصول التوريد';
+  }
+
+  @override
+  String stockArrivesOn(String day) {
+    return 'يصل التوريد $day';
+  }
+
+  @override
+  String stockIfOrdered(String days) {
+    return 'لو طُلب اليوم وصل بعد $days';
+  }
+
+  @override
+  String stockSuggestWhy(String lead, String safety, String order) {
+    return 'تكفي مهلة التوريد $lead واحتياطاً $safety ومدة طلب $order، بعد طرح المتاح وما في الطريق.';
+  }
+
+  @override
+  String stockNoSuggest(String why) {
+    return 'لا كمية مقترحة: $why.';
+  }
+
+  @override
+  String get stockOnHand => 'في المواقع الداخلية';
+
+  @override
+  String get stockReserved => 'محجوز منها';
+
+  @override
+  String get stockAvailable => 'المتاح';
+
+  @override
+  String stockSold(String days) {
+    return 'بيع في $days';
+  }
+
+  @override
+  String get stockDaily => 'البيع اليومي';
+
+  @override
+  String get stockIncoming => 'طُلب ولم يصل';
+
+  @override
+  String get stockLead => 'مهلة التوريد المخططة';
+
+  @override
+  String stockLeadItem(int n) {
+    return 'من أوامر شراء لهذا الصنف وصلت كاملة: $n';
+  }
+
+  @override
+  String stockLeadVendor(int n) {
+    return 'من أوامر شراء من مورده الأخير وصلت كاملة: $n';
+  }
+
+  @override
+  String get stockLeadSetting => 'من الإعدادات';
+
+  @override
+  String get stockUnknown => 'غير معلوم';
+
+  @override
+  String get stockPurchases => 'أوامر الشراء التي لم تصل كاملة';
+
+  @override
+  String get stockPurchasesNone => 'لا أمر شراء مؤكداً ينتظر الوصول.';
+
+  @override
+  String stockDead(String v) {
+    return 'منها $v فات موعدها بأكثر من 60 يوماً، فلا يُعوّل عليها في الحساب.';
+  }
+
+  @override
+  String stockReceived(String a, String b) {
+    return 'وصل $a من $b';
+  }
+
+  @override
+  String stockPlanned(String day) {
+    return 'الموعد $day';
+  }
+
+  @override
+  String get stockNoPlan => 'بلا موعد';
+
+  @override
+  String get stockWhere => 'أين هو';
+
+  @override
+  String get stockWhereNone =>
+      'لا رصيد له في أي موقع. وهو صنف مخزني، فرصيده صفر.';
+
+  @override
+  String get stockNoPlace => 'موقع بلا اسم';
+
+  @override
+  String stockHeld(String v) {
+    return 'محجوز $v';
+  }
+
+  @override
+  String get stockSalesDocs => 'أوامر البيع خلف هذا المعدل';
+
+  @override
+  String get customersTitle => 'عملاؤنا ومن نخسره';
+
+  @override
+  String get customersAbout => 'الشرائح ومن توقف عن الشراء';
+
+  @override
+  String get customersHidden =>
+      'أسماء العملاء محجوبة عن حسابك، فتظهر هنا الأعداد والمجاميع وحدها.';
+
+  @override
+  String customersLapsed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n عميل توقفوا عن الشراء بعد انتظام',
+      many: '$n عميلاً توقفوا عن الشراء بعد انتظام',
+      few: '$n عملاء توقفوا عن الشراء بعد انتظام',
+      two: 'عميلان توقفا عن الشراء بعد انتظام',
+      one: 'عميل واحد توقف عن الشراء بعد انتظام',
+      zero: 'لم يتوقف أحد ممن يشترون بانتظام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String customersImportant(int n) {
+    return 'منهم $n من الأكبر شراءً';
+  }
+
+  @override
+  String get customersLapsedUnknown => 'من توقف عن الشراء: غير معلوم';
+
+  @override
+  String get customersRule =>
+      'يُقاس كل عميل بإيقاعه: مضى على آخر أمر ثلاثة أضعاف فجوته المعتادة، وأسبوعان على الأقل، وأكثر من أطول انقطاع سابق له.';
+
+  @override
+  String customersBase(int r, int i) {
+    return 'يشترون بانتظام في آخر سنتين: $r. وبلا إيقاع يُحكم به: $i.';
+  }
+
+  @override
+  String customersEvery(String days) {
+    return 'وكان كل $days';
+  }
+
+  @override
+  String get customersSilentShort => 'بلا شراء';
+
+  @override
+  String get customersBig => 'من الأكبر شراءً';
+
+  @override
+  String customersBought(String v) {
+    return 'اشترى $v في سنتين';
+  }
+
+  @override
+  String get customersBars =>
+      'الشريط أيام الصمت، والعلامة فجوته المعتادة. والتوقف لا يعني أن العميل رحل: قد يكون أمره لم يُؤكد بعد، أو اشترى عبر شركة أخرى.';
+
+  @override
+  String customersAllLapsed(int n) {
+    return 'كل من توقف ($n)';
+  }
+
+  @override
+  String get customersOwnTask => 'تابِع من توقف بمهمة';
+
+  @override
+  String get customersProposedNote =>
+      'اقترحها راصد العملاء من الحالات المفتوحة. لا تُنشأ حتى تعتمدها.';
+
+  @override
+  String get customersRejected => 'رُفض الاقتراح، ولن يعود للحالات نفسها';
+
+  @override
+  String customersYear(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n عميل اشتروا في السنة',
+      many: '$n عميلاً اشتروا في السنة',
+      few: '$n عملاء اشتروا في السنة',
+      two: 'عميلان اشتريا في السنة',
+      one: 'عميل واحد اشترى في السنة',
+      zero: 'لم يشترِ أحد في السنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customersSegUnknown => 'شرائح العملاء: غير متاحة';
+
+  @override
+  String get customersSegNone =>
+      'لا أوامر بيع مؤكدة باسم عميل في السنة الماضية. هذا صفر مقروء من المصدر.';
+
+  @override
+  String customersSegNote(String from, String to, String v) {
+    return 'من $from إلى $to، والمجموع $v قبل الضريبة. الشريط حصة الشريحة من المبيعات.';
+  }
+
+  @override
+  String customersUnnamed(String v) {
+    return 'منه $v بلا عميل مسجل.';
+  }
+
+  @override
+  String customersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n عميل',
+      many: '$n عميلاً',
+      few: '$n عملاء',
+      two: 'عميلان',
+      one: 'عميل واحد',
+      zero: '0 عميل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String customersSegEmpty(String names) {
+    return 'بلا عملاء الآن: $names';
+  }
+
+  @override
+  String get customersSubsNote =>
+      'ما يحسبه أودو شهرياً على الاشتراكات الجارية. ليس «الإيراد المتكرر» في Hub ولا يُجمع معه.';
+
+  @override
+  String customersUnpriced(int n) {
+    return 'جارية بلا مبلغ في المصدر، خارج المجموع: $n';
+  }
+
+  @override
+  String customersUndated(int n) {
+    return 'أُغلقت بلا يوم نهاية في المصدر، فلا تدخل في «انتهت»: $n';
+  }
+
+  @override
+  String get customersSourceNote =>
+      'أوامر البيع المؤكدة كما استُوردت من أودو للقراءة، بلا ضريبة. لا يدخل فيها مستند مسجل في Hub.';
+
+  @override
+  String get customersSales => 'مبيعات الشركة بحسب العميل';
+
+  @override
+  String customersLast(String day) {
+    return 'آخر أمر $day';
+  }
+
+  @override
+  String customersOrders(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n أمر',
+      many: '$n أمراً',
+      few: '$n أوامر',
+      two: 'أمران',
+      one: 'أمر واحد',
+      zero: '0 أمر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customersListEmpty => 'لا شيء في هذه القائمة الآن.';
+
+  @override
+  String subsStarts(String day) {
+    return 'بدأ $day';
+  }
+
+  @override
+  String subsEnds(String day) {
+    return 'ينتهي $day';
+  }
+
+  @override
+  String get subsNoEnd => 'بلا نهاية';
+
+  @override
+  String subsNext(String day) {
+    return 'الفاتورة القادمة $day';
+  }
+
+  @override
+  String get subsMonthly => 'شهرياً';
+
+  @override
+  String booksPayments(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دفعة',
+      many: '$n دفعة',
+      few: '$n دفعات',
+      two: 'دفعتان',
+      one: 'دفعة واحدة',
+      zero: 'لا دفعات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String booksDocsN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n مستند',
+      many: '$n مستنداً',
+      few: '$n مستندات',
+      two: 'مستندان',
+      one: 'مستند واحد',
+      zero: 'بلا مستندات',
+    );
+    return '$_temp0';
+  }
 }

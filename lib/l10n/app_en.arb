@@ -869,5 +869,643 @@
   "salesTaskExists": "This drop already has an open task; here it is",
   "salesNone": "No sales figures for your account",
   "askFollowUp": "Review the figures and follow up",
-  "askOpenFigures": "Open the figures and documents"
+  "askOpenFigures": "Open the figures and documents",
+  "daysN": "{n, plural, =0{0 days} one{1 day} other{{n} days}}",
+  "figuresSource": "Where these figures come from",
+  "figuresNotThrough": "The import is not complete yet",
+  "figuresAsOf": "Last complete day: {day}",
+  "figuresOneTask": "One task is created for this company, and it links back to these figures.",
+  "figuresLastTask": "Previous follow-up",
+  "figuresTaskExists": "This company already has an open follow-up; here it is",
+  "booksTitle": "Company books",
+  "booksAbout": "Profit, what we are owed and owe, and cash",
+  "booksProfit": "Profit in the books",
+  "booksLoss": "Loss in the books",
+  "booksUnavailable": "{name}: not available",
+  "booksNoCompare": "No comparison: {why}",
+  "booksAgainst": "Against {from} to {to}",
+  "booksWas": "Was {v}",
+  "booksIncome": "Income in the books",
+  "booksCost": "Cost of sales",
+  "booksExpenses": "Expenses",
+  "booksNet": "Profit",
+  "booksNetLoss": "Loss",
+  "booksNoGross": "No cost of sales is posted in this period, so no gross profit is worked out.",
+  "booksUs": "Owed to us",
+  "booksThem": "We owe",
+  "booksReceivable": "Receivables",
+  "booksPayable": "Payables",
+  "booksDayEnd": "At the end of {day}",
+  "booksOverdue": "Of which overdue {v}",
+  "booksUnapplied": "Includes {v} of payments and credit notes not matched to their invoices yet.",
+  "booksLate": "Overdue for {days}",
+  "booksNotDue": "Not due yet",
+  "booksCredit": "Payments not matched yet",
+  "booksAllParties": "All parties ({n})",
+  "booksOpenDocs": "Open the documents ({n})",
+  "booksNamesHidden": "Party names are not shown to your account.",
+  "booksNothingUs": "Nothing was owed to us on that day.",
+  "booksNothingThem": "We owed nothing on that day.",
+  "booksNothingHere": "Nothing is open under this condition on that day.",
+  "booksCash": "Cash in the books",
+  "booksReceipts": "Collected from customers",
+  "booksStatements": "Statements",
+  "booksStProfit": "Income statement",
+  "booksStBalance": "Balance sheet",
+  "booksStTrial": "Trial balance",
+  "booksStCash": "Cash movement",
+  "booksIn": "Amounts in {cur}",
+  "booksTrialEmpty": "No account has a balance or movement up to this day.",
+  "booksLines": "Ledger lines",
+  "booksLinesEmpty": "No posted lines under these conditions.",
+  "booksFromStart": "From the first entry to {to}",
+  "booksCashSides": "The other side of cash entries",
+  "booksDebit": "Debit",
+  "booksCredit2": "Credit",
+  "booksDebitLessCredit": "Debit less credit",
+  "booksShown": "Showing: {what}",
+  "booksShowAll": "Show all",
+  "booksParties": "Parties",
+  "booksDocuments": "Documents",
+  "booksAll": "All",
+  "booksDue": "Due {day}",
+  "booksOf": "Out of {v}",
+  "booksNegative": "A negative figure is a payment or credit note not matched to its invoice yet.",
+  "booksReceiptsEmpty": "No customer payment in this period. This zero was read from the source.",
+  "booksUnclear": "May be an internal transfer",
+  "booksSourceNote": "Posted entries as imported from Odoo, read only. Entries recorded in Hub are not included.",
+  "stockTitle": "What will run out, and when",
+  "stockAbout": "From Odoo stock, sales and purchase orders",
+  "stockNeeds": "{n, plural, =0{No item needs a decision now} one{1 item needs a decision} other{{n} items need a decision}}",
+  "stockQtyUnknown": "Quantities are unknown",
+  "stockRateUnknown": "Selling rate is unknown: {why}. Only quantities are shown.",
+  "stockOrdersUnknown": "What was ordered from suppliers is unknown: {why}. So no quantity is suggested, and items that may be on the way are not judged.",
+  "stockNone": "The source has no stocked items for this company.",
+  "stockNoneState": "No item is in this state.",
+  "stockNotJudged": "Unknown, not judged: {n}",
+  "stockScale": "The bar is how many days stock will last; the mark is when supply arrives, or the lead time of a new order. The scale is 60 days.",
+  "stockFree": "Available {v}",
+  "stockRate": "Sells {v} a day",
+  "stockComing": "On the way {v}",
+  "stockComingOn": "{v} on the way, arriving {day}",
+  "stockComingLate": "{v} on the way, past its date",
+  "stockClass": "{c, select, A{Class A} B{Class B} C{Class C} other{No contribution}}",
+  "stockOut": "No stock",
+  "stockNoSales": "No sales in 90 days",
+  "stockOrder": "Order about {v}",
+  "stockOwnTask": "Follow up what is running out",
+  "stockProposedNote": "Proposed by the stock watch from items that run out before supply arrives. It is not created until you approve it.",
+  "stockRejected": "Proposal rejected. It will not return for the same items",
+  "stockHow": "How it is worked out",
+  "stockHowFree": "Available: all internal locations less what is reserved.",
+  "stockHowRate": "Daily sales: quantity on confirmed orders over the last 90 complete days. Days without stock pull the rate below real demand.",
+  "stockHowLead": "Lead time: from order day to planned day on three fully received orders, otherwise from settings: {v}.",
+  "stockLeadUnset": "not set",
+  "stockHowSuggest": "Suggestion: enough for the lead time, a reserve of {safety} and an order period of {order}, less available stock and what is on the way. No purchase order is created here.",
+  "stockUnclassified": "Sold, but the source does not say if stocked, so not listed: {n}",
+  "stockRunsOut": "Runs out around {day}",
+  "stockOutNow": "Nothing available now",
+  "stockWhenUnknown": "When it runs out: unknown",
+  "stockLasts": "of stock left",
+  "stockGap": "{days} without stock before supply arrives",
+  "stockArrivesOn": "Supply arrives {day}",
+  "stockIfOrdered": "If ordered today it arrives in {days}",
+  "stockSuggestWhy": "Covers a lead time of {lead}, a reserve of {safety} and an order period of {order}, after available stock and what is on the way.",
+  "stockNoSuggest": "No suggested quantity: {why}.",
+  "stockOnHand": "In internal locations",
+  "stockReserved": "Reserved",
+  "stockAvailable": "Available",
+  "stockSold": "Sold in {days}",
+  "stockDaily": "Daily sales",
+  "stockIncoming": "Ordered, not received",
+  "stockLead": "Planned lead time",
+  "stockLeadItem": "From fully received orders for this item: {n}",
+  "stockLeadVendor": "From fully received orders from its last supplier: {n}",
+  "stockLeadSetting": "From settings",
+  "stockUnknown": "Unknown",
+  "stockPurchases": "Purchase orders not fully received",
+  "stockPurchasesNone": "No confirmed purchase order is waiting to arrive.",
+  "stockDead": "{v} of these are more than 60 days past their date, so they are not counted on.",
+  "stockReceived": "{a} of {b} received",
+  "stockPlanned": "Planned {day}",
+  "stockNoPlan": "No planned day",
+  "stockWhere": "Where it is",
+  "stockWhereNone": "It has no stock in any location. It is a stocked item, so its balance is zero.",
+  "stockNoPlace": "Unnamed location",
+  "stockHeld": "{v} reserved",
+  "stockSalesDocs": "Sales orders behind this rate",
+  "customersTitle": "Our customers, and who we are losing",
+  "customersAbout": "Segments, and who stopped buying",
+  "customersHidden": "Customer names are hidden from your account, so only counts and totals are shown.",
+  "customersLapsed": "{n, plural, =0{No regular customer has stopped buying} one{1 regular customer stopped buying} other{{n} regular customers stopped buying}}",
+  "customersImportant": "{n} of them among the biggest buyers",
+  "customersLapsedUnknown": "Who stopped buying: unknown",
+  "customersRule": "Each customer is measured by their own rhythm: three times their usual gap since the last order, at least two weeks, and longer than any earlier break.",
+  "customersBase": "Regular buyers in the last two years: {r}. Too few orders to judge: {i}.",
+  "customersEvery": "Usually every {days}",
+  "customersSilentShort": "without buying",
+  "customersBig": "Among the biggest buyers",
+  "customersBought": "Bought {v} in two years",
+  "customersBars": "The bar is days of silence; the mark is the usual gap. Silence does not mean the customer left: an order may not be confirmed yet, or they bought through another company.",
+  "customersAllLapsed": "Everyone who stopped ({n})",
+  "customersOwnTask": "Follow up who stopped",
+  "customersProposedNote": "Proposed by the customer watch from open cases. It is not created until you approve it.",
+  "customersRejected": "Proposal rejected. It will not return for the same cases",
+  "customersYear": "{n, plural, =0{No one bought this year} one{1 customer bought in the year} other{{n} customers bought in the year}}",
+  "customersSegUnknown": "Customer segments: not available",
+  "customersSegNone": "No confirmed orders under a customer name in the past year. This zero was read from the source.",
+  "customersSegNote": "From {from} to {to}, {v} in total before tax. The bar is the segment’s share of sales.",
+  "customersUnnamed": "{v} of it has no customer recorded.",
+  "customersCount": "{n, plural, =0{0 customers} one{1 customer} other{{n} customers}}",
+  "customersSegEmpty": "No customers now: {names}",
+  "customersSubsNote": "What Odoo works out per month on running subscriptions. It is not Hub’s recurring revenue and is not added to it.",
+  "customersUnpriced": "Running without an amount in the source, not in the total: {n}",
+  "customersUndated": "Closed without an end day in the source, so not under “ended”: {n}",
+  "customersSourceNote": "Confirmed sales orders as imported from Odoo, read only, before tax. Documents recorded in Hub are not included.",
+  "customersSales": "Company sales by customer",
+  "customersLast": "Last order {day}",
+  "customersOrders": "{n, plural, =0{0 orders} one{1 order} other{{n} orders}}",
+  "customersListEmpty": "Nothing in this list now.",
+  "subsStarts": "Started {day}",
+  "subsEnds": "Ends {day}",
+  "subsNoEnd": "No end date",
+  "subsNext": "Next invoice {day}",
+  "subsMonthly": "a month",
+  "booksPayments": "{n, plural, =0{no payments} one{1 payment} other{{n} payments}}",
+  "booksDocsN": "{n, plural, =0{no documents} one{1 document} other{{n} documents}}",
+  "@daysN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@figuresAsOf": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksUnavailable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksNoCompare": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksAgainst": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksWas": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksDayEnd": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksOverdue": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksUnapplied": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksLate": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksAllParties": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@booksOpenDocs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@booksIn": {
+    "placeholders": {
+      "cur": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksFromStart": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksShown": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksDue": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksOf": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@booksPayments": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@booksDocsN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockNeeds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockRateUnknown": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockOrdersUnknown": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockNotJudged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockFree": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockRate": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockComing": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockComingOn": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockComingLate": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockClass": {
+    "placeholders": {
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockOrder": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockHowLead": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockHowSuggest": {
+    "placeholders": {
+      "safety": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockUnclassified": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockRunsOut": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockGap": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockArrivesOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockIfOrdered": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockSuggestWhy": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "safety": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockNoSuggest": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockSold": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockLeadItem": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockLeadVendor": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@stockDead": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockReceived": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockPlanned": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@stockHeld": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersLapsed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersImportant": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersBase": {
+    "placeholders": {
+      "r": {
+        "type": "int"
+      },
+      "i": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersEvery": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersBought": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersAllLapsed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersYear": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersSegNote": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersUnnamed": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersSegEmpty": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersUnpriced": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersUndated": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@customersLast": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@customersOrders": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@subsStarts": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@subsEnds": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@subsNext": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  }
 }

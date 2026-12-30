@@ -69,6 +69,17 @@ class _DomainsScreenState extends State<DomainsScreen> {
         ),
       if (can('sales'))
         (LynIcons.trendingDown, l.salesTitle, l.salesAbout, '/ops/sales'),
+      if (can('books'))
+        (LynIcons.notebookPen, l.booksTitle, l.booksAbout, '/ops/books'),
+      if (can('stock'))
+        (LynIcons.boxes, l.stockTitle, l.stockAbout, '/ops/stock'),
+      if (can('customers'))
+        (
+          LynIcons.userCheck,
+          l.customersTitle,
+          l.customersAbout,
+          '/ops/customers',
+        ),
       if (can('kpis')) (LynIcons.target, l.kpisTitle, l.kpisAbout, '/ops/kpis'),
       if (can('team')) (LynIcons.users, l.teamTitle, l.teamAbout, '/ops/team'),
       if (can('activity'))
@@ -277,6 +288,9 @@ class DestinationTile extends StatelessWidget {
     'security.index': '/ops/security',
     'kpis.index': '/ops/kpis',
     'companysales.index': '/ops/sales',
+    'companybooks.index': '/ops/books',
+    'companystock.index': '/ops/stock',
+    'companycustomers.index': '/ops/customers',
     'audit.index': '/ops/activity',
     'team.index': '/ops/team',
     'approvals.index': '/approvals',

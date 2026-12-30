@@ -16,6 +16,9 @@ flutter build apk --release \
 |---|---|---|
 | `APP_ENV` | `dev` (افتراض) · `staging` · `prod` | |
 | `API_BASE_URL` | أصل الخادم بلا مسار | يُلحق به `/api/mobile/v1` تلقائياً |
+| `FIREBASE_*` | عبر `--dart-define-from-file=firebase.defines.json` | غيابها ⇒ الدفع «غير مهيأ»؛ القالب `firebase.defines.example.json` |
+
+المعرفات والنطاق والتوقيع ليست `dart-define`: مواضعها في `docs/OWNER_SETUP.md`.
 
 **بوابة الأمان (`AppEnv.validate` — قبل أي شبكة):**
 

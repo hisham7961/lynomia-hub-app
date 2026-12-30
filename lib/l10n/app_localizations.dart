@@ -4021,6 +4021,264 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لن يملك إدارة القناة بعد هذا التغيير.'**
   String get channelsRoleOwnerDrop;
+
+  /// No description provided for @notificationChannelName.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات لينوميا هب'**
+  String get notificationChannelName;
+
+  /// No description provided for @notificationChannelDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرسائل والاعتمادات والتنبيهات من مساحة عملك'**
+  String get notificationChannelDescription;
+
+  /// No description provided for @pushPermissionDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوضة — فعّل إذن الإشعارات من إعدادات الجهاز'**
+  String get pushPermissionDenied;
+
+  /// No description provided for @pushAwaitingToken.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهيأة — بانتظار رمز الجهاز'**
+  String get pushAwaitingToken;
+
+  /// No description provided for @pushBannerDefaultTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار جديد'**
+  String get pushBannerDefaultTitle;
+
+  /// No description provided for @pushBannerOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح'**
+  String get pushBannerOpen;
+
+  /// No description provided for @pushTestReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل إشعار تجريبي من مركز منصة الجوال'**
+  String get pushTestReceived;
+
+  /// No description provided for @notificationNoTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا وجهة لهذا الإشعار'**
+  String get notificationNoTarget;
+
+  /// No description provided for @appVersionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار التطبيق'**
+  String get appVersionTitle;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار أحدث متاح'**
+  String get updateAvailableTitle;
+
+  /// No description provided for @updateAvailableBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحديث اختياري الآن — افتح المتجر'**
+  String get updateAvailableBody;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدعم'**
+  String get supportTitle;
+
+  /// No description provided for @pinsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المثبتات'**
+  String get pinsTitle;
+
+  /// No description provided for @pinsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تثبته هنا يظهر في الرئيسية على الجوال وفي شريطك على الويب.'**
+  String get pinsHint;
+
+  /// No description provided for @pinsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثبت {count} من {max}'**
+  String pinsCount(int count, int max);
+
+  /// No description provided for @pinsFilter.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في الوجهات'**
+  String get pinsFilter;
+
+  /// No description provided for @pinsEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get pinsEdit;
+
+  /// No description provided for @accountAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطبيق'**
+  String get accountAbout;
+
+  /// No description provided for @stateOfflineSyncedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة {when}'**
+  String stateOfflineSyncedAt(String when);
+
+  /// No description provided for @trackingUnsentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط لم تُرسل: {count}'**
+  String trackingUnsentTitle(int count);
+
+  /// No description provided for @trackingUnsentBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الوصول إلى الخادم. الجمع متوقف، والنقاط باقية ما دام التطبيق مفتوحاً: أعد الإنهاء عند عودة الاتصال، أو أنهِ الآن دونها.'**
+  String get trackingUnsentBody;
+
+  /// No description provided for @trackingEndWithout.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنهاء دون إرسالها'**
+  String get trackingEndWithout;
+
+  /// No description provided for @trackingKeep.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاحتفاظ بها'**
+  String get trackingKeep;
+
+  /// No description provided for @trackingEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت جلسة التتبع'**
+  String get trackingEnded;
+
+  /// No description provided for @trackingStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقف الجمع، والجلسة لم تُغلق بعد'**
+  String get trackingStopped;
+
+  /// No description provided for @trackingClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أغلق الخادم الجلسة. ابدأ جلسة جديدة للمتابعة.'**
+  String get trackingClosed;
+
+  /// No description provided for @trackingNoSignal.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذرت قراءة الموقع. تحقق من خدمة الموقع في الجهاز.'**
+  String get trackingNoSignal;
+
+  /// No description provided for @workdayCheckedNoLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجل بلا موقع: تعذرت قراءته'**
+  String get workdayCheckedNoLocation;
+
+  /// No description provided for @attendanceAlreadyIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجل حضورك اليوم مسبقاً'**
+  String get attendanceAlreadyIn;
+
+  /// No description provided for @attendanceOpenShift.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك وردية مفتوحة من يوم سابق. سجل انصرافك منها أولاً.'**
+  String get attendanceOpenShift;
+
+  /// No description provided for @attendanceNotIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تسجل حضوراً بعد'**
+  String get attendanceNotIn;
+
+  /// No description provided for @attendanceAlreadyOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجل انصرافك مسبقاً'**
+  String get attendanceAlreadyOut;
+
+  /// No description provided for @attendanceConsentRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الموقع يتطلب موافقتك الصريحة'**
+  String get attendanceConsentRequired;
+
+  /// No description provided for @groupAddPeople.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مشاركين'**
+  String get groupAddPeople;
+
+  /// No description provided for @groupForkExplain.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُنشأ مجموعة جديدة بالأعضاء الحاليين والجدد بلا سجل سابق، وتبقى هذه المجموعة كما هي.'**
+  String get groupForkExplain;
+
+  /// No description provided for @groupForkAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء المجموعة'**
+  String get groupForkAction;
+
+  /// No description provided for @groupForked.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنشئت المجموعة الجديدة'**
+  String get groupForked;
+
+  /// No description provided for @whyLeaveDecided.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُسم هذا الطلب'**
+  String get whyLeaveDecided;
+
+  /// No description provided for @whyLeaveSelf.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبك أنت: يقرره مديرك أو الموارد البشرية'**
+  String get whyLeaveSelf;
+
+  /// No description provided for @whyLeaveNotDecider.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرر هذا الطلب مدير الموظف أو الموارد البشرية'**
+  String get whyLeaveNotDecider;
+
+  /// No description provided for @whyPaySettled.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُدد المبلغ كاملاً'**
+  String get whyPaySettled;
+
+  /// No description provided for @whyPayDead.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تُسجل دفعة على مستند ملغى أو مسودة'**
+  String get whyPayDead;
+
+  /// No description provided for @whyCustodyNotHeld.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس في عهدة أحد الآن'**
+  String get whyCustodyNotHeld;
 }
 
 class _AppLocalizationsDelegate

@@ -1,14 +1,13 @@
 /// القنوات والمجموعات — شريطها داخل «الرسائل»، ثم المحادثة وأعضاؤها.
 library;
 
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
+import '../../core/ui/visible_poller.dart';
 import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
@@ -17,6 +16,7 @@ import '../comments/comment_repository.dart';
 import '../files/file_opener.dart';
 import '../../l10n/app_localizations.dart';
 import '../messages/chat_kit.dart';
+import '../messages/conversation_poller.dart';
 import '../messages/messages_screens.dart' show UnreadCount;
 import '../records/ref_picker.dart';
 
@@ -146,32 +146,7 @@ class _NewChannelState extends State<_NewChannel> {
               ),
               const SizedBox(height: Gap.m),
               if (_group) ...[
-                Wrap(
-                  spacing: Gap.s,
-                  runSpacing: Gap.s,
-                  children: [
-                    for (final p in _people)
-                      InputChip(
-                        avatar: LynAvatar(p.name, size: 24),
-                        label: Text(p.name),
-                        onDeleted: () => setState(() => _people.remove(p)),
-                      ),
-                    ActionChip(
-                      avatar: const Icon(LynIcons.userPlus, size: 16),
-                      label: Text(l.channelsPeople),
-                      onPressed: () async {
-                        final u = await pickRef(
-                          context,
-                          ref: 'users',
-                          title: l.channelsPeople,
-                        );
-                        if (u != null && !_people.any((p) => p.id == u.id)) {
-                          setState(() => _people.add(u));
-                        }
-                      },
-                    ),
-                  ],
-                ),
+                _People(_people, onChanged: () => setState(() {})),
                 const SizedBox(height: Gap.m),
                 TextField(
                   controller: _first,
@@ -202,6 +177,114 @@ class _NewChannelState extends State<_NewChannel> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// أشخاص يُختارون واحداً واحداً من منتقي الخادم.
+class _People extends StatelessWidget {
+  const _People(
+    this.people, {
+    required this.onChanged,
+    this.exclude = const {},
+  });
+
+  final List<RefItem> people;
+  final VoidCallback onChanged;
+  final Set<String> exclude;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: Gap.s,
+    runSpacing: Gap.s,
+    children: [
+      for (final p in people)
+        InputChip(
+          avatar: LynAvatar(p.name, size: 24),
+          label: Text(p.name),
+          onDeleted: () {
+            people.remove(p);
+            onChanged();
+          },
+        ),
+      ActionChip(
+        avatar: const Icon(LynIcons.userPlus, size: 16),
+        label: Text(context.l.channelsPeople),
+        onPressed: () async {
+          final u = await pickRef(
+            context,
+            ref: 'users',
+            title: context.l.channelsPeople,
+          );
+          if (u == null ||
+              exclude.contains(u.id) ||
+              people.any((p) => p.id == u.id)) {
+            return;
+          }
+          people.add(u);
+          onChanged();
+        },
+      ),
+    ],
+  );
+}
+
+/// توسيع مجموعة قائمة: يعيد معرف المجموعة الجديدة.
+class _ForkGroup extends StatefulWidget {
+  const _ForkGroup({required this.id, required this.members});
+
+  final String id;
+  final Set<String> members;
+
+  @override
+  State<_ForkGroup> createState() => _ForkGroupState();
+}
+
+class _ForkGroupState extends State<_ForkGroup> {
+  final List<RefItem> _people = [];
+  bool _busy = false;
+
+  Future<void> _create() async {
+    setState(() => _busy = true);
+    String? id;
+    final ok = await lynRun(context, () async {
+      final d = await context.hub.channels.fork(widget.id, [
+        for (final p in _people) p.id,
+      ]);
+      id = d.o('conversation').s('id');
+    }, done: context.l.groupForked);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (ok) Navigator.pop(context, id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.l),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.groupAddPeople, style: context.text.titleLarge),
+            const SizedBox(height: Gap.s),
+            Text(l.groupForkExplain, style: context.text.bodyMedium),
+            const SizedBox(height: Gap.l),
+            _People(
+              _people,
+              exclude: widget.members,
+              onChanged: () => setState(() {}),
+            ),
+            const SizedBox(height: Gap.l),
+            FilledButton(
+              onPressed: _busy || _people.isEmpty ? null : _create,
+              child: Text(l.groupForkAction),
+            ),
+          ],
         ),
       ),
     );
@@ -268,27 +351,35 @@ class _ChannelScreenState extends State<ChannelScreen> {
   J? _about;
   Object? _error;
   String? _me;
-  Timer? _tick;
+  late final _live = ConversationPoller(
+    since: (cursor) => context.hub.channels.since(widget.id, cursor),
+    reload: _load,
+    isVisible: () => routeIsCurrent(context),
+  );
 
   @override
   void initState() {
     super.initState();
     _load();
     _loadAbout();
-    _tick = Timer.periodic(const Duration(seconds: 12), (_) => _load());
+    _live.start();
   }
 
   @override
   void dispose() {
-    _tick?.cancel();
+    _live.dispose();
     super.dispose();
   }
 
   Future<void> _load() async {
     final c = context.hub;
     try {
-      final v = await c.comments.forRecord('channel', widget.id);
+      final (comments: v, :cursor) = await c.comments.thread(
+        'channel',
+        widget.id,
+      );
       if (!mounted) return;
+      _live.loaded(cursor);
       setState(() {
         _me = c.account.user?.id;
         // المثبت يأتي أولاً من الخادم — المحادثة تُقرأ بالزمن.
@@ -576,6 +667,23 @@ class _AboutChannelState extends State<_AboutChannel> {
     );
   }
 
+  Future<void> _fork(J d) async {
+    final id = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _ForkGroup(
+        id: widget.id,
+        members: {for (final m in d.l('members')) m.o('user').str('id')},
+      ),
+    );
+    if (id == null || !mounted) return;
+    final router = GoRouter.of(context);
+    Navigator.pop(context);
+    router.pushReplacement(
+      '/channels/$id?name=${Uri.encodeComponent(widget.name)}',
+    );
+  }
+
   Future<bool> _sure(String title, String body) => lynConfirm(
     context,
     title: title,
@@ -634,8 +742,14 @@ class _AboutChannelState extends State<_AboutChannel> {
               SectionHead(
                 l.channelsMembers,
                 count: d.l('members').length,
-                action: manage && !group ? l.channelsAddMember : null,
-                onAction: manage && !group
+                action: group
+                    ? l.groupAddPeople
+                    : manage
+                    ? l.channelsAddMember
+                    : null,
+                onAction: group
+                    ? () => _fork(d)
+                    : manage
                     ? () async {
                         final u = await pickRef(
                           context,

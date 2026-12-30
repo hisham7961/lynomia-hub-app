@@ -2,8 +2,6 @@
 /// idempotency لكل فعل مستخدم (§58) — إعادة المحاولة الشبكية لا تنفّذ مرتين.
 library;
 
-import 'package:uuid/uuid.dart';
-
 import 'api_client.dart';
 import 'json.dart';
 
@@ -28,14 +26,13 @@ abstract class FeatureApi {
     String path, [
     Map<String, dynamic> body = const {},
   ]) async => J(
-    await api.sendData(
+    await api.sendOnce(
       method,
       path,
       body: {
         for (final e in body.entries)
           if (e.value != null) e.key: e.value,
       },
-      idempotencyKey: const Uuid().v4(),
     ),
   );
 }

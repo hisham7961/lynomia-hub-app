@@ -16,16 +16,22 @@ import '../../design/tokens.dart';
 import '../../design/viz.dart';
 import '../../design/widgets.dart';
 import '../modules/faces.g.dart';
+import '../profile/prefs_repository.dart';
 import '../shell/app_shell.dart';
 import 'home_repository.dart';
 
-typedef HomeData = ({HomeSnapshot home, J? ops});
+typedef HomeData = ({HomeSnapshot home, J? ops, List<PinTarget> pins});
 
 /// اللقطتان معاً — النظرة التشغيلية إضافة: غيابها (خادم أقدم/لا صلاحية) لا يُسقط البيت.
 Future<HomeData> fetchHome(BuildContext context) async {
   final c = context.hub;
   final ops = c.ops.overview().then<J?>((v) => v, onError: (Object _) => null);
-  return (home: await c.home.fetch(), ops: await ops);
+  // المثبتات قسم ثانوي كذلك.
+  final pins = c.serverPrefs.fetch().then(
+    (p) => p.pinned,
+    onError: (Object _) => const <PinTarget>[],
+  );
+  return (home: await c.home.fetch(), ops: await ops, pins: await pins);
 }
 
 class HomeScreen extends StatelessWidget {
@@ -53,9 +59,13 @@ class HomeScreen extends StatelessWidget {
         ),
         actions: shellHeaderActions(context),
       ),
-      body: LoadView<HomeData>(
-        load: () => fetchHome(context),
-        builder: (context, d, reload) => _Body(data: d, reload: reload),
+      body: ValueListenableBuilder(
+        valueListenable: context.hub.serverPrefs.pinsRevision,
+        builder: (context, revision, _) => LoadView<HomeData>(
+          key: ValueKey(revision),
+          load: () => fetchHome(context),
+          builder: (context, d, reload) => _Body(data: d, reload: reload),
+        ),
       ),
     );
   }
@@ -101,6 +111,28 @@ class _Body extends StatelessWidget {
             onPressed: () => context.go('/mywork'),
             child: Text(l.actionShowAll),
           ),
+      ],
+      if (data.pins.any((p) => p.module != null)) ...[
+        SectionHead(
+          l.pinsTitle,
+          action: l.pinsEdit,
+          onAction: () => context.push('/pins'),
+        ),
+        Wrap(
+          spacing: Gap.s,
+          runSpacing: Gap.s,
+          children: [
+            // وجهة بلا وحدة صفحة ويب لا نظير لها هنا، فلا تُعرض زراً ميتاً.
+            for (final p in data.pins)
+              if (p.module case final m?)
+                LinkChip(
+                  p.label,
+                  icon: LynIcons.pin,
+                  hue: kModuleHues[m],
+                  onTap: () => _open(context, '/m/$m'),
+                ),
+          ],
+        ),
       ],
       if (due.isNotEmpty) ...[
         SectionHead(l.homeDue),

@@ -4,9 +4,8 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/api/api_client.dart';
+import '../../core/api/json.dart';
 import '../comments/comment_repository.dart' show CommentReaction;
 
 class DmThread {
@@ -101,12 +100,13 @@ class DmRepository {
       (await open(otherUserId)).messages;
 
   /// الخيط واسم صاحبه كما يعرفه الخادم — الرابط العميق يصل بالمعرّف وحده.
-  Future<({String name, List<DmMessage> messages})> open(
+  Future<({String name, List<DmMessage> messages, String? cursor})> open(
     String otherUserId,
   ) async {
     final data = await api.getData('dm/threads/$otherUserId/messages');
     return (
       name: (data['user'] as Map?)?['name']?.toString() ?? '',
+      cursor: data['cursor']?.toString(),
       messages: (data['messages'] as List? ?? const [])
           .whereType<Map>()
           .map((e) => DmMessage.fromJson(e.cast<String, dynamic>()))
@@ -114,17 +114,25 @@ class DmRepository {
     );
   }
 
+  /// الجديد منذ [cursor] — يختم الوارد مقروءاً.
+  Future<J> since(String otherUserId, String cursor) async => J(
+    await api.getData(
+      'dm/threads/$otherUserId/since',
+      query: {'cursor': cursor},
+    ),
+  );
+
   /// الإرسال قابل لإعادة المحاولة ⇒ مفتاح idempotency للرسالة الواحدة (§58).
   Future<DmMessage> send(
     String otherUserId,
     String body, {
     String? idempotencyKey,
   }) async {
-    final data = await api.sendData(
+    final data = await api.sendOnce(
       'POST',
       'dm/threads/$otherUserId/send',
       body: {'body': body},
-      idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+      idempotencyKey: idempotencyKey,
     );
     return DmMessage.fromJson(
       (data['message'] as Map?)?.cast<String, dynamic>() ?? const {},

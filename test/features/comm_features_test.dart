@@ -368,11 +368,11 @@ void main() {
 
   group('الماسح (§117)', () {
     test('الحل خادمي: كيان مخول أو 404', () async {
-      h.transport.onData('GET identity/resolve/ABC-123', {
-        'module': 'assets',
-        'id': 'as-1',
-        'action': 'show',
-      });
+      // الخادم يرد هنا بلا غلاف `data` (V1Controller::identityResolve).
+      h.transport.on(
+        'GET identity/resolve/ABC-123',
+        (_) => rawJson({'type': 'asset', 'module': 'assets', 'id': 'as-1'}),
+      );
       final target = await h.container.identity.resolve('ABC-123');
       expect(target!.routePath, '/r/assets/as-1');
 
@@ -391,7 +391,8 @@ void main() {
     test('بدء بموافقة صريحة ودفعات idempotent وإنهاء (§71)', () async {
       h.transport.on('POST tracking/start', (req) {
         expect(req.jsonBody['consent'], true, reason: 'لا تتبع بلا إقرار');
-        return okData({'session': 'trk-1'});
+        // الخادم يرد هنا بلا غلاف `data` — كما في MobileTrackingTest.
+        return rawJson({'session': 'trk-1', 'status': 'نشطة'}, 201);
       });
       final id = await h.container.tracking.start();
       expect(id, 'trk-1');
@@ -399,17 +400,18 @@ void main() {
       h.transport.on('POST tracking/trk-1/points', (req) {
         expect(req.headers['Idempotency-Key'], 'batch-1');
         expect((req.jsonBody['points'] as List), hasLength(2));
-        return okData({'accepted': 2});
+        return rawJson({'saved': 2, 'skipped': 0, 'session': 'trk-1'});
       });
-      await h.container.tracking.sendPoints('trk-1', [
+      final ack = await h.container.tracking.sendPoints('trk-1', [
         for (var i = 0; i < 2; i++)
           TrackPoint(
             lat: 29.3 + i / 100,
             lng: 47.9,
             at: DateTime.utc(2026, 9, 8, 10, 0, i),
-            seq: i,
+            op: 'p$i',
           ),
       ], idempotencyKey: 'batch-1');
+      expect(ack.saved, 2);
 
       h.transport.onData('POST tracking/trk-1/end', {'ended': true});
       await h.container.tracking.end('trk-1');

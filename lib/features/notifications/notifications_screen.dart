@@ -109,6 +109,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         if (reset) _items.clear();
         _items.addAll(page.items);
         _unread = page.unread;
+        if (reset && !_unreadOnly) {
+          context.hub.account.setUnread(page.unread);
+        }
         _cursor = page.nextCursor;
         _hasMore = page.hasMore;
         _loading = false;
@@ -134,9 +137,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   /// يختم القراءة (§51)، ومع [go] يفتح الوجهة التي أعادها الخادم.
   Future<void> _read(HubNotificationItem n, {bool go = false}) async {
     final c = context.hub;
-    var target = n.target;
+    var opened = const NotificationOpenResult();
     if (!await lynRun(context, () async {
-          target = await c.notifications.markRead(n.id);
+          opened = await c.notifications.open(n.id, alreadyRead: n.read);
         }) ||
         !mounted) {
       return;
@@ -152,11 +155,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           target: n.target,
           createdAt: n.createdAt,
         );
-        if (_unread > 0) _unread -= 1;
+        _unread = opened.unread ?? (_unread > 0 ? _unread - 1 : 0);
+        c.account.setUnread(_unread);
       }
     });
-    c.account.loadBootstrap(force: true).catchError((_) {});
-    if (go && target != null) await context.push(target!.routePath);
+    if (!go) return;
+    final target = opened.target;
+    target == null
+        ? lynToast(context, context.l.notificationNoTarget)
+        : await context.push(target.routePath);
   }
 
   Future<void> _markAll() async {
@@ -164,7 +171,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         !mounted) {
       return;
     }
-    context.hub.account.loadBootstrap(force: true).catchError((_) {});
     await _load();
   }
 

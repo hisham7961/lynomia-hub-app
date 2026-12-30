@@ -37,6 +37,7 @@ class DiagnosticsScreen extends StatelessWidget {
         switch (c.push.status) {
           PushSetupStatus.registered => 'registered',
           PushSetupStatus.ready => 'ready (no token)',
+          PushSetupStatus.permissionDenied => 'permission denied',
           PushSetupStatus.notConfigured => 'NOT_CONFIGURED',
         },
       ),

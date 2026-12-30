@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/app.dart';
 import '../../core/push/push_registrar.dart';
@@ -13,6 +14,7 @@ import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../launch/app_config_repository.dart';
 import '../launch/bootstrap_repository.dart';
 import '../shell/app_shell.dart';
 
@@ -178,8 +180,11 @@ class _AccountScreenState extends State<AccountScreen> {
                   (ThemeMode.light, l.accountThemeLight),
                   (ThemeMode.dark, l.accountThemeDark),
                 ],
-                value: _currentThemeMode(context),
-                onChanged: context.setAppThemeMode,
+                value: context.appThemeMode,
+                onChanged: (m) {
+                  context.setAppThemeMode(m);
+                  setState(() {});
+                },
               ),
               const SizedBox(height: Gap.m),
               Segmented<String>(
@@ -211,13 +216,22 @@ class _AccountScreenState extends State<AccountScreen> {
               LynRow(
                 icon: LynIcons.bell,
                 title: l.accountPushStatus,
-                subtitle: c.push.status == PushSetupStatus.registered
-                    ? l.pushRegistered
-                    : l.pushNotConfigured,
+                subtitle: switch (c.push.status) {
+                  PushSetupStatus.registered => l.pushRegistered,
+                  PushSetupStatus.ready => l.pushAwaitingToken,
+                  PushSetupStatus.permissionDenied => l.pushPermissionDenied,
+                  PushSetupStatus.notConfigured => l.pushNotConfigured,
+                },
               ),
               // التتبع قدرة ميدانية داخلية (خارج قائمة العميل البيضاء).
               if (!isClient || kDebugMode) ...[
                 SectionHead(l.accountTools),
+                if (!isClient)
+                  LynRow(
+                    icon: LynIcons.pin,
+                    title: l.pinsTitle,
+                    onTap: () => context.push('/pins'),
+                  ),
                 if (!isClient)
                   LynRow(
                     icon: LynIcons.mapPin,
@@ -231,6 +245,12 @@ class _AccountScreenState extends State<AccountScreen> {
                     onTap: () => context.go('$accountBase/diagnostics'),
                   ),
               ],
+              // الإصدار والدعم (§46) — من `app-config`، ولا سطر لما لم يُهيأ.
+              SectionHead(l.accountAbout),
+              ListenableBuilder(
+                listenable: c.launch,
+                builder: (context, _) => _About(config: c.launch.appConfig),
+              ),
               // الخروج (§39)
               SectionHead(l.accountLeave),
               OutlinedButton.icon(
@@ -251,11 +271,56 @@ class _AccountScreenState extends State<AccountScreen> {
   }
 
   bool _hasClients(Bootstrap? b) => (b?.clients.items.isNotEmpty ?? false);
+}
 
-  ThemeMode _currentThemeMode(BuildContext context) {
-    final brightness = Theme.of(context).brightness;
-    final platformBrightness = MediaQuery.platformBrightnessOf(context);
-    if (brightness == platformBrightness) return ThemeMode.system;
-    return brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light;
+class _About extends StatelessWidget {
+  const _About({required this.config});
+
+  final AppConfig? config;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final info = context.hub.api.appInfo;
+    final platform =
+        info?.platform ??
+        (Theme.of(context).platform == TargetPlatform.iOS ? 'ios' : 'android');
+    final newer =
+        config?.softUpdateAvailable(
+          platform: platform,
+          current: info?.version,
+        ) ??
+        false;
+    final store = config?.storeUrlFor(platform);
+    final support = config?.supportUri;
+    void open(Uri uri) => launchUrl(uri, mode: LaunchMode.externalApplication);
+    return Column(
+      children: [
+        LynRow(
+          icon: LynIcons.info,
+          title: l.appVersionTitle,
+          subtitle: info == null
+              ? '—'
+              : '\u2066${info.version} (${info.build})\u2069',
+        ),
+        if (newer)
+          LynRow(
+            key: const Key('account-update-available'),
+            icon: LynIcons.download,
+            title: l.updateAvailableTitle,
+            subtitle: store == null
+                ? l.updateStoreNotConfigured
+                : l.updateAvailableBody,
+            onTap: store == null ? null : () => open(Uri.parse(store)),
+          ),
+        if (support != null)
+          LynRow(
+            key: const Key('account-support'),
+            icon: LynIcons.lifeBuoy,
+            title: l.supportTitle,
+            onTap: () => open(support),
+          ),
+      ],
+    );
   }
 }

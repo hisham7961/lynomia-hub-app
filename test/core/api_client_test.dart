@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:lynomia_hub_app/core/api/api_client.dart';
 import 'package:lynomia_hub_app/core/auth/session_manager.dart';
 import 'package:lynomia_hub_app/core/errors/api_exception.dart';
@@ -195,6 +196,43 @@ void main() {
       }
     });
 
+    test('رمز آلي في `error` يُفرَّع عليه، والمعروض نص `message`', () async {
+      await h.seedSession();
+      http.Response reply(Map<String, dynamic> body) => http.Response(
+        jsonEncode(body),
+        422,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+      h.transport
+        ..on(
+          'GET old',
+          (_) => reply({'error': 'no_employee_profile', 'message': 'لا ملف'}),
+        )
+        ..on(
+          'GET new',
+          (_) => reply({
+            'error': 'no_employee_profile',
+            'code': 'BUSINESS_RULE_VIOLATION',
+            'message': 'لا ملف',
+          }),
+        );
+      Future<ApiException> fail(String path) async {
+        try {
+          await h.container.api.getData(path);
+        } on ApiException catch (e) {
+          return e;
+        }
+        throw StateError('لم يفشل');
+      }
+
+      final old = await fail('old');
+      expect(old.rawCode, 'no_employee_profile');
+      expect(old.message, 'لا ملف');
+      final current = await fail('new');
+      expect(current.code, ApiErrorCode.businessRuleViolation);
+      expect(current.message, 'لا ملف');
+    });
+
     test('غلاف خطأ على 202 (APPROVAL_REQUIRED) يرمى مكتوباً بوجهته', () async {
       await h.seedSession();
       h.transport.on(
@@ -271,6 +309,58 @@ void main() {
       final data = await h.container.api.getData('home');
       expect(data['ok'], true);
       expect(calls, 2);
+    });
+  });
+
+  group('مفتاح الفعل لا المحاولة (§58)', () {
+    test(
+      'انقطاع ثم إعادة الفعل نفسه: المفتاح نفسه؛ وبعد النجاح جديد',
+      () async {
+        await h.seedSession();
+        var down = true;
+        h.transport.on('POST fin/1/pay', (_) {
+          if (down) throw http.ClientException('timeout');
+          return okData({'ok': true});
+        });
+        Future<void> pay(String amount) =>
+            h.container.extras.pay('1', {'amount': amount});
+        List<String?> keys() => [
+          for (final r in h.transport.sent('POST fin/1/pay'))
+            r.headers['Idempotency-Key'],
+        ];
+
+        await expectLater(pay('10'), throwsA(isA<NetworkException>()));
+        await expectLater(pay('10'), throwsA(isA<NetworkException>()));
+        down = false;
+        await pay('10');
+        expect(keys().toSet(), hasLength(1), reason: 'دفعة واحدة مهما أعيدت');
+
+        await pay('10');
+        await pay('12');
+        expect(keys().toSet(), hasLength(3), reason: 'فعل جديد بمفتاح جديد');
+      },
+    );
+
+    test('رفض معلوم يُسقط المفتاح، والعطل الغامض يبقيه', () async {
+      await h.seedSession();
+      final keys = <String?>[];
+      var status = 422;
+      h.transport.on('POST x', (r) {
+        keys.add(r.headers['Idempotency-Key']);
+        return apiError('VALIDATION_FAILED', status);
+      });
+      Future<void> send() => expectLater(
+        h.container.api.sendOnce('POST', 'x', body: {'a': 1}),
+        throwsA(isA<ApiException>()),
+      );
+      await send();
+      await send();
+      expect(keys.toSet(), hasLength(2));
+      keys.clear();
+      status = 500;
+      await send();
+      await send();
+      expect(keys.toSet(), hasLength(1));
     });
   });
 

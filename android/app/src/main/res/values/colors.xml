@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- أرض شاشة الإقلاع في lib/features/launch — سوداء في الوضعين، فلا وميض بينهما. -->
+    <color name="brand_ground">#000000</color>
+    <color name="ic_launcher_background">#000000</color>
+</resources>

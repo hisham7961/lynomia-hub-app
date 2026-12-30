@@ -6,7 +6,6 @@ library;
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
@@ -629,7 +628,6 @@ class _PortalConversationScreenState extends State<PortalConversationScreen> {
                   module: 'channel',
                   recordId: widget.id,
                   body: body,
-                  idempotencyKey: const Uuid().v4(),
                 ),
               );
               if (ok) await _view.currentState?.reload();

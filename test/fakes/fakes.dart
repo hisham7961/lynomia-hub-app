@@ -2,14 +2,20 @@
 /// ناقل HTTP مبرمج يسجل كل طلب، ومخزن آمن في الذاكرة، وبناء حاوية اختبار.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:lynomia_hub_app/app/di/app_scope.dart';
 import 'package:lynomia_hub_app/core/config/app_env.dart';
+import 'package:lynomia_hub_app/core/push/messaging_adapter.dart';
+import 'package:lynomia_hub_app/core/push/push_message.dart';
+import 'package:lynomia_hub_app/core/push/push_registrar.dart';
+import 'package:lynomia_hub_app/core/security/biometric_gate.dart';
 import 'package:lynomia_hub_app/core/storage/secure_store.dart';
 import 'package:lynomia_hub_app/core/telemetry/app_info.dart';
+import 'package:lynomia_hub_app/features/tracking/location_source.dart';
 
 /// مخزن آمن في الذاكرة — بديل Keychain/Keystore للاختبار.
 class InMemorySecureStore implements SecureStore {
@@ -109,6 +115,43 @@ class ScriptedHttpClient extends http.BaseClient {
       headers: resp.headers,
     );
   }
+}
+
+/// رد بلا غلاف `data` — كما ترد `tracking/*` و`identity/resolve`.
+http.Response rawJson(Map<String, dynamic> body, [int status = 200]) =>
+    http.Response.bytes(
+      utf8.encode(jsonEncode(body)),
+      status,
+      headers: {'content-type': 'application/json; charset=utf-8'},
+    );
+
+/// موقع يُبث بيد الاختبار.
+class FakeLocationSource implements LocationSource {
+  bool allowed = true;
+  LocationFix? here;
+  StreamController<LocationFix>? _live;
+
+  bool get listening => _live?.hasListener ?? false;
+
+  void move(int i) => _live!.add(fix(i));
+  void lose() => _live!.addError(StateError('خدمة الموقع مطفأة'));
+
+  static LocationFix fix(int i) => LocationFix(
+    lat: 29 + i / 1000,
+    lng: 48,
+    at: DateTime.utc(2026, 9, 8, 10, 0, i),
+    accuracy: 8,
+  );
+
+  @override
+  Future<bool> ensurePermission() async => allowed;
+
+  @override
+  Future<LocationFix> current() async => here ?? (throw StateError('لا موقع'));
+
+  @override
+  Stream<LocationFix> positions() =>
+      (_live = StreamController<LocationFix>()).stream;
 }
 
 http.Response okData(
@@ -211,7 +254,12 @@ class TestHarness {
   final InMemorySecureStore secureStore;
   final Directory tempDir;
 
-  static TestHarness create({String env = 'dev'}) {
+  static TestHarness create({
+    String env = 'dev',
+    BiometricGate? biometricGate,
+    PushTokenProvider? pushProvider,
+    LocationSource? location,
+  }) {
     final transport = ScriptedHttpClient();
     final secureStore = InMemorySecureStore();
     final tempDir = Directory.systemTemp.createTempSync('lynomia_test_');
@@ -224,6 +272,9 @@ class TestHarness {
       secureStore: secureStore,
       rootDir: tempDir,
       appInfo: const AppInfo(platform: 'android', version: '0.1.0', build: '1'),
+      biometricGate: biometricGate,
+      pushProvider: pushProvider,
+      location: location,
     );
     return TestHarness._(container, transport, secureStore, tempDir);
   }
@@ -362,3 +413,84 @@ Map<String, dynamic> schemaPayload() => {
     },
   ],
 };
+
+/// مزوّد دفع مزيّف بسيط (رمز ثابت، بلا رسائل) — لاختبارات المسجِّل.
+class FakePushProvider implements PushTokenProvider {
+  FakePushProvider({this.token, this.configured = true});
+
+  String? token;
+  @override
+  final bool configured;
+
+  @override
+  Future<String?> currentToken() async => token;
+
+  @override
+  Stream<String> get tokenRotations => const Stream.empty();
+
+  @override
+  String get providerName => 'fcm';
+
+  @override
+  Future<bool> requestPermission() async => true;
+
+  @override
+  Stream<PushMessage> get foregroundMessages => const Stream.empty();
+
+  @override
+  Stream<PushMessage> get openedMessages => const Stream.empty();
+
+  @override
+  Future<PushMessage?> initialMessage() async => null;
+}
+
+/// محوِّل مراسلة مزيّف (بديل firebase_messaging) — يبثّ ما يدفعه الاختبار.
+class FakeMessagingAdapter implements MessagingAdapter {
+  FakeMessagingAdapter({
+    this.token,
+    this.grant = true,
+    this.initial,
+    this.tokenError,
+  });
+
+  String? token;
+  bool grant;
+  PushMessage? initial;
+
+  /// خطأ getToken (مثل رمز APNs غير المتاح بعد على iOS).
+  Object? tokenError;
+  int permissionRequests = 0;
+
+  final refresh = StreamController<String>.broadcast();
+  final foreground = StreamController<PushMessage>.broadcast();
+  final opened = StreamController<PushMessage>.broadcast();
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionRequests++;
+    return grant;
+  }
+
+  @override
+  Future<String?> getToken() async {
+    final e = tokenError;
+    if (e != null) throw e;
+    return token;
+  }
+
+  @override
+  Stream<String> get onTokenRefresh => refresh.stream;
+
+  @override
+  Stream<PushMessage> get onForegroundMessage => foreground.stream;
+
+  @override
+  Stream<PushMessage> get onMessageOpenedApp => opened.stream;
+
+  @override
+  Future<PushMessage?> getInitialMessage() async {
+    final m = initial;
+    initial = null; // مرة واحدة كما في المنصة
+    return m;
+  }
+}

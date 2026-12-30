@@ -4,8 +4,6 @@
 /// منه، والإجراءات من `GET actions` — لا إصدار جوال جديد لمجرد الاكتشاف.
 library;
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/api/api_client.dart';
 import '../../core/api/api_envelope.dart';
 import 'module_schema.dart';
@@ -133,6 +131,9 @@ class ModuleRepository {
     return _schema = SchemaSnapshot.fromJson(resp.dataMap);
   }
 
+  /// آخر مخطط في الذاكرة — تُعرض به الخبيئة دون اتصال بتسمياتها.
+  SchemaSnapshot? get lastSchema => _schema;
+
   void invalidateSchema() {
     _schema = null;
     _schemaEtag = null;
@@ -200,11 +201,11 @@ class ModuleRepository {
     Map<String, dynamic> body, {
     String? idempotencyKey,
   }) async => RecordData(
-    await api.sendData(
+    await api.sendOnce(
       'POST',
       module,
       body: body,
-      idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+      idempotencyKey: idempotencyKey,
     ),
   );
 
@@ -253,10 +254,10 @@ class ModuleRepository {
     ActionSpec spec, {
     Map<String, dynamic> input = const {},
     String? idempotencyKey,
-  }) => api.sendData(
+  }) => api.sendOnce(
     'POST',
     '$module/$id/actions/${spec.action}',
     body: {if (spec.to != null) 'to': spec.to, ...input},
-    idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+    idempotencyKey: idempotencyKey,
   );
 }

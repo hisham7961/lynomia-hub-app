@@ -72,9 +72,29 @@ class _RecordExtrasState extends State<RecordExtras> {
       if (mounted) setState(() => _can = can);
     } on ApiException {
       // لا أهلية تُقرأ (403/404) — لا فعل يُعرض.
+      if (mounted) setState(() => _can = null);
     } on NetworkException {
       // بلا شبكة لا نعرض فعلاً لا نعرف أهليته.
+      if (mounted) setState(() => _can = null);
     }
+  }
+
+  /// سبب الخادم لغياب الفعل، برمزه الآلي. `not_permitted` وما لا نعرفه صمت:
+  /// من لا يملك الفعل لا يُحدَّث عنه.
+  Widget _why(BuildContext context) {
+    final l = context.l;
+    final text = switch (_can?.s('reason')) {
+      'already_decided' => l.whyLeaveDecided,
+      'self_request' => l.whyLeaveSelf,
+      'not_decider' => l.whyLeaveNotDecider,
+      'settled' => l.whyPaySettled,
+      'dead_state' => l.whyPayDead,
+      'not_held' => l.whyCustodyNotHeld,
+      _ => null,
+    };
+    return text == null
+        ? const SizedBox.shrink()
+        : NoticeBar(text, icon: LynIcons.info, tone: Tone.neutral);
   }
 
   Future<void> _do(Future<void> Function() op, String done) async {
@@ -94,7 +114,7 @@ class _RecordExtrasState extends State<RecordExtras> {
   Widget _leave(BuildContext context) {
     final l = context.l;
     final can = _can;
-    if (can == null || !can.b('can_decide')) return const SizedBox.shrink();
+    if (can == null || !can.b('can_decide')) return _why(context);
     return SignalBlock(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -162,7 +182,7 @@ class _RecordExtrasState extends State<RecordExtras> {
   Widget _pay(BuildContext context) {
     final l = context.l;
     final can = _can;
-    if (can == null || !can.b('can_pay')) return const SizedBox.shrink();
+    if (can == null || !can.b('can_pay')) return _why(context);
     final left = '${groupNum(can.str('remaining'))} ${can.str('currency')}';
     return HueHero(
       hue: Hue.azure,
@@ -226,6 +246,10 @@ class _RecordExtrasState extends State<RecordExtras> {
             icon: const Icon(LynIcons.handshake, size: 18),
             label: Text(l.custodyHandover),
           ),
+        if (!can.b('can_recover')) ...[
+          const SizedBox(height: Gap.s),
+          _why(context),
+        ],
         if (can.b('can_recover')) ...[
           const SizedBox(height: Gap.s),
           OutlinedButton.icon(

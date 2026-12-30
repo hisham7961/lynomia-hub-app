@@ -1,6 +1,8 @@
 /// جذر التطبيق — عربي RTL أولاً (§23 §24): الاتجاه يقوده locale لا قسر.
 library;
 
+import 'dart:async';
+
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -8,8 +10,11 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../core/auth/session_manager.dart';
+import '../core/links/deep_link.dart';
 import '../design/theme.dart';
+import '../design/widgets.dart';
 import '../l10n/app_localizations.dart';
+import 'bootstrap/push_coordinator.dart';
 import 'di/app_scope.dart';
 import 'router/app_router.dart';
 
@@ -31,6 +36,9 @@ class LynomiaApp extends StatefulWidget {
 
 class _LynomiaAppState extends State<LynomiaApp> {
   late final GoRouter _router = buildRouter(widget.container);
+  StreamSubscription<PushBanner>? _bannerSub;
+  StreamSubscription<Uri>? _linkSub;
+  StreamSubscription<SessionEndReason>? _sessionSub;
   Locale _locale = const Locale('ar');
   ThemeMode _themeMode = ThemeMode.system;
   static final _light = lynTheme(Brightness.light);
@@ -42,15 +50,30 @@ class _LynomiaAppState extends State<LynomiaApp> {
     registerLynomiaLicenses();
     // أرقام التواريخ كأرقام المبالغ والأعداد — خانة واحدة في الشاشة كلها.
     DateFormat.useNativeDigitsByDefaultFor('ar', false);
-    widget.container.launch.start();
+    final c = widget.container;
+    c.launch.start();
+    // الإقلاع والاستئناف: صحة مقيدة، شارة حية، مزامنة القابل للتخبئة (§45 §60).
+    c.resume.attach();
     _restorePrefs();
+    // الملاحة الواردة (رابط/إشعار) تُسلَّم بعد الجاهزية.
+    c.inbox.attachNavigator(_openLocation);
+    _bannerSub = c.pushCoordinator.banners.listen(_showBanner);
+    unawaited(c.pushCoordinator.attach());
     if (widget.listenAppLinks) _wireDeepLinks();
     // انتهاء/إبطال الجلسة أثناء الاستخدام ⇒ عودة للدخول (§38 §90).
-    widget.container.session.endEvents.listen((reason) {
-      if (reason != SessionEndReason.loggedOut) {
-        widget.container.launch.onSignedOut();
-      }
+    _sessionSub = c.session.endEvents.listen((reason) {
+      if (reason != SessionEndReason.loggedOut) unawaited(c.onSessionLost());
     });
+  }
+
+  @override
+  void dispose() {
+    widget.container.resume.detach();
+    widget.container.pushCoordinator.detach();
+    _bannerSub?.cancel();
+    _linkSub?.cancel();
+    _sessionSub?.cancel();
+    super.dispose();
   }
 
   Future<void> _restorePrefs() async {
@@ -68,23 +91,58 @@ class _LynomiaAppState extends State<LynomiaApp> {
     });
   }
 
-  /// روابط عالمية/عميقة من حالة باردة وحية (§76 §90) — الموجه يطويها.
-  Future<void> _wireDeepLinks() async {
-    final links = AppLinks();
-    try {
-      final initial = await links.getInitialLink();
-      if (initial != null) _openLink(initial);
-    } on Object {
-      // قناة غائبة (اختبار) — تجاهل صامت
-    }
-    links.uriLinkStream.listen(_openLink, onError: (_) {});
+  /// روابط عالمية/عميقة من حالة باردة وحية (§76 §90). التيار وحده: يبدأ
+  /// بالرابط الذي أطلق التطبيق، وقراءته أيضاً بـ`getInitialLink` تفتحه مرتين.
+  void _wireDeepLinks() {
+    _linkSub = AppLinks().uriLinkStream.listen(openLink, onError: (_) {});
   }
 
-  void _openLink(Uri uri) {
-    final path = uri.path;
-    if (path.startsWith('/m/') || path.startsWith('/app/')) {
-      _router.go(path);
+  /// غير المطابق يُتجاهل. التفعيل عام يسبق الدخول فيُفتح فوراً، وما سواه
+  /// ينتظر الجاهزية في الصندوق كي لا تبتلعه إعادة التوجيه للدخول.
+  @visibleForTesting
+  void openLink(Uri uri) {
+    final location = foldDeepLink(uri);
+    if (location == null) return;
+    if (location.startsWith('/activate/')) {
+      _router.go(location);
+    } else {
+      widget.container.inbox.deliverLocation(location);
     }
+  }
+
+  /// دفعٌ فوق الوجهة الحالية كي يبقى الرجوع ممكناً. حساب العميل له قشرته:
+  /// رابط داخلي لا يُدفع فوقها (إعادة توجيهه تكرر القشرة) بل يعيده إلى بيته.
+  void _openLocation(String location) {
+    if (widget.container.account.isClient && location != '/notifications') {
+      _router.go('/portal');
+    } else {
+      _router.push(location);
+    }
+  }
+
+  /// شريط الإشعار داخل التطبيق: نصه من الحمولة العامة للخادم، و«فتح» حين
+  /// للإشعار وجهة.
+  void _showBanner(PushBanner banner) {
+    final ctx = _router.routerDelegate.navigatorKey.currentContext;
+    if (ctx == null) return;
+    final l = AppLocalizations.of(ctx)!;
+    final p = banner.payload;
+    final title = p.isTest
+        ? l.pushTestReceived
+        : (p.title?.trim().isNotEmpty ?? false)
+        ? p.title!
+        : l.pushBannerDefaultTitle;
+    final body = p.isTest ? '' : p.body?.trim() ?? '';
+    lynToast(
+      ctx,
+      body.isEmpty ? title : '$title\n$body',
+      action: banner.openable
+          ? SnackBarAction(
+              label: l.pushBannerOpen,
+              onPressed: () => widget.container.pushCoordinator.open(p),
+            )
+          : null,
+    );
   }
 
   /// تبديل لغة/مظهر من شاشة الحساب (تفضيل محلي §79).
@@ -137,6 +195,10 @@ class _AppSettings extends InheritedWidget {
 }
 
 extension AppSettingsX on BuildContext {
+  /// الاختيار المحفوظ نفسه — لا يُستنتج من سطوع الجهاز.
+  ThemeMode get appThemeMode =>
+      getInheritedWidgetOfExactType<_AppSettings>()!.state._themeMode;
+
   void setAppLocale(Locale locale) =>
       dependOnInheritedWidgetOfExactType<_AppSettings>()!.state.applyLocale(
         locale,

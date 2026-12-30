@@ -5,8 +5,6 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/api/api_client.dart';
 import '../../core/api/json.dart';
 
@@ -106,11 +104,11 @@ class FileRepository {
     required int parts,
     String? idempotencyKey,
   }) async {
-    final data = await api.sendData(
+    final data = await api.sendOnce(
       'POST',
       'files/upload-session/$token/complete',
       body: {'parts': parts},
-      idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+      idempotencyKey: idempotencyKey,
     );
     return _attachments(data);
   }

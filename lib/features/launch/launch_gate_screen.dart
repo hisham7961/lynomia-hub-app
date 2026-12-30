@@ -22,6 +22,17 @@ class LaunchGateScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final launch = AppScope.of(context).launch;
     final l = AppLocalizations.of(context)!;
+    // رابط الدعم حين يهيئه الخادم — على بوابات الحجب وحدها (§46).
+    Widget? support() {
+      final uri = launch.appConfig?.supportUri;
+      if (uri == null) return null;
+      return TextButton.icon(
+        key: const Key('launch-support'),
+        onPressed: () => launchUrl(uri, mode: LaunchMode.externalApplication),
+        icon: const Icon(LynIcons.lifeBuoy),
+        label: Text(l.supportTitle),
+      );
+    }
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -53,6 +64,7 @@ class LaunchGateScreen extends StatelessWidget {
                 icon: LynIcons.cloudOff,
                 title: l.serverUnavailable,
                 body: l.errNetwork,
+                support: support(),
                 action: FilledButton(
                   onPressed: launch.start,
                   child: Text(l.actionRetry),
@@ -60,6 +72,7 @@ class LaunchGateScreen extends StatelessWidget {
               ),
               LaunchMaintenance(:final message, :final lockdown) => _Gate(
                 icon: lockdown ? LynIcons.lock : LynIcons.settings,
+                support: support(),
                 title: lockdown ? l.lockdownTitle : l.maintenanceTitle,
                 body: (message?.isNotEmpty ?? false)
                     ? message!
@@ -73,6 +86,7 @@ class LaunchGateScreen extends StatelessWidget {
                 icon: LynIcons.download,
                 title: l.updateRequiredTitle,
                 body: l.updateRequiredBody,
+                support: support(),
                 action: _StoreAction(
                   // لا يُدَّعى وجود متجر لم يُهيأ (§46).
                   iosUrl: config.storeUrlIos,
@@ -104,12 +118,13 @@ class _Gate extends StatelessWidget {
     required this.title,
     required this.body,
     this.action,
+    this.support,
   });
 
   final IconData icon;
   final String title;
   final String body;
-  final Widget? action;
+  final Widget? action, support;
 
   @override
   Widget build(BuildContext context) => ConstrainedBox(
@@ -129,6 +144,7 @@ class _Gate extends StatelessWidget {
           const SizedBox(height: Gap.s),
           Text(body, style: context.text.bodyMedium),
           if (action != null) ...[const SizedBox(height: Gap.xl), action!],
+          if (support != null) ...[const SizedBox(height: Gap.s), support!],
         ],
       ),
     ),

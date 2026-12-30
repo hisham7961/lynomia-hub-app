@@ -5,8 +5,6 @@ library;
 
 import 'package:flutter/material.dart';
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/icons.dart';
@@ -59,14 +57,12 @@ class _ClientMembersScreenState extends State<ClientMembersScreen> {
           builder: (ctx) => const _InviteDialog(),
         );
     if (result == null || !mounted) return;
-    final opKey = const Uuid().v4();
     await _run(
       () => _repo.invite(
         clientId: widget.clientId,
         email: result.email,
         name: result.name,
         role: result.role,
-        idempotencyKey: opKey,
       ),
       successMessage: context.l.membersInviteSent,
     );

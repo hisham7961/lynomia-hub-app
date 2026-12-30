@@ -15,6 +15,7 @@ import '../../core/auth/installation_id.dart';
 import '../../core/auth/session_manager.dart';
 import '../../core/auth/token_store.dart';
 import '../../core/config/app_env.dart';
+import '../../core/push/firebase_push_boot.dart';
 import '../../core/push/push_registrar.dart';
 import '../../core/security/biometric_gate.dart';
 import '../../core/security/redacting_logger.dart';
@@ -33,6 +34,7 @@ import '../../features/launch/bootstrap_repository.dart';
 import '../../features/members/client_members_repository.dart';
 import '../../features/messages/dm_repository.dart';
 import '../../features/modules/module_repository.dart';
+import '../../features/modules/sync_scheduler.dart';
 import '../../features/notifications/notification_repository.dart';
 import '../../features/portal/portal_repository.dart';
 import '../../features/profile/prefs_repository.dart';
@@ -44,9 +46,14 @@ import '../../features/inventory/inventory_repository.dart';
 import '../../features/records/record_extras_repository.dart';
 import '../../features/scanner/identity_repository.dart';
 import '../../features/search/search_repository.dart';
+import '../../features/tracking/location_source.dart';
 import '../../features/tracking/tracking_repository.dart';
+import '../../features/tracking/tracking_session.dart';
 import '../bootstrap/account_state.dart';
 import '../bootstrap/launch_controller.dart';
+import '../bootstrap/navigation_inbox.dart';
+import '../bootstrap/push_coordinator.dart';
+import '../bootstrap/resume_coordinator.dart';
 
 class AppContainer {
   AppContainer._({
@@ -62,6 +69,8 @@ class AppContainer {
     required this.connectivity,
     required this.biometricGate,
     required this.biometricPref,
+    PushTokenProvider pushProvider = const NotConfiguredPushProvider(),
+    this.location = const GeolocatorLocationSource(),
   }) {
     auth = AuthRepository(api: api, installation: installation);
     // كسر الدور: التدوير ينفذه AuthRepository عبر العميل نفسه بلا اعتراض مصادقة.
@@ -82,6 +91,7 @@ class AppContainer {
     files = FileRepository(api);
     identity = IdentityRepository(api);
     tracking = TrackingRepository(api);
+    trackingSession = TrackingSession(repo: tracking, location: location);
     serverPrefs = PrefsRepository(api);
     ops = OpsRepository(api);
     work = WorkRepository(api);
@@ -89,7 +99,7 @@ class AppContainer {
     ask = AskRepository(api);
     inventory = InventoryRepository(api);
     extras = RecordExtrasRepository(api);
-    push = PushRegistrar(api: api, provider: const NotConfiguredPushProvider());
+    push = PushRegistrar(api: api, provider: pushProvider);
     account = AccountState(
       bootstrapRepo: bootstrap,
       viewContext: viewContext,
@@ -101,6 +111,11 @@ class AppContainer {
       viewContext: viewContext,
       userIdOf: () => account.user?.id ?? '-',
     );
+    syncScheduler = SyncScheduler(
+      engine: sync,
+      modules: modules,
+      iaOf: () => account.ia,
+    );
     launch = LaunchController(
       env: env,
       appConfigRepo: appConfig,
@@ -110,6 +125,23 @@ class AppContainer {
       viewContext: viewContext,
       biometricPref: biometricPref,
       biometricGate: biometricGate,
+    );
+    resume = ResumeCoordinator(
+      launch: launch,
+      account: account,
+      appConfigRepo: appConfig,
+      notifications: notifications,
+      syncScheduler: syncScheduler,
+    );
+    inbox = NavigationInbox(launch: launch);
+    pushCoordinator = PushCoordinator(
+      launch: launch,
+      account: account,
+      registrar: push,
+      provider: pushProvider,
+      notifications: notifications,
+      inbox: inbox,
+      log: log,
     );
   }
 
@@ -151,6 +183,8 @@ class AppContainer {
       connectivity: ConnectivityMonitor(),
       biometricGate: LocalAuthBiometricGate(),
       biometricPref: BiometricPreference(prefs),
+      // FCM حين تكتمل خيارات Firebase في --dart-define، وإلا NOT_CONFIGURED.
+      pushProvider: await bootPushProvider(log),
     );
     try {
       api.appInfo = await AppInfo.load();
@@ -167,6 +201,9 @@ class AppContainer {
     required SecureStore secureStore,
     required Directory rootDir,
     AppInfo? appInfo,
+    BiometricGate? biometricGate,
+    PushTokenProvider? pushProvider,
+    LocationSource? location,
   }) {
     final log = RedactingLogger();
     final prefs = PrefsStore(rootDir);
@@ -198,8 +235,10 @@ class AppContainer {
       viewContext: viewContext,
       api: api,
       connectivity: ConnectivityMonitor(source: const Stream.empty()),
-      biometricGate: _NoBiometrics(),
+      biometricGate: biometricGate ?? _NoBiometrics(),
       biometricPref: BiometricPreference(prefs),
+      pushProvider: pushProvider ?? const NotConfiguredPushProvider(),
+      location: location ?? const GeolocatorLocationSource(),
     );
   }
 
@@ -215,6 +254,9 @@ class AppContainer {
   final ConnectivityMonitor connectivity;
   final BiometricGate biometricGate;
   final BiometricPreference biometricPref;
+
+  /// مصدر الموقع — جلسة التتبع الصريحة فقط (§71).
+  final LocationSource location;
 
   late final AuthRepository auth;
   late final AppConfigRepository appConfig;
@@ -232,6 +274,9 @@ class AppContainer {
   late final FileRepository files;
   late final IdentityRepository identity;
   late final TrackingRepository tracking;
+
+  /// جلسة التتبع الواحدة — تبقى بنقاطها المعلقة بين زيارتين للشاشة.
+  late final TrackingSession trackingSession;
   late final PrefsRepository serverPrefs;
   late final OpsRepository ops;
   late final WorkRepository work;
@@ -242,16 +287,33 @@ class AppContainer {
   late final PushRegistrar push;
   late final AccountState account;
   late final SyncEngine sync;
+  late final SyncScheduler syncScheduler;
   late final LaunchController launch;
+  late final ResumeCoordinator resume;
+
+  /// الملاحة الواردة (رابط/نقرة إشعار) المؤجلة حتى الجاهزية.
+  late final NavigationInbox inbox;
+  late final PushCoordinator pushCoordinator;
+
+  /// الجلسة أُبطلت أو انتهت (لا خروج بإرادة صاحبها): الجهاز يفقد ما خُبئ له
+  /// كما يفقده بالخروج، ثم شاشة الدخول.
+  Future<void> onSessionLost() async {
+    trackingSession.forget();
+    syncScheduler.reset();
+    await account.clearOnLogout();
+    launch.onSignedOut();
+  }
 
   /// خروج كامل (§39): خادمياً ثم محلياً — دفع، رموز، خبيئة، سياق.
   Future<void> signOut({bool everywhere = false}) async {
+    await trackingSession.abandon();
     await push.unregisterQuietly();
     try {
       everywhere ? await auth.logoutAll() : await auth.logout();
     } on Object {
       // الخروج المحلي لا يُحجب بفشل شبكة — الخادم يبطل بالمهلة.
     }
+    syncScheduler.reset();
     await account.clearOnLogout();
     await session.end(SessionEndReason.loggedOut);
     launch.onSignedOut();

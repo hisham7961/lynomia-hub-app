@@ -184,7 +184,7 @@ void main() {
     };
     // نداء حرفي: الفعل صريح أو قراءة، والمسار نص بمتغيراته.
     final call = RegExp(
-      r"\b(?:read|getData|getPage|sendData|write|send|ApiRequest)\(\s*"
+      r"\b(?:read|getData|getPage|sendData|sendOnce|write|send|ApiRequest)\(\s*"
       r"(?:'(GET|POST|PUT|PATCH|DELETE)',\s*)?'([^'?]*/[^'?]*)'",
     );
     var seen = 0;
@@ -203,5 +203,54 @@ void main() {
       }
     }
     expect(seen, greaterThan(90), reason: 'النمط يجب أن يلتقط النداءات فعلاً');
+  });
+
+  test('كل نداء في العقد مستعمل، أو متروك بسبب مكتوب', () {
+    const unused = {
+      // حضور آني وكتابة: أُزيلا بقرار — يلزمهما اتصال حي.
+      'GET presence',
+      'POST conversations/*/typing',
+      'POST dm/threads/*/typing',
+      // إدارة مالك: مركز المنصة في الويب.
+      'GET push/admin/status',
+      'POST push/admin/test',
+      // يغني عنها غيرها: ask/stream، bootstrap، schema، work/today?date=، اللقطة.
+      'POST ask',
+      'GET context',
+      'GET schema/modules',
+      'GET work/daily-report',
+      'GET openapi.json',
+      // الرفع المقطع يغني عن المفرد، والتنزيل عن البث، والحذف واحداً واحداً.
+      'POST files/attach',
+      'DELETE ask/threads',
+      'GET files/*/stream',
+    };
+    final source = [
+      for (final f in Directory('lib').listSync(recursive: true))
+        if (f is File && f.path.endsWith('.dart') && !f.path.contains('l10n'))
+          f.readAsStringSync(),
+    ].join('\n');
+    final literals = {
+      for (final m in RegExp(r"'([^'\n]*)'").allMatches(source))
+        m[1]!.replaceAll(RegExp(r'\$\{[^}]+\}|\$\w+'), '*').split('?').first,
+    };
+    bool named(String path) =>
+        literals.contains(path) ||
+        // «*/approve» و«*/reject» من تعبير واحد في مستودع الاعتمادات.
+        (path.startsWith('approvals/*/') &&
+            source.contains(r"approvals/$id/${approve ?"));
+
+    final idle = <String>{};
+    for (final e in (openapi['paths'] as Map).entries) {
+      final path = '${e.key}'
+          .replaceFirst('/api/mobile/v1/', '')
+          .replaceAll(RegExp(r'\{[^}]+\}'), '*');
+      for (final m in (e.value as Map).keys) {
+        final op = '${'$m'.toUpperCase()} $path';
+        if (path == '*') continue; // قائمة الوحدة العامة: اسمها متغير
+        if (unused.contains(op) || !named(path)) idle.add(op);
+      }
+    }
+    expect(idle, unused);
   });
 }

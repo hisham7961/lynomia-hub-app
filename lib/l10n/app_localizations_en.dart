@@ -2141,4 +2141,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get channelsRoleOwnerDrop => 'They will no longer manage the channel.';
+
+  @override
+  String get notificationChannelName => 'Lynomia Hub notifications';
+
+  @override
+  String get notificationChannelDescription =>
+      'Messages, approvals and alerts from your workspace';
+
+  @override
+  String get pushPermissionDenied =>
+      'Denied — enable notification permission in device settings';
+
+  @override
+  String get pushAwaitingToken => 'Configured — waiting for the device token';
+
+  @override
+  String get pushBannerDefaultTitle => 'New notification';
+
+  @override
+  String get pushBannerOpen => 'Open';
+
+  @override
+  String get pushTestReceived =>
+      'Test notification received from the Mobile Platform center';
+
+  @override
+  String get notificationNoTarget => 'This notification has nothing to open';
+
+  @override
+  String get appVersionTitle => 'App version';
+
+  @override
+  String get updateAvailableTitle => 'A newer version is available';
+
+  @override
+  String get updateAvailableBody =>
+      'Updating is optional for now — open the store';
+
+  @override
+  String get supportTitle => 'Support';
+
+  @override
+  String get pinsTitle => 'Pinned';
+
+  @override
+  String get pinsHint =>
+      'What you pin here appears on your home screen, and in your sidebar on the web.';
+
+  @override
+  String pinsCount(int count, int max) {
+    return '$count of $max pinned';
+  }
+
+  @override
+  String get pinsFilter => 'Search destinations';
+
+  @override
+  String get pinsEdit => 'Edit';
+
+  @override
+  String get accountAbout => 'About';
+
+  @override
+  String stateOfflineSyncedAt(String when) {
+    return 'Last synced $when';
+  }
+
+  @override
+  String trackingUnsentTitle(int count) {
+    return 'Points not sent: $count';
+  }
+
+  @override
+  String get trackingUnsentBody =>
+      'The server could not be reached. Collection has stopped and the points are kept while the app stays open: end again once you are back online, or end now without them.';
+
+  @override
+  String get trackingEndWithout => 'End without sending';
+
+  @override
+  String get trackingKeep => 'Keep them';
+
+  @override
+  String get trackingEnded => 'Tracking session ended';
+
+  @override
+  String get trackingStopped => 'Collection stopped, session not closed yet';
+
+  @override
+  String get trackingClosed =>
+      'The server closed this session. Start a new one to continue.';
+
+  @override
+  String get trackingNoSignal =>
+      'Location is unavailable. Check the device\'s location service.';
+
+  @override
+  String get workdayCheckedNoLocation =>
+      'Recorded without location: it could not be read';
+
+  @override
+  String get attendanceAlreadyIn => 'You have already checked in today';
+
+  @override
+  String get attendanceOpenShift =>
+      'You have an open shift from a previous day. Check out of it first.';
+
+  @override
+  String get attendanceNotIn => 'You have not checked in yet';
+
+  @override
+  String get attendanceAlreadyOut => 'You have already checked out';
+
+  @override
+  String get attendanceConsentRequired =>
+      'Sending your location needs your explicit consent';
+
+  @override
+  String get groupAddPeople => 'Add people';
+
+  @override
+  String get groupForkExplain =>
+      'This creates a new group with the current and new members and no earlier messages. This group stays as it is.';
+
+  @override
+  String get groupForkAction => 'Create group';
+
+  @override
+  String get groupForked => 'New group created';
+
+  @override
+  String get whyLeaveDecided => 'This request has been decided';
+
+  @override
+  String get whyLeaveSelf =>
+      'This is your own request: your manager or HR decides it';
+
+  @override
+  String get whyLeaveNotDecider =>
+      'The employee\'s manager or HR decides this request';
+
+  @override
+  String get whyPaySettled => 'Fully paid';
+
+  @override
+  String get whyPayDead =>
+      'Payments cannot be recorded on a draft or cancelled document';
+
+  @override
+  String get whyCustodyNotHeld => 'No one holds this asset now';
 }

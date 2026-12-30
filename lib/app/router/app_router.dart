@@ -6,6 +6,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/links/deep_link.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../features/activation/activation_screen.dart';
@@ -29,6 +30,7 @@ import '../../features/portal/portal_screens.dart';
 import '../../features/portal/ticket_screens.dart';
 import '../../features/profile/account_screen.dart';
 import '../../features/profile/diagnostics_screen.dart';
+import '../../features/profile/pins_screen.dart';
 import '../../features/profile/sessions_screen.dart';
 import '../../features/records/record_form_screen.dart';
 import '../../features/records/record_screen.dart';
@@ -61,11 +63,7 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
     final launchState = c.launch.state;
 
     // روابط الويب العالمية `/app/...` تُطوى على نظيرتها المحلية (§76).
-    if (path.startsWith('/app/')) {
-      return path.startsWith('/app/activate/')
-          ? path.replaceFirst('/app/', '/')
-          : path.replaceFirst('/app/', '/m/');
-    }
+    if (path.startsWith('/app/')) return foldAppPath(path);
 
     // تفعيل الحساب (§13) نقطة عامة تسبق الدخول — تمرّ بأي حالة إقلاع.
     if (path.startsWith('/activate/')) return null;
@@ -390,6 +388,7 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
       path: '/custody',
       builder: (context, state) => const CustodyScreen(),
     ),
+    GoRoute(path: '/pins', builder: (context, state) => const PinsScreen()),
     GoRoute(path: '/saved', builder: (context, state) => const SavedScreen()),
     GoRoute(
       path: '/agenda',

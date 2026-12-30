@@ -386,12 +386,21 @@ class ApiClient {
     final map = body is Map
         ? body.cast<String, dynamic>()
         : const <String, dynamic>{};
-    final rawCode = (map['code'] ?? resp.headers['x-error-code'])?.toString();
+    // بعض النقاط تضع رمزاً آلياً في `error` (`no_employee_profile`) ونصها في
+    // `message`: الرمز للتفريع ولا يُعرض.
+    final error = map['error']?.toString();
+    final isToken =
+        error != null && RegExp(r'^[a-z][a-z0-9_]*$').hasMatch(error);
+    final rawCode =
+        (map['code'] ??
+                resp.headers['x-error-code'] ??
+                (isToken ? error : null))
+            ?.toString();
     return ApiException(
       code: ApiErrorCode.parse(rawCode),
       rawCode: rawCode,
       httpStatus: resp.statusCode,
-      message: map['error']?.toString() ?? map['message']?.toString() ?? '',
+      message: (isToken ? null : error) ?? map['message']?.toString() ?? '',
       details: map['details'] is Map
           ? (map['details'] as Map).cast<String, dynamic>()
           : const {},

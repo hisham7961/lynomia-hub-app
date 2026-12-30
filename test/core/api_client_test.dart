@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:lynomia_hub_app/core/api/api_client.dart';
 import 'package:lynomia_hub_app/core/auth/session_manager.dart';
 import 'package:lynomia_hub_app/core/errors/api_exception.dart';
@@ -193,6 +194,43 @@ void main() {
         expect(e.code, ApiErrorCode.unknown);
         expect(e.rawCode, 'BRAND_NEW_CODE');
       }
+    });
+
+    test('رمز آلي في `error` يُفرَّع عليه، والمعروض نص `message`', () async {
+      await h.seedSession();
+      http.Response reply(Map<String, dynamic> body) => http.Response(
+        jsonEncode(body),
+        422,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+      h.transport
+        ..on(
+          'GET old',
+          (_) => reply({'error': 'no_employee_profile', 'message': 'لا ملف'}),
+        )
+        ..on(
+          'GET new',
+          (_) => reply({
+            'error': 'no_employee_profile',
+            'code': 'BUSINESS_RULE_VIOLATION',
+            'message': 'لا ملف',
+          }),
+        );
+      Future<ApiException> fail(String path) async {
+        try {
+          await h.container.api.getData(path);
+        } on ApiException catch (e) {
+          return e;
+        }
+        throw StateError('لم يفشل');
+      }
+
+      final old = await fail('old');
+      expect(old.rawCode, 'no_employee_profile');
+      expect(old.message, 'لا ملف');
+      final current = await fail('new');
+      expect(current.code, ApiErrorCode.businessRuleViolation);
+      expect(current.message, 'لا ملف');
     });
 
     test('غلاف خطأ على 202 (APPROVAL_REQUIRED) يرمى مكتوباً بوجهته', () async {

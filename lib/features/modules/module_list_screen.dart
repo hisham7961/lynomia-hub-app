@@ -3,6 +3,7 @@
 /// إنشاء حيث `can.a`، وسقوط للخبيئة المشفرة عند الانقطاع للوحدات القابلة (§60).
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -115,15 +116,25 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
         _loading = false;
         _loadingMore = false;
       });
+      // القائمة الحية نجحت ⇒ تُملأ الخبيئة في الخلفية للأصناف القابلة وحدها،
+      // ويُمحى أثر غيرها (§60 §62).
+      if (reset && !quiet && _query.isEmpty && _status == null) {
+        unawaited(c.syncScheduler.syncOnOpen(widget.module, schema));
+      }
     } on Object catch (e) {
       if (!mounted || gen != _gen) return;
       // انقطاع ⇒ سقوط صادق للخبيئة إن كانت الوحدة قابلة للتخبئة (§60 §83).
       CachedModule? cached;
-      if (e is NetworkException && _query.isEmpty && _status == null) {
+      final schema = _schema ?? c.modules.lastSchema?.modules[widget.module];
+      if (e is NetworkException &&
+          _query.isEmpty &&
+          _status == null &&
+          (schema == null || isCacheableClass(schema.syncClass))) {
         cached = await c.sync.readCached(widget.module);
       }
       if (!mounted) return;
       setState(() {
+        _schema ??= schema;
         _error = e;
         _cachedFallback = cached;
         _loading = false;
@@ -273,7 +284,11 @@ class _ModuleListScreenState extends State<ModuleListScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Gap.l),
             child: NoticeBar(
-              l.stateOfflineCached,
+              [
+                l.stateOfflineCached,
+                if (cached.syncedAt case final at?)
+                  l.stateOfflineSyncedAt(context.ago(at)),
+              ].join(' · '),
               icon: LynIcons.cloudOff,
               action: l.actionRetry,
               onAction: _load,

@@ -133,6 +133,9 @@ class ModuleRepository {
     return _schema = SchemaSnapshot.fromJson(resp.dataMap);
   }
 
+  /// آخر مخطط في الذاكرة — تُعرض به الخبيئة دون اتصال بتسمياتها.
+  SchemaSnapshot? get lastSchema => _schema;
+
   void invalidateSchema() {
     _schema = null;
     _schemaEtag = null;

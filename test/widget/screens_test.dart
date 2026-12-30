@@ -18,7 +18,7 @@ import '../fakes/fakes.dart';
 import '../features/client_experience_test.dart' show clientBootstrapPayload;
 import 'rtl_app_test.dart' show appConfigPayload, wireAuthenticatedRoutes;
 
-Future<TestHarness> _at(
+Future<TestHarness> openAt(
   WidgetTester tester,
   String path, {
   void Function(ScriptedHttpClient t)? wire,
@@ -56,7 +56,7 @@ void main() {
     testWidgets('التعديل يرسل ما تغير وحده بنسخته، والسر لا يُعرض ولا يُرسل', (
       tester,
     ) async {
-      final h = await _at(
+      final h = await openAt(
         tester,
         '/r/tasks/t1/edit',
         wire: (t) {
@@ -95,7 +95,7 @@ void main() {
     });
 
     testWidgets('بلا تغيير لا يُرسل شيء', (tester) async {
-      final h = await _at(tester, '/r/tasks/t1/edit');
+      final h = await openAt(tester, '/r/tasks/t1/edit');
       await tester.tap(find.text('حفظ'));
       await tester.pump();
       expect(find.text('لا تغييرات للحفظ'), findsOneWidget);
@@ -121,7 +121,7 @@ void main() {
     testWidgets('الاعتماد يختم الورقة، والمبلغ بمنازله كما بُث', (
       tester,
     ) async {
-      final h = await _at(
+      final h = await openAt(
         tester,
         '/approvals/a1',
         wire: (t) {
@@ -149,7 +149,7 @@ void main() {
     testWidgets('التقادم لا يختم، ومن لا قرار له لا يرى الزرين', (
       tester,
     ) async {
-      await _at(
+      await openAt(
         tester,
         '/approvals/a1',
         wire: (t) {
@@ -174,7 +174,7 @@ void main() {
   testWidgets('مرفقات السجل: المصاب محجوب، والحذف بتأكيد ولمن يملكه', (
     tester,
   ) async {
-    final h = await _at(
+    final h = await openAt(
       tester,
       '/r/tasks/t1',
       wire: (t) {
@@ -220,7 +220,7 @@ void main() {
   testWidgets('قائمة الوحدة: مرشح الحالة يُسأل عنه الخادم لا الصفحة المحلية', (
     tester,
   ) async {
-    final h = await _at(tester, '/m/tasks');
+    final h = await openAt(tester, '/m/tasks');
     await tester.ensureVisible(find.text('منجزة').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('منجزة').first);
@@ -233,7 +233,7 @@ void main() {
 
   testWidgets('إجازة: القرار يظهر بأهلية الخادم وحدها', (tester) async {
     for (final can in [true, false]) {
-      final h = await _at(
+      final h = await openAt(
         tester,
         '/r/leaves/l1',
         wire: (t) {
@@ -283,7 +283,7 @@ void main() {
   testWidgets('كتم نوع إشعار يرسل القائمة كاملة بلا إسقاط المكتوم قبله', (
     tester,
   ) async {
-    final h = await _at(
+    final h = await openAt(
       tester,
       '/notifications',
       wire: (t) => t
@@ -315,7 +315,7 @@ void main() {
   });
 
   testWidgets('يوم العمل بلا ملف موظف: حالة صادقة لا زر حضور', (tester) async {
-    await _at(
+    await openAt(
       tester,
       '/workday',
       wire: (t) => t
@@ -336,7 +336,7 @@ void main() {
   testWidgets('طلب دعم مكرر: يُعرض القائم، والتأكيد طلب جديد بمفتاح جديد', (
     tester,
   ) async {
-    final h = await _at(
+    final h = await openAt(
       tester,
       '/portal/tickets',
       client: true,
@@ -384,7 +384,7 @@ void main() {
   testWidgets('محادثة من رابط بالمعرّف وحده تحمل اسم صاحبها من الخادم', (
     tester,
   ) async {
-    await _at(
+    await openAt(
       tester,
       '/messages/u-2',
       wire: (t) => t.onData('GET dm/threads/u-2/messages', {
@@ -397,7 +397,7 @@ void main() {
   });
 
   testWidgets('مسار مجهول: رسالة مفهومة لا صفحة خام', (tester) async {
-    await _at(tester, '/no/such/place');
+    await openAt(tester, '/no/such/place');
     expect(find.textContaining('Page Not Found'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -408,7 +408,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await _at(tester, '/m/tasks');
+    await openAt(tester, '/m/tasks');
     expect(find.byType(AnimatedSize), findsNothing);
     expect(find.text('تجهيز العرض'), findsOneWidget);
   });

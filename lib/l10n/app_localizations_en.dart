@@ -3456,4 +3456,261 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wfNotDigital => 'This task is not with a digital employee';
+
+  @override
+  String get planTitle => 'Strategic plan';
+
+  @override
+  String get planAbout => 'Where we are today, what is late, and reviewing it';
+
+  @override
+  String get planAllCompanies => 'All companies';
+
+  @override
+  String get planNone => 'No plan yet';
+
+  @override
+  String get planWeb => 'Plans are written and approved in Hub on the web.';
+
+  @override
+  String get planAll => 'Plans';
+
+  @override
+  String get planOthers => 'Drafts and plans that ended';
+
+  @override
+  String planVersion(int n) {
+    return 'Version $n';
+  }
+
+  @override
+  String planOwner(String name) {
+    return 'Owner: $name';
+  }
+
+  @override
+  String planGone(String n) {
+    return '$n% of the time has passed';
+  }
+
+  @override
+  String get planAim => 'Where we want to be';
+
+  @override
+  String get planDraft =>
+      'This is a draft, not approved yet. Its figures come from the records now.';
+
+  @override
+  String get planWaiting =>
+      'This version is waiting for approval. Its figures come from the records now.';
+
+  @override
+  String get planEnded => 'This plan has ended. It is here to read.';
+
+  @override
+  String get planLate => 'What is late';
+
+  @override
+  String get planRest => 'The rest of the plan';
+
+  @override
+  String get planLines => 'What is in the plan';
+
+  @override
+  String get planScale =>
+      'The bar is what has been achieved. The mark is what an even pace would have reached.';
+
+  @override
+  String planPct(String n) {
+    return '$n% achieved';
+  }
+
+  @override
+  String planPctExpected(String n, String m) {
+    return '$n% achieved, $m% expected';
+  }
+
+  @override
+  String planPct1(String n) {
+    return '$n%';
+  }
+
+  @override
+  String planOf(String value, String target) {
+    return '$value of $target';
+  }
+
+  @override
+  String planDue(String day) {
+    return 'Due $day';
+  }
+
+  @override
+  String planWasDue(String day) {
+    return 'Was due $day';
+  }
+
+  @override
+  String planStarts(String day) {
+    return 'Starts $day';
+  }
+
+  @override
+  String planSaid(String why) {
+    return 'Why: $why';
+  }
+
+  @override
+  String get planHow => 'How it is worked out';
+
+  @override
+  String get planMeasured => 'Measured';
+
+  @override
+  String get planByHand => 'Entered by hand';
+
+  @override
+  String get planMixed => 'Partly measured, partly entered by hand';
+
+  @override
+  String planChanged(String day) {
+    return 'Last changed $day';
+  }
+
+  @override
+  String planAsOf(String day) {
+    return 'Up to $day';
+  }
+
+  @override
+  String planProject(String name) {
+    return 'Project: $name';
+  }
+
+  @override
+  String get planParts => 'The results it is worked out from';
+
+  @override
+  String planPart(String value, String start, String target) {
+    return '$value now, from $start to $target';
+  }
+
+  @override
+  String get planPartNew => 'Added after approval, not counted';
+
+  @override
+  String planPartWeight(String n) {
+    return 'Weight $n';
+  }
+
+  @override
+  String get planOpenGoal => 'Open the goal';
+
+  @override
+  String get planOpenProject => 'Open the project';
+
+  @override
+  String get planReviewDue => 'The review is due';
+
+  @override
+  String get planReviewStart => 'Review the plan';
+
+  @override
+  String get planReviewToday => 'Record today’s review';
+
+  @override
+  String get planReviewNote =>
+      'Today’s figures are kept as they are, for comparison.';
+
+  @override
+  String planReviewWas(String day) {
+    return 'It was due $day.';
+  }
+
+  @override
+  String planReviewNext(String day) {
+    return 'Next review: $day.';
+  }
+
+  @override
+  String get planReviewNoDate => 'No date is set for the next review.';
+
+  @override
+  String get planReviews => 'Reviews';
+
+  @override
+  String get planReviewsNone => 'Not reviewed yet.';
+
+  @override
+  String get planReviewTitle => 'Plan review';
+
+  @override
+  String planReviewOf(String day) {
+    return 'Review of $day';
+  }
+
+  @override
+  String get planReviewFixed => 'With that day’s figures. It cannot be edited.';
+
+  @override
+  String get planWhy => 'Why is it late?';
+
+  @override
+  String get planWhyMissing => 'Write why it is late';
+
+  @override
+  String get planSummary => 'Review summary';
+
+  @override
+  String get planSummaryHint => 'Your conclusion, if any';
+
+  @override
+  String get planNextHead => 'Next review';
+
+  @override
+  String planNextOn(String day) {
+    return 'Next review: $day.';
+  }
+
+  @override
+  String get planNextLater => 'Choose a day after today.';
+
+  @override
+  String get planSetNext => 'Set its date';
+
+  @override
+  String get planNoNext => 'No date';
+
+  @override
+  String get planSave => 'Save the review';
+
+  @override
+  String get planSaved => 'The review was saved';
+
+  @override
+  String get planMoved =>
+      'The plan’s figures have changed. Write why the added lines are late.';
+
+  @override
+  String get planCannotReview => 'There is no review to record now.';
+
+  @override
+  String get planDecision => 'Decision';
+
+  @override
+  String get planNoDecision => 'You see no decision on this review.';
+
+  @override
+  String get planBuilt => 'What it is built on';
+
+  @override
+  String planAnalysis(int n, int m) {
+    return 'The analysis has $n points, $m with evidence that can be opened. The rest is opinion or has no evidence.';
+  }
+
+  @override
+  String get planNoAnalysis => 'No analysis has been written yet.';
+
+  @override
+  String get planAround => 'What is around us';
 }

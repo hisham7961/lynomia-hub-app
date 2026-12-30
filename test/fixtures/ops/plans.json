@@ -1,0 +1,81 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "f01637c0-ea39-425c-83a8-a16bf06b7783",
+    "label": "صيدليات الواحة"
+   }
+  ],
+  "items": [
+   {
+    "id": "352bd451-3791-41a2-b406-f408d133c91a",
+    "name": "خطة النمو 2026",
+    "company_id": "f01637c0-ea39-425c-83a8-a16bf06b7783",
+    "company": "صيدليات الواحة",
+    "state": "in_force",
+    "state_label": "نافذة",
+    "version": 1,
+    "version_state": "in_force",
+    "from": "2026-01-01",
+    "to": "2026-12-31",
+    "gone_pct": 50,
+    "sentence": "تأخر 4 من 9، وعلى المسار أو تحقق 3، ولا نعرف حالَ 1، ولم يبدأ موعدُ 1.",
+    "counts": [
+     {
+      "key": "late",
+      "label": "فات موعده",
+      "count": 1
+     },
+     {
+      "key": "behind",
+      "label": "متأخر",
+      "count": 2
+     },
+     {
+      "key": "stopped",
+      "label": "متوقف",
+      "count": 1
+     },
+     {
+      "key": "unknown",
+      "label": "لا نعرف",
+      "count": 1
+     },
+     {
+      "key": "on_track",
+      "label": "على المسار",
+      "count": 2
+     },
+     {
+      "key": "done",
+      "label": "تحقق",
+      "count": 1
+     },
+     {
+      "key": "not_started",
+      "label": "لم يبدأ موعده",
+      "count": 1
+     }
+    ],
+    "as_of": "2026-07-02"
+   },
+   {
+    "id": "3d38d65c-a582-437a-95af-f85c28788cec",
+    "name": "خطة 2025",
+    "company_id": "f01637c0-ea39-425c-83a8-a16bf06b7783",
+    "company": "صيدليات الواحة",
+    "state": "ended",
+    "state_label": "انتهت",
+    "version": 1,
+    "version_state": "draft",
+    "from": "2025-01-01",
+    "to": "2025-12-31",
+    "gone_pct": 100,
+    "sentence": "لا هدفَ في الخطة ولا مؤشرَ ولا مبادرة، فلا يُقال أين نحن منها.",
+    "counts": [],
+    "as_of": "2026-07-02"
+   }
+  ]
+ },
+ "request_id": "bf60fc04-386b-4252-bbbf-c937ed0136ab"
+}

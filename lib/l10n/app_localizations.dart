@@ -6001,6 +6001,426 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذه المهمة ليست عند موظف رقمي'**
   String get wfNotDigital;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطة الاستراتيجية'**
+  String get planTitle;
+
+  /// No description provided for @planAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين نحن منها اليوم، وما الذي تأخر، ومراجعتها'**
+  String get planAbout;
+
+  /// No description provided for @planAllCompanies.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الشركات'**
+  String get planAllCompanies;
+
+  /// No description provided for @planNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا خطة بعد'**
+  String get planNone;
+
+  /// No description provided for @planWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُكتب الخطة وتُعتمد في Hub على الويب.'**
+  String get planWeb;
+
+  /// No description provided for @planAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطط'**
+  String get planAll;
+
+  /// No description provided for @planOthers.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودات وخطط انتهت'**
+  String get planOthers;
+
+  /// No description provided for @planVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخة {n}'**
+  String planVersion(int n);
+
+  /// No description provided for @planOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'صاحبها {name}'**
+  String planOwner(String name);
+
+  /// No description provided for @planGone.
+  ///
+  /// In ar, this message translates to:
+  /// **'مضى من المدة {n}٪'**
+  String planGone(String n);
+
+  /// No description provided for @planAim.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى أين'**
+  String get planAim;
+
+  /// No description provided for @planDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه مسودة لم تُعتمد، وأرقامها من السجلات الآن.'**
+  String get planDraft;
+
+  /// No description provided for @planWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه النسخة تنتظر الاعتماد، وأرقامها من السجلات الآن.'**
+  String get planWaiting;
+
+  /// No description provided for @planEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت هذه الخطة، وما فيها للقراءة.'**
+  String get planEnded;
+
+  /// No description provided for @planLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي تأخر'**
+  String get planLate;
+
+  /// No description provided for @planRest.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقية الخطة'**
+  String get planRest;
+
+  /// No description provided for @planLines.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في الخطة'**
+  String get planLines;
+
+  /// No description provided for @planScale.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشريط ما تحقق، والعلامة ما كان يُنتظر لو مضى العمل بالتساوي.'**
+  String get planScale;
+
+  /// No description provided for @planPct.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق {n}٪'**
+  String planPct(String n);
+
+  /// No description provided for @planPctExpected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق {n}٪، والمنتظر {m}٪'**
+  String planPctExpected(String n, String m);
+
+  /// No description provided for @planPct1.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n}٪'**
+  String planPct1(String n);
+
+  /// No description provided for @planOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} من {target}'**
+  String planOf(String value, String target);
+
+  /// No description provided for @planDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعده {day}'**
+  String planDue(String day);
+
+  /// No description provided for @planWasDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان موعده {day}'**
+  String planWasDue(String day);
+
+  /// No description provided for @planStarts.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدأ {day}'**
+  String planStarts(String day);
+
+  /// No description provided for @planSaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا: {why}'**
+  String planSaid(String why);
+
+  /// No description provided for @planHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف حُسب'**
+  String get planHow;
+
+  /// No description provided for @planMeasured.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقيس'**
+  String get planMeasured;
+
+  /// No description provided for @planByHand.
+  ///
+  /// In ar, this message translates to:
+  /// **'كُتب باليد'**
+  String get planByHand;
+
+  /// No description provided for @planMixed.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعضه مقيس وبعضه كُتب باليد'**
+  String get planMixed;
+
+  /// No description provided for @planChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تعديل {day}'**
+  String planChanged(String day);
+
+  /// No description provided for @planAsOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى {day}'**
+  String planAsOf(String day);
+
+  /// No description provided for @planProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع: {name}'**
+  String planProject(String name);
+
+  /// No description provided for @planParts.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتائج التي يُحسب منها'**
+  String get planParts;
+
+  /// No description provided for @planPart.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} الآن، من {start} إلى {target}'**
+  String planPart(String value, String start, String target);
+
+  /// No description provided for @planPartNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيفت بعد الاعتماد، ولا تُحسب'**
+  String get planPartNew;
+
+  /// No description provided for @planPartWeight.
+  ///
+  /// In ar, this message translates to:
+  /// **'وزنها {n}'**
+  String planPartWeight(String n);
+
+  /// No description provided for @planOpenGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الهدف'**
+  String get planOpenGoal;
+
+  /// No description provided for @planOpenProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح المشروع'**
+  String get planOpenProject;
+
+  /// No description provided for @planReviewDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان موعد المراجعة'**
+  String get planReviewDue;
+
+  /// No description provided for @planReviewStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع الخطة'**
+  String get planReviewStart;
+
+  /// No description provided for @planReviewToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل مراجعة اليوم'**
+  String get planReviewToday;
+
+  /// No description provided for @planReviewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحفظ أرقام اليوم كما هي، وتبقى للمقارنة.'**
+  String get planReviewNote;
+
+  /// No description provided for @planReviewWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان موعدها {day}.'**
+  String planReviewWas(String day);
+
+  /// No description provided for @planReviewNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة القادمة {day}.'**
+  String planReviewNext(String day);
+
+  /// No description provided for @planReviewNoDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحدَّد موعد للمراجعة القادمة.'**
+  String get planReviewNoDate;
+
+  /// No description provided for @planReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعات'**
+  String get planReviews;
+
+  /// No description provided for @planReviewsNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُراجَع بعد.'**
+  String get planReviewsNone;
+
+  /// No description provided for @planReviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الخطة'**
+  String get planReviewTitle;
+
+  /// No description provided for @planReviewOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة {day}'**
+  String planReviewOf(String day);
+
+  /// No description provided for @planReviewFixed.
+  ///
+  /// In ar, this message translates to:
+  /// **'بأرقام ذلك اليوم، ولا تُعدَّل.'**
+  String get planReviewFixed;
+
+  /// No description provided for @planWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا تأخر؟'**
+  String get planWhy;
+
+  /// No description provided for @planWhyMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب لماذا تأخر'**
+  String get planWhyMissing;
+
+  /// No description provided for @planSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلاصة المراجعة'**
+  String get planSummary;
+
+  /// No description provided for @planSummaryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما خرجتم به، إن وُجد'**
+  String get planSummaryHint;
+
+  /// No description provided for @planNextHead.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة التالية'**
+  String get planNextHead;
+
+  /// No description provided for @planNextOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة التالية {day}.'**
+  String planNextOn(String day);
+
+  /// No description provided for @planNextLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر يوماً بعد اليوم.'**
+  String get planNextLater;
+
+  /// No description provided for @planSetNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد موعدها'**
+  String get planSetNext;
+
+  /// No description provided for @planNoNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا موعد'**
+  String get planNoNext;
+
+  /// No description provided for @planSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ المراجعة'**
+  String get planSave;
+
+  /// No description provided for @planSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت المراجعة'**
+  String get planSaved;
+
+  /// No description provided for @planMoved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت أرقام الخطة. اكتب لماذا تأخر ما أُضيف.'**
+  String get planMoved;
+
+  /// No description provided for @planCannotReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مراجعة تُسجَّل الآن.'**
+  String get planCannotReview;
+
+  /// No description provided for @planDecision.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرار'**
+  String get planDecision;
+
+  /// No description provided for @planNoDecision.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا قرار يظهر لك على هذه المراجعة.'**
+  String get planNoDecision;
+
+  /// No description provided for @planBuilt.
+  ///
+  /// In ar, this message translates to:
+  /// **'على ماذا بُنيت'**
+  String get planBuilt;
+
+  /// No description provided for @planAnalysis.
+  ///
+  /// In ar, this message translates to:
+  /// **'في التحليل {n} من البنود، منها {m} بدليل يمكن فتحه. الباقي رأي أو بلا دليل.'**
+  String planAnalysis(int n, int m);
+
+  /// No description provided for @planNoAnalysis.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب تحليل بعد.'**
+  String get planNoAnalysis;
+
+  /// No description provided for @planAround.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما حولنا'**
+  String get planAround;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,16 @@
+{
+ "error": "next on يجب أن يكون تاريخاً بعد today.",
+ "code": "VALIDATION_FAILED",
+ "message": "next on يجب أن يكون تاريخاً بعد today.",
+ "details": {
+  "next_on": [
+   "next on يجب أن يكون تاريخاً بعد today."
+  ]
+ },
+ "errors": {
+  "next_on": [
+   "next on يجب أن يكون تاريخاً بعد today."
+  ]
+ },
+ "request_id": "42e97432-e18f-4a90-af1d-dfe4cf45f5ef"
+}

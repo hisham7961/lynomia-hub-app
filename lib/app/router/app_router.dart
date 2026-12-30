@@ -26,6 +26,8 @@ import '../../features/ops/books_screens.dart';
 import '../../features/ops/customers_screens.dart';
 import '../../features/ops/flow_screens.dart';
 import '../../features/ops/ops_screens.dart';
+import '../../features/ops/plan_review_form.dart';
+import '../../features/ops/plans_screens.dart';
 import '../../features/ops/sales_screens.dart';
 import '../../features/ops/stock_screens.dart';
 import '../../features/ops/workforce_screens.dart';
@@ -453,6 +455,32 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           path: ':id',
           builder: (context, state) =>
               WorkforceEmployeeScreen(id: state.pathParameters['id']!),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/plans',
+      builder: (context, state) =>
+          PlansScreen(initial: state.uri.queryParameters),
+      routes: [
+        GoRoute(
+          path: ':id',
+          builder: (context, state) =>
+              PlanScreen(id: state.pathParameters['id']!),
+          routes: [
+            GoRoute(
+              path: 'review',
+              builder: (context, state) =>
+                  PlanReviewForm(plan: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: 'reviews/:review',
+              builder: (context, state) => PlanReviewScreen(
+                plan: state.pathParameters['id']!,
+                id: state.pathParameters['review']!,
+              ),
+            ),
+          ],
         ),
       ],
     ),

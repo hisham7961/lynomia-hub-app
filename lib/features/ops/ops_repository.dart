@@ -85,6 +85,16 @@ class OpsRepository extends FeatureApi {
   Future<J> returnWorkforceRun(String run, String why) =>
       write('POST', 'ops/workforce/runs/$run/return', {'why': why});
 
+  /// الخطة الاستراتيجية: أين نحن منها، ومراجعتها.
+  Future<J> plans(String company) => read('ops/plans', {'company': company});
+  Future<J> plan(String id) => read('ops/plans/$id');
+  Future<J> planReview(String id, String review) =>
+      read('ops/plans/$id/reviews/$review');
+
+  /// `why` بمفتاح السطر، ومراجعة واحدة لليوم.
+  Future<J> reviewPlan(String id, Map<String, dynamic> body) =>
+      write('POST', 'ops/plans/$id/reviews', body);
+
   Future<J> freeze(String key, bool on) =>
       write('PUT', 'ops/security/freeze/$key', {'on': on});
   Future<J> revokeSession(String id) =>

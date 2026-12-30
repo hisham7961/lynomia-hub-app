@@ -1,0 +1,33 @@
+{
+ "data": {
+  "companies": [
+   {
+    "key": "38ce0189-bdad-4e02-8d83-29d150b83da5",
+    "label": "صيدليات الواحة"
+   },
+   {
+    "key": "1bc4ff56-5bd2-4f59-9c36-a7dbed49ca3a",
+    "label": "متاجر ليان"
+   }
+  ],
+  "items": [
+   {
+    "id": "5c41c42f-161c-4914-9a7c-dfd9b65dc03c",
+    "name": "خطة ليان",
+    "company_id": "1bc4ff56-5bd2-4f59-9c36-a7dbed49ca3a",
+    "company": "متاجر ليان",
+    "state": "draft",
+    "state_label": "لم تُعتمد بعد",
+    "version": 1,
+    "version_state": "draft",
+    "from": "2026-07-01",
+    "to": "2027-06-30",
+    "gone_pct": 0,
+    "sentence": "لا هدفَ في الخطة ولا مؤشرَ ولا مبادرة، فلا يُقال أين نحن منها.",
+    "counts": [],
+    "as_of": "2026-07-02"
+   }
+  ]
+ },
+ "request_id": "acd76660-9b1d-44e1-bb41-3eb165a8850d"
+}

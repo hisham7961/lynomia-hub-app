@@ -68,7 +68,8 @@ class DeepTarget {
   String get routePath => '/r/$module/$id';
 }
 
-/// مسار شاشة لا سجل وراءها (`screen`: مبيعات شركة، دفاترها، مخزونها، عملاؤها).
+/// مسار شاشة لا سجل وراءها (`screen`: مبيعات شركة، دفاترها، مخزونها، عملاؤها،
+/// خطتها).
 /// اسم أو قسم لا يعرفه هذا الإصدار يعود null كغيابه.
 String? screenPath(Object? json) {
   if (json is! Map) return null;
@@ -94,6 +95,10 @@ String? screenPath(Object? json) {
     'stock' => '/ops/stock',
     'stock_item' => '/ops/stock/item',
     'customers' => '/ops/customers',
+    'plan' => switch (params.remove('id')) {
+      final id? => '/ops/plans/$id',
+      _ => null,
+    },
     _ => null,
   };
   if (path == null) return null;

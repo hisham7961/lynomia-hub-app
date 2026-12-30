@@ -3445,4 +3445,258 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wfNotDigital => 'هذه المهمة ليست عند موظف رقمي';
+
+  @override
+  String get planTitle => 'الخطة الاستراتيجية';
+
+  @override
+  String get planAbout => 'أين نحن منها اليوم، وما الذي تأخر، ومراجعتها';
+
+  @override
+  String get planAllCompanies => 'كل الشركات';
+
+  @override
+  String get planNone => 'لا خطة بعد';
+
+  @override
+  String get planWeb => 'تُكتب الخطة وتُعتمد في Hub على الويب.';
+
+  @override
+  String get planAll => 'الخطط';
+
+  @override
+  String get planOthers => 'مسودات وخطط انتهت';
+
+  @override
+  String planVersion(int n) {
+    return 'النسخة $n';
+  }
+
+  @override
+  String planOwner(String name) {
+    return 'صاحبها $name';
+  }
+
+  @override
+  String planGone(String n) {
+    return 'مضى من المدة $n٪';
+  }
+
+  @override
+  String get planAim => 'إلى أين';
+
+  @override
+  String get planDraft => 'هذه مسودة لم تُعتمد، وأرقامها من السجلات الآن.';
+
+  @override
+  String get planWaiting =>
+      'هذه النسخة تنتظر الاعتماد، وأرقامها من السجلات الآن.';
+
+  @override
+  String get planEnded => 'انتهت هذه الخطة، وما فيها للقراءة.';
+
+  @override
+  String get planLate => 'ما الذي تأخر';
+
+  @override
+  String get planRest => 'بقية الخطة';
+
+  @override
+  String get planLines => 'ما في الخطة';
+
+  @override
+  String get planScale =>
+      'الشريط ما تحقق، والعلامة ما كان يُنتظر لو مضى العمل بالتساوي.';
+
+  @override
+  String planPct(String n) {
+    return 'تحقق $n٪';
+  }
+
+  @override
+  String planPctExpected(String n, String m) {
+    return 'تحقق $n٪، والمنتظر $m٪';
+  }
+
+  @override
+  String planPct1(String n) {
+    return '$n٪';
+  }
+
+  @override
+  String planOf(String value, String target) {
+    return '$value من $target';
+  }
+
+  @override
+  String planDue(String day) {
+    return 'موعده $day';
+  }
+
+  @override
+  String planWasDue(String day) {
+    return 'كان موعده $day';
+  }
+
+  @override
+  String planStarts(String day) {
+    return 'يبدأ $day';
+  }
+
+  @override
+  String planSaid(String why) {
+    return 'لماذا: $why';
+  }
+
+  @override
+  String get planHow => 'كيف حُسب';
+
+  @override
+  String get planMeasured => 'مقيس';
+
+  @override
+  String get planByHand => 'كُتب باليد';
+
+  @override
+  String get planMixed => 'بعضه مقيس وبعضه كُتب باليد';
+
+  @override
+  String planChanged(String day) {
+    return 'آخر تعديل $day';
+  }
+
+  @override
+  String planAsOf(String day) {
+    return 'حتى $day';
+  }
+
+  @override
+  String planProject(String name) {
+    return 'المشروع: $name';
+  }
+
+  @override
+  String get planParts => 'النتائج التي يُحسب منها';
+
+  @override
+  String planPart(String value, String start, String target) {
+    return '$value الآن، من $start إلى $target';
+  }
+
+  @override
+  String get planPartNew => 'أُضيفت بعد الاعتماد، ولا تُحسب';
+
+  @override
+  String planPartWeight(String n) {
+    return 'وزنها $n';
+  }
+
+  @override
+  String get planOpenGoal => 'افتح الهدف';
+
+  @override
+  String get planOpenProject => 'افتح المشروع';
+
+  @override
+  String get planReviewDue => 'حان موعد المراجعة';
+
+  @override
+  String get planReviewStart => 'راجع الخطة';
+
+  @override
+  String get planReviewToday => 'سجّل مراجعة اليوم';
+
+  @override
+  String get planReviewNote => 'تُحفظ أرقام اليوم كما هي، وتبقى للمقارنة.';
+
+  @override
+  String planReviewWas(String day) {
+    return 'كان موعدها $day.';
+  }
+
+  @override
+  String planReviewNext(String day) {
+    return 'المراجعة القادمة $day.';
+  }
+
+  @override
+  String get planReviewNoDate => 'لم يُحدَّد موعد للمراجعة القادمة.';
+
+  @override
+  String get planReviews => 'المراجعات';
+
+  @override
+  String get planReviewsNone => 'لم تُراجَع بعد.';
+
+  @override
+  String get planReviewTitle => 'مراجعة الخطة';
+
+  @override
+  String planReviewOf(String day) {
+    return 'مراجعة $day';
+  }
+
+  @override
+  String get planReviewFixed => 'بأرقام ذلك اليوم، ولا تُعدَّل.';
+
+  @override
+  String get planWhy => 'لماذا تأخر؟';
+
+  @override
+  String get planWhyMissing => 'اكتب لماذا تأخر';
+
+  @override
+  String get planSummary => 'خلاصة المراجعة';
+
+  @override
+  String get planSummaryHint => 'ما خرجتم به، إن وُجد';
+
+  @override
+  String get planNextHead => 'المراجعة التالية';
+
+  @override
+  String planNextOn(String day) {
+    return 'المراجعة التالية $day.';
+  }
+
+  @override
+  String get planNextLater => 'اختر يوماً بعد اليوم.';
+
+  @override
+  String get planSetNext => 'حدد موعدها';
+
+  @override
+  String get planNoNext => 'بلا موعد';
+
+  @override
+  String get planSave => 'احفظ المراجعة';
+
+  @override
+  String get planSaved => 'حُفظت المراجعة';
+
+  @override
+  String get planMoved => 'تغيّرت أرقام الخطة. اكتب لماذا تأخر ما أُضيف.';
+
+  @override
+  String get planCannotReview => 'لا مراجعة تُسجَّل الآن.';
+
+  @override
+  String get planDecision => 'القرار';
+
+  @override
+  String get planNoDecision => 'لا قرار يظهر لك على هذه المراجعة.';
+
+  @override
+  String get planBuilt => 'على ماذا بُنيت';
+
+  @override
+  String planAnalysis(int n, int m) {
+    return 'في التحليل $n من البنود، منها $m بدليل يمكن فتحه. الباقي رأي أو بلا دليل.';
+  }
+
+  @override
+  String get planNoAnalysis => 'لم يُكتب تحليل بعد.';
+
+  @override
+  String get planAround => 'ما حولنا';
 }

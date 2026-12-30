@@ -409,6 +409,118 @@ class UnknownPanel extends StatelessWidget {
   );
 }
 
+/// اسم وحاله: متجاوران حيث يتسع السطر، وإلا فالحال تحت الاسم كاملاً بلا قص.
+class NameWithState extends StatelessWidget {
+  const NameWithState(this.name, this.state, {super.key, required this.tone});
+
+  final String name, state;
+  final Tone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = Text(
+      serverText(context, name),
+      style: context.text.titleSmall,
+    );
+    final pill = StatusPill(state, tone: tone);
+    final tight =
+        MediaQuery.textScalerOf(context).scale(360) >
+        MediaQuery.sizeOf(context).width;
+    return tight
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              title,
+              const SizedBox(height: Gap.xs),
+              pill,
+              const SizedBox(height: Gap.xs),
+            ],
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: title),
+              const SizedBox(width: Gap.s),
+              pill,
+            ],
+          );
+  }
+}
+
+/// تفصيل يُفتح في مكانه تحت سطره، فلا تُترك القائمة لأجله. و[label] ما يقوله
+/// قارئ الشاشة عنه.
+class Fold extends StatefulWidget {
+  const Fold({
+    super.key,
+    required this.label,
+    required this.header,
+    required this.child,
+  });
+
+  final String label;
+  final Widget header, child;
+
+  @override
+  State<Fold> createState() => _FoldState();
+}
+
+class _FoldState extends State<Fold> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.lyn;
+    return LynResize(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            expanded: _open,
+            hint: widget.label,
+            child: InkWell(
+              onTap: () => setState(() => _open = !_open),
+              borderRadius: BorderRadius.circular(Corner.small),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Row(
+                  children: [
+                    Expanded(child: widget.header),
+                    const SizedBox(width: Gap.s),
+                    RotatedBox(
+                      quarterTurns: _open ? 2 : 0,
+                      child: Icon(
+                        LynIcons.chevronDown,
+                        size: 18,
+                        color: c.inkSoft,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (_open)
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.xs),
+              child: widget.child,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// عداد الحروف حين يقترب الحد وحده: قبل ذلك ضجيج.
+Widget? counterNear(
+  BuildContext context, {
+  required int currentLength,
+  required bool isFocused,
+  required int? maxLength,
+}) => maxLength == null || currentLength < maxLength * .8
+    ? null
+    : Text(ltr('$currentLength / $maxLength'), style: context.text.bodySmall);
+
 /// من أين جاءت الأرقام: تعريفها، وملاحظات الخادم، وحتى متى اكتمل الاستيراد.
 class SourcePanel extends StatelessWidget {
   const SourcePanel(this.lines, {super.key, this.through});

@@ -1105,5 +1105,37 @@
         "type": "int"
       }
     }
-  }
+  },
+  "askRead": "قرأ {label}: {n} سجل",
+  "@askRead": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "askYourData": "بياناتك",
+  "askWriting": "يحلل ما قرأه…",
+  "channelsRole": "تغيير الدور",
+  "channelsRoleOf": "دور {name}",
+  "@channelsRoleOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelsRoleOwner": "مالك",
+  "channelsRoleModerator": "مشرف",
+  "channelsRoleMember": "عضو",
+  "channelsRoleGuest": "ضيف",
+  "channelsRoleOwnerHint": "يدير القناة وكل أعضائها",
+  "channelsRoleModeratorHint": "يضيف الأعضاء والضيوف ويزيلهم",
+  "channelsRoleMemberHint": "يقرأ ويكتب",
+  "channelsRoleGuestHint": "يقرأ ولا يكتب",
+  "channelsRoleOwnerGrant": "سيدير القناة وأعضاءها مثلك، ويمكنه تغيير دورك.",
+  "channelsRoleOwnerDrop": "لن يملك إدارة القناة بعد هذا التغيير."
 }

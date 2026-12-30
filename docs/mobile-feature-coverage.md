@@ -1,6 +1,6 @@
 # مصفوفة تغطية القدرات (§124)
 
-المصدر: `contracts/mobile-capabilities.json` (١٦٢ نداءً على ١٤٣ مساراً · خلفية v2.634.0). الحالة:
+المصدر: `contracts/mobile-capabilities.json` (١٦٢ نداءً على ١٤٣ مساراً · خلفية v2.635.0). الحالة:
 `IMPLEMENTED` مبنية ومختبرة · `NOT_APPLICABLE` ليست شاشة جوال بطبيعتها ·
 `BLOCKED_EXTERNAL_CONFIG` تنتظر اعتماداً خارجياً فقط · `BACKEND_GAP` فجوة عقد.
 
@@ -35,24 +35,24 @@
 | التقارير (٢) | `reports…` | `WorkRepository` | يوم العمل ← التقارير | ONLINE | `work_screens_test` | IMPLEMENTED |
 | المواعيد (٢) | `calendar`, `alerts` | `WorkRepository` | مهامي ← المواعيد | ONLINE | `work_screens_test` | IMPLEMENTED |
 | عهدتي ووثائقي | `me/custody`, `me/documents[,/{id}/file]` | `WorkRepository` | حسابي/المجالات ← العهدة | ONLINE | `work_screens_test` | IMPLEMENTED |
-| تسليم العهدة (٤) | `custody/{id}/…` | `RecordExtras` | إجراءات سجل الأصل | ONLINE + تصعيد | مبني + معاينة | IMPLEMENTED |
+| تسليم العهدة (٤) | `custody/{id}/…` | `RecordExtras` | إجراءات سجل الأصل | ONLINE + تصعيد | `live_and_ops_test` | IMPLEMENTED |
 | قرار الإجازة (٢) | `leaves/{id}/decision,decide` | `RecordExtras` | إجراءات سجل الإجازة | ONLINE | screens | IMPLEMENTED |
 | المالية (٥) | `fin/{id}/pay…`, `quotes/{id}/send,accept`, `purchases/{id}/receive` | `RecordExtras` | إجراءات السجل | ONLINE + تصعيد | `work_screens_test` | IMPLEMENTED |
 | الجرد (٦) | `inventory/sessions…` | `InventoryRepository` | الماسح/المجالات ← الجرد | ONLINE + تصعيد | `work_screens_test` | IMPLEMENTED |
-| القنوات والمجموعات | `conversations…`, `groups…` | `ChannelRepository` | الرسائل ← القنوات | ONLINE | `work_screens_test` | IMPLEMENTED (بلا مؤشر «يكتب الآن» ولا تغيير دور عضو) |
-| المحفوظات (٣) | `saved` | `ChannelRepository` | الرسائل ← المحفوظات | ONLINE | مبني + معاينة | IMPLEMENTED |
+| القنوات والمجموعات | `conversations…`, `groups…` | `ChannelRepository` | الرسائل ← القنوات | ONLINE | `work_screens_test`, `live_and_ops_test` (الأدوار) | IMPLEMENTED (بلا مؤشر «يكتب الآن») |
+| المحفوظات (٣) | `saved` | `ChannelRepository` | الرسائل ← المحفوظات | ONLINE | `live_and_ops_test` | IMPLEMENTED |
 | بحث الرسائل | `search/messages` | `ChannelRepository` | البحث ← الرسائل | ONLINE | screens (الوجهة) | IMPLEMENTED |
-| اسأل Hub (٦) | `ask…` | `AskRepository` | البحث ← اسأل | ONLINE | `work_screens_test` | IMPLEMENTED (رد كامل لا `ask/stream`) |
-| مراكز التشغيل (١٢) | `ops/…` | `OpsRepository` | المجالات ← مراكز التشغيل | ONLINE + تصعيد | `work_screens_test` (المسارات والأمن)، والباقي معاينة | IMPLEMENTED |
+| اسأل Hub (٦) | `ask…` | `AskRepository` | البحث ← اسأل | ONLINE | `live_and_ops_test`, `api_client_test` | IMPLEMENTED (`ask/stream`: المراحل حية، والرد كامل بعد التحقق من مصادره) |
+| مراكز التشغيل (١٢) | `ops/…` | `OpsRepository` | المجالات ← مراكز التشغيل | ONLINE + تصعيد | `work_screens_test` (المسارات والأمن)، `live_and_ops_test` (النشاط والفريق والمؤشرات)، والباقي معاينة | IMPLEMENTED |
 | طلبات دعم العميل (٤) | `portal/tickets…` | `PortalRepository` | بيت العميل ← طلبات الدعم | ONLINE | screens | IMPLEMENTED |
 | الحضور الآني | `presence`, `…/typing` | — | — | — | — | NOT_APPLICABLE (يلزمه اتصال حي؛ الشاشة تحدّث كل ١٢ ثانية) |
 
 ## الحصيلة
 
-- الخلفية v2.634.0: **162 نداءً على 143 مساراً**. اختبار
+- الخلفية v2.635.0: **162 نداءً على 143 مساراً**. اختبار
   `test/contract/` يقابل كل نداء حرفي في `lib/` بمساره في العقد.
-- **بلا واجهة عمداً:** إدارة الدفع للمالك، الحضور الآني و«يكتب الآن»، البث
-  التدريجي لـ«اسأل»، وتغيير دور عضو قناة — وكلها متاحة في الويب.
+- **بلا واجهة عمداً:** إدارة الدفع للمالك، الحضور الآني و«يكتب الآن» —
+  وكلها متاحة في الويب.
 - **BLOCKED_EXTERNAL_CONFIG:** تفعيل مزود الدفع الحقيقي (FCM/APNs).
 - **فجوات العقد:** `docs/backend-change-requests.md`.
 - «مبني + معاينة» يعني أن الشاشة رُسمت من بيانات خادم تجريبي وروجعت، بلا

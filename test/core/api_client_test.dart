@@ -2,6 +2,7 @@
 /// استمرار الزوج المدوّر، الأخطاء المكتوبة، الإعادة المحدودة.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -290,6 +291,110 @@ void main() {
         ApiRequest('GET', 'bootstrap', ifNoneMatch: first.etag),
       );
       expect(second.notModified, isTrue);
+    });
+  });
+
+  group('البث (SSE)', () {
+    setUp(() => h.seedSession());
+    Future<List<String>> run(ApiRequest r) async {
+      final seen = <String>[];
+      await h.container.api.send(
+        r,
+        onEvent: (e, d) => seen.add('$e:${d['n']}'),
+      );
+      return seen;
+    }
+
+    test('الأحداث بترتيبها، والحدث الختامي رد عادي', () async {
+      h.transport.onStream(
+        'POST ask/stream',
+        () => Stream.fromIterable([
+          sse('progress', {'n': 1}),
+          sse('progress', {'n': 2}),
+          sse('done', {
+            'data': {'ok': true},
+          }),
+        ]),
+      );
+      final seen = <int>[];
+      final r = await h.container.api.send(
+        ApiRequest('POST', 'ask/stream'),
+        onEvent: (_, d) => seen.add(d['n'] as int),
+      );
+      expect(seen, [1, 2]);
+      expect(r.dataMap, {'ok': true});
+    });
+
+    test('حدث الخطأ والرفض قبل البث يُرميان بكودهما', () async {
+      h.transport.onStream(
+        'POST ask/stream',
+        () => Stream.value(
+          sse('error', {'code': 'RESOURCE_NOT_FOUND', 'text': 'لم تعد موجودة'}),
+        ),
+      );
+      await expectLater(
+        run(ApiRequest('POST', 'ask/stream')),
+        throwsA(
+          isA<ApiException>()
+              .having((e) => e.code, 'code', ApiErrorCode.resourceNotFound)
+              .having((e) => e.message, 'message', 'لم تعد موجودة'),
+        ),
+      );
+      h.transport.streams.clear();
+      h.transport.on('POST ask/stream', (_) => apiError('FORBIDDEN', 403));
+      await expectLater(
+        run(ApiRequest('POST', 'ask/stream')),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.code,
+            'code',
+            ApiErrorCode.forbidden,
+          ),
+        ),
+      );
+    });
+
+    test('انتهاء الرمز قبل البث: تدوير واحد ثم البث', () async {
+      var calls = 0;
+      h.transport
+        ..on('POST ask/stream', (_) {
+          calls++;
+          h.transport.onStream(
+            'POST ask/stream',
+            () => Stream.value(sse('done', {'data': <String, dynamic>{}})),
+          );
+          return apiError('UNAUTHENTICATED', 401);
+        })
+        ..onData('POST auth/refresh', sessionPayload(access: 'lyma_access_2'));
+      await run(ApiRequest('POST', 'ask/stream'));
+      expect(calls, 1);
+      expect(h.transport.sent('POST auth/refresh'), hasLength(1));
+      expect(
+        h.transport.sent('POST ask/stream').last.headers['Authorization'],
+        'Bearer lyma_access_2',
+      );
+    });
+
+    test('بث يصمت فوق مهلته أو ينقطع خطأ شبكة', () async {
+      h.transport.onStream(
+        'POST ask/stream',
+        () => StreamController<List<int>>().stream,
+      );
+      await expectLater(
+        run(
+          ApiRequest(
+            'POST',
+            'ask/stream',
+            timeout: const Duration(milliseconds: 20),
+          ),
+        ),
+        throwsA(isA<NetworkException>()),
+      );
+      h.transport.onStream('POST ask/stream', () => const Stream.empty());
+      await expectLater(
+        run(ApiRequest('POST', 'ask/stream')),
+        throwsA(isA<NetworkException>()),
+      );
     });
   });
 }

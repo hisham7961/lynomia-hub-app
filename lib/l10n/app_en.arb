@@ -708,5 +708,20 @@
   "searchGo": "Go to",
   "searchCreate": "Create",
   "ticketsReplies": "Replies",
-  "dateEnded": "Ended {n} days ago"
+  "dateEnded": "Ended {n} days ago",
+  "askRead": "Read {label}: {n} records",
+  "askYourData": "your data",
+  "askWriting": "Working through what it read…",
+  "channelsRole": "Change role",
+  "channelsRoleOf": "Role of {name}",
+  "channelsRoleOwner": "Owner",
+  "channelsRoleModerator": "Moderator",
+  "channelsRoleMember": "Member",
+  "channelsRoleGuest": "Guest",
+  "channelsRoleOwnerHint": "Manages the channel and everyone in it",
+  "channelsRoleModeratorHint": "Adds and removes members and guests",
+  "channelsRoleMemberHint": "Reads and posts",
+  "channelsRoleGuestHint": "Reads only",
+  "channelsRoleOwnerGrant": "They will manage the channel as you do, and can change your role.",
+  "channelsRoleOwnerDrop": "They will no longer manage the channel."
 }

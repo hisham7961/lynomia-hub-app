@@ -293,14 +293,14 @@ class _KpiDial extends StatelessWidget {
             ],
           ),
           const SizedBox(height: Gap.s),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.end,
+            spacing: Gap.s,
             children: [
               Text(
                 k.s('shown') ?? l.kpiNoData,
                 style: context.text.headlineMedium,
               ),
-              const SizedBox(width: Gap.s),
               if (k.s('target_shown') != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 5),

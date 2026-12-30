@@ -179,12 +179,19 @@ void main() {
     await openAt(
       tester,
       '/ask?q=%D9%83%D9%85',
-      wire: (t) => t.onData('POST ask', {
-        'ok': true,
-        'hidden': true,
-        'answer': 'نص سري',
-        'sources': <dynamic>[],
-      }),
+      wire: (t) => t.onStream(
+        'POST ask/stream',
+        () => Stream.value(
+          sse('done', {
+            'data': {
+              'ok': true,
+              'hidden': true,
+              'answer': 'نص سري',
+              'sources': <dynamic>[],
+            },
+          }),
+        ),
+      ),
     );
     expect(find.text('أُخفيت هذه الإجابة لتغير صلاحياتك'), findsOneWidget);
     expect(find.text('نص سري'), findsNothing);

@@ -147,36 +147,42 @@ class ModuleRepository {
     String? status,
     String? sort,
     String? dir,
-  }) => api.getList(
-    module,
-    (j) => RecordData(j),
-    query: {
-      'page': '$page',
-      'per': '$per',
-      if (q != null && q.isNotEmpty) 'q': q,
-      if (status != null && status.isNotEmpty) 'status': status,
-      if (sort != null && sort.isNotEmpty) 'sort': sort,
-      if (dir != null && dir.isNotEmpty) 'dir': dir,
-    },
-  );
+  }) async {
+    final r = await api.send(
+      ApiRequest(
+        'GET',
+        module,
+        query: {
+          'page': '$page',
+          'per': '$per',
+          if (q != null && q.isNotEmpty) 'q': q,
+          if (status != null && status.isNotEmpty) 'status': status,
+          if (sort != null && sort.isNotEmpty) 'sort': sort,
+          if (dir != null && dir.isNotEmpty) 'dir': dir,
+        },
+      ),
+    );
+    final refs = _refs(r);
+    return ListPage.fromJson(r.envelope, (j) => RecordData(j, refs: refs));
+  }
 
   Future<RecordData> show(String module, String id) async =>
       _record(await api.send(ApiRequest('GET', '$module/$id')));
 
-  RecordData _record(ApiRawResponse r) {
+  RecordData _record(ApiRawResponse r) => RecordData(r.dataMap, refs: _refs(r));
+
+  /// `refs` في غلاف السجل وفي غلاف القائمة بالشكل نفسه.
+  static Map<String, Map<String, String>> _refs(ApiRawResponse r) {
     final refs = r.envelope['refs'];
-    return RecordData(
-      r.dataMap,
-      refs: {
-        if (refs is Map)
-          for (final e in refs.entries)
-            if (e.value is Map)
-              e.key.toString(): {
-                for (final n in (e.value as Map).entries)
-                  n.key.toString(): n.value.toString(),
-              },
-      },
-    );
+    return {
+      if (refs is Map)
+        for (final e in refs.entries)
+          if (e.value is Map)
+            e.key.toString(): {
+              for (final n in (e.value as Map).entries)
+                n.key.toString(): n.value.toString(),
+            },
+    };
   }
 
   /// `GET ops/options/{ref}` — خيارات حقل مرجعي بمرشّح نموذج الويب (ومنها المستخدمون).

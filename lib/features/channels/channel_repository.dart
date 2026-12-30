@@ -38,6 +38,8 @@ class ChannelRepository extends FeatureApi {
       write('PUT', 'conversations/$id/notify', {'pref': mode});
   Future<J> addMember(String id, String user) =>
       write('POST', 'conversations/$id/members', {'user_id': user});
+  Future<J> setRole(String id, String user, String role) =>
+      write('PUT', 'conversations/$id/members/$user', {'role': role});
   Future<J> removeMember(String id, String user) =>
       write('DELETE', 'conversations/$id/members/$user');
   Future<J> leaveGroup(String id) => write('POST', 'groups/$id/leave');

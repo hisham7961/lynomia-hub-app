@@ -2078,4 +2078,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String dateEnded(int n) {
     return 'انتهت قبل $n يوم';
   }
+
+  @override
+  String askRead(String label, int n) {
+    return 'قرأ $label: $n سجل';
+  }
+
+  @override
+  String get askYourData => 'بياناتك';
+
+  @override
+  String get askWriting => 'يحلل ما قرأه…';
+
+  @override
+  String get channelsRole => 'تغيير الدور';
+
+  @override
+  String channelsRoleOf(String name) {
+    return 'دور $name';
+  }
+
+  @override
+  String get channelsRoleOwner => 'مالك';
+
+  @override
+  String get channelsRoleModerator => 'مشرف';
+
+  @override
+  String get channelsRoleMember => 'عضو';
+
+  @override
+  String get channelsRoleGuest => 'ضيف';
+
+  @override
+  String get channelsRoleOwnerHint => 'يدير القناة وكل أعضائها';
+
+  @override
+  String get channelsRoleModeratorHint => 'يضيف الأعضاء والضيوف ويزيلهم';
+
+  @override
+  String get channelsRoleMemberHint => 'يقرأ ويكتب';
+
+  @override
+  String get channelsRoleGuestHint => 'يقرأ ولا يكتب';
+
+  @override
+  String get channelsRoleOwnerGrant =>
+      'سيدير القناة وأعضاءها مثلك، ويمكنه تغيير دورك.';
+
+  @override
+  String get channelsRoleOwnerDrop => 'لن يملك إدارة القناة بعد هذا التغيير.';
 }

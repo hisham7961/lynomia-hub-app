@@ -3931,6 +3931,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'انتهت قبل {n} يوم'**
   String dateEnded(int n);
+
+  /// No description provided for @askRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرأ {label}: {n} سجل'**
+  String askRead(String label, int n);
+
+  /// No description provided for @askYourData.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك'**
+  String get askYourData;
+
+  /// No description provided for @askWriting.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحلل ما قرأه…'**
+  String get askWriting;
+
+  /// No description provided for @channelsRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير الدور'**
+  String get channelsRole;
+
+  /// No description provided for @channelsRoleOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'دور {name}'**
+  String channelsRoleOf(String name);
+
+  /// No description provided for @channelsRoleOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'مالك'**
+  String get channelsRoleOwner;
+
+  /// No description provided for @channelsRoleModerator.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشرف'**
+  String get channelsRoleModerator;
+
+  /// No description provided for @channelsRoleMember.
+  ///
+  /// In ar, this message translates to:
+  /// **'عضو'**
+  String get channelsRoleMember;
+
+  /// No description provided for @channelsRoleGuest.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف'**
+  String get channelsRoleGuest;
+
+  /// No description provided for @channelsRoleOwnerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يدير القناة وكل أعضائها'**
+  String get channelsRoleOwnerHint;
+
+  /// No description provided for @channelsRoleModeratorHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يضيف الأعضاء والضيوف ويزيلهم'**
+  String get channelsRoleModeratorHint;
+
+  /// No description provided for @channelsRoleMemberHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ ويكتب'**
+  String get channelsRoleMemberHint;
+
+  /// No description provided for @channelsRoleGuestHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ ولا يكتب'**
+  String get channelsRoleGuestHint;
+
+  /// No description provided for @channelsRoleOwnerGrant.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيدير القناة وأعضاءها مثلك، ويمكنه تغيير دورك.'**
+  String get channelsRoleOwnerGrant;
+
+  /// No description provided for @channelsRoleOwnerDrop.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يملك إدارة القناة بعد هذا التغيير.'**
+  String get channelsRoleOwnerDrop;
 }
 
 class _AppLocalizationsDelegate

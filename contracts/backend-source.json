@@ -1,11 +1,11 @@
 {
   "backend_repository": "hisham7961/lynomia-hub",
   "backend_ref": "claude/zealous-galileo-v9m64h",
-  "backend_commit_sha": "a11e89069f4a78fe43db6b5ac862803cd850a646",
-  "backend_version": "2.634.0",
+  "backend_commit_sha": "74704c7e874f09772ec7dc0ae40632500fd2e72f",
+  "backend_version": "2.635.0",
   "mobile_api_version": "1",
   "schema_version": "26277bdbdcae",
-  "snapshot_taken_at": "2026-12-30T00:30:14Z",
+  "snapshot_taken_at": "2026-12-30T07:46:06Z",
   "snapshot_sources": {
     "mobile_capabilities": "docs/mobile-readiness/mobile-capabilities.json @ backend_commit_sha",
     "mobile_openapi": "GET /api/mobile/v1/openapi.json (مولَّدة حيّاً — راجع contracts/README.md لحالة اللقطة)"

@@ -26,6 +26,9 @@ class AskScreen extends StatefulWidget {
 
 class _AskScreenState extends State<AskScreen> {
   final List<(String, J?)> _turns = [];
+
+  /// مراحل السؤال الجاري كما يبلغها الخادم.
+  List<J> _stages = const [];
   String? _thread;
   final _end = ScrollController();
 
@@ -45,10 +48,19 @@ class _AskScreenState extends State<AskScreen> {
   }
 
   Future<bool> _ask(String q) async {
-    setState(() => _turns.add((q, null)));
+    setState(() {
+      _turns.add((q, null));
+      _stages = const [];
+    });
     J? a;
     final ok = await lynRun(context, () async {
-      a = await context.hub.ask.ask(q, _thread);
+      a = await context.hub.ask.ask(
+        q,
+        _thread,
+        onStage: (s) {
+          if (mounted) setState(() => _stages = [..._stages, s]);
+        },
+      );
     });
     if (!mounted) return ok;
     setState(() {
@@ -117,7 +129,8 @@ class _AskScreenState extends State<AskScreen> {
                     reverse: true,
                     padding: const EdgeInsets.all(Gap.l),
                     children: [
-                      for (final (q, a) in _turns.reversed) _Turn(q, a),
+                      for (final (q, a) in _turns.reversed)
+                        a == null ? _Working(q, _stages) : _Turn(q, a),
                     ],
                   ),
           ),
@@ -128,20 +141,75 @@ class _AskScreenState extends State<AskScreen> {
   }
 }
 
+/// سؤال يعمل عليه الخادم: ما قرأه حتى الآن، وما يفعله في هذه اللحظة.
+class _Working extends StatelessWidget {
+  const _Working(this.q, this.stages);
+
+  final String q;
+  final List<J> stages;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final read = stages.where((s) => s.str('stage') == 'read');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.xl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(q, style: context.text.headlineSmall),
+          const SizedBox(height: Gap.m),
+          for (final s in read)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Gap.s),
+              child: Row(
+                children: [
+                  Icon(LynIcons.check, size: 18, color: context.lyn.ok),
+                  const SizedBox(width: Gap.m),
+                  Expanded(
+                    child: Text(
+                      l.askRead(s.s('label') ?? l.askYourData, s.i('rows')),
+                      style: context.text.bodyMedium,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          Row(
+            children: [
+              const SizedBox.square(
+                dimension: 18,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              const SizedBox(width: Gap.m),
+              Expanded(
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    read.isEmpty ? l.askThinking : l.askWriting,
+                    style: context.text.bodyMedium,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _Turn extends StatelessWidget {
   const _Turn(this.q, this.a);
 
   final String q;
-  final J? a;
+  final J a;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
     final c = context.lyn;
-    final a = this.a;
-    final text = a == null
-        ? null
-        : a.b('hidden')
+    final text = a.b('hidden')
         ? l.askHidden
         : a.s('answer') ?? a.s('message') ?? a.s('failure') ?? '';
     return Padding(
@@ -151,54 +219,41 @@ class _Turn extends StatelessWidget {
         children: [
           Text(q, style: context.text.headlineSmall),
           const SizedBox(height: Gap.m),
-          if (a == null)
-            Row(
-              children: [
-                const SizedBox.square(
-                  dimension: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-                const SizedBox(width: Gap.m),
-                Text(l.askThinking, style: context.text.bodyMedium),
-              ],
-            )
-          else ...[
-            SelectableText(
-              text!,
-              style: context.text.bodyLarge!.copyWith(
-                height: 1.75,
-                color: a.b('ok') && !a.b('hidden') ? c.ink : c.inkSoft,
-              ),
+          SelectableText(
+            text,
+            style: context.text.bodyLarge!.copyWith(
+              height: 1.75,
+              color: a.b('ok') && !a.b('hidden') ? c.ink : c.inkSoft,
             ),
-            if (a.b('partial'))
-              Padding(
-                padding: const EdgeInsets.only(top: Gap.m),
-                child: NoticeBar(l.askIncomplete, tone: Tone.warn),
-              ),
-            if (a.l('sources').isNotEmpty) ...[
-              const SizedBox(height: Gap.l),
-              Text(l.askSources, style: context.text.labelMedium),
-              const SizedBox(height: Gap.s),
-              Wrap(
-                spacing: Gap.s,
-                runSpacing: Gap.s,
-                children: [
-                  for (final s in a.l('sources'))
-                    LinkChip(
-                      '${s.i('n')} · ${s.str('label')} · ${l.askRows(s.i('rows'))}',
-                      icon: LynIcons.database,
-                      // مصدر بسجل واحد يفتحه، وبعدة سجلات يفتح وحدتها.
-                      onTap: s.s('module') == null
-                          ? null
-                          : () => context.push(
-                              s.strings('ids').length == 1
-                                  ? '/r/${s.str('module')}/${s.strings('ids').single}'
-                                  : '/m/${s.str('module')}',
-                            ),
-                    ),
-                ],
-              ),
-            ],
+          ),
+          if (a.b('partial'))
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.m),
+              child: NoticeBar(l.askIncomplete, tone: Tone.warn),
+            ),
+          if (a.l('sources').isNotEmpty) ...[
+            const SizedBox(height: Gap.l),
+            Text(l.askSources, style: context.text.labelMedium),
+            const SizedBox(height: Gap.s),
+            Wrap(
+              spacing: Gap.s,
+              runSpacing: Gap.s,
+              children: [
+                for (final s in a.l('sources'))
+                  LinkChip(
+                    '${s.i('n')} · ${s.str('label')} · ${l.askRows(s.i('rows'))}',
+                    icon: LynIcons.database,
+                    // مصدر بسجل واحد يفتحه، وبعدة سجلات يفتح وحدتها.
+                    onTap: s.s('module') == null
+                        ? null
+                        : () => context.push(
+                            s.strings('ids').length == 1
+                                ? '/r/${s.str('module')}/${s.strings('ids').single}'
+                                : '/m/${s.str('module')}',
+                          ),
+                  ),
+              ],
+            ),
           ],
         ],
       ),

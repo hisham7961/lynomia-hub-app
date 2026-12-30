@@ -2091,4 +2091,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String dateEnded(int n) {
     return 'Ended $n days ago';
   }
+
+  @override
+  String askRead(String label, int n) {
+    return 'Read $label: $n records';
+  }
+
+  @override
+  String get askYourData => 'your data';
+
+  @override
+  String get askWriting => 'Working through what it read…';
+
+  @override
+  String get channelsRole => 'Change role';
+
+  @override
+  String channelsRoleOf(String name) {
+    return 'Role of $name';
+  }
+
+  @override
+  String get channelsRoleOwner => 'Owner';
+
+  @override
+  String get channelsRoleModerator => 'Moderator';
+
+  @override
+  String get channelsRoleMember => 'Member';
+
+  @override
+  String get channelsRoleGuest => 'Guest';
+
+  @override
+  String get channelsRoleOwnerHint => 'Manages the channel and everyone in it';
+
+  @override
+  String get channelsRoleModeratorHint => 'Adds and removes members and guests';
+
+  @override
+  String get channelsRoleMemberHint => 'Reads and posts';
+
+  @override
+  String get channelsRoleGuestHint => 'Reads only';
+
+  @override
+  String get channelsRoleOwnerGrant =>
+      'They will manage the channel as you do, and can change your role.';
+
+  @override
+  String get channelsRoleOwnerDrop => 'They will no longer manage the channel.';
 }

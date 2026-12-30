@@ -15,6 +15,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../comments/comment_repository.dart';
 import '../files/file_opener.dart';
+import '../../l10n/app_localizations.dart';
 import '../messages/chat_kit.dart';
 import '../messages/messages_screens.dart' show UnreadCount;
 import '../records/ref_picker.dart';
@@ -491,6 +492,90 @@ class _AboutChannelState extends State<_AboutChannel> {
     }
   }
 
+  static const _roles = ['owner', 'moderator', 'member', 'guest'];
+
+  static String _roleName(AppLocalizations l, String role) => switch (role) {
+    'owner' => l.channelsRoleOwner,
+    'moderator' => l.channelsRoleModerator,
+    'member' => l.channelsRoleMember,
+    'guest' => l.channelsRoleGuest,
+    _ => role,
+  };
+
+  /// عرض لا تخويل: المالك يدير الجميع عدا المالك الوحيد، والمشرف من هم دونه.
+  /// والخادم يعيد الفحص عند كل تغيير.
+  static bool _canTouch(J d, J m) {
+    if (!d.b('can_manage')) return false;
+    if (d.str('my_role') != 'owner') {
+      return const ['member', 'guest'].contains(m.str('role'));
+    }
+    return m.str('role') != 'owner' ||
+        d.l('members').where((x) => x.str('role') == 'owner').length > 1;
+  }
+
+  Future<void> _changeRole(J d, J m) async {
+    final l = context.l;
+    final now = m.str('role');
+    final name = m.o('user').str('name');
+    final to = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: Gap.l),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Gap.l),
+                child: Text(l.channelsRoleOf(name), style: ctx.text.titleLarge),
+              ),
+              const SizedBox(height: Gap.s),
+              for (final r
+                  in d.str('my_role') == 'owner' ? _roles : _roles.skip(2))
+                Semantics(
+                  selected: r == now,
+                  child: LynRow(
+                    title: _roleName(l, r),
+                    subtitle: switch (r) {
+                      'owner' => l.channelsRoleOwnerHint,
+                      'moderator' => l.channelsRoleModeratorHint,
+                      'member' => l.channelsRoleMemberHint,
+                      _ => l.channelsRoleGuestHint,
+                    },
+                    strong: r == now,
+                    trailing: r == now
+                        ? Icon(LynIcons.check, color: ctx.lyn.brand)
+                        : const SizedBox.shrink(),
+                    onTap: () => Navigator.pop(ctx, r),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (to == null || to == now || !mounted) return;
+    // الملكية وحدها تُؤكد: منحها يسلّم إدارة القناة، ونزعها يسحبها.
+    if ((to == 'owner' || now == 'owner') &&
+        !await lynConfirm(
+          context,
+          title: l.channelsRoleOf(name),
+          body: to == 'owner'
+              ? l.channelsRoleOwnerGrant
+              : l.channelsRoleOwnerDrop,
+          action: l.actionConfirm,
+          cancel: l.actionCancel,
+        )) {
+      return;
+    }
+    if (!mounted) return;
+    await _do(
+      () => context.hub.channels.setRole(widget.id, m.o('user').str('id'), to),
+    );
+  }
+
   Future<bool> _sure(String title, String body) => lynConfirm(
     context,
     title: title,
@@ -568,23 +653,34 @@ class _AboutChannelState extends State<_AboutChannel> {
                   LynRow(
                     leading: LynAvatar(m.o('user').str('name')),
                     title: m.o('user').str('name'),
-                    trailing: manage && !group && m.str('role') != 'owner'
-                        ? IconButton(
-                            tooltip: l.channelsRemoveMember,
-                            icon: const Icon(LynIcons.circleX, size: 18),
-                            onPressed: () async {
-                              if (await _sure(
-                                l.channelsRemoveMember,
-                                l.channelsRemoveBody,
-                              )) {
-                                await _do(
-                                  () => repo.removeMember(
-                                    widget.id,
-                                    m.o('user').str('id'),
-                                  ),
-                                );
-                              }
-                            },
+                    subtitle: _roleName(l, m.str('role')),
+                    trailing: !group && _canTouch(d, m)
+                        ? Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                tooltip: l.channelsRole,
+                                icon: const Icon(LynIcons.pencil, size: 18),
+                                onPressed: () => _changeRole(d, m),
+                              ),
+                              IconButton(
+                                tooltip: l.channelsRemoveMember,
+                                icon: const Icon(LynIcons.circleX, size: 18),
+                                onPressed: () async {
+                                  if (await _sure(
+                                    l.channelsRemoveMember,
+                                    l.channelsRemoveBody,
+                                  )) {
+                                    await _do(
+                                      () => repo.removeMember(
+                                        widget.id,
+                                        m.o('user').str('id'),
+                                      ),
+                                    );
+                                  }
+                                },
+                              ),
+                            ],
                           )
                         : null,
                   ),

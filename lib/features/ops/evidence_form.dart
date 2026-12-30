@@ -33,7 +33,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
   /// الملف يُرسل دفعة واحدة من الذاكرة: ما فوق هذا يُسقط التطبيق قبل أن يصل.
   static const _most = 64 << 20;
 
-  final _view = GlobalKey<LoadViewState<J>>();
+  final _page = GlobalKey<WritingPageState>();
   final _note = TextEditingController();
   PickedFile? _file;
   DateTime? _issued, _until, _next;
@@ -111,7 +111,8 @@ class _EvidenceFormState extends State<EvidenceForm> {
           fields: {
             if (_issued case final d?) 'issued_at': isoDay(d),
             if (_until case final d?) 'valid_until': isoDay(d),
-            if (_next case final d?) 'next_due': isoDay(d),
+            if (_next case final on? when d.b('can_move_due'))
+              'next_due': isoDay(on),
             if (note.isNotEmpty) 'note': note,
           },
         ),
@@ -126,7 +127,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
       if (said.isNotEmpty) return _wrong(said);
       lynToast(context, describeError(context, e), error: true);
       // تغيرت الصلاحية أو السجل بعد أن فُتحت الصفحة: تُقرأ من جديد.
-      unawaited(_view.currentState?.reload());
+      unawaited(_page.currentState?.reload());
     } on NetworkException catch (e) {
       // الملف والتواريخ تبقى، والإرسال ثانيةً يحمل مفتاحه: لا ملفان.
       if (mounted) lynToast(context, describeError(context, e), error: true);
@@ -156,28 +157,20 @@ class _EvidenceFormState extends State<EvidenceForm> {
   };
 
   @override
-  Widget build(BuildContext context) {
-    final l = context.l;
-    return DraftGuard(
-      dirty: _dirty,
-      child: Scaffold(
-        appBar: AppBar(title: BarTitle(l.proofFormTitle)),
-        body: LoadView<J>(
-          key: _view,
-          load: () => context.hub.ops.duty(widget.module, widget.id),
-          builder: (context, d, _) => d.b('can_attach')
-              ? _form(context, d)
-              : LynList(
-                  children: [
-                    Text(l.proofCannot, style: context.text.titleMedium),
-                  ],
-                ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => WritingPage(
+    key: _page,
+    title: context.l.proofFormTitle,
+    load: () => context.hub.ops.duty(widget.module, widget.id),
+    allowed: (d) => d.b('can_attach'),
+    denied: context.l.proofCannot,
+    fields: _fields,
+    action: context.l.proofSend,
+    dirty: _dirty,
+    saving: _saving,
+    onSave: _save,
+  );
 
-  Widget _form(BuildContext context, J d) {
+  List<Widget> _fields(BuildContext context, J d) {
     final l = context.l;
     final about = d.has('duty') ? d.o('duty') : d.o('risk');
     final now = DateTime.now();
@@ -194,66 +187,63 @@ class _EvidenceFormState extends State<EvidenceForm> {
           'note',
         }.contains(k),
       );
-    return WritingPage(
-      save: SaveBar(l.proofSend, saving: _saving, onSave: () => _save(d)),
-      children: [
-        Text(
-          serverText(context, about.str('title')),
-          style: context.text.headlineSmall,
-        ),
-        SectionHead(l.proofFile),
-        _file == null ? _sources(context) : _chosen(context, _file!),
-        FieldError(_errors['file']),
+    return [
+      Text(
+        serverText(context, about.str('title')),
+        style: context.text.headlineSmall,
+      ),
+      SectionHead(l.proofFile),
+      _file == null ? _sources(context) : _chosen(context, _file!),
+      FieldError(_errors['file']),
+      const SizedBox(height: Gap.xl),
+      DayField(
+        l.proofIssued,
+        value: _issued,
+        first: past,
+        last: today,
+        error: _errors['issued_at'],
+        onChanged: (v) => _set('issued_at', () => _issued = v),
+      ),
+      const SizedBox(height: Gap.m),
+      DayField(
+        l.proofUntil,
+        value: _until,
+        first: past,
+        last: far,
+        error: _errors['valid_until'],
+        hint: _until?.isBefore(today) ?? false
+            ? l.proofUntilPast
+            : _risk || _errors.containsKey('issued_at')
+            ? null
+            : l.proofDatesHint,
+        onChanged: (v) => _set('valid_until', () => _until = v),
+      ),
+      if (d.b('can_move_due')) ...[
         const SizedBox(height: Gap.xl),
         DayField(
-          l.proofIssued,
-          value: _issued,
-          first: past,
-          last: today,
-          error: _errors['issued_at'],
-          onChanged: (v) => _set('issued_at', () => _issued = v),
-        ),
-        const SizedBox(height: Gap.m),
-        DayField(
-          l.proofUntil,
-          value: _until,
-          first: past,
+          l.proofNextDue,
+          value: _next,
+          first: today.add(const Duration(days: 1)),
           last: far,
-          error: _errors['valid_until'],
-          hint: _until?.isBefore(today) ?? false
-              ? l.proofUntilPast
-              : _risk || _errors.containsKey('issued_at')
-              ? null
-              : l.proofDatesHint,
-          onChanged: (v) => _set('valid_until', () => _until = v),
+          hint: l.proofNextHint,
+          error: _errors['next_due'],
+          onChanged: (v) => _set('next_due', () => _next = v),
         ),
-        if (d.b('can_move_due')) ...[
-          const SizedBox(height: Gap.xl),
-          DayField(
-            l.proofNextDue,
-            value: _next,
-            first: today.add(const Duration(days: 1)),
-            last: far,
-            hint: l.proofNextHint,
-            error: _errors['next_due'],
-            onChanged: (v) => _set('next_due', () => _next = v),
-          ),
-        ],
-        const SizedBox(height: Gap.xl),
-        TextField(
-          controller: _note,
-          maxLength: 300,
-          maxLines: null,
-          buildCounter: counterNear,
-          onChanged: (_) => _set('note', () {}),
-          decoration: InputDecoration(
-            labelText: l.proofNote,
-            errorText: _errors['note'],
-          ),
-        ),
-        for (final e in others.values) FieldError(e),
       ],
-    );
+      const SizedBox(height: Gap.xl),
+      TextField(
+        controller: _note,
+        maxLength: 300,
+        maxLines: null,
+        buildCounter: counterNear,
+        onChanged: (_) => _set('note', () {}),
+        decoration: InputDecoration(
+          labelText: l.proofNote,
+          errorText: _errors['note'],
+        ),
+      ),
+      for (final e in others.values) FieldError(e),
+    ];
   }
 
   Widget _sources(BuildContext context) {

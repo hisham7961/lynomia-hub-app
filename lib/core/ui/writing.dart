@@ -8,6 +8,8 @@ import 'package:flutter/services.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../api/json.dart';
+import 'async_view.dart';
 import 'context_x.dart';
 
 /// رجوع عن صفحة كُتب فيها ولم تُحفظ يُسأل عنه أولاً.
@@ -78,34 +80,93 @@ class SaveBar extends StatelessWidget {
   );
 }
 
-/// حقول الصفحة كلها حية ولو خرجت من الشاشة: التركيز يصل إلى حقل فيه خطأ.
-class WritingPage extends StatelessWidget {
-  const WritingPage({super.key, required this.children, required this.save});
+/// صفحة كتابة: تقرأ الحال من الخادم أولاً، ثم حقولها وحفظها، أو [denied] لمن لا
+/// يملكها. والحفظ في مكان الشريط السفلي، فرسالة الرفض فوقه لا عليه: من يعيد
+/// المحاولة يجده.
+class WritingPage extends StatefulWidget {
+  const WritingPage({
+    super.key,
+    required this.title,
+    required this.load,
+    required this.allowed,
+    required this.denied,
+    required this.fields,
+    required this.action,
+    required this.dirty,
+    required this.saving,
+    required this.onSave,
+  });
 
-  final List<Widget> children;
-  final Widget save;
+  final String title, denied, action;
+  final Future<J> Function() load;
+  final bool Function(J d) allowed;
+  final List<Widget> Function(BuildContext context, J d) fields;
+  final bool dirty, saving;
+  final ValueChanged<J> onSave;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Expanded(
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xl),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: kReadable),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: children,
-              ),
-            ),
-          ),
+  State<WritingPage> createState() => WritingPageState();
+}
+
+class WritingPageState extends State<WritingPage> {
+  final _view = GlobalKey<LoadViewState<J>>();
+  J? _d;
+
+  /// الحال من جديد: ما كُتب يبقى، والحفظ يغيب إن سُحب الحق.
+  Future<void> reload() async => _view.currentState?.reload();
+
+  Future<J> _load() async {
+    final d = await widget.load();
+    if (mounted) setState(() => _d = d);
+    return d;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = _d;
+    return DraftGuard(
+      dirty: widget.dirty,
+      child: Scaffold(
+        appBar: AppBar(title: BarTitle(widget.title)),
+        bottomNavigationBar: d != null && widget.allowed(d)
+            ? SaveBar(
+                widget.action,
+                saving: widget.saving,
+                onSave: () => widget.onSave(d),
+              )
+            : null,
+        body: LoadView<J>(
+          key: _view,
+          load: _load,
+          builder: (context, d, _) => widget.allowed(d)
+              // حقولها كلها حية ولو خرجت من الشاشة: التركيز يصل إلى حقل فيه خطأ.
+              ? SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(
+                    Gap.l,
+                    Gap.s,
+                    Gap.l,
+                    Gap.xl,
+                  ),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: kReadable),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: widget.fields(context, d),
+                      ),
+                    ),
+                  ),
+                )
+              : LynList(
+                  children: [
+                    Text(widget.denied, style: context.text.titleMedium),
+                  ],
+                ),
         ),
       ),
-      save,
-    ],
-  );
+    );
+  }
 }
 
 /// خطأ حقل لا يحمله بنفسه (زر تاريخ، ملف، مبدّل).

@@ -625,6 +625,31 @@ void main() {
       expect(find.text('أسند الملف'), findsNothing);
     });
 
+    testWidgets('سُحب نقل الموعد وبقي الإسناد: الموعد المختار لا يُرسل', (
+      tester,
+    ) async {
+      var gone = false;
+      final (h, _) = await _form(
+        tester,
+        record: () => gone ? 'duty_attach' : 'duty',
+        onSave: (_) {
+          final first = !gone;
+          gone = true;
+          return first ? fx('evidence_403', 403) : fx('evidence_saved', 201);
+        },
+      );
+      await _pickFile(tester);
+      await _day(tester, 'تاريخ الوثيقة');
+      await _day(tester, 'الموعد القادم للالتزام', next: true);
+      await _send(tester);
+      expect(find.text('الموعد القادم للالتزام'), findsNothing);
+      await _send(tester);
+      final sent = h.transport.sent(_attach).map(_parts).toList();
+      expect(sent.first.keys, contains('next_due'));
+      expect(sent.last.keys, isNot(contains('next_due')));
+      expect(sent.last['issued_at'], isoDay(DateTime.now()));
+    });
+
     testWidgets('إذن الكاميرا مرفوض، وملف أكبر مما يُرسل: يُقال', (
       tester,
     ) async {
@@ -922,6 +947,90 @@ void main() {
       await _submit(tester);
       expect(find.text(_denied), findsOneWidget);
       expect(find.text('سجّل النتيجة'), findsNothing);
+    });
+
+    testWidgets('رسالة الانقطاع فوق زر الحفظ لا عليه: يُعاد في الحال', (
+      tester,
+    ) async {
+      var down = true;
+      final h = await _drill(
+        tester,
+        onSave: (r) => down
+            ? throw http.ClientException('انقطع', r.url)
+            : fx('exercise_plain', 201),
+      );
+      tester.view.physicalSize = const Size(390, 844);
+      await tester.pumpAndSettle();
+      await tapOn(tester, find.text('تمرين كامل'));
+      await tapOn(tester, find.text('نجح'));
+      await tester.tap(find.text('سجّل النتيجة'));
+      for (var i = 0; i < 40 && find.byType(SnackBar).evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      await tester.pump(const Duration(milliseconds: 600));
+      final button = find.widgetWithText(FilledButton, 'سجّل النتيجة');
+      expect(
+        tester.getRect(find.byType(SnackBar)).bottom,
+        lessThanOrEqualTo(tester.getRect(button).top),
+      );
+      down = false;
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.byType(ExerciseForm), findsNothing);
+      expect({
+        for (final r in h.transport.sent(_record)) _key(r),
+      }, hasLength(1));
+    });
+
+    testWidgets('سُحب حق المهام: ما اختير منها لا يُرسل', (tester) async {
+      var gone = false;
+      final h = await _drill(
+        tester,
+        plan: () => gone ? 'continuity_plan_notask' : 'continuity_plan',
+        onSave: (_) {
+          final first = !gone;
+          gone = true;
+          return first ? fx('exercise_403', 403) : fx('exercise_plain', 201);
+        },
+      );
+      await tapOn(tester, find.text('تمرين كامل'));
+      await tapOn(tester, find.text('نجح'));
+      await tester.enterText(_box('ما كشفه'), 'رقم المورّد قديم');
+      await tapOn(tester, find.text('افتح مهمة لما كشفه'));
+      await _submit(tester);
+      await _submit(tester);
+      final sent = h.transport.sent(_record);
+      expect(sent.first.jsonBody['open_task'], true);
+      expect(sent.last.jsonBody.keys, isNot(contains('open_task')));
+      expect(sent.last.jsonBody.keys, isNot(contains('task_due')));
+    });
+
+    testWidgets('تمرين قديم: موعد مهمته يُختار من اليوم فصاعداً', (
+      tester,
+    ) async {
+      final h = await _drill(tester, onSave: (_) => fx('exercise_saved', 201));
+      final now = DateTime.now();
+      final old = DateTime(now.year - 5, 6, 10);
+      final due = DateTime(now.year, now.month, now.day + 3);
+      Future<void> pick(String label, DateTime day) async {
+        await tapOn(tester, find.widgetWithText(DayField, label));
+        tester
+            .widget<CalendarDatePicker>(find.byType(CalendarDatePicker))
+            .onDateChanged(day);
+        await tester.tap(find.text('حسنًا'));
+        await tester.pumpAndSettle();
+      }
+
+      await pick('يوم التمرين', old);
+      await tapOn(tester, find.text('تمرين كامل'));
+      await tapOn(tester, find.text('نجح'));
+      await tester.enterText(_box('ما كشفه'), 'رقم المورّد قديم');
+      await tapOn(tester, find.text('افتح مهمة لما كشفه'));
+      await pick('موعد المهمة', due);
+      await _submit(tester);
+      final body = h.transport.sent(_record).single.jsonBody;
+      expect(body['day'], isoDay(old));
+      expect(body['task_due'], isoDay(due));
     });
 
     testWidgets('رد ضائع: المكتوب باقٍ، والإعادة بالمفتاح نفسه', (

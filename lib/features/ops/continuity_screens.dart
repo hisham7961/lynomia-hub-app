@@ -414,7 +414,7 @@ class ExerciseForm extends StatefulWidget {
 }
 
 class _ExerciseFormState extends State<ExerciseForm> {
-  final _view = GlobalKey<LoadViewState<J>>();
+  final _page = GlobalKey<WritingPageState>();
   final _hours = TextEditingController(), _minutes = TextEditingController();
   final _found = TextEditingController();
   final _foundAt = FocusNode();
@@ -458,10 +458,12 @@ class _ExerciseFormState extends State<ExerciseForm> {
     if (errors.keys.first == 'found') _foundAt.requestFocus();
   }
 
-  Future<void> _save() async {
+  Future<void> _save(J d) async {
     if (_saving) return;
     final l = context.l;
     final found = _found.text.trim();
+    // ما اختير قبل أن يسحب الخادم إذنه لا يُرسل بعده.
+    final task = _task && d.b('can_open_task');
     final missing = {
       if (_kind.isEmpty) 'kind': l.exKindMissing,
       if (_outcome.isEmpty) 'outcome': l.exOutcomeMissing,
@@ -469,7 +471,7 @@ class _ExerciseFormState extends State<ExerciseForm> {
       if (found.isEmpty)
         if (_outcome.isNotEmpty && _outcome != 'passed')
           'found': l.exFoundMissing
-        else if (_task)
+        else if (task)
           'found': l.exFoundForTask,
     };
     if (missing.isNotEmpty) return _wrong(missing);
@@ -487,7 +489,7 @@ class _ExerciseFormState extends State<ExerciseForm> {
           'outcome': _outcome,
           'took_minutes': _took,
           'found': found.isEmpty ? null : found,
-          if (_task) ...{
+          if (task) ...{
             'open_task': true,
             'assignee_id': _who.isEmpty ? null : _who,
             'task_due': isoDay(_due),
@@ -495,16 +497,16 @@ class _ExerciseFormState extends State<ExerciseForm> {
         }),
       );
       if (!mounted) return;
-      final task = r?.s('task_id');
+      final opened = r?.s('task_id');
       final router = GoRouter.of(context);
       lynToast(
         context,
-        task == null ? l.exSaved : l.exSavedTask,
-        action: task == null
+        opened == null ? l.exSaved : l.exSavedTask,
+        action: opened == null
             ? null
             : SnackBarAction(
                 label: l.actionOpen,
-                onPressed: () => router.push('/r/tasks/$task'),
+                onPressed: () => router.push('/r/tasks/$opened'),
               ),
       );
       context.pop();
@@ -517,7 +519,7 @@ class _ExerciseFormState extends State<ExerciseForm> {
       };
       if (said.isNotEmpty) return _wrong(said);
       lynToast(context, describeError(context, e), error: true);
-      unawaited(_view.currentState?.reload());
+      unawaited(_page.currentState?.reload());
     } on NetworkException catch (e) {
       // ما كُتب يبقى، والحفظ ثانيةً يحمل مفتاحه: لا تمرينان.
       if (mounted) lynToast(context, describeError(context, e), error: true);
@@ -527,141 +529,132 @@ class _ExerciseFormState extends State<ExerciseForm> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => WritingPage(
+    key: _page,
+    title: context.l.exTitle,
+    load: () => context.hub.ops.continuityPlan(widget.plan),
+    allowed: (d) => d.b('can_record') && d.o('plan').has('version'),
+    denied: context.l.exCannot,
+    fields: _fields,
+    action: context.l.exSave,
+    dirty: _dirty,
+    saving: _saving,
+    onSave: _save,
+  );
+
+  List<Widget> _fields(BuildContext context, J d) {
     final l = context.l;
-    return DraftGuard(
-      dirty: _dirty,
-      child: Scaffold(
-        appBar: AppBar(title: BarTitle(l.exTitle)),
-        body: LoadView<J>(
-          key: _view,
-          load: () => context.hub.ops.continuityPlan(widget.plan),
-          builder: (context, d, _) =>
-              d.b('can_record') && d.o('plan').has('version')
-              ? _form(context, d)
-              : LynList(
-                  children: [Text(l.exCannot, style: context.text.titleMedium)],
+    final today = _today();
+    return [
+      Text(
+        serverText(context, d.o('plan').str('title')),
+        style: context.text.headlineSmall,
+      ),
+      const SizedBox(height: Gap.l),
+      DayField(
+        l.exDay,
+        value: _day,
+        clearable: false,
+        first: DateTime(today.year - 10),
+        last: today,
+        error: _errors['day'],
+        onChanged: (v) => _set('day', () => _day = v ?? _day),
+      ),
+      _choice(l.exKind, 'kind', d.l('kinds'), _kind, (v) => _kind = v),
+      _choice(
+        l.exOutcome,
+        'outcome',
+        d.l('outcomes'),
+        _outcome,
+        (v) => _outcome = v,
+      ),
+      const SizedBox(height: Gap.xl),
+      if (_table)
+        Text(l.exTableNote, style: context.text.bodyMedium)
+      else ...[
+        Text(l.exTook, style: context.text.titleSmall),
+        const SizedBox(height: Gap.s),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (label, c) in [
+              (l.exHours, _hours),
+              (l.exMinutes, _minutes),
+            ]) ...[
+              if (c == _minutes) const SizedBox(width: Gap.m),
+              Expanded(
+                child: TextField(
+                  controller: c,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: digits(5),
+                  onChanged: (_) => _set('took_minutes', () {}),
+                  decoration: InputDecoration(labelText: label),
                 ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: Gap.xs),
+        if (_errors['took_minutes'] == null)
+          Text(l.exTookHint, style: context.text.bodySmall),
+      ],
+      FieldError(_errors['took_minutes']),
+      const SizedBox(height: Gap.xl),
+      TextField(
+        controller: _found,
+        focusNode: _foundAt,
+        minLines: 3,
+        maxLines: null,
+        maxLength: 5000,
+        buildCounter: counterNear,
+        onChanged: (_) => _set('found', () {}),
+        decoration: InputDecoration(
+          labelText: l.exFound,
+          alignLabelWithHint: true,
+          errorText: _errors['found'],
         ),
       ),
-    );
-  }
-
-  Widget _form(BuildContext context, J d) {
-    final l = context.l;
-    return WritingPage(
-      save: SaveBar(l.exSave, saving: _saving, onSave: _save),
-      children: [
-        Text(
-          serverText(context, d.o('plan').str('title')),
-          style: context.text.headlineSmall,
+      if (d.b('can_open_task')) ...[
+        const SizedBox(height: Gap.s),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.exTask, style: context.text.titleSmall),
+          value: _task,
+          onChanged: (v) => _set('open_task', () => _task = v),
         ),
-        const SizedBox(height: Gap.l),
-        DayField(
-          l.exDay,
-          value: _day,
-          clearable: false,
-          first: DateTime(_day.year - 10),
-          last: _today(),
-          error: _errors['day'],
-          onChanged: (v) => _set('day', () => _day = v ?? _day),
-        ),
-        _choice(l.exKind, 'kind', d.l('kinds'), _kind, (v) => _kind = v),
-        _choice(
-          l.exOutcome,
-          'outcome',
-          d.l('outcomes'),
-          _outcome,
-          (v) => _outcome = v,
-        ),
-        const SizedBox(height: Gap.xl),
-        if (_table)
-          Text(l.exTableNote, style: context.text.bodyMedium)
-        else ...[
-          Text(l.exTook, style: context.text.titleSmall),
+        if (_task) ...[
           const SizedBox(height: Gap.s),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (label, c) in [
-                (l.exHours, _hours),
-                (l.exMinutes, _minutes),
-              ]) ...[
-                if (c == _minutes) const SizedBox(width: Gap.m),
-                Expanded(
-                  child: TextField(
-                    controller: c,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: digits(5),
-                    onChanged: (_) => _set('took_minutes', () {}),
-                    decoration: InputDecoration(labelText: label),
-                  ),
+          DropdownButtonFormField<String>(
+            initialValue: _who,
+            isExpanded: true,
+            style: context.text.bodyLarge,
+            decoration: InputDecoration(
+              labelText: l.salesTaskWho,
+              errorText: _errors['assignee_id'],
+            ),
+            items: [
+              DropdownMenuItem(value: '', child: Text(l.salesTaskNobody)),
+              for (final u in d.l('assignees'))
+                DropdownMenuItem(
+                  value: u.str('id'),
+                  child: Text(u.str('name')),
                 ),
-              ],
             ],
+            onChanged: (v) => _set('assignee_id', () => _who = v ?? ''),
           ),
-          const SizedBox(height: Gap.xs),
-          if (_errors['took_minutes'] == null)
-            Text(l.exTookHint, style: context.text.bodySmall),
-        ],
-        FieldError(_errors['took_minutes']),
-        const SizedBox(height: Gap.xl),
-        TextField(
-          controller: _found,
-          focusNode: _foundAt,
-          minLines: 3,
-          maxLines: null,
-          maxLength: 5000,
-          buildCounter: counterNear,
-          onChanged: (_) => _set('found', () {}),
-          decoration: InputDecoration(
-            labelText: l.exFound,
-            alignLabelWithHint: true,
-            errorText: _errors['found'],
+          const SizedBox(height: Gap.m),
+          DayField(
+            l.exTaskDue,
+            value: _due,
+            clearable: false,
+            first: today,
+            last: DateTime(today.year + 3),
+            error: _errors['task_due'],
+            onChanged: (v) => _set('task_due', () => _due = v ?? _due),
           ),
-        ),
-        if (d.b('can_open_task')) ...[
-          const SizedBox(height: Gap.s),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.exTask, style: context.text.titleSmall),
-            value: _task,
-            onChanged: (v) => _set('open_task', () => _task = v),
-          ),
-          if (_task) ...[
-            const SizedBox(height: Gap.s),
-            DropdownButtonFormField<String>(
-              initialValue: _who,
-              isExpanded: true,
-              style: context.text.bodyLarge,
-              decoration: InputDecoration(
-                labelText: l.salesTaskWho,
-                errorText: _errors['assignee_id'],
-              ),
-              items: [
-                DropdownMenuItem(value: '', child: Text(l.salesTaskNobody)),
-                for (final u in d.l('assignees'))
-                  DropdownMenuItem(
-                    value: u.str('id'),
-                    child: Text(u.str('name')),
-                  ),
-              ],
-              onChanged: (v) => _set('assignee_id', () => _who = v ?? ''),
-            ),
-            const SizedBox(height: Gap.m),
-            DayField(
-              l.exTaskDue,
-              value: _due,
-              clearable: false,
-              first: _today(),
-              last: DateTime(_day.year + 3),
-              error: _errors['task_due'],
-              onChanged: (v) => _set('task_due', () => _due = v ?? _due),
-            ),
-          ],
         ],
       ],
-    );
+    ];
   }
 
   /// خيارات قليلة كلها ظاهرة، كما سماها الخادم.

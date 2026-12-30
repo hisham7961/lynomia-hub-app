@@ -91,6 +91,13 @@ void main() {
     expect(find.byType(LoginScreen), findsNothing);
   });
 
+  testWidgets('رمز التطبيق بلوحة أرقام عربية يصل بأرقامه', (tester) async {
+    final h = await _challenged(tester, 'mfa_totp');
+    await tester.enterText(_code, '١٢٣٤٥٦');
+    await _tap(tester, find.text('تأكيد'));
+    expect(h.transport.sent(_verify).single.jsonBody['code'], '123456');
+  });
+
   testWidgets('بقي له رمز: يُكتب كيفما كُتب ويُرسل في code، ويدخل', (
     tester,
   ) async {

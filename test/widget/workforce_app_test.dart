@@ -243,6 +243,30 @@ void main() {
       );
     });
 
+    testWidgets('ما كُتب سبباً للإيقاف لا يُعرض سبباً لرفعه', (tester) async {
+      var held = false;
+      await openOps(
+        tester,
+        _path,
+        {},
+        wire: (t) => t
+          ..on(
+            'GET ops/workforce',
+            (_) => fx(held ? 'workforce_held' : 'workforce_admin'),
+          )
+          // سبقه غيره إلى الإيقاف.
+          ..on('POST ops/workforce/holds', (_) {
+            held = true;
+            return fx('workforce_hold_403', 403);
+          }),
+      );
+      await tapOn(tester, find.text('كل الموظفين الرقميين في صيدليات الواحة'));
+      await _write(tester, 'أراجع مصدر المخزون', 'أوقف الآن');
+      await tapOn(tester, find.text('ارفع الإيقاف'));
+      expect(find.text('سبب رفع الإيقاف'), findsOneWidget);
+      expect(find.text('أراجع مصدر المخزون'), findsNothing);
+    });
+
     testWidgets('من لا يملك الرفع يقرأ السبب بلا زر', (tester) async {
       await openOps(tester, _path, {'ops/workforce': 'workforce_held_reader'});
       expect(has('بأمر يوسف الراشد'), findsOneWidget);

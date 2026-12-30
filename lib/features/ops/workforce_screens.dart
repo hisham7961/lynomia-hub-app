@@ -68,10 +68,10 @@ Tone _runTone(String state) => switch (state) {
 }
 
 /// فعل بسبب مكتوب: ورقته، ثم الكتابة مرة واحدة، ثم قراءة الحال من جديد. وما كُتب
-/// يبقى للمحاولة التالية إن فشل الإرسال.
+/// يبقى للمحاولة التالية من الفعل نفسه إن فشل الإرسال.
 mixin _ByReason<W extends StatefulWidget> on State<W> {
   bool busy = false;
-  String? _kept;
+  final _kept = <String, String>{};
 
   Future<void> once(
     Future<void> Function() reload,
@@ -102,14 +102,16 @@ mixin _ByReason<W extends StatefulWidget> on State<W> {
       title: title,
       label: label,
       action: action,
-      initial: _kept,
+      initial: _kept[title],
       maxLines: 3,
       maxLength: max,
     );
     if (why == null || !mounted) return;
-    _kept = why;
+    _kept[title] = why;
     await once(reload, () async {
-      if (await lynRun(context, () => send(why), done: done)) _kept = null;
+      if (await lynRun(context, () => send(why), done: done)) {
+        _kept.remove(title);
+      }
     });
   }
 

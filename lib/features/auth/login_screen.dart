@@ -282,6 +282,7 @@ class _LoginScreenState extends State<LoginScreen> {
               controller: _code,
               autofocus: true,
               keyboardType: TextInputType.number,
+              inputFormatters: [latinDigits],
               textDirection: TextDirection.ltr,
               textAlign: TextAlign.center,
               autofillHints: const [AutofillHints.oneTimeCode],

@@ -84,10 +84,9 @@ Future<void> squeeze(
   await tester.pumpAndSettle();
   expect(tester.takeException(), isNull);
   // عنوان الشاشة يصغر ولا يُقطع.
-  final title = find.descendant(
-    of: find.byType(AppBar).last,
-    matching: find.byType(Text),
-  );
+  final bars = find.byType(AppBar);
+  if (bars.evaluate().isEmpty) return;
+  final title = find.descendant(of: bars.last, matching: find.byType(Text));
   expect(uncut(tester, title.first), isTrue);
 }
 

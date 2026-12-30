@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../app/di/app_scope.dart';
 import '../../l10n/app_localizations.dart';
 import '../errors/api_exception.dart';
+import 'writing.dart';
 
 Future<T> runWithStepUp<T>(
   BuildContext context,
@@ -81,6 +82,7 @@ class _StepUpDialogState extends State<_StepUpDialog> {
             autofocus: true,
             obscureText: !isTotp,
             keyboardType: isTotp ? TextInputType.number : null,
+            inputFormatters: isTotp ? [latinDigits] : null,
             autofillHints: isTotp ? const [AutofillHints.oneTimeCode] : null,
             onSubmitted: (v) => Navigator.of(context).pop(v),
           ),

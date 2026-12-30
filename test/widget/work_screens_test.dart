@@ -324,6 +324,57 @@ void main() {
       );
     });
 
+    for (final (method, typed, sent) in [
+      ('totp', '١٢٣٤٥٦', '123456'),
+      ('password', 'سر٧٧', 'سر٧٧'),
+    ]) {
+      testWidgets('الدفعة بتأكيد الهوية ($method): يصل ما كُتب، ثم تُعاد مرة', (
+        tester,
+      ) async {
+        var granted = false;
+        final h = await _record(
+          tester,
+          'fin',
+          {'title': 'فاتورة', 'status': 'مرسلة'},
+          (t) => t
+            ..on('GET fin/x1/pay-options', (_) => fx('pay_own'))
+            ..on(
+              'POST fin/x1/pay',
+              (_) => granted
+                  ? fx('pay_done_none')
+                  : apiError(
+                      'STEP_UP_REQUIRED',
+                      428,
+                      details: {'purpose': 'action:fin:pay', 'method': method},
+                    ),
+            )
+            ..on('POST auth/step-up', (_) {
+              granted = true;
+              return okData({'granted': true, 'purpose': 'action:fin:pay'});
+            }),
+        );
+        await _tap(tester, _button('تسجيل دفعة'));
+        await _tap(tester, _button('تسجيل دفعة').last);
+        await tester.enterText(
+          find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(TextField),
+          ),
+          typed,
+        );
+        await _tap(tester, find.text('تأكيد'));
+        expect(h.transport.sent('POST auth/step-up').single.jsonBody, {
+          'purpose': 'action:fin:pay',
+          'credential': sent,
+        });
+        // الرفض ليس تنفيذاً: دفعة واحدة تُرسل كاملة بعد التأكيد.
+        final paid = h.transport.sent('POST fin/x1/pay');
+        expect(paid, hasLength(2));
+        expect(paid.last.jsonBody, paid.first.jsonBody);
+        expect(paid.last.headers['Idempotency-Key'], isNotEmpty);
+      });
+    }
+
     group('حساب الدفعة', () {
       const own = 'البنك الوطني · الجاري', other = 'صندوق الفرع';
       const none = 'بلا حساب', document = 'المسجل على المستند';

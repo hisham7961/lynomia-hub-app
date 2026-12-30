@@ -1,4 +1,5 @@
-/// المجالات (§49) — شجرة IA الخادمية: مجالات ← أقسام ← وجهات مسموحة فقط.
+/// المجالات (§49) — مراكز التشغيل وأدواتي أولاً، ثم شجرة IA الخادمية:
+/// مجالات ← أقسام ← وجهات مسموحة فقط.
 library;
 
 import 'package:flutter/material.dart';
@@ -6,18 +7,81 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/di/app_scope.dart';
+import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
-import '../../l10n/app_localizations.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+import '../modules/faces.g.dart';
 import '../shell/app_shell.dart';
 import 'ia_models.dart';
 
-class DomainsScreen extends StatelessWidget {
+class DomainsScreen extends StatefulWidget {
   const DomainsScreen({super.key});
 
   @override
+  State<DomainsScreen> createState() => _DomainsScreenState();
+}
+
+class _DomainsScreenState extends State<DomainsScreen> {
+  /// ما يملكه المستخدم من المراكز — يقوله الخادم (`overview.access`).
+  J? _access;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAccess();
+  }
+
+  Future<void> _loadAccess() async {
+    try {
+      final o = await context.hub.ops.overview();
+      if (mounted) setState(() => _access = o.o('access'));
+    } on Object {
+      // المراكز إضافة على الشجرة — غيابها لا يحجب المجالات.
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     final account = AppScope.of(context).account;
+    final a = _access;
+    bool can(String k) => a?.b(k) ?? false;
+    final centers = [
+      if (can('flows'))
+        (LynIcons.workflow, l.flowsTitle, l.flowsAbout, '/ops/flows'),
+      if (can('integrations'))
+        (
+          LynIcons.plug,
+          l.integrationsTitle,
+          l.integrationsAbout,
+          '/ops/integrations',
+        ),
+      if (can('security'))
+        (
+          LynIcons.shieldCheck,
+          l.securityTitle,
+          l.securityAbout,
+          '/ops/security',
+        ),
+      if (can('kpis')) (LynIcons.target, l.kpisTitle, l.kpisAbout, '/ops/kpis'),
+      if (can('team')) (LynIcons.users, l.teamTitle, l.teamAbout, '/ops/team'),
+      if (can('activity'))
+        (LynIcons.activity, l.activityTitle, l.activityAbout, '/ops/activity'),
+    ];
+    final tools = [
+      if (account.flag('can_ask')) (LynIcons.sparkles, l.askTitle, '/ask'),
+      (LynIcons.clock, l.workdayTitle, '/workday'),
+      (LynIcons.notebookPen, l.reportsTitle, '/reports'),
+      (LynIcons.calendarDays, l.agendaTitle, '/agenda'),
+      (LynIcons.package, l.custodyTitle, '/custody'),
+      (LynIcons.scanLine, l.inventoryTitle, '/inventory'),
+      (LynIcons.bookmark, l.savedTitle, '/saved'),
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: Text(l.domainsTitle),
@@ -25,47 +89,103 @@ class DomainsScreen extends StatelessWidget {
       ),
       body: ListenableBuilder(
         listenable: account,
-        builder: (context, _) {
-          final domains = account.ia.domains;
-          if (domains.isEmpty) {
-            return RefreshIndicator(
-              onRefresh: account.refreshEntitlements,
-              child: ListView(
-                children: const [SizedBox(height: 200), EmptyView()],
-              ),
-            );
-          }
-          return RefreshIndicator(
-            onRefresh: account.refreshEntitlements,
-            child: ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: domains.length,
-              itemBuilder: (context, i) {
-                final d = domains[i];
-                final destinations = d.sections.fold<int>(
-                  0,
-                  (sum, s) => sum + s.destinations.length,
-                );
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  child: ListTile(
-                    leading: Text(
-                      d.icon ?? '📁',
-                      style: const TextStyle(fontSize: 22),
+        builder: (context, _) => RefreshIndicator(
+          onRefresh: () async {
+            await account.refreshEntitlements();
+            await _loadAccess();
+          },
+          child: LynList(
+            children: [
+              if (account.ia.domains.isEmpty)
+                const EmptyView()
+              else
+                AutoGrid(
+                  min: 158,
+                  children: [
+                    for (final (i, d) in account.ia.domains.indexed)
+                      _DomainBlock(d, hue: domainHue(d, i)),
+                  ],
+                ),
+              if (centers.isNotEmpty) ...[
+                SectionHead(l.centersTitle),
+                AutoGrid(
+                  min: 300,
+                  gap: 0,
+                  children: [
+                    for (final (icon, title, about, path) in centers)
+                      LynRow(
+                        icon: icon,
+                        hue: Hue.teal,
+                        title: title,
+                        subtitle: about,
+                        onTap: () => context.push(path),
+                      ),
+                  ],
+                ),
+              ],
+              SectionHead(l.toolsTitle),
+              Wrap(
+                spacing: Gap.s,
+                runSpacing: Gap.s,
+                children: [
+                  for (final (icon, title, path) in tools)
+                    LinkChip(
+                      title,
+                      icon: icon,
+                      onTap: () => context.push(path),
                     ),
-                    title: Text(d.label),
-                    subtitle: Text('$destinations'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.go('/domains/${d.key}'),
-                  ),
-                );
-              },
-            ),
-          );
-        },
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
+}
+
+/// لون المجال من وحدته الأولى — فتبقى العائلة بلونها أينما ظهرت.
+Hue domainHue(IaDomain d, int i) {
+  for (final s in d.sections) {
+    for (final x in s.destinations) {
+      if (kModuleHues[x.module] case final Hue h) return h;
+    }
+  }
+  return Hue.values[i % Hue.values.length];
+}
+
+class _DomainBlock extends StatelessWidget {
+  const _DomainBlock(this.d, {required this.hue});
+
+  final IaDomain d;
+  final Hue hue;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(Corner.tile),
+    onTap: () => context.go('/domains/${d.key}'),
+    child: HueHero(
+      hue: hue,
+      padding: const EdgeInsets.all(Gap.l),
+      child: SizedBox(
+        height: 128,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            LynGlyph(d.icon ?? '📁', size: 30, color: context.lyn.hue(hue).on),
+            const Spacer(),
+            HueText(d.label, context.text.titleMedium, lines: 2),
+            HueText(
+              context.l.domainItems(
+                d.sections.fold(0, (n, s) => n + s.destinations.length),
+              ),
+              context.text.bodySmall,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class DomainDetailScreen extends StatelessWidget {
@@ -86,25 +206,41 @@ class DomainDetailScreen extends StatelessWidget {
           appBar: AppBar(title: Text(domain?.label ?? domainKey)),
           body: domain == null
               ? const EmptyView()
-              : ListView(
-                  padding: const EdgeInsets.all(16),
+              : LynList(
                   children: [
-                    for (final section in domain.sections) ...[
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12, bottom: 8),
-                        child: Text(
-                          section.label,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
+                    HueHero(
+                      hue: domainHue(domain, 0),
+                      child: Row(
+                        children: [
+                          LynGlyph(
+                            domain.icon ?? '📁',
+                            size: 44,
+                            color: context.lyn.hue(domainHue(domain, 0)).on,
+                          ),
+                          const SizedBox(width: Gap.l),
+                          Expanded(
+                            child: HueText(
+                              context.l.domainItems(
+                                domain.sections.fold(
+                                  0,
+                                  (n, s) => n + s.destinations.length,
+                                ),
+                              ),
+                              context.text.headlineSmall,
+                            ),
+                          ),
+                        ],
                       ),
-                      Card(
-                        margin: EdgeInsets.zero,
-                        child: Column(
-                          children: [
-                            for (final dest in _ordered(section.destinations))
-                              DestinationTile(destination: dest),
-                          ],
-                        ),
+                    ),
+                    for (final section in domain.sections) ...[
+                      SectionHead(section.label),
+                      AutoGrid(
+                        min: 300,
+                        gap: 0,
+                        children: [
+                          for (final dest in _ordered(section.destinations))
+                            DestinationTile(destination: dest),
+                        ],
                       ),
                     ],
                   ],
@@ -132,30 +268,49 @@ class DestinationTile extends StatelessWidget {
 
   final IaDestination destination;
 
+  /// صفحات ويب صار لها مركز أصلي في التطبيق — تُفتح هنا لا في المتصفح.
+  static const _native = {
+    'flows.runs': '/ops/flows',
+    'integrations.index': '/ops/integrations',
+    'security.index': '/ops/security',
+    'kpis.index': '/ops/kpis',
+    'audit.index': '/ops/activity',
+    'team.index': '/ops/team',
+    'approvals.index': '/approvals',
+    'calendar': '/agenda',
+    'calendar.index': '/agenda',
+    'alerts': '/agenda',
+    'conversations.index': '/messages',
+    'notifications.index': '/notifications',
+    'attendance.index': '/workday',
+    'inventory.index': '/inventory',
+    'ask.index': '/ask',
+  };
+
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final c = AppScope.of(context);
-    final webOnly = destination.mobile == MobileFit.webOnly;
-    return ListTile(
-      title: Text(destination.label),
-      subtitle: webOnly
-          ? Text(
-              l.webOnlyDestination,
-              style: Theme.of(context).textTheme.bodySmall,
-            )
+    final native = _native[destination.route];
+    final web = native == null && destination.mobile == MobileFit.webOnly;
+    return LynRow(
+      icon: LynIcons.circleDot,
+      hue: kModuleHues[destination.module] ?? Hue.graphite,
+      title: destination.label,
+      subtitle: web ? context.l.webOnlyDestination : null,
+      trailing: web
+          ? Icon(LynIcons.externalLink, size: 18, color: context.lyn.inkSoft)
           : null,
-      trailing: Icon(webOnly ? Icons.open_in_new : Icons.chevron_right),
       onTap: () {
-        if (destination.module != null && !webOnly) {
+        if (native != null) {
+          context.push(native);
+        } else if (destination.module != null && !web) {
           // الوجهة الأساسية: قائمة الوحدة عبر المحرك العام (§18).
           context.push('/m/${destination.module}');
-        } else if (webOnly) {
+        } else if (web) {
           // وجهة ويب — تفتح في متصفح مضمن (§16)، لا شاشة زائفة.
-          final root = c.env.apiRoot;
-          launchUrl(root, mode: LaunchMode.inAppBrowserView);
-        } else if (destination.module != null) {
-          context.push('/m/${destination.module}');
+          launchUrl(
+            AppScope.of(context).env.apiRoot,
+            mode: LaunchMode.inAppBrowserView,
+          );
         }
       },
     );

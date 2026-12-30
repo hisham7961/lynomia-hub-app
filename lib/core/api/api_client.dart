@@ -97,10 +97,10 @@ class ApiRawResponse {
 
   Map<String, dynamic> get dataMap {
     final j = json;
-    if (j is Map && j['data'] is Map) {
-      return (j['data'] as Map).cast<String, dynamic>();
-    }
-    return const {};
+    if (j is! Map) return const {};
+    if (j['data'] is Map) return (j['data'] as Map).cast<String, dynamic>();
+    // نقاط ترد بلا غلاف `data` خلاف المواصفة: `tracking/*` و`identity/resolve`.
+    return j.containsKey('data') ? const {} : j.cast<String, dynamic>();
   }
 
   List<dynamic> get dataList {
@@ -112,6 +112,9 @@ class ApiRawResponse {
   Map<String, dynamic> get envelope =>
       json is Map ? (json as Map).cast<String, dynamic>() : const {};
 }
+
+/// حدث بث وسيط: اسمه وحمولته.
+typedef ApiEventSink = void Function(String event, Map<String, dynamic> data);
 
 class ApiClient {
   ApiClient({
@@ -198,14 +201,19 @@ class ApiClient {
   }
 
   /// الإرسال الكامل: محاولات محدودة + تدوير عند 401 + أخطاء مكتوبة.
-  Future<ApiRawResponse> send(ApiRequest r) async {
+  ///
+  /// مع [onEvent] يُقرأ الرد بثاً (SSE): كل حدث وسيط يُسلَّم فور وصوله، و`done`
+  /// أو `error` يعود رداً عادياً — المصادقة والأخطاء بمسار واحد للنوعين.
+  /// والمهلة حينها لانقطاع البث لا لطوله.
+  Future<ApiRawResponse> send(ApiRequest r, {ApiEventSink? onEvent}) async {
     var refreshedOnce = false;
     var attempt = 0;
     while (true) {
       attempt++;
       final http.Response resp;
       try {
-        resp = await _execute(r, refreshed: refreshedOnce).timeout(r.timeout);
+        final run = _execute(r, refreshed: refreshedOnce, onEvent: onEvent);
+        resp = await (onEvent == null ? run.timeout(r.timeout) : run);
       } on TimeoutException catch (e) {
         if (r.retriable && attempt < _maxAttempts) {
           await _backoff(attempt);
@@ -277,6 +285,7 @@ class ApiClient {
   Future<http.Response> _execute(
     ApiRequest r, {
     required bool refreshed,
+    ApiEventSink? onEvent,
   }) async {
     final headers = await _headers(r, refreshed: refreshed);
     final uri = _uri(r);
@@ -284,8 +293,81 @@ class ApiClient {
     final req = http.Request(r.method, uri)..headers.addAll(headers);
     if (r.jsonBody != null) req.body = jsonEncode(r.jsonBody);
     if (r.bodyBytes != null) req.bodyBytes = r.bodyBytes!;
-    final streamed = await _transport.send(req);
-    return http.Response.fromStream(streamed);
+    if (onEvent == null) {
+      return http.Response.fromStream(await _transport.send(req));
+    }
+    final live = await _transport.send(req).timeout(r.timeout);
+    final type = live.headers['content-type'] ?? '';
+    // رفض قبل فتح البث (تحقق/صلاحية/خنق) يعود JSON عادياً.
+    if (live.statusCode != 200 || !type.startsWith('text/event-stream')) {
+      return http.Response.fromStream(live).timeout(r.timeout);
+    }
+    return _readEvents(live, r.timeout, onEvent);
+  }
+
+  /// يقرأ `event:`/`data:` حتى الحدث الختامي. بث انقطع قبله خطأ شبكة، لا نجاح ناقص.
+  Future<http.Response> _readEvents(
+    http.StreamedResponse live,
+    Duration idle,
+    ApiEventSink onEvent,
+  ) async {
+    http.Response end(Map<String, dynamic> body) => http.Response.bytes(
+      utf8.encode(jsonEncode(body)),
+      200,
+      headers: {...live.headers, 'content-type': 'application/json'},
+    );
+    final result = Completer<http.Response>();
+    var event = 'message';
+    final data = <String>[];
+
+    void dispatch() {
+      final Object? json = jsonDecode(data.join('\n'));
+      final body = json is Map
+          ? json.cast<String, dynamic>()
+          : const <String, dynamic>{};
+      switch (event) {
+        case 'done':
+          result.complete(end(body));
+        case 'error':
+          result.complete(
+            end({...body, 'error': body['text'], 'code': body['code']}),
+          );
+        default:
+          onEvent(event, body);
+      }
+    }
+
+    final sub = live.stream
+        .timeout(idle)
+        .transform(const Utf8Decoder(allowMalformed: true))
+        .transform(const LineSplitter())
+        .listen(null);
+    sub
+      ..onData((line) {
+        if (result.isCompleted) return;
+        if (line.startsWith('event:')) {
+          event = line.substring(6).trim();
+        } else if (line.startsWith('data:')) {
+          data.add(line.substring(5).trimLeft());
+        } else if (line.isEmpty) {
+          try {
+            if (data.isNotEmpty) dispatch();
+          } on FormatException {
+            result.completeError(http.ClientException('حدث بث غير مقروء'));
+          }
+          event = 'message';
+          data.clear();
+        }
+      })
+      ..onError((Object e, StackTrace s) {
+        if (!result.isCompleted) result.completeError(e, s);
+      })
+      ..onDone(() {
+        if (!result.isCompleted) {
+          result.completeError(http.ClientException('انقطع البث قبل اكتماله'));
+        }
+      });
+    return result.future.whenComplete(() => unawaited(sub.cancel()));
   }
 
   Object? _decode(http.Response resp) {
@@ -331,6 +413,43 @@ class ApiClient {
     AuthMode auth = AuthMode.required,
   }) async =>
       (await send(ApiRequest('GET', path, query: query, auth: auth))).dataMap;
+
+  /// كتابات انقطعت قبل ردها: قد تكون نُفذت، فإعادتها نفسها تحمل مفتاحها نفسه.
+  final Map<String, ({String key, DateTime at})> _unsettled = {};
+  static const _unsettledFor = Duration(minutes: 15);
+
+  /// كتابة بمفتاح idempotency يخص **الفعل** لا المحاولة (§58): ضغط الزر ثانية
+  /// بعد مهلة لا يدفع مرتين ولا يرسل الرسالة مرتين. ومتى عُرف المصير سقط المفتاح.
+  Future<Map<String, dynamic>> sendOnce(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+    String? idempotencyKey,
+  }) async {
+    if (idempotencyKey != null) {
+      return sendData(method, path, body: body, idempotencyKey: idempotencyKey);
+    }
+    final now = DateTime.now();
+    _unsettled.removeWhere((_, v) => now.difference(v.at) > _unsettledFor);
+    final what = '$method $path ${jsonEncode(body)}';
+    final key = _unsettled[what]?.key ?? const Uuid().v4();
+    _unsettled[what] = (key: key, at: now);
+    try {
+      final data = await sendData(
+        method,
+        path,
+        body: body,
+        idempotencyKey: key,
+      );
+      _unsettled.remove(what);
+      return data;
+    } on ApiException catch (e) {
+      if (e.httpStatus < 500 && e.code != ApiErrorCode.idempotencyInProgress) {
+        _unsettled.remove(what);
+      }
+      rethrow;
+    }
+  }
 
   /// POST/PUT يعيد كائن `data`.
   Future<Map<String, dynamic>> sendData(

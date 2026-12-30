@@ -1,8 +1,6 @@
 /// الاعتمادات (§54) — طابور المعتمد، تفصيل، اعتماد/رفض عبر السكة الخادمية فقط.
 library;
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/api/api_client.dart';
 import '../../core/api/api_envelope.dart';
 
@@ -103,11 +101,11 @@ class ApprovalRepository {
     String? note,
     String? idempotencyKey,
   }) async {
-    final data = await api.sendData(
+    final data = await api.sendOnce(
       'POST',
       'approvals/$id/${approve ? 'approve' : 'reject'}',
       body: {if (note != null && note.isNotEmpty) 'note': note},
-      idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+      idempotencyKey: idempotencyKey,
     );
     return ApprovalDecision(
       code: data['code']?.toString() ?? '',

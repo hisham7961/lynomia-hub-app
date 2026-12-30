@@ -1,12 +1,16 @@
 /// جذر التطبيق — عربي RTL أولاً (§23 §24): الاتجاه يقوده locale لا قسر.
 library;
 
+import 'dart:async';
+
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../core/auth/session_manager.dart';
+import '../design/theme.dart';
 import '../l10n/app_localizations.dart';
 import 'di/app_scope.dart';
 import 'router/app_router.dart';
@@ -31,17 +35,22 @@ class _LynomiaAppState extends State<LynomiaApp> {
   late final GoRouter _router = buildRouter(widget.container);
   Locale _locale = const Locale('ar');
   ThemeMode _themeMode = ThemeMode.system;
+  static final _light = lynTheme(Brightness.light);
+  static final _dark = lynTheme(Brightness.dark);
 
   @override
   void initState() {
     super.initState();
+    registerLynomiaLicenses();
+    // أرقام التواريخ كأرقام المبالغ والأعداد — خانة واحدة في الشاشة كلها.
+    DateFormat.useNativeDigitsByDefaultFor('ar', false);
     widget.container.launch.start();
     _restorePrefs();
     if (widget.listenAppLinks) _wireDeepLinks();
     // انتهاء/إبطال الجلسة أثناء الاستخدام ⇒ عودة للدخول (§38 §90).
     widget.container.session.endEvents.listen((reason) {
       if (reason != SessionEndReason.loggedOut) {
-        widget.container.launch.onSignedOut();
+        unawaited(widget.container.onSessionLost());
       }
     });
   }
@@ -112,17 +121,10 @@ class _LynomiaAppState extends State<LynomiaApp> {
           GlobalCupertinoLocalizations.delegate,
         ],
         themeMode: _themeMode,
-        theme: _theme(Brightness.light),
-        darkTheme: _theme(Brightness.dark),
+        theme: _light,
+        darkTheme: _dark,
       ),
     ),
-  );
-
-  ThemeData _theme(Brightness brightness) => ThemeData(
-    useMaterial3: true,
-    brightness: brightness,
-    colorSchemeSeed: const Color(0xFF0F5E59),
-    visualDensity: VisualDensity.standard,
   );
 }
 

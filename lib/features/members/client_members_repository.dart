@@ -69,7 +69,7 @@ class ClientMembersRepository {
     required String role,
     String? idempotencyKey,
   }) async => _member(
-    await api.sendData(
+    await api.sendOnce(
       'POST',
       'clients/$clientId/members',
       idempotencyKey: idempotencyKey,

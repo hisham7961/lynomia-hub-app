@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 
 import '../../app/di/app_scope.dart';
 import '../../core/push/push_registrar.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 
 class DiagnosticsScreen extends StatelessWidget {
@@ -28,13 +30,13 @@ class DiagnosticsScreen extends StatelessWidget {
       ('client context', c.viewContext.clientId ?? '—'),
       (
         'session',
-        c.session.hasSession ? 'نشطة (id: ${c.session.sessionId})' : '—',
+        c.session.hasSession ? 'active (id: ${c.session.sessionId})' : '—',
       ),
       (
         'push',
         switch (c.push.status) {
           PushSetupStatus.registered => 'registered',
-          PushSetupStatus.ready => 'ready (لا رمز)',
+          PushSetupStatus.ready => 'ready (no token)',
           PushSetupStatus.notConfigured => 'NOT_CONFIGURED',
         },
       ),
@@ -43,15 +45,29 @@ class DiagnosticsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.diagnosticsTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: LynList(
         children: [
-          for (final (k, v) in rows)
-            ListTile(
-              dense: true,
-              title: Text(k, textDirection: TextDirection.ltr),
-              subtitle: Text(v, textDirection: TextDirection.ltr),
+          Panel(
+            child: Column(
+              children: [
+                for (final (k, v) in rows)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Gap.s),
+                    child: Row(
+                      textDirection: TextDirection.ltr,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: 140,
+                          child: Text(k, style: context.text.bodySmall),
+                        ),
+                        Expanded(child: SelectableText(v)),
+                      ],
+                    ),
+                  ),
+              ],
             ),
+          ),
         ],
       ),
     );

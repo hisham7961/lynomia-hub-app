@@ -7,7 +7,7 @@
 /login                  الدخول + MFA
 الغلاف (٥ وجهات سفلية):
   /home                 الرئيسية (GET home)
-  /mywork               مهامي (تجميع: مهام/اعتمادات/إشعارات/رسائل)
+  /mywork               مهامي (الدور عليك + أبواب: اعتمادات/يوم العمل/المواعيد/الرسائل)
   /domains  /domains/:k المجالات (شجرة IA الخادمية) ← أقسام ← وجهات
   /search               البحث الشامل
   /account              حسابي (+ /sessions /diagnostics)
@@ -15,6 +15,10 @@
   /m/:module            قائمة الوحدة العامة   /m/:module/new إنشاء
   /r/:module/:id        شاشة السجل العامة     /r/:module/:id/edit تعديل
   /notifications  /messages(/:userId)  /approvals(/:id)  /scanner  /tracking
+  /workday /reports /agenda /custody /inventory(/:id)
+  /channels(/:id) /saved /ask
+  /ops/{flows,integrations,security,kpis,team,activity}
+قشرة العميل: /portal … /portal/tickets(/:id)
 ```
 
 - **لا نسخ للشريط الجانبي:** خمس وجهات، والإشعارات/الرسائل/الماسح أيقونات رأس

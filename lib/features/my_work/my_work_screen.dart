@@ -1,15 +1,22 @@
-/// مهامي (§48) — تجميع قدرات المستخدم القائمة: مهامه، اعتماداته، إشعاراته،
-/// رسائله — عبر واجهات فعلية لا منطق أعمال مكرر.
+/// مهامي (§48) — كل ما ينتظر المستخدم في قائمة واحدة مرشّحة بنوعه، ومداخل
+/// يومه: الاعتمادات، الحضور، التقويم، الرسائل. الجمع خادمي لا منطق مكرر.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/di/app_scope.dart';
+import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
-import '../../l10n/app_localizations.dart';
-import '../home/home_repository.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/art.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+import '../home/home_screen.dart';
 import '../shell/app_shell.dart';
+
+typedef _Work = ({HomeData data, int dm});
 
 class MyWorkScreen extends StatefulWidget {
   const MyWorkScreen({super.key});
@@ -19,156 +26,166 @@ class MyWorkScreen extends StatefulWidget {
 }
 
 class _MyWorkScreenState extends State<MyWorkScreen> {
-  HomeSnapshot? _snapshot;
-  int _dmUnread = 0;
-  Object? _error;
-  bool _loading = true;
+  String? _kind;
 
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    final c = AppScope.of(context);
-    try {
-      final snap = await c.home.fetch();
-      var dmUnread = 0;
-      try {
-        dmUnread = (await c.dm.threads()).unreadTotal;
-      } on Object {
-        // الرسائل ثانوية هنا — فشلها لا يسقط الشاشة.
-      }
-      if (mounted) {
-        setState(() {
-          _snapshot = snap;
-          _dmUnread = dmUnread;
-        });
-      }
-    } on Object catch (e) {
-      if (mounted) setState(() => _error = e);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
+  Future<_Work> _load() async {
+    final dm = context.hub.dm.threads().then(
+      (t) => t.unreadTotal,
+      onError: (Object _) => 0,
+    );
+    return (data: await fetchHome(context), dm: await dm);
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     return Scaffold(
       appBar: AppBar(
         title: Text(l.myWorkTitle),
         actions: shellHeaderActions(context),
       ),
-      body: AsyncView<HomeSnapshot>(
-        loading: _loading,
-        error: _error,
-        value: _snapshot,
-        onRetry: _load,
-        builder: (context, snap) => RefreshIndicator(
-          onRefresh: _load,
-          child: ListView(
-            padding: const EdgeInsets.all(16),
+      body: LoadView<_Work>(
+        load: _load,
+        builder: (context, w, reload) {
+          final h = w.data.home;
+          final inbox = w.data.ops?.o('inbox').l('items') ?? const <J>[];
+          final kinds = <String, String>{
+            for (final i in inbox) i.str('kind'): i.str('label'),
+          };
+          final seen = {for (final i in inbox) i.target()?.routePath};
+          final shown = [
+            for (final i in inbox)
+              if (_kind == null || i.str('kind') == _kind) i,
+          ];
+          final tasks = [
+            for (final t in h.myWork)
+              if (!seen.contains(t.target.routePath)) t,
+          ];
+          Future<void> go(String path) async {
+            await context.push(path);
+            await reload();
+          }
+
+          final wide = MediaQuery.sizeOf(context).width >= 840;
+          final doors = AutoGrid(
+            min: 150,
             children: [
-              _EntryTile(
-                icon: Icons.approval_outlined,
-                title: l.myWorkApprovals,
-                count: snap.approvalsCount,
-                onTap: () => context.push('/approvals'),
+              _Door(
+                LynIcons.stamp,
+                l.myWorkApprovals,
+                Hue.violet,
+                h.approvalsCount,
+                () => go('/approvals'),
               ),
-              _EntryTile(
-                icon: Icons.notifications_outlined,
-                title: l.myWorkNotifications,
-                count: snap.unreadNotifications,
-                onTap: () => context.push('/notifications'),
+              _Door(
+                LynIcons.clock,
+                l.workdayTitle,
+                Hue.aqua,
+                0,
+                () => go('/workday'),
               ),
-              _EntryTile(
-                icon: Icons.chat_bubble_outline,
-                title: l.myWorkMessages,
-                count: _dmUnread,
-                onTap: () => context.push('/messages'),
+              _Door(
+                LynIcons.calendarDays,
+                l.agendaTitle,
+                Hue.azure,
+                0,
+                () => go('/agenda'),
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: 20, bottom: 8),
-                child: Text(
-                  '${l.myWorkTasks} (${snap.myWorkCount})',
-                  style: Theme.of(context).textTheme.titleMedium,
+              _Door(
+                LynIcons.messageCircle,
+                l.myWorkMessages,
+                Hue.orchid,
+                w.dm,
+                () => go('/messages'),
+              ),
+            ],
+          );
+          return TwoPane(
+            first: [
+              if (!wide) doors,
+              SectionHead(
+                l.homeTurn,
+                count: w.data.ops?.o('inbox').i('total') ?? h.approvalsCount,
+              ),
+              if (kinds.length > 1) ...[
+                FilterChips<String?>(
+                  items: [
+                    (null, l.flowsAll),
+                    for (final k in kinds.entries) (k.key, k.value),
+                  ],
+                  value: _kind,
+                  onChanged: (k) => setState(() => _kind = k),
                 ),
-              ),
-              if (snap.myWork.isEmpty)
-                const Card(
-                  margin: EdgeInsets.zero,
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: EmptyView(),
-                  ),
+                const SizedBox(height: Gap.s),
+              ],
+              if (shown.isEmpty)
+                EmptyView(
+                  message: l.homeClear,
+                  hint: l.homeClearHint,
+                  art: ArtKind.clear,
                 )
               else
-                Card(
-                  margin: EdgeInsets.zero,
-                  child: Column(
-                    children: snap.myWork
-                        .map(
-                          (i) => ListTile(
-                            title: Text(
-                              i.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            subtitle: Text(
-                              [
-                                if (i.status != null) i.status!,
-                                if (i.due != null) i.due!,
-                              ].join(' · '),
-                            ),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () => context.push(i.target.routePath),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
+                for (final i in shown) InboxRow(item: i, onDone: reload),
             ],
-          ),
-        ),
+            second: [
+              if (wide) doors,
+              if (tasks.isNotEmpty) ...[
+                SectionHead(l.myWorkTasks, count: h.myWorkCount),
+                for (final t in tasks)
+                  LynRow(
+                    icon: LynIcons.listChecks,
+                    hue: Hue.aqua,
+                    title: t.name,
+                    subtitle: switch (DateTime.tryParse(t.due ?? '')) {
+                      final DateTime d => context.date(d),
+                      _ => null,
+                    },
+                    status: t.status,
+                    onTap: () => go(t.target.routePath),
+                  ),
+              ],
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-class _EntryTile extends StatelessWidget {
-  const _EntryTile({
-    required this.icon,
-    required this.title,
-    required this.count,
-    required this.onTap,
-  });
+/// باب بلون عالمه — العدد كبير حين ينتظر فيه شيء.
+class _Door extends StatelessWidget {
+  const _Door(this.icon, this.label, this.hue, this.count, this.onTap);
 
   final IconData icon;
-  final String title;
+  final String label;
+  final Hue hue;
   final int count;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Card(
-    margin: const EdgeInsets.only(bottom: 8),
-    child: ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (count > 0) Badge(label: Text('$count')),
-          const SizedBox(width: 8),
-          const Icon(Icons.chevron_right),
-        ],
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(Corner.tile),
+    onTap: onTap,
+    child: HueHero(
+      hue: hue,
+      padding: const EdgeInsets.all(Gap.l),
+      child: SizedBox(
+        height: 74,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 24, color: context.lyn.hue(hue).on),
+                const Spacer(),
+                if (count > 0) HueText('$count', context.text.headlineSmall),
+              ],
+            ),
+            HueText(label, context.text.titleSmall, lines: 1),
+          ],
+        ),
       ),
-      onTap: onTap,
     ),
   );
 }

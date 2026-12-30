@@ -63,7 +63,13 @@ class ScriptedHttpClient extends http.BaseClient {
   /// أعطال شبكة مبرمجة: المفتاح يستهلك مرة ثم يمر الطلب.
   final Set<String> failOnce = {};
 
+  /// ردود بث (SSE): الاختبار يملك التيار فيدفع أحداثه متى شاء.
+  final Map<String, Stream<List<int>> Function()> streams = {};
+
   void on(String key, ScriptHandler handler) => routes[key] = handler;
+
+  void onStream(String key, Stream<List<int>> Function() body) =>
+      streams[key] = body;
 
   /// اختصار: رد نجاح ثابت بغلاف {data, request_id}.
   void onData(String key, Map<String, dynamic> data) =>
@@ -84,6 +90,13 @@ class ScriptedHttpClient extends http.BaseClient {
     requests.add(rec);
     if (failOnce.remove(rec.key)) {
       throw http.ClientException('فشل شبكة مبرمج', request.url);
+    }
+    if (streams[rec.key] case final body?) {
+      return http.StreamedResponse(
+        body(),
+        200,
+        headers: {'content-type': 'text/event-stream; charset=UTF-8'},
+      );
     }
     final handler = routes[rec.key] ?? fallback;
     if (handler == null) {
@@ -112,15 +125,21 @@ http.Response okData(
   },
 );
 
+/// حدث SSE كما يكتبه الخادم.
+List<int> sse(String event, Map<String, dynamic> data) =>
+    utf8.encode('event: $event\ndata: ${jsonEncode(data)}\n\n');
+
 http.Response okList(
   List<Map<String, dynamic>> items, {
   int total = -1,
   int page = 1,
   int lastPage = 1,
   bool hasMore = false,
+  Map<String, dynamic>? refs,
 }) => http.Response(
   jsonEncode({
     'data': items,
+    'refs': ?refs,
     'total': total < 0 ? items.length : total,
     'page': page,
     'last_page': lastPage,

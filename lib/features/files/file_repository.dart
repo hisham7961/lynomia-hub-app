@@ -5,9 +5,8 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/api/api_client.dart';
+import '../../core/api/json.dart';
 
 class UploadSession {
   const UploadSession({
@@ -105,11 +104,11 @@ class FileRepository {
     required int parts,
     String? idempotencyKey,
   }) async {
-    final data = await api.sendData(
+    final data = await api.sendOnce(
       'POST',
       'files/upload-session/$token/complete',
       body: {'parts': parts},
-      idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+      idempotencyKey: idempotencyKey,
     );
     return _attachments(data);
   }
@@ -131,4 +130,14 @@ class FileRepository {
     );
     return Uint8List.fromList(resp.bodyBytes ?? const []);
   }
+
+  /// مرفقات السجل كما يراها الطالب، ومع كل ملف ما يملكه عليه.
+  Future<List<J>> forRecord(String module, String recordId) async => J(
+    await api.getData(
+      'attachments',
+      query: {'module': module, 'record_id': recordId},
+    ),
+  ).l('files');
+
+  Future<void> delete(String id) => api.sendData('DELETE', 'attachments/$id');
 }

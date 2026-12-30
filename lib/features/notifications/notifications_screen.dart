@@ -1,14 +1,51 @@
-/// الإشعارات (§51) — مؤشر keyset، غير المقروء، قراءة/قراءة الكل، وملاحة
-/// بالوجهة القانونية `{module,id}` — لا اسم شاشة صلب.
+/// مركز الإشعارات (§51) — بالأولوية لا بالوصول: ما ينتظر فعلاً منك، ثم ما
+/// استجد، ثم ما سبق. كل إشعار ينفتح مكانه بتفاصيله وأفعاله، والملاحة بالوجهة
+/// القانونية `{module,id}`.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/di/app_scope.dart';
+import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
-import '../../l10n/app_localizations.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/art.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+import '../profile/prefs_repository.dart';
 import 'notification_repository.dart';
+
+(IconData, Hue) _look(String kind) => switch (kind) {
+  'approval' || 'approvals' || 'sign' => (LynIcons.stamp, Hue.violet),
+  'ack' || 'custody' => (LynIcons.packageCheck, Hue.amber),
+  'assign' || 'task' => (LynIcons.listChecks, Hue.aqua),
+  'dm' ||
+  'reply' ||
+  'mention' ||
+  'followup' => (LynIcons.messageCircle, Hue.orchid),
+  'react' => (LynIcons.messageCircle, Hue.graphite),
+  'ticket' => (LynIcons.lifeBuoy, Hue.sky),
+  'leave' => (LynIcons.calendarDays, Hue.orchid),
+  'flow' => (LynIcons.workflow, Hue.teal),
+  'error' || 'security' || 'sec' => (LynIcons.triangleAlert, Hue.coral),
+  _ => (LynIcons.bell, Hue.graphite),
+};
+
+/// أنواع تعني أن أحداً ينتظر فعلاً — لا مجرد خبر.
+const _asks = {
+  'approval',
+  'approvals',
+  'sign',
+  'ack',
+  'custody',
+  'assign',
+  'task',
+  'mention',
+  'followup',
+  'ticket',
+};
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -20,25 +57,38 @@ class NotificationsScreen extends StatefulWidget {
 class _NotificationsScreenState extends State<NotificationsScreen> {
   final _scroll = ScrollController();
   final List<HubNotificationItem> _items = [];
-  String? _cursor;
+  String? _cursor, _open;
   bool _hasMore = false;
   bool _unreadOnly = false;
   int _unread = 0;
   bool _loading = true;
   bool _loadingMore = false;
   Object? _error;
+  ServerPrefs? _prefs;
 
   @override
   void initState() {
     super.initState();
     _scroll.addListener(_maybeMore);
     _load();
+    _loadPrefs();
   }
 
   @override
   void dispose() {
     _scroll.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadPrefs() async {
+    try {
+      final p = await context.hub.serverPrefs.fetch();
+      if (mounted) setState(() => _prefs = p);
+    } on ApiException {
+      // الكتم إضافة — غيابه لا يحجب القائمة.
+    } on NetworkException {
+      // كذلك.
+    }
   }
 
   Future<void> _load({bool reset = true}) async {
@@ -50,8 +100,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       });
     }
     try {
-      final page = await AppScope.of(context).notifications
-          .list(cursor: reset ? null : _cursor, unreadOnly: _unreadOnly);
+      final page = await context.hub.notifications.list(
+        cursor: reset ? null : _cursor,
+        unreadOnly: _unreadOnly,
+      );
       if (!mounted) return;
       setState(() {
         if (reset) _items.clear();
@@ -79,15 +131,19 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     _load(reset: false);
   }
 
-  Future<void> _open(HubNotificationItem n) async {
-    final c = AppScope.of(context);
-    // النقر يختم القراءة ويعيد الوجهة (§51)؛ null ⇒ البقاء في القائمة.
-    final target = await c.notifications.markRead(n.id);
-    await c.account.loadBootstrap(force: true).catchError((_) {});
-    if (!mounted) return;
+  /// يختم القراءة (§51)، ومع [go] يفتح الوجهة التي أعادها الخادم.
+  Future<void> _read(HubNotificationItem n, {bool go = false}) async {
+    final c = context.hub;
+    var target = n.target;
+    if (!await lynRun(context, () async {
+          target = await c.notifications.markRead(n.id);
+        }) ||
+        !mounted) {
+      return;
+    }
     setState(() {
       final i = _items.indexWhere((x) => x.id == n.id);
-      if (i >= 0) {
+      if (i >= 0 && !_items[i].read) {
         _items[i] = HubNotificationItem(
           id: n.id,
           kind: n.kind,
@@ -99,101 +155,286 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         if (_unread > 0) _unread -= 1;
       }
     });
-    if (target != null) context.push(target.routePath);
+    c.account.loadBootstrap(force: true).catchError((_) {});
+    if (go && target != null) await context.push(target!.routePath);
   }
 
   Future<void> _markAll() async {
-    await AppScope.of(context).notifications.markAllRead();
+    if (!await lynRun(context, () => context.hub.notifications.markAllRead()) ||
+        !mounted) {
+      return;
+    }
+    context.hub.account.loadBootstrap(force: true).catchError((_) {});
     await _load();
   }
 
+  Future<void> _setMute(MuteableKind k, bool muted) async {
+    final p = _prefs!;
+    if (await lynRun(
+      context,
+      () => context.hub.serverPrefs.setMute([
+        for (final m in p.muted)
+          if (m != k.key) m,
+        if (muted) k.key,
+      ]),
+      done: muted ? context.l.notifMuted(k.label) : null,
+    )) {
+      await _loadPrefs();
+    }
+  }
+
+  void _showPrefs() => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, refresh) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.l),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(ctx.l.notifPrefs, style: ctx.text.titleLarge),
+              const SizedBox(height: Gap.xs),
+              Text(ctx.l.notifPrefsHint, style: ctx.text.bodySmall),
+              const SizedBox(height: Gap.m),
+              for (final k in _prefs!.muteable)
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  secondary: IconTile(
+                    icon: _look(k.key).$1,
+                    hue: _look(k.key).$2,
+                  ),
+                  title: Text(k.label),
+                  value: !k.muted,
+                  onChanged: (on) async {
+                    await _setMute(k, !on);
+                    if (ctx.mounted) refresh(() {});
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          _unread > 0
-              ? '${l.notificationsTitle} (${l.unreadBadge(_unread)})'
-              : l.notificationsTitle,
-        ),
+        title: Text(l.notificationsTitle),
         actions: [
           IconButton(
-            tooltip: l.notificationsUnreadOnly,
-            icon: Icon(
-              _unreadOnly
-                  ? Icons.mark_email_unread
-                  : Icons.mark_email_unread_outlined,
-            ),
-            onPressed: () {
-              setState(() => _unreadOnly = !_unreadOnly);
-              _load();
-            },
-          ),
-          IconButton(
             tooltip: l.notificationsMarkAllRead,
-            icon: const Icon(Icons.done_all),
+            icon: const Icon(LynIcons.checkCheck),
             onPressed: _unread == 0 ? null : _markAll,
           ),
+          if (_prefs?.muteable.isNotEmpty ?? false)
+            IconButton(
+              tooltip: l.notifPrefs,
+              icon: const Icon(LynIcons.settings),
+              onPressed: _showPrefs,
+            ),
         ],
       ),
-      body: Builder(
-        builder: (context) {
-          if (_loading) return const Center(child: CircularProgressIndicator());
-          if (_error != null && _items.isEmpty) {
-            return ErrorView(error: _error!, onRetry: _load);
-          }
-          if (_items.isEmpty) {
-            return EmptyView(
-              message: l.notificationsEmpty,
-              icon: Icons.notifications_none,
-            );
-          }
-          return RefreshIndicator(
-            onRefresh: () => _load(),
-            child: ListView.builder(
-              controller: _scroll,
-              itemCount: _items.length + (_hasMore ? 1 : 0),
-              itemBuilder: (context, i) {
-                if (i >= _items.length) {
-                  return const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Center(child: CircularProgressIndicator()),
-                  );
-                }
-                final n = _items[i];
-                return ListTile(
-                  leading: Icon(
-                    n.read
-                        ? Icons.notifications_none
-                        : Icons.notifications_active,
-                    color: n.read
-                        ? Theme.of(context).colorScheme.outline
-                        : Theme.of(context).colorScheme.primary,
-                  ),
-                  title: Text(
-                    n.text ?? n.kind,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: n.read
-                        ? null
-                        : const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  subtitle: n.createdAt == null
-                      ? null
-                      : Text(
-                          MaterialLocalizations.of(context)
-                              .formatShortDate(n.createdAt!.toLocal()),
+      body: _loading && _items.isEmpty
+          ? const SkeletonList()
+          : _error != null && _items.isEmpty
+          ? ErrorView(error: _error!, onRetry: _load)
+          : RefreshIndicator(onRefresh: _load, child: _list(context)),
+    );
+  }
+
+  Widget _list(BuildContext context) {
+    final l = context.l;
+    final asks = <HubNotificationItem>[];
+    final fresh = <HubNotificationItem>[];
+    final past = <HubNotificationItem>[];
+    for (final n in _items) {
+      (n.read
+              ? past
+              : _asks.contains(n.kind) && n.target != null
+              ? asks
+              : fresh)
+          .add(n);
+    }
+    return LynList(
+      controller: _scroll,
+      children: [
+        Segmented<bool>(
+          items: [(false, l.notifAll), (true, l.notifUnread(_unread))],
+          value: _unreadOnly,
+          onChanged: (v) {
+            _unreadOnly = v;
+            _load();
+          },
+        ),
+        if (_items.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.xxl),
+            child: EmptyView(message: l.notifClear, art: ArtKind.clear),
+          ),
+        if (asks.isNotEmpty) ...[
+          const SizedBox(height: Gap.l),
+          // الأول وحده بلون الإشارة: موضع واحد يقول «هنا».
+          _Lead(asks.first, onOpen: () => _read(asks.first, go: true)),
+          for (final n in asks.skip(1)) _tile(n),
+        ],
+        if (fresh.isNotEmpty) ...[
+          SectionHead(l.notifNew, count: fresh.length),
+          for (final n in fresh) _tile(n),
+        ],
+        if (past.isNotEmpty) ...[
+          SectionHead(l.notifEarlier),
+          for (final n in past) _tile(n),
+        ],
+        if (_loadingMore)
+          const Padding(
+            padding: EdgeInsets.all(Gap.l),
+            child: Center(child: CircularProgressIndicator()),
+          ),
+      ],
+    );
+  }
+
+  Widget _tile(HubNotificationItem n) => _Tile(
+    n,
+    open: _open == n.id,
+    muteable: _prefs?.muteable
+        .where((k) => k.key == n.kind && !k.muted)
+        .firstOrNull,
+    onToggle: () => setState(() => _open = _open == n.id ? null : n.id),
+    onRead: () => _read(n),
+    onGo: () => _read(n, go: true),
+    onMute: (k) => _setMute(k, true),
+  );
+}
+
+class _Lead extends StatelessWidget {
+  const _Lead(this.n, {required this.onOpen});
+
+  final HubNotificationItem n;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) => SignalBlock(
+    onTap: onOpen,
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(_look(n.kind).$1, size: 26, color: context.lyn.onHot),
+        const SizedBox(width: Gap.m),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              HueText(
+                '${context.l.notifNeedsYou} · '
+                '${context.ago(n.createdAt?.toLocal())}',
+                context.text.bodySmall,
+              ),
+              const SizedBox(height: Gap.xs),
+              HueText(n.text ?? n.kind, context.text.titleLarge, lines: 4),
+            ],
+          ),
+        ),
+        Icon(LynIcons.arrowRight, size: 20, color: context.lyn.onHot),
+      ],
+    ),
+  );
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile(
+    this.n, {
+    required this.open,
+    required this.muteable,
+    required this.onToggle,
+    required this.onRead,
+    required this.onGo,
+    required this.onMute,
+  });
+
+  final HubNotificationItem n;
+  final bool open;
+  final MuteableKind? muteable;
+  final VoidCallback onToggle, onRead, onGo;
+  final ValueChanged<MuteableKind> onMute;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final c = context.lyn;
+    final (icon, hue) = _look(n.kind);
+    return Padding(
+      padding: const EdgeInsets.only(top: Gap.s),
+      child: Panel(
+        onTap: onToggle,
+        padding: const EdgeInsets.all(Gap.m),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                IconTile(icon: icon, hue: hue),
+                const SizedBox(width: Gap.m),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      LynResize(
+                        child: Text(
+                          n.text ?? n.kind,
+                          maxLines: open ? 20 : 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.text.bodyMedium!.copyWith(
+                            color: n.read ? c.inkSoft : c.ink,
+                            fontWeight: n.read
+                                ? FontWeight.w400
+                                : FontWeight.w600,
+                          ),
                         ),
-                  trailing: n.target == null
-                      ? null
-                      : const Icon(Icons.chevron_right),
-                  onTap: () => _open(n),
-                );
-              },
+                      ),
+                      Text(
+                        context.ago(n.createdAt?.toLocal()),
+                        style: context.text.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: Gap.s),
+                AnimatedRotation(
+                  turns: open ? .5 : 0,
+                  duration: Motion.of(context, Motion.base),
+                  child: Icon(LynIcons.chevronDown, size: 18, color: c.ink3),
+                ),
+              ],
             ),
-          );
-        },
+            if (open) ...[
+              const SizedBox(height: Gap.m),
+              if (n.target == null)
+                Text(l.notifNoTarget, style: context.text.bodySmall),
+              Wrap(
+                spacing: Gap.s,
+                runSpacing: Gap.s,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (n.target != null)
+                    FilledButton(onPressed: onGo, child: Text(l.actionOpen)),
+                  if (!n.read)
+                    TextButton(onPressed: onRead, child: Text(l.notifMarkRead)),
+                  if (muteable != null)
+                    TextButton(
+                      onPressed: () => onMute(muteable!),
+                      child: Text(l.notifMute),
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

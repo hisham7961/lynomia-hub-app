@@ -7,12 +7,17 @@
 library;
 
 import 'package:flutter/material.dart';
+
 import 'package:go_router/go_router.dart';
 
-import '../../app/di/app_scope.dart';
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
-import '../../l10n/app_localizations.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/art.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
 import 'activation_repository.dart';
 
 class ActivationScreen extends StatefulWidget {
@@ -56,7 +61,7 @@ class _ActivationScreenState extends State<ActivationScreen> {
       _error = null;
     });
     try {
-      final s = await AppScope.of(context).activation.check(widget.token);
+      final s = await context.hub.activation.check(widget.token);
       if (mounted) setState(() => _status = s);
     } on Object catch (e) {
       if (mounted) setState(() => _error = e);
@@ -71,7 +76,7 @@ class _ActivationScreenState extends State<ActivationScreen> {
       _busy = true;
       _submitError = null;
     });
-    final c = AppScope.of(context);
+    final c = context.hub;
     try {
       final result = await c.activation.complete(
         token: widget.token,
@@ -107,7 +112,7 @@ class _ActivationScreenState extends State<ActivationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     return Scaffold(
       appBar: AppBar(title: Text(l.activationTitle)),
       body: AsyncView<ActivationStatus>(
@@ -116,93 +121,96 @@ class _ActivationScreenState extends State<ActivationScreen> {
         value: _status,
         onRetry: _check,
         builder: (context, status) => status.expired
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.hourglass_disabled, size: 40),
-                      const SizedBox(height: 12),
-                      Text(l.activationExpired, textAlign: TextAlign.center),
-                    ],
-                  ),
-                ),
-              )
-            : SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
-                child: Form(
-                  key: _form,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        l.activationIntro(status.emailMasked),
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 20),
-                      TextFormField(
-                        controller: _otp,
-                        decoration: InputDecoration(
-                          labelText: l.activationOtp,
-                          border: const OutlineInputBorder(),
-                        ),
-                        keyboardType: TextInputType.number,
-                        autofillHints: const [AutofillHints.oneTimeCode],
-                        validator: (v) => (v == null || v.trim().isEmpty)
-                            ? l.loginRequired
-                            : null,
-                      ),
-                      const SizedBox(height: 12),
-                      TextFormField(
-                        controller: _password,
-                        decoration: InputDecoration(
-                          labelText: l.activationPassword,
-                          border: const OutlineInputBorder(),
-                        ),
-                        obscureText: true,
-                        autofillHints: const [AutofillHints.newPassword],
-                        validator: (v) =>
-                            (v == null || v.isEmpty) ? l.loginRequired : null,
-                      ),
-                      const SizedBox(height: 12),
-                      TextFormField(
-                        controller: _confirm,
-                        decoration: InputDecoration(
-                          labelText: l.activationPasswordConfirm,
-                          border: const OutlineInputBorder(),
-                        ),
-                        obscureText: true,
-                        validator: (v) => v != _password.text
-                            ? l.activationPasswordMismatch
-                            : null,
-                      ),
-                      if (_submitError != null) ...[
-                        const SizedBox(height: 12),
-                        Text(
-                          _submitError!,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 20),
-                      FilledButton(
-                        onPressed: _busy ? null : _submit,
-                        child: _busy
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : Text(l.activationSubmit),
-                      ),
-                    ],
+            ? EmptyView(message: l.activationExpired, art: ArtKind.locked)
+            : Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(Gap.xl),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 460),
+                    child: _fields(context, status),
                   ),
                 ),
               ),
+      ),
+    );
+  }
+
+  /// ثلاث محطات: رمز وصل بالبريد، كلمة يضعها هو، ثم الدخول.
+  Widget _fields(BuildContext context, ActivationStatus status) {
+    final l = context.l;
+    return Form(
+      key: _form,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l.activationIntro(status.emailMasked),
+            style: context.text.headlineSmall,
+          ),
+          const SizedBox(height: Gap.xl),
+          ListenableBuilder(
+            listenable: Listenable.merge([_otp, _password, _confirm]),
+            builder: (context, _) => Stations(
+              [
+                l.activationStepCode,
+                l.activationStepPassword,
+                l.activationStepDone,
+              ],
+              current: _otp.text.trim().length < 6
+                  ? 0
+                  : _password.text.isEmpty || _password.text != _confirm.text
+                  ? 1
+                  : 2,
+            ),
+          ),
+          const SizedBox(height: Gap.xl),
+          TextFormField(
+            controller: _otp,
+            autofocus: true,
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.ltr,
+            style: context.text.headlineSmall,
+            decoration: InputDecoration(labelText: l.activationOtp),
+            keyboardType: TextInputType.number,
+            autofillHints: const [AutofillHints.oneTimeCode],
+            validator: (v) =>
+                (v == null || v.trim().isEmpty) ? l.loginRequired : null,
+          ),
+          const SizedBox(height: Gap.l),
+          TextFormField(
+            controller: _password,
+            decoration: InputDecoration(labelText: l.activationPassword),
+            obscureText: true,
+            autofillHints: const [AutofillHints.newPassword],
+            validator: (v) => (v == null || v.isEmpty) ? l.loginRequired : null,
+          ),
+          const SizedBox(height: Gap.m),
+          TextFormField(
+            controller: _confirm,
+            decoration: InputDecoration(labelText: l.activationPasswordConfirm),
+            obscureText: true,
+            validator: (v) =>
+                v != _password.text ? l.activationPasswordMismatch : null,
+          ),
+          if (_submitError != null) ...[
+            const SizedBox(height: Gap.m),
+            NoticeBar(
+              _submitError!,
+              tone: Tone.bad,
+              icon: LynIcons.circleAlert,
+            ),
+          ],
+          const SizedBox(height: Gap.xl),
+          FilledButton(
+            onPressed: _busy ? null : _submit,
+            child: _busy
+                ? const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(l.activationSubmit),
+          ),
+        ],
       ),
     );
   }

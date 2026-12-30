@@ -1,6 +1,8 @@
 /// تعليقات السجلات (§53) — قراءة بردود وتفاعلات، ونشر برد/منشن (idempotent).
 library;
 
+import 'dart:typed_data';
+
 import 'package:uuid/uuid.dart';
 
 import '../../core/api/api_client.dart';
@@ -35,6 +37,9 @@ class RecordComment {
     this.pinned = false,
     this.resolved = false,
     this.hasAttachment = false,
+    this.edited = false,
+    this.taskId,
+    this.attachmentName,
     this.reactions = const [],
     this.replies = const [],
     this.createdAt,
@@ -55,6 +60,9 @@ class RecordComment {
       pinned: j['pinned'] == true,
       resolved: j['resolved'] == true,
       hasAttachment: j['has_attachment'] == true,
+      edited: j['edited'] == true,
+      taskId: j['task_id']?.toString(),
+      attachmentName: (j['attachment'] as Map?)?['name']?.toString(),
       reactions: (j['reactions'] as List? ?? const [])
           .whereType<Map>()
           .map((e) => CommentReaction.fromJson(e.cast<String, dynamic>()))
@@ -76,7 +84,8 @@ class RecordComment {
   final bool internal;
   final bool pinned;
   final bool resolved;
-  final bool hasAttachment;
+  final bool hasAttachment, edited;
+  final String? taskId, attachmentName;
   final List<CommentReaction> reactions;
   final List<RecordComment> replies;
   final DateTime? createdAt;
@@ -124,4 +133,38 @@ class CommentRepository {
       (data['comment'] as Map?)?.cast<String, dynamic>() ?? const {},
     );
   }
+
+  Future<void> edit(String id, String body) =>
+      api.sendData('PATCH', 'comments/$id', body: {'body': body});
+
+  Future<void> delete(String id) => api.sendData('DELETE', 'comments/$id');
+
+  Future<void> pin(String id) => api.sendData('POST', 'comments/$id/pin');
+
+  Future<void> resolve(String id) =>
+      api.sendData('POST', 'comments/$id/resolve');
+
+  Future<void> react(String id, String emoji) =>
+      api.sendData('POST', 'comments/$id/react', body: {'emoji': emoji});
+
+  /// يحوّل التعليق مهمة ويعيد معرّفها.
+  Future<String?> toTask(String id) async =>
+      ((await api.sendData(
+                'POST',
+                'comments/$id/to-task',
+                idempotencyKey: const Uuid().v4(),
+              ))['task']
+              as Map?)?['id']
+          ?.toString();
+
+  Future<Uint8List> attachment(String id) async => Uint8List.fromList(
+    (await api.send(
+          ApiRequest(
+            'GET',
+            'comments/$id/attachment',
+            timeout: const Duration(minutes: 3),
+          ),
+        )).bodyBytes ??
+        const [],
+  );
 }

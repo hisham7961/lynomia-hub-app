@@ -30,7 +30,13 @@
   "stateError": "حدث خطأ",
   "stateSyncing": "جارٍ المزامنة…",
   "stateLastSynced": "آخر مزامنة: {time}",
-  "@stateLastSynced": {"placeholders": {"time": {"type": "String"}}},
+  "@stateLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "requiresConnection": "يتطلب اتصالاً بالإنترنت",
   "loginTitle": "تسجيل الدخول إلى Lynomia",
   "loginEmail": "البريد الإلكتروني",
@@ -124,7 +130,13 @@
   "recordAttachments": "المرفقات",
   "recordVersionConflictTitle": "تعارض نسخة",
   "recordVersionConflictBody": "عدّل غيرك هذا السجل بعدما فتحته (نسخة الخادم {server}). حدّث ثم أعد تعديلك.",
-  "@recordVersionConflictBody": {"placeholders": {"server": {"type": "String"}}},
+  "@recordVersionConflictBody": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
   "recordVersionConflictReload": "تحميل نسخة الخادم",
   "recordDeleteConfirm": "حذف السجل؟ يُنقل إلى السلة.",
   "recordDeleted": "نُقل إلى السلة",
@@ -137,23 +149,47 @@
   "actionDone": "نُفذ",
   "actionsEmpty": "لا إجراءات متاحة لحالة السجل الحالية",
   "moduleSearchHint": "بحث في {module}…",
-  "@moduleSearchHint": {"placeholders": {"module": {"type": "String"}}},
+  "@moduleSearchHint": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
   "moduleSort": "الفرز",
   "fieldRequired": "حقل {field} مطلوب",
-  "@fieldRequired": {"placeholders": {"field": {"type": "String"}}},
+  "@fieldRequired": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
   "fieldReadOnly": "قراءة فقط",
   "fieldSecretMasked": "قيمة سرية — لا تُنسخ تلقائياً",
   "fieldNoValue": "—",
   "fieldPickDate": "اختر تاريخاً",
   "fieldPickReference": "اختر من {module}",
-  "@fieldPickReference": {"placeholders": {"module": {"type": "String"}}},
+  "@fieldPickReference": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
   "fieldAttachmentViaTab": "تُدار الملفات من تبويب المرفقات بعد الحفظ",
   "filesUpload": "رفع ملف",
   "filesCamera": "الكاميرا",
   "filesGallery": "مكتبة الصور",
   "filesDocument": "المستندات",
   "filesUploading": "جارٍ الرفع {percent}٪",
-  "@filesUploading": {"placeholders": {"percent": {"type": "String"}}},
+  "@filesUploading": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "filesUploadFailed": "تعذر الرفع",
   "filesUploadDone": "رُفع وأُرفق",
   "filesDownload": "تنزيل",
@@ -167,7 +203,13 @@
   "trackingActive": "جلسة تتبع نشطة",
   "trackingConsent": "أوافق على مشاركة موقعي أثناء هذه الجلسة الظاهرة، وتنتهي بإنهائها",
   "trackingPointsSent": "نقاط مرسلة: {count}",
-  "@trackingPointsSent": {"placeholders": {"count": {"type": "int"}}},
+  "@trackingPointsSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "trackingPermissionDenied": "إذن الموقع مرفوض — فعّله من إعدادات النظام",
   "errUnauthenticated": "بيانات الدخول غير صحيحة",
   "errForbidden": "لا صلاحية لك على هذه العملية",
@@ -177,9 +219,21 @@
   "errServer": "خطأ في الخادم — حاول لاحقاً",
   "errNetwork": "تعذر الاتصال — تحقق من الشبكة",
   "errRequestId": "معرف الطلب: {id}",
-  "@errRequestId": {"placeholders": {"id": {"type": "String"}}},
+  "@errRequestId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "unreadBadge": "{count} غير مقروء",
-  "@unreadBadge": {"placeholders": {"count": {"type": "int"}}},
+  "@unreadBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pinnedTitle": "مثبتاتي",
   "webOnlyDestination": "وجهة ويب — تُفتح في المتصفح",
   "confirmLogout": "تسجيل الخروج من هذا الجهاز؟",
@@ -217,7 +271,13 @@
   "conversationEmpty": "لا رسائل بعد",
   "activationTitle": "تفعيل الحساب",
   "activationIntro": "أنشئ كلمة مرورك لحساب {email}",
-  "@activationIntro": {"placeholders": {"email": {"type": "String"}}},
+  "@activationIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "activationOtp": "رمز التحقق (٦ أرقام)",
   "activationPassword": "كلمة المرور الجديدة",
   "activationPasswordConfirm": "تأكيد كلمة المرور",
@@ -243,5 +303,840 @@
   "roleLead": "مسؤول رئيسي",
   "roleTechnical": "تقني",
   "roleFinance": "مالي",
-  "roleViewer": "مشاهد"
+  "roleViewer": "مشاهد",
+  "homeGreeting": "أهلاً {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTurn": "الدور عليك",
+  "homeTurnCount": "{n} تنتظر منك",
+  "@homeTurnCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLateCount": "{n} متأخرة",
+  "@homeLateCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeClear": "لا شيء ينتظرك الآن",
+  "homeClearHint": "سيظهر هنا كل طلب أو مهمة يأتي دورك فيها",
+  "homeNumbers": "المنشأة الآن",
+  "homeNewWeek": "{n} هذا الأسبوع",
+  "@homeNewWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAutomation": "الأتمتة خلال 14 يوماً",
+  "homeAutomationRuns": "{n} تنفيذ",
+  "@homeAutomationRuns": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAutomationFailed": "{n} فشلت",
+  "@homeAutomationFailed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTasksByStatus": "المهام حسب الحالة",
+  "dayRuns": "{day}: {n} نجحت، {m} فشلت",
+  "@dayRuns": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "centersTitle": "مراكز التشغيل",
+  "toolsTitle": "أدواتي",
+  "flowsTitle": "المسارات",
+  "flowsAbout": "ما الذي يعمل وحده وما الذي تعطل",
+  "flowsEmpty": "لا مسارات بهذا الترشيح",
+  "flowsAll": "الكل",
+  "flowsOn": "تعمل",
+  "flowsOff": "متوقفة",
+  "flowsSearch": "ابحث باسم المسار",
+  "flowTrigger": "يبدأ حين",
+  "flowCondition": "بشرط",
+  "flowRuns": "سجل التنفيذ",
+  "flowRunsEmpty": "لم ينفذ هذا المسار بعد",
+  "flowEnable": "تشغيل المسار",
+  "flowDisable": "إيقاف المسار",
+  "flowDisableBody": "لن يُنفذ عند الأحداث القادمة حتى تعيد تشغيله. ما نُفذ لا يتراجع.",
+  "flowEnabledDone": "المسار يعمل",
+  "flowDisabledDone": "المسار متوقف",
+  "flowRecent": "آخر {n} تنفيذ",
+  "@flowRecent": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "flowOpenRecord": "فتح السجل",
+  "flowNever": "لم ينفذ",
+  "loadMore": "تحميل المزيد",
+  "kpisTitle": "المؤشرات",
+  "kpisAbout": "القيمة والهدف والاتجاه",
+  "kpisEmpty": "لا مؤشرات في نطاقك",
+  "kpiTarget": "الهدف {value}",
+  "@kpiTarget": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiOwner": "المسؤول {name}",
+  "@kpiOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiOnTrack": "على الهدف",
+  "kpiWarn": "قريبة منه",
+  "kpiOff": "بعيدة عنه",
+  "kpiNoData": "بلا قراءة",
+  "integrationsTitle": "التكاملات",
+  "integrationsAbout": "حالة كل وصلة وآخر مزامنة",
+  "integrationLastOk": "آخر نجاح {time}",
+  "@integrationLastOk": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "integrationLastFail": "آخر فشل {time}",
+  "@integrationLastFail": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "securityTitle": "مركز الأمن",
+  "securityAbout": "الفحوص والتجميد والجلسات الحية",
+  "securityScore": "درجة الوضع الأمني {n} من 100",
+  "@securityScore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "securityChecks": "الفحوص",
+  "securityFix": "الحل",
+  "securityFreezes": "التجميد الفوري",
+  "securityFreezeBody": "يسري فوراً على كل المستخدمين حتى ترفعه.",
+  "securityFreeze": "تجميد",
+  "securityUnfreeze": "رفع التجميد",
+  "securityFrozen": "مجمد",
+  "securityRunning": "يعمل",
+  "securitySessions": "الجلسات",
+  "securityLive": "حية الآن",
+  "securityRevokeBody": "يُطرد هذا الجهاز فوراً ويحتاج دخولاً جديداً.",
+  "securityRevoked": "أُبطلت الجلسة",
+  "activityTitle": "سجل النشاط",
+  "activityAbout": "من فعل ماذا ومتى",
+  "teamTitle": "الفريق",
+  "teamAbout": "الأقسام ومن يحتاج انتباهاً",
+  "teamAlerts": "يحتاج انتباهك",
+  "teamMembers": "{n} عضو",
+  "@teamMembers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "teamManager": "المدير {name}",
+  "@teamManager": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workdayTitle": "يوم العمل",
+  "workdayAbout": "الحضور والتقرير اليومي",
+  "workdayCheckIn": "تسجيل الحضور",
+  "workdayCheckOut": "تسجيل الانصراف",
+  "workdayMode": "أين تعمل اليوم؟",
+  "workdayShareLocation": "إرفاق موقعي مع التسجيل",
+  "workdayIn": "حضرت {time}",
+  "@workdayIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "workdayOut": "انصرفت {time}",
+  "@workdayOut": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "workdayNotYet": "لم تسجل حضورك بعد",
+  "workdayNoProfile": "حسابك غير مربوط بملف موظف، فلا حضور يُسجل عليه. اطلب الربط من الموارد البشرية.",
+  "workdayReport": "التقرير اليومي",
+  "workdayReportNeeded": "مطلوب منك اليوم",
+  "workdayReportSent": "أُرسل",
+  "workdayReportWrite": "كتابة التقرير",
+  "workdayReportEmpty": "لم تكتب شيئاً لهذا اليوم بعد",
+  "workdayDeadline": "آخر موعد {time}",
+  "@workdayDeadline": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "workdayPast": "فات الموعد",
+  "workdayHours": "{value} ساعة",
+  "@workdayHours": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workdayChecked": "سُجل",
+  "workdayCheckedNoLocation": "سُجل بلا موقع: تعذرت قراءته",
+  "reportsTitle": "تقارير الفريق",
+  "reportsAbout": "مراجعة ما أُنجز اليوم",
+  "reportsMine": "تقاريري",
+  "reportsTeam": "الفريق",
+  "reportsEmpty": "لا تقارير لهذا اليوم",
+  "reportsMissing": "{n} لم يرسلوا",
+  "@reportsMissing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsAccept": "قبول",
+  "reportsRevise": "طلب تعديل",
+  "reportsReopen": "إعادة فتح",
+  "reportsFeedback": "ما الذي يحتاج تعديلاً؟",
+  "reportsReviewed": "سُجلت المراجعة",
+  "reportsNext": "التالي",
+  "reportsProblems": "العوائق",
+  "agendaTitle": "المواعيد",
+  "agendaAbout": "كل تاريخ في السجلات على يومه",
+  "agendaCalendar": "التقويم",
+  "agendaAlerts": "ينتهي قريباً",
+  "agendaDayEmpty": "لا مواعيد في هذا اليوم",
+  "agendaLate": "متأخرة",
+  "agendaWeek": "خلال أسبوع",
+  "agendaMonth": "خلال شهر",
+  "agendaAlertsEmpty": "لا شيء ينتهي قريباً",
+  "daysLeft": "بعد {n} يوم",
+  "@daysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daysLate": "متأخر {n} يوم",
+  "@daysLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dueToday": "اليوم",
+  "custodyTitle": "عهدتي ووثائقي",
+  "custodyAbout": "الأجهزة المسلمة إليك ووثائقك",
+  "custodyAssets": "الأجهزة",
+  "custodyDocs": "الوثائق",
+  "custodyEmpty": "لا عهدة مسجلة عليك",
+  "custodyDocsEmpty": "لا وثائق في ملفك",
+  "custodyPending": "بانتظار إقرارك بالاستلام",
+  "custodyAck": "تأكيد الاستلام",
+  "custodyAcked": "سُجل استلامك",
+  "custodyHandover": "تسليم لموظف آخر",
+  "custodyRecover": "استرجاع العهدة",
+  "custodyTo": "إلى من؟",
+  "custodyNote": "ملاحظة (اختياري)",
+  "inventoryTitle": "الجرد",
+  "inventoryAbout": "مسح الأصول ومطابقتها",
+  "inventoryStart": "بدء جرد جديد",
+  "inventoryStartBody": "تُجمد قائمة الأصول الحالية لتُطابق بما تمسحه.",
+  "inventoryEmpty": "لا جلسات جرد بعد",
+  "inventoryScan": "مسح أصل",
+  "inventoryCode": "رمز الأصل",
+  "inventoryReconcile": "مطابقة",
+  "inventoryClose": "إغلاق الجلسة",
+  "inventoryCloseBody": "تُقفل النتيجة ولا تُقبل مسحات بعدها.",
+  "inventoryBy": "بدأها {name}",
+  "@inventoryBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryCounts": "{n} أصل، {m} مسحة",
+  "@inventoryCounts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "askTitle": "اسأل Hub",
+  "askAbout": "إجابة من بياناتك بصلاحياتك",
+  "askHint": "اكتب سؤالك…",
+  "askEmpty": "اسأل عن أي شيء تراه في النظام",
+  "askEmptyHint": "مثل: ما الفواتير المتأخرة هذا الشهر؟",
+  "askSources": "المصادر",
+  "askThreads": "المحادثات السابقة",
+  "askNew": "سؤال جديد",
+  "askThinking": "يبحث في بياناتك…",
+  "askDelete": "حذف المحادثة",
+  "channelsTitle": "القنوات",
+  "channelsDirect": "المباشرة",
+  "channelsAll": "القنوات والمجموعات",
+  "channelsEmpty": "لست في أي قناة بعد",
+  "channelsEmptyHint": "انضم إلى قناة من الدليل أو أنشئ واحدة",
+  "channelsDirectory": "دليل القنوات",
+  "channelsDirectoryEmpty": "لا قنوات متاحة للانضمام",
+  "channelsJoin": "انضمام",
+  "channelsJoined": "انضممت",
+  "channelsNew": "قناة جديدة",
+  "channelsNewGroup": "مجموعة جديدة",
+  "channelsName": "اسم القناة",
+  "channelsPrivate": "خاصة بمن أدعوهم",
+  "channelsMembers": "الأعضاء",
+  "channelsAddMember": "إضافة عضو",
+  "channelsRemoveMember": "إزالة العضو",
+  "channelsRemoveBody": "يفقد الوصول إلى القناة فوراً.",
+  "channelsNotify": "الإشعارات",
+  "channelsNotifyAll": "كل الرسائل",
+  "channelsNotifyMentions": "الإشارات فقط",
+  "channelsNotifyMuted": "كتم",
+  "channelsFavorite": "تثبيت أعلى القائمة",
+  "channelsArchive": "أرشفة القناة",
+  "channelsArchiveBody": "تختفي من قوائم الأعضاء ويبقى محتواها محفوظاً.",
+  "channelsLeave": "مغادرة المجموعة",
+  "channelsPeople": "اختر الأشخاص",
+  "channelsFirstMessage": "أول رسالة",
+  "channelsStart": "بدء المجموعة",
+  "channelsReadOnly": "القراءة فقط في هذه القناة",
+  "messageNew": "رسالة جديدة",
+  "messageEdit": "تعديل الرسالة",
+  "messageEdited": "معدلة",
+  "messageDelete": "حذف الرسالة",
+  "messageDeleteBody": "يبقى مكانها أثر «حُذفت رسالة».",
+  "messageCopy": "نسخ",
+  "messageCopied": "نُسخ النص",
+  "messageSave": "حفظ للرجوع إليها",
+  "messageSaved": "حُفظت",
+  "messageReply": "رد",
+  "messageTyping": "{name} يكتب…",
+  "@messageTyping": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "messageRead": "قُرئت",
+  "savedTitle": "المحفوظات",
+  "savedAbout": "رسائل وتعليقات حفظتها للرجوع إليها",
+  "savedEmpty": "لم تحفظ شيئاً بعد",
+  "savedEmptyHint": "اضغط مطولاً على أي رسالة ثم «حفظ للرجوع إليها»",
+  "savedRemove": "إزالة من المحفوظات",
+  "savedGone": "لم تعد متاحة لك",
+  "commentPin": "تثبيت",
+  "commentUnpin": "إلغاء التثبيت",
+  "commentResolve": "تعليم كمحلول",
+  "commentReopen": "إعادة فتح",
+  "commentToTask": "تحويل إلى مهمة",
+  "commentToTaskDone": "أُنشئت المهمة",
+  "commentInternalToggle": "داخلي (لا يراه العميل)",
+  "commentReplyTo": "رد على {name}",
+  "@commentReplyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecords": "السجلات",
+  "searchMessages": "الرسائل",
+  "searchIntro": "ابحث في كل ما تراه",
+  "searchIntroHint": "سجلات، أسماء، أرقام، ورسائل",
+  "searchTryOther": "جرّب كلمة أقصر أو رقماً",
+  "recordEmptyFields": "حقول فارغة ({n})",
+  "@recordEmptyFields": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordStage": "المرحلة",
+  "recordNext": "الخطوة التالية",
+  "recordHistory": "سجل النسخ",
+  "recordVersion": "النسخة {n}",
+  "@recordVersion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordVersionCurrent": "الحالية",
+  "recordRestoreVersion": "استعادة هذه النسخة",
+  "recordRestoreBody": "تعود قيم الحقول كما كانت فيها، وتُسجل نسخة جديدة.",
+  "recordChanged": "تغيّر: {fields}",
+  "@recordChanged": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "recordMore": "المزيد",
+  "recordShareLink": "نسخ الرابط",
+  "recordShareDone": "نُسخ الرابط",
+  "leaveApprove": "الموافقة على الإجازة",
+  "leaveReject": "رفض الإجازة",
+  "leaveReason": "سبب الرفض",
+  "payTitle": "تسجيل دفعة",
+  "payAmount": "المبلغ",
+  "payRemaining": "المتبقي {value}",
+  "@payRemaining": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "payBank": "الحساب",
+  "payDate": "تاريخ الدفع",
+  "payRef": "المرجع (اختياري)",
+  "payDone": "سُجلت الدفعة",
+  "payTooMuch": "المبلغ أكبر من المتبقي",
+  "payInvalid": "أدخل مبلغاً صحيحاً",
+  "quoteSend": "إرسال العرض",
+  "quoteAccept": "تسجيل قبول العرض",
+  "purchaseReceive": "استلام المشتريات",
+  "listCount": "{n} سجل",
+  "@listCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "listFilterAll": "كل الحالات",
+  "listEmpty": "لا سجلات هنا بعد",
+  "listEmptyFilter": "لا سجلات بهذا الترشيح",
+  "listNewest": "الأحدث أولاً",
+  "formDiscardTitle": "تجاهل ما كتبته؟",
+  "formDiscardBody": "لم تُحفظ تعديلاتك بعد.",
+  "formDiscard": "تجاهل",
+  "formKeep": "متابعة التحرير",
+  "formRequired": "الأساسية",
+  "formMore": "تفاصيل إضافية ({n})",
+  "@formMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "approvalWaiting": "بانتظار قرارك",
+  "approvalPath": "مسار الطلب",
+  "approvalRequested": "طلبه {name}",
+  "@approvalRequested": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalSubmitted": "قُدم الطلب",
+  "approvalDecision": "القرار",
+  "approvalNoTurn": "القرار ليس لك في هذا الطلب",
+  "filesOnRecord": "على هذا السجل",
+  "filesDelete": "حذف الملف",
+  "filesDeleteBody": "يُحذف من السجل ولا يمكن تنزيله بعدها.",
+  "filesDeleted": "حُذف الملف",
+  "filesOpenFailed": "تعذر حفظ الملف",
+  "filesScanPending": "قيد الفحص",
+  "filesInfected": "محجوب: ملف مصاب",
+  "ticketsTitle": "طلبات الدعم",
+  "ticketsEmpty": "لا طلبات دعم بعد",
+  "ticketsNew": "طلب جديد",
+  "ticketsSubject": "الموضوع",
+  "ticketsBody": "صف ما حدث",
+  "ticketsPriority": "الأولوية",
+  "ticketsSent": "وصل طلبك",
+  "ticketsReply": "اكتب رداً…",
+  "ticketsDuplicate": "لديك طلب مشابه مفتوح",
+  "ticketsSendAnyway": "إرسال كطلب مختلف",
+  "sessionsOther": "أجهزة أخرى",
+  "timeNow": "الآن",
+  "timeMinutes": "قبل {n} د",
+  "@timeMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHours": "قبل {n} س",
+  "@timeHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDays": "قبل {n} ي",
+  "@timeDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "launchPreparing": "نجهز مساحتك",
+  "loginSubtitle": "العمليات والأتمتة في مكان واحد",
+  "loginShowPassword": "إظهار كلمة المرور",
+  "domainItems": "{n} وجهة",
+  "@domainItems": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "webOpen": "يُفتح في المتصفح",
+  "flowsFailed14": "فشلت في 14 يوماً",
+  "securityScoreShort": "من 100",
+  "securityBad": "تحتاج إصلاحاً",
+  "securityWarn": "للمتابعة",
+  "securityOk": "سليمة",
+  "agendaCount": "{n} موعد",
+  "@agendaCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filesSaved": "حُفظ الملف",
+  "messageYou": "أنت",
+  "inventoryProgress": "عُثر على {n} من {m}",
+  "@inventoryProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryLive": "جلسة مفتوحة",
+  "inventoryItems": "أصول الجلسة",
+  "inventoryScans": "آخر المسحات",
+  "inventoryEnterCode": "أدخل الرمز يدوياً",
+  "inventoryClosed": "مغلقة",
+  "inventoryDone": "طُوبقت الجلسة",
+  "askIncomplete": "إجابة جزئية: بعض المصادر لم يكتمل",
+  "askRows": "{n} سجل",
+  "@askRows": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "askHidden": "أُخفيت هذه الإجابة لتغير صلاحياتك",
+  "savedOpen": "فتح في مكانها",
+  "channelsRooms": "الغرف",
+  "channelsGroups": "المجموعات",
+  "channelsUnfavorite": "إلغاء التثبيت",
+  "agendaPrevMonth": "الشهر السابق",
+  "agendaNextMonth": "الشهر التالي",
+  "agendaOverflow": "في هذا الشهر أكثر مما يُعرض هنا؛ ضيّق المدى من الويب",
+  "reportsTotal": "أُرسل",
+  "reportsPendingState": "بانتظار المراجعة",
+  "reportsAcceptedState": "مقبول",
+  "reportsReviseState": "يحتاج تعديلاً",
+  "portalOpenTickets": "طلباتي",
+  "scannerTorch": "المصباح",
+  "listAsFace": "بهيئتها",
+  "listAsRows": "سطور",
+  "listEnd": "هذا كل شيء",
+  "faceWhen": "إذا",
+  "faceThen": "فإن",
+  "faceTo": "إلى",
+  "faceLow": "بلغ حد إعادة الطلب",
+  "faceNoDate": "بلا تاريخ",
+  "faceOf": "من {total}",
+  "@faceOf": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "recordAbout": "البيانات",
+  "recordLinks": "مرتبط بـ",
+  "filesOpen": "فتح الملف",
+  "commentsWriteFirst": "ابدأ النقاش على هذا السجل",
+  "yes": "نعم",
+  "no": "لا",
+  "leaveDecide": "قرار الإجازة",
+  "leaveNoTurn": "القرار ليس لك في هذه الإجازة",
+  "quoteSent": "أُرسل العرض",
+  "quoteEscalated": "تجاوز حد الإرسال فأُحيل للاعتماد",
+  "quoteAccepted": "سُجل قبول العرض",
+  "purchaseReceived": "سُجل الاستلام",
+  "custodyHeld": "العهدة لدى {name}",
+  "@custodyHeld": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formNothing": "لا تغييرات للحفظ",
+  "formSecretKeep": "اتركه فارغاً لإبقاء القيمة الحالية",
+  "formFix": "راجع {n} حقول قبل الحفظ",
+  "@formFix": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldTagsHint": "اكتب الوسم ثم اضغط إدخال",
+  "fieldPick": "اختر",
+  "fieldClear": "مسح القيمة",
+  "approvalStampOk": "معتمد",
+  "approvalStampNo": "مرفوض",
+  "approvalReason": "السبب",
+  "approvalDue": "مطلوب قبل",
+  "approvalNote": "ملاحظة القرار (اختياري)",
+  "approvalEditOp": "يعدّل السجل عند الاعتماد",
+  "approvalDeleteOp": "يحذف السجل عند الاعتماد",
+  "approvalAbout": "طلب {type}",
+  "@approvalAbout": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNeedsYou": "تنتظر فعلاً منك",
+  "notifNew": "غير مقروءة",
+  "notifEarlier": "سبقت",
+  "notifAll": "الكل",
+  "notifUnread": "غير المقروء ({n})",
+  "@notifUnread": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifMute": "كتم هذا النوع",
+  "notifMuted": "كُتم: {name}",
+  "@notifMuted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMarkRead": "تعليم مقروءاً",
+  "notifPrefs": "ما الذي يصلك",
+  "notifPrefsHint": "المكتوم لا يصل، ويبقى السجل في مكانه.",
+  "notifNoTarget": "إشعار للعلم، لا سجل يُفتح له",
+  "notifClear": "لا جديد",
+  "workNow": "الأقرب",
+  "accountAppearance": "المظهر واللغة",
+  "accountTools": "أدوات",
+  "accountLeave": "الخروج",
+  "accountRole": "الدور",
+  "sessionsThis": "هذا الجهاز",
+  "sessionsActiveNote": "آخر استخدام {when}",
+  "@sessionsActiveNote": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsEnd": "إنهاء",
+  "sessionsEndBody": "يخرج هذا الجهاز من الحساب فوراً.",
+  "sessionsUnknown": "جهاز غير معرّف",
+  "membersActive": "لهم وصول",
+  "membersInvited": "دعوات لم تُفعّل",
+  "membersSuspended": "وصولهم مسحوب",
+  "membersEmpty": "لا أعضاء لهذا العميل بعد",
+  "trackingIntro": "موقعك يُشارك أثناء الجلسة فقط",
+  "trackingIntroBody": "تبدأها أنت وتنهيها أنت، والمؤشر ظاهر ما دامت تعمل.",
+  "trackingPending": "بانتظار الإرسال",
+  "trackingSentLabel": "نقاط أُرسلت",
+  "trackingSince": "بدأت {time}",
+  "@trackingSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "activationStepCode": "الرمز",
+  "activationStepPassword": "كلمة المرور",
+  "activationStepDone": "الدخول",
+  "portalDelivery": "تسليم المشاريع",
+  "portalDueInvoices": "فواتير مستحقة",
+  "portalLaunch": "الإطلاق {date}",
+  "@portalLaunch": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portalLaunched": "أُطلق {date}",
+  "@portalLaunched": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portalUnpaid": "المتبقي",
+  "portalPaidAll": "مدفوعة بالكامل",
+  "portalInvoiceDue": "تستحق {date}",
+  "@portalInvoiceDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portalInvoicesEmpty": "لا فواتير بعد",
+  "portalProjectsEmpty": "لا مشاريع بعد",
+  "portalDocsEmpty": "لم تُشارك معك وثائق بعد",
+  "portalChatsEmpty": "لا محادثات بعد",
+  "portalValid": "سارية حتى {date}",
+  "@portalValid": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portalExpired": "انتهت {date}",
+  "@portalExpired": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketsOpen": "مفتوحة",
+  "ticketsClosed": "أُغلقت",
+  "ticketsProject": "المشروع",
+  "ticketsNoProject": "بلا مشروع",
+  "ticketsClient": "الجهة",
+  "ticketsOpenExisting": "فتح الطلب القائم",
+  "searchOpenIn": "في {name}",
+  "@searchOpenIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchGo": "انتقل إلى",
+  "searchCreate": "أنشئ",
+  "ticketsReplies": "الردود",
+  "dateEnded": "انتهت قبل {n} يوم",
+  "@dateEnded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "askRead": "قرأ {label}: {n} سجل",
+  "@askRead": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "askYourData": "بياناتك",
+  "askWriting": "يحلل ما قرأه…",
+  "channelsRole": "تغيير الدور",
+  "channelsRoleOf": "دور {name}",
+  "@channelsRoleOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelsRoleOwner": "مالك",
+  "channelsRoleModerator": "مشرف",
+  "channelsRoleMember": "عضو",
+  "channelsRoleGuest": "ضيف",
+  "channelsRoleOwnerHint": "يدير القناة وكل أعضائها",
+  "channelsRoleModeratorHint": "يضيف الأعضاء والضيوف ويزيلهم",
+  "channelsRoleMemberHint": "يقرأ ويكتب",
+  "channelsRoleGuestHint": "يقرأ ولا يكتب",
+  "channelsRoleOwnerGrant": "سيدير القناة وأعضاءها مثلك، ويمكنه تغيير دورك.",
+  "channelsRoleOwnerDrop": "لن يملك إدارة القناة بعد هذا التغيير."
 }

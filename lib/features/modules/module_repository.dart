@@ -4,17 +4,20 @@
 /// منه، والإجراءات من `GET actions` — لا إصدار جوال جديد لمجرد الاكتشاف.
 library;
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/api/api_client.dart';
 import '../../core/api/api_envelope.dart';
 import 'module_schema.dart';
 
 /// سجل عام: خريطة الحقول كما شكّلها الخادم لدور المستخدم.
 class RecordData {
-  const RecordData(this.fields);
+  const RecordData(this.fields, {this.refs = const {}});
 
   final Map<String, dynamic> fields;
+
+  /// أسماء المراجع كما حلّها الخادم: `{حقل: {معرّف: اسم}}`.
+  final Map<String, Map<String, String>> refs;
+
+  String? refName(String field, String id) => refs[field]?[id];
 
   String get id => fields['id']?.toString() ?? '';
 
@@ -27,11 +30,21 @@ class RecordData {
 
   Object? operator [](String key) => fields[key];
 
+  /// اسم السجل: أول نص غير فارغ، ثم مرجع محلول أو خيار أو تاريخ يميزه (إجازة:
+  /// «إجازة مرضية»). المعرف آخر ملجأ.
   String display(ModuleSchema schema) {
-    final f = schema.displayField;
-    final v = f == null ? null : fields[f.key];
-    final s = v?.toString() ?? '';
-    return s.isEmpty ? id : s;
+    for (final types in const [
+      ['text'],
+      ['ref', 'sel', 'date', 'dt'],
+    ]) {
+      for (final f in schema.fields) {
+        if (!types.contains(f.type)) continue;
+        final v = fields[f.key]?.toString() ?? '';
+        final shown = f.type == 'ref' ? refName(f.key, v) ?? '' : v;
+        if (shown.isNotEmpty) return shown;
+      }
+    }
+    return id;
   }
 }
 
@@ -132,21 +145,52 @@ class ModuleRepository {
     String? status,
     String? sort,
     String? dir,
-  }) => api.getList(
-    module,
-    (j) => RecordData(j),
-    query: {
-      'page': '$page',
-      'per': '$per',
-      if (q != null && q.isNotEmpty) 'q': q,
-      if (status != null && status.isNotEmpty) 'status': status,
-      if (sort != null && sort.isNotEmpty) 'sort': sort,
-      if (dir != null && dir.isNotEmpty) 'dir': dir,
-    },
-  );
+  }) async {
+    final r = await api.send(
+      ApiRequest(
+        'GET',
+        module,
+        query: {
+          'page': '$page',
+          'per': '$per',
+          if (q != null && q.isNotEmpty) 'q': q,
+          if (status != null && status.isNotEmpty) 'status': status,
+          if (sort != null && sort.isNotEmpty) 'sort': sort,
+          if (dir != null && dir.isNotEmpty) 'dir': dir,
+        },
+      ),
+    );
+    final refs = _refs(r);
+    return ListPage.fromJson(r.envelope, (j) => RecordData(j, refs: refs));
+  }
 
   Future<RecordData> show(String module, String id) async =>
-      RecordData(await api.getData('$module/$id'));
+      _record(await api.send(ApiRequest('GET', '$module/$id')));
+
+  RecordData _record(ApiRawResponse r) => RecordData(r.dataMap, refs: _refs(r));
+
+  /// `refs` في غلاف السجل وفي غلاف القائمة بالشكل نفسه.
+  static Map<String, Map<String, String>> _refs(ApiRawResponse r) {
+    final refs = r.envelope['refs'];
+    return {
+      if (refs is Map)
+        for (final e in refs.entries)
+          if (e.value is Map)
+            e.key.toString(): {
+              for (final n in (e.value as Map).entries)
+                n.key.toString(): n.value.toString(),
+            },
+    };
+  }
+
+  /// `GET ops/options/{ref}` — خيارات حقل مرجعي بمرشّح نموذج الويب (ومنها المستخدمون).
+  Future<List<({String id, String name})>> options(String ref, String q) async {
+    final d = await api.getData('ops/options/$ref', query: {'q': q});
+    return [
+      for (final e in (d['items'] as List? ?? const []).whereType<Map>())
+        (id: e['id'].toString(), name: e['name'].toString()),
+    ];
+  }
 
   /// إنشاء — Idempotency-Key لكل فعل مستخدم (ثابت عبر إعادة المحاولة §58).
   Future<RecordData> create(
@@ -154,11 +198,11 @@ class ModuleRepository {
     Map<String, dynamic> body, {
     String? idempotencyKey,
   }) async => RecordData(
-    await api.sendData(
+    await api.sendOnce(
       'POST',
       module,
       body: body,
-      idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+      idempotencyKey: idempotencyKey,
     ),
   );
 
@@ -207,10 +251,10 @@ class ModuleRepository {
     ActionSpec spec, {
     Map<String, dynamic> input = const {},
     String? idempotencyKey,
-  }) => api.sendData(
+  }) => api.sendOnce(
     'POST',
     '$module/$id/actions/${spec.action}',
     body: {if (spec.to != null) 'to': spec.to, ...input},
-    idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+    idempotencyKey: idempotencyKey,
   );
 }

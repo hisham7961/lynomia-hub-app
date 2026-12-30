@@ -1,13 +1,26 @@
-/// الرسائل المباشرة (§52) — الخيوط ثم المحادثة: إرسال idempotent وختم قراءة.
+/// الرسائل (§52) — صندوق واحد: المباشرة والقنوات والمجموعات. المحادثة تُحدَّث
+/// ما دامت مفتوحة، والإرسال idempotent، وختم القراءة عند الفتح.
 library;
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/di/app_scope.dart';
+import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
-import '../../l10n/app_localizations.dart';
+import '../../core/ui/context_x.dart';
+import '../../design/icons.dart';
+import '../../design/shapes.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+import '../channels/channel_screens.dart';
+import '../files/file_opener.dart';
+import '../records/ref_picker.dart';
+import 'chat_kit.dart';
 import 'dm_repository.dart';
+
+typedef _Box = ({List<DmThread> dms, J? rail});
 
 class DmThreadsScreen extends StatefulWidget {
   const DmThreadsScreen({super.key});
@@ -17,79 +30,155 @@ class DmThreadsScreen extends StatefulWidget {
 }
 
 class _DmThreadsScreenState extends State<DmThreadsScreen> {
-  List<DmThread>? _threads;
-  Object? _error;
-  bool _loading = true;
+  final _view = GlobalKey<LoadViewState<_Box>>();
+  bool _groups = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _load();
+  Future<_Box> _load() async {
+    final c = context.hub;
+    // القنوات إضافة: غيابها (لا صلاحية) لا يُسقط الرسائل المباشرة.
+    final rail = c.channels.rail().then<J?>(
+      (v) => v,
+      onError: (Object _) => null,
+    );
+    return (dms: (await c.dm.threads()).threads, rail: await rail);
   }
 
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      final res = await AppScope.of(context).dm.threads();
-      if (mounted) setState(() => _threads = res.threads);
-    } on Object catch (e) {
-      if (mounted) setState(() => _error = e);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
+  Future<void> _go(String path) async {
+    await context.push(path);
+    await _view.currentState?.reload();
+  }
+
+  Future<void> _compose() async {
+    final u = await pickRef(context, ref: 'users', title: context.l.messageNew);
+    if (u == null || !mounted) return;
+    await _go('/messages/${u.id}?name=${Uri.encodeComponent(u.name)}');
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.messagesTitle)),
-      body: AsyncView<List<DmThread>>(
-        loading: _loading,
-        error: _error,
-        value: _threads,
-        onRetry: _load,
-        emptyWhen: (t) => t.isEmpty,
-        emptyMessage: l.messagesEmpty,
-        builder: (context, threads) => RefreshIndicator(
-          onRefresh: _load,
-          child: ListView.builder(
-            itemCount: threads.length,
-            itemBuilder: (context, i) {
-              final t = threads[i];
-              return ListTile(
-                leading: CircleAvatar(
-                  child: Text(
-                    t.userName.isEmpty ? '؟' : t.userName.characters.first,
-                  ),
-                ),
-                title: Text(t.userName),
-                subtitle: t.lastExcerpt == null
-                    ? null
-                    : Text(
-                        '${t.lastMine ? '↩ ' : ''}${t.lastExcerpt}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                trailing: t.unread > 0
-                    ? Badge(label: Text('${t.unread}'))
-                    : null,
-                onTap: () async {
-                  await context.push(
-                    '/messages/${t.userId}?name=${Uri.encodeComponent(t.userName)}',
-                  );
-                  _load();
-                },
-              );
-            },
+      appBar: AppBar(
+        title: Text(l.messagesTitle),
+        actions: [
+          IconButton(
+            tooltip: l.savedTitle,
+            icon: const Icon(LynIcons.bookmark),
+            onPressed: () => _go('/saved'),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _groups
+            ? () async {
+                final id = await showNewChannel(context);
+                if (id != null) await _go('/channels/$id');
+              }
+            : _compose,
+        icon: Icon(_groups ? LynIcons.plus : LynIcons.send, size: 18),
+        label: Text(_groups ? l.channelsNew : l.messageNew),
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.s),
+            child: Segmented<bool>(
+              items: [(false, l.channelsDirect), (true, l.channelsAll)],
+              value: _groups,
+              onChanged: (v) => setState(() => _groups = v),
+            ),
+          ),
+          Expanded(
+            child: LoadView<_Box>(
+              key: _view,
+              load: _load,
+              builder: (context, box, reload) => LynList(
+                padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, 96),
+                children: _groups
+                    ? channelRail(context, box.rail, _go)
+                    : [
+                        if (box.dms.isEmpty)
+                          EmptyView(
+                            message: l.messagesEmpty,
+                            action: l.messageNew,
+                            onAction: _compose,
+                          ),
+                        for (final t in box.dms) _Thread(t, onTap: _go),
+                      ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// خيط: غير المقروء بلاطة، والمقروء سطر على الأرض — الفرق يُرى قبل العدد.
+class _Thread extends StatelessWidget {
+  const _Thread(this.t, {required this.onTap});
+
+  final DmThread t;
+  final Future<void> Function(String) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.lyn;
+    final unread = t.unread > 0;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Material(
+        color: unread ? c.card : Colors.transparent,
+        borderRadius: BorderRadius.circular(Radii.l),
+        clipBehavior: Clip.antiAlias,
+        child: LynRow(
+          leading: LynAvatar(t.userName, size: 48),
+          title: t.userName,
+          strong: unread,
+          subtitle: t.lastExcerpt == null
+              ? null
+              : '${t.lastMine ? '${context.l.messageYou}: ' : ''}${t.lastExcerpt}',
+          trailing: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(context.ago(t.lastAt), style: context.text.labelSmall),
+              if (unread) ...[const SizedBox(height: 4), UnreadCount(t.unread)],
+            ],
+          ),
+          onTap: () => onTap(
+            '/messages/${t.userId}?name=${Uri.encodeComponent(t.userName)}',
           ),
         ),
       ),
     );
   }
+}
+
+/// عدد غير المقروء بلون الإشارة: ينتظرك.
+class UnreadCount extends StatelessWidget {
+  const UnreadCount(this.n, {super.key});
+
+  final int n;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    constraints: const BoxConstraints(minWidth: 24),
+    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+    decoration: ShapeDecoration(
+      color: context.lyn.hot,
+      shape: const StadiumBorder(),
+    ),
+    child: Text(
+      n > 99 ? '99+' : '$n',
+      textAlign: TextAlign.center,
+      semanticsLabel: context.l.unreadBadge(n),
+      style: context.text.labelMedium!.copyWith(
+        color: context.lyn.onHot,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
 }
 
 class DmChatScreen extends StatefulWidget {
@@ -107,166 +196,152 @@ class DmChatScreen extends StatefulWidget {
 }
 
 class _DmChatScreenState extends State<DmChatScreen> {
-  final _input = TextEditingController();
+  late String _name = widget.otherName;
   List<DmMessage>? _messages;
   Object? _error;
-  bool _loading = true;
-  bool _sending = false;
+  Timer? _tick;
 
   @override
   void initState() {
     super.initState();
     _load();
+    // تحديث ما دامت الشاشة مفتوحة — لا قناة دفع حي على الجوال بعد.
+    _tick = Timer.periodic(const Duration(seconds: 12), (_) => _load());
   }
 
   @override
   void dispose() {
-    _input.dispose();
+    _tick?.cancel();
     super.dispose();
   }
 
   Future<void> _load() async {
-    final c = AppScope.of(context);
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+    final c = context.hub;
     try {
-      final msgs = await c.dm.messages(widget.otherUserId);
-      // ختم القراءة عند فتح الخيط (§52).
-      c.dm.markRead(widget.otherUserId).catchError((_) => 0);
-      if (mounted) setState(() => _messages = msgs);
+      final (:name, messages: msgs) = await c.dm.open(widget.otherUserId);
+      if (!mounted) return;
+      setState(() {
+        if (name.isNotEmpty) _name = name;
+        _messages = msgs;
+        _error = null;
+      });
+      // ختم القراءة عند فتح الخيط ومع كل وارد جديد (§52).
+      if (msgs.any((m) => !m.mine && !m.read)) {
+        await c.dm.markRead(widget.otherUserId).catchError((_) => 0);
+      }
     } on Object catch (e) {
-      if (mounted) setState(() => _error = e);
-    } finally {
-      if (mounted) setState(() => _loading = false);
+      // انقطاع أثناء التحديث لا يفرّغ المحادثة المعروضة.
+      if (mounted && _messages == null) setState(() => _error = e);
     }
   }
 
-  Future<void> _send() async {
-    final body = _input.text.trim();
-    if (body.isEmpty || _sending) return;
-    setState(() => _sending = true);
-    try {
-      final msg = await AppScope.of(context).dm.send(widget.otherUserId, body);
-      if (!mounted) return;
-      _input.clear();
-      setState(() => _messages = [...?_messages, msg]);
-    } on Object catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(describeError(context, e))));
-    } finally {
-      if (mounted) setState(() => _sending = false);
-    }
+  void _menu(ChatMessage m) {
+    final l = context.l;
+    final dm = context.hub.dm;
+    showChatActions(
+      context,
+      [
+        if ((m.body ?? '').isNotEmpty) copyAction(context, m.body!),
+        ChatAction(
+          LynIcons.bookmark,
+          l.messageSave,
+          () => lynRun(
+            context,
+            () => context.hub.channels.save('dm', m.id),
+            done: l.messageSaved,
+          ),
+        ),
+        if (m.mine) ...[
+          ChatAction(LynIcons.pencil, l.messageEdit, () async {
+            final body = await lynPrompt(
+              context,
+              title: l.messageEdit,
+              label: l.messagesHint,
+              action: l.actionSave,
+              initial: m.body,
+              maxLines: 5,
+            );
+            if (body == null || !mounted) return;
+            if (await lynRun(context, () => dm.edit(m.id, body))) await _load();
+          }),
+          ChatAction(LynIcons.trash2, l.messageDelete, () async {
+            if (!await lynConfirm(
+                  context,
+                  title: l.messageDelete,
+                  body: l.messageDeleteBody,
+                  action: l.actionDelete,
+                  cancel: l.actionCancel,
+                  danger: true,
+                ) ||
+                !mounted) {
+              return;
+            }
+            if (await lynRun(context, () => dm.retract(m.id))) await _load();
+          }, danger: true),
+        ],
+      ],
+      onReact: (e) async {
+        if (await lynRun(context, () => dm.react(m.id, e))) await _load();
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.otherName)),
+      appBar: AppBar(
+        titleSpacing: 0,
+        title: Row(
+          children: [
+            LynAvatar(_name, size: 36),
+            const SizedBox(width: Gap.m),
+            Flexible(
+              child: Text(_name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
+          ],
+        ),
+      ),
       body: Column(
         children: [
           Expanded(
             child: AsyncView<List<DmMessage>>(
-              loading: _loading,
+              loading: _messages == null && _error == null,
               error: _error,
               value: _messages,
               onRetry: _load,
               emptyWhen: (m) => m.isEmpty,
               emptyMessage: l.messagesEmpty,
-              builder: (context, messages) => ListView.builder(
-                reverse: true,
-                padding: const EdgeInsets.all(12),
-                itemCount: messages.length,
-                itemBuilder: (context, i) {
-                  final m = messages[messages.length - 1 - i];
-                  return Align(
-                    alignment: m.mine
-                        ? AlignmentDirectional.centerEnd
-                        : AlignmentDirectional.centerStart,
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(vertical: 3),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      constraints: BoxConstraints(
-                        maxWidth: MediaQuery.of(context).size.width * 0.75,
-                      ),
-                      decoration: BoxDecoration(
-                        color: m.mine
-                            ? Theme.of(context).colorScheme.primaryContainer
-                            : Theme.of(context)
-                                  .colorScheme
-                                  .surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            m.deleted ? l.messageDeleted : (m.body ?? ''),
-                            style: m.deleted
-                                ? TextStyle(
-                                    fontStyle: FontStyle.italic,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .outline,
-                                  )
-                                : null,
-                          ),
-                          if (m.hasAttachment)
-                            const Padding(
-                              padding: EdgeInsets.only(top: 2),
-                              child: Icon(Icons.attach_file, size: 14),
-                            ),
-                        ],
-                      ),
+              builder: (context, messages) => ChatList(
+                onMenu: _menu,
+                onAttachment: (m) => openBytes(
+                  context,
+                  name: m.attachmentName!,
+                  load: () => context.hub.dm.attachment(m.id),
+                ),
+                messages: [
+                  for (final m in messages)
+                    ChatMessage(
+                      id: m.id,
+                      mine: m.mine,
+                      body: m.body,
+                      deleted: m.deleted,
+                      edited: m.edited,
+                      read: m.read,
+                      attachmentName: m.attachmentName,
+                      reactions: m.reactions,
+                      at: m.createdAt?.toLocal(),
                     ),
-                  );
-                },
-              ),
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _input,
-                      decoration: InputDecoration(
-                        hintText: l.messagesHint,
-                        isDense: true,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(24),
-                        ),
-                      ),
-                      minLines: 1,
-                      maxLines: 4,
-                      onSubmitted: (_) => _send(),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    icon: _sending
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.send),
-                    onPressed: _sending ? null : _send,
-                    tooltip: l.actionSend,
-                  ),
                 ],
               ),
             ),
+          ),
+          Composer(
+            hint: l.messagesHint,
+            onSend: (body) => lynRun(context, () async {
+              final msg = await context.hub.dm.send(widget.otherUserId, body);
+              if (mounted) setState(() => _messages = [...?_messages, msg]);
+            }),
           ),
         ],
       ),

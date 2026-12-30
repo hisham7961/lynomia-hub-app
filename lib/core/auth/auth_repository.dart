@@ -195,6 +195,7 @@ class AuthRepository {
     final list = resp.dataMap['sessions'] as List? ?? resp.dataList;
     return list
         .whereType<Map>()
+        .where((e) => e['active'] != false) // المنتهية تاريخ لا جهاز يُنهى
         .map(
           (e) => MobileSessionInfo.fromJson(
             e.cast<String, dynamic>(),

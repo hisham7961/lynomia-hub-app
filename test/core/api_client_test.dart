@@ -2,9 +2,11 @@
 /// استمرار الزوج المدوّر، الأخطاء المكتوبة، الإعادة المحدودة.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:lynomia_hub_app/core/api/api_client.dart';
 import 'package:lynomia_hub_app/core/auth/session_manager.dart';
 import 'package:lynomia_hub_app/core/errors/api_exception.dart';
@@ -273,6 +275,58 @@ void main() {
     });
   });
 
+  group('مفتاح الفعل لا المحاولة (§58)', () {
+    test(
+      'انقطاع ثم إعادة الفعل نفسه: المفتاح نفسه؛ وبعد النجاح جديد',
+      () async {
+        await h.seedSession();
+        var down = true;
+        h.transport.on('POST fin/1/pay', (_) {
+          if (down) throw http.ClientException('timeout');
+          return okData({'ok': true});
+        });
+        Future<void> pay(String amount) =>
+            h.container.extras.pay('1', {'amount': amount});
+        List<String?> keys() => [
+          for (final r in h.transport.sent('POST fin/1/pay'))
+            r.headers['Idempotency-Key'],
+        ];
+
+        await expectLater(pay('10'), throwsA(isA<NetworkException>()));
+        await expectLater(pay('10'), throwsA(isA<NetworkException>()));
+        down = false;
+        await pay('10');
+        expect(keys().toSet(), hasLength(1), reason: 'دفعة واحدة مهما أعيدت');
+
+        await pay('10');
+        await pay('12');
+        expect(keys().toSet(), hasLength(3), reason: 'فعل جديد بمفتاح جديد');
+      },
+    );
+
+    test('رفض معلوم يُسقط المفتاح، والعطل الغامض يبقيه', () async {
+      await h.seedSession();
+      final keys = <String?>[];
+      var status = 422;
+      h.transport.on('POST x', (r) {
+        keys.add(r.headers['Idempotency-Key']);
+        return apiError('VALIDATION_FAILED', status);
+      });
+      Future<void> send() => expectLater(
+        h.container.api.sendOnce('POST', 'x', body: {'a': 1}),
+        throwsA(isA<ApiException>()),
+      );
+      await send();
+      await send();
+      expect(keys.toSet(), hasLength(2));
+      keys.clear();
+      status = 500;
+      await send();
+      await send();
+      expect(keys.toSet(), hasLength(1));
+    });
+  });
+
   group('ETag (§44)', () {
     test('304 تعاد notModified بلا حمولة', () async {
       await h.seedSession();
@@ -290,6 +344,110 @@ void main() {
         ApiRequest('GET', 'bootstrap', ifNoneMatch: first.etag),
       );
       expect(second.notModified, isTrue);
+    });
+  });
+
+  group('البث (SSE)', () {
+    setUp(() => h.seedSession());
+    Future<List<String>> run(ApiRequest r) async {
+      final seen = <String>[];
+      await h.container.api.send(
+        r,
+        onEvent: (e, d) => seen.add('$e:${d['n']}'),
+      );
+      return seen;
+    }
+
+    test('الأحداث بترتيبها، والحدث الختامي رد عادي', () async {
+      h.transport.onStream(
+        'POST ask/stream',
+        () => Stream.fromIterable([
+          sse('progress', {'n': 1}),
+          sse('progress', {'n': 2}),
+          sse('done', {
+            'data': {'ok': true},
+          }),
+        ]),
+      );
+      final seen = <int>[];
+      final r = await h.container.api.send(
+        ApiRequest('POST', 'ask/stream'),
+        onEvent: (_, d) => seen.add(d['n'] as int),
+      );
+      expect(seen, [1, 2]);
+      expect(r.dataMap, {'ok': true});
+    });
+
+    test('حدث الخطأ والرفض قبل البث يُرميان بكودهما', () async {
+      h.transport.onStream(
+        'POST ask/stream',
+        () => Stream.value(
+          sse('error', {'code': 'RESOURCE_NOT_FOUND', 'text': 'لم تعد موجودة'}),
+        ),
+      );
+      await expectLater(
+        run(ApiRequest('POST', 'ask/stream')),
+        throwsA(
+          isA<ApiException>()
+              .having((e) => e.code, 'code', ApiErrorCode.resourceNotFound)
+              .having((e) => e.message, 'message', 'لم تعد موجودة'),
+        ),
+      );
+      h.transport.streams.clear();
+      h.transport.on('POST ask/stream', (_) => apiError('FORBIDDEN', 403));
+      await expectLater(
+        run(ApiRequest('POST', 'ask/stream')),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.code,
+            'code',
+            ApiErrorCode.forbidden,
+          ),
+        ),
+      );
+    });
+
+    test('انتهاء الرمز قبل البث: تدوير واحد ثم البث', () async {
+      var calls = 0;
+      h.transport
+        ..on('POST ask/stream', (_) {
+          calls++;
+          h.transport.onStream(
+            'POST ask/stream',
+            () => Stream.value(sse('done', {'data': <String, dynamic>{}})),
+          );
+          return apiError('UNAUTHENTICATED', 401);
+        })
+        ..onData('POST auth/refresh', sessionPayload(access: 'lyma_access_2'));
+      await run(ApiRequest('POST', 'ask/stream'));
+      expect(calls, 1);
+      expect(h.transport.sent('POST auth/refresh'), hasLength(1));
+      expect(
+        h.transport.sent('POST ask/stream').last.headers['Authorization'],
+        'Bearer lyma_access_2',
+      );
+    });
+
+    test('بث يصمت فوق مهلته أو ينقطع خطأ شبكة', () async {
+      h.transport.onStream(
+        'POST ask/stream',
+        () => StreamController<List<int>>().stream,
+      );
+      await expectLater(
+        run(
+          ApiRequest(
+            'POST',
+            'ask/stream',
+            timeout: const Duration(milliseconds: 20),
+          ),
+        ),
+        throwsA(isA<NetworkException>()),
+      );
+      h.transport.onStream('POST ask/stream', () => const Stream.empty());
+      await expectLater(
+        run(ApiRequest('POST', 'ask/stream')),
+        throwsA(isA<NetworkException>()),
+      );
     });
   });
 }

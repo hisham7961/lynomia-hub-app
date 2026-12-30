@@ -75,7 +75,7 @@ void main() {
   });
 
   test('CRUD العام والإجراءات والمزامنة موجودة (§123)', () {
-    expect(endpointsOf('crud'), hasLength(6));
+    expect(endpointsOf('crud'), hasLength(7));
     expect(
       endpointsOf('actions'),
       containsAll([
@@ -88,15 +88,15 @@ void main() {
 
   test('التعاون: إشعارات/تعليقات/DM/اعتمادات/بحث/بيت', () {
     expect(endpointsOf('notifications'), hasLength(5));
-    expect(endpointsOf('comments'), hasLength(2));
-    expect(endpointsOf('dm'), hasLength(4));
+    expect(endpointsOf('comments'), hasLength(9));
+    expect(endpointsOf('dm'), hasLength(10));
     expect(endpointsOf('approvals'), hasLength(4));
     expect(endpointsOf('search'), contains('GET /api/mobile/v1/search'));
     expect(endpointsOf('home'), contains('GET /api/mobile/v1/home'));
   });
 
   test('الملفات والماسح والتتبع والدفع', () {
-    expect(endpointsOf('files'), hasLength(6));
+    expect(endpointsOf('files'), hasLength(8));
     expect(
       endpointsOf('scanner'),
       contains('GET /api/mobile/v1/identity/resolve/{q}'),
@@ -172,5 +172,36 @@ void main() {
         '/api/mobile/v1/{module}/{id}',
       ]),
     );
+  });
+
+  test('كل مسار يناديه التطبيق موجود في العقد بفعله — لا واجهة ميتة', () {
+    String shape(String p) => p.replaceAll(RegExp(r'\{[^}]+\}'), '*');
+    final known = {
+      for (final e in (openapi['paths'] as Map).entries)
+        for (final m in (e.value as Map).keys)
+          '${'$m'.toUpperCase()} '
+              '${shape('${e.key}').replaceFirst('/api/mobile/v1/', '')}',
+    };
+    // نداء حرفي: الفعل صريح أو قراءة، والمسار نص بمتغيراته.
+    final call = RegExp(
+      r"\b(?:read|getData|getPage|sendData|write|send|ApiRequest)\(\s*"
+      r"(?:'(GET|POST|PUT|PATCH|DELETE)',\s*)?'([^'?]*/[^'?]*)'",
+    );
+    var seen = 0;
+    for (final f in Directory('lib').listSync(recursive: true)) {
+      if (f is! File || !f.path.endsWith('.dart')) continue;
+      for (final m in call.allMatches(f.readAsStringSync())) {
+        final path = m[2]!.replaceAll(RegExp(r'\$\{[^}]+\}|\$\w+'), '*');
+        // إجراء سجل باسمه الصريح يخدمه المسار العام للإجراءات.
+        final key = '${m[1] ?? 'GET'} $path'.replaceFirst(
+          RegExp(r'^POST \*/\*/actions/\w+$'),
+          'POST */*/actions/*',
+        );
+        if (path.contains(r'${')) continue; // تعبير متداخل: له اختباره
+        seen++;
+        expect(known, contains(key), reason: f.path);
+      }
+    }
+    expect(seen, greaterThan(90), reason: 'النمط يجب أن يلتقط النداءات فعلاً');
   });
 }

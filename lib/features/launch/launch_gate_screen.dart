@@ -3,6 +3,12 @@
 library;
 
 import 'package:flutter/material.dart';
+
+import '../../design/art.dart';
+import '../../design/icons.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/bootstrap/launch_controller.dart';
@@ -18,29 +24,33 @@ class LaunchGateScreen extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
 
     return Scaffold(
+      backgroundColor: Colors.black,
       body: ListenableBuilder(
         listenable: launch,
         builder: (context, _) => Center(
           child: Padding(
             padding: const EdgeInsets.all(32),
             child: switch (launch.state) {
-              LaunchLoading() ||
-              LaunchReady() ||
-              LaunchLoggedOut() => const Column(
+              LaunchLoading() || LaunchReady() || LaunchLoggedOut() => Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  FlutterLogo(size: 56),
-                  SizedBox(height: 24),
-                  CircularProgressIndicator(),
+                  const LynMark(size: 84, onDark: true),
+                  const SizedBox(height: Gap.xl),
+                  Text(
+                    l.launchPreparing,
+                    style: context.text.bodyMedium!.copyWith(
+                      color: const Color(0xFFB9BBC4),
+                    ),
+                  ),
                 ],
               ),
               LaunchConfigError(:final message) => _Gate(
-                icon: Icons.settings_suggest_outlined,
+                icon: LynIcons.settings,
                 title: l.stateError,
                 body: message,
               ),
               LaunchOffline() => _Gate(
-                icon: Icons.cloud_off,
+                icon: LynIcons.cloudOff,
                 title: l.serverUnavailable,
                 body: l.errNetwork,
                 action: FilledButton(
@@ -49,7 +59,7 @@ class LaunchGateScreen extends StatelessWidget {
                 ),
               ),
               LaunchMaintenance(:final message, :final lockdown) => _Gate(
-                icon: lockdown ? Icons.lock_outline : Icons.build_outlined,
+                icon: lockdown ? LynIcons.lock : LynIcons.settings,
                 title: lockdown ? l.lockdownTitle : l.maintenanceTitle,
                 body: (message?.isNotEmpty ?? false)
                     ? message!
@@ -60,7 +70,7 @@ class LaunchGateScreen extends StatelessWidget {
                 ),
               ),
               LaunchUpdateRequired(:final config) => _Gate(
-                icon: Icons.system_update_alt,
+                icon: LynIcons.download,
                 title: l.updateRequiredTitle,
                 body: l.updateRequiredBody,
                 action: _StoreAction(
@@ -70,12 +80,12 @@ class LaunchGateScreen extends StatelessWidget {
                 ),
               ),
               LaunchLocked() => _Gate(
-                icon: Icons.fingerprint,
+                icon: LynIcons.fingerprint,
                 title: l.biometricUnlockTitle,
                 body: l.biometricUnlockReason,
                 action: FilledButton.icon(
                   onPressed: () => launch.unlock(l.biometricUnlockReason),
-                  icon: const Icon(Icons.lock_open),
+                  icon: const Icon(LynIcons.lockOpen),
                   label: Text(l.actionOpen),
                 ),
               ),
@@ -87,6 +97,7 @@ class LaunchGateScreen extends StatelessWidget {
   }
 }
 
+/// حالة إقلاع محجوبة — لوح واحد يقول ما حدث وما الذي يفتح الطريق.
 class _Gate extends StatelessWidget {
   const _Gate({
     required this.icon,
@@ -101,16 +112,26 @@ class _Gate extends StatelessWidget {
   final Widget? action;
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Icon(icon, size: 56),
-      const SizedBox(height: 16),
-      Text(title, style: Theme.of(context).textTheme.titleLarge),
-      const SizedBox(height: 8),
-      Text(body, textAlign: TextAlign.center),
-      if (action != null) ...[const SizedBox(height: 24), action!],
-    ],
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 420),
+    child: Panel(
+      padding: const EdgeInsets.all(Gap.xl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: IconTile(icon: icon, tone: Tone.warn, size: 52),
+          ),
+          const SizedBox(height: Gap.l),
+          Text(title, style: context.text.titleLarge),
+          const SizedBox(height: Gap.s),
+          Text(body, style: context.text.bodyMedium),
+          if (action != null) ...[const SizedBox(height: Gap.xl), action!],
+        ],
+      ),
+    ),
   );
 }
 
@@ -139,7 +160,7 @@ class _StoreAction extends StatelessWidget {
     return FilledButton.icon(
       onPressed: () =>
           launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
-      icon: const Icon(Icons.open_in_new),
+      icon: const Icon(LynIcons.externalLink),
       label: Text(l.updateStoreButton),
     );
   }

@@ -3,7 +3,7 @@ description: "Lynomia Hub — تطبيقُ الجوال الأصيل لمنصّ�
 publish_to: 'none'
 
 # النسخةُ تُدار عبر VERSION/README/CHANGELOG (راجع CLAUDE.md) — تطابقُها هنا إلزاميّ.
-version: 0.2.0+2
+version: 0.4.1+6
 
 environment:
   sdk: ^3.13.2
@@ -55,3 +55,35 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/fonts/alexandria.LICENSE
+    - assets/fonts/geist.LICENSE
+    - assets/fonts/lucide.LICENSE
+  # خطوط نظام التصميم — OFL (Geist للاتيني والأرقام · Alexandria للعربي) وISC (Lucide)
+  fonts:
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/Geist-400.ttf
+          weight: 400
+        - asset: assets/fonts/Geist-500.ttf
+          weight: 500
+        - asset: assets/fonts/Geist-600.ttf
+          weight: 600
+        - asset: assets/fonts/Geist-700.ttf
+          weight: 700
+    - family: Alexandria
+      fonts:
+        - asset: assets/fonts/Alexandria-400.ttf
+          weight: 400
+        - asset: assets/fonts/Alexandria-500.ttf
+          weight: 500
+        - asset: assets/fonts/Alexandria-600.ttf
+          weight: 600
+        - asset: assets/fonts/Alexandria-700.ttf
+          weight: 700
+    - family: LynomiaIcons
+      fonts:
+        - asset: assets/fonts/LynomiaIcons.ttf
+    - family: LynomiaEmoji
+      fonts:
+        - asset: assets/fonts/LynomiaEmoji.ttf

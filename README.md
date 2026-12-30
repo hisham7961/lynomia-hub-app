@@ -1,4 +1,4 @@
-# Lynomia Hub — v0.2.0
+# Lynomia Hub — v0.4.1
 
 تطبيقُ الجوال الأصيل (iOS + Android) لمنصّة **Lynomia Business Hub** — عربيٌّ أولاً،
 RTL أولاً، مبنيٌّ بـFlutter فوق سطح `/api/mobile/v1` حصراً. الخادمُ مصدرُ الحقيقة
@@ -11,6 +11,7 @@ lib/
 ├── app/          # الغلاف: التطبيق، الموجّه (go_router)، الإقلاع، حقن التبعيات
 ├── core/         # المنصة: api, auth, config, errors, storage, sync, security,
 │                 # localization, telemetry, ui
+├── design/       # الألوان والمقاسات (مولَّدة من tokens الويب) والأشكال والأيقونات
 ├── features/     # ميزات feature-first: launch, auth, home, my_work, workspaces,
 │                 # modules, records, search, approvals, notifications, messages,
 │                 # comments, files, scanner, tracking, profile, settings
@@ -35,6 +36,11 @@ flutter build apk --debug
 
 ## سجل الإصدارات
 
+- **v0.4.1** — إصلاح ما أثبتته المراجعة المستقلة: الموعد والدفعة والعهدة والنسخ والجرد.
+- **v0.4.0** — مراحل «اسأل Hub» الحية، دور عضو القناة، وأسماء السجلات في القوائم.
+- **v0.3.1** — اختبارات سلوك لشاشات العمل، وتصميم مولَّد من خلفية v2.634.0.
+- **v0.3.0** — واجهة «المسارات»: كل شاشة بتركيب عملها، وشاشات يوم العمل والمواعيد
+  والجرد والقنوات ومراكز التشغيل وطلبات الدعم.
 - **v0.1.0** — التأسيس الكامل: مشروع Flutter (منصّتا iOS/Android)، الحوكمة ولقطات
   العقد، نواة المنصة (عميل API بترويسات العقد وتسلسل تحديثٍ واحد وIdempotency
   وIf-Match وETag، أخطاء مكتوبة على `code`، تخزين آمن، خبيئة مشفرة، تسجيل محجوب)،

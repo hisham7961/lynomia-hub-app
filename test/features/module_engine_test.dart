@@ -131,6 +131,30 @@ void main() {
     }
   });
 
+  test(
+    '422: الشكل الذي يرسله الخادم فعلاً — الحقول في details مباشرة',
+    () async {
+      h.transport.on(
+        'POST tasks',
+        (_) => apiError(
+          'VALIDATION_FAILED',
+          422,
+          details: {
+            'title': ['العنوان مطلوب'],
+          },
+        ),
+      );
+      await expectLater(
+        h.container.modules.create('tasks', {}),
+        throwsA(
+          isA<ApiException>().having((e) => e.fieldErrors, 'fieldErrors', {
+            'title': ['العنوان مطلوب'],
+          }),
+        ),
+      );
+    },
+  );
+
   test('الإجراءات: يعرض ما يعيده الخادم فقط وينفذ بمساره (§55)', () async {
     h.transport.onData('GET tasks/t1/actions', {
       'module': 'tasks',

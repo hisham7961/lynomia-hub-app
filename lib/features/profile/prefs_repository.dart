@@ -1,8 +1,6 @@
 /// تفضيلات الخادم (§79 §80) — كتم الإشعارات والمثبتات عبر العقد، لا محلياً.
 library;
 
-import 'package:uuid/uuid.dart';
-
 import '../../core/api/api_client.dart';
 
 class MuteableKind {
@@ -98,11 +96,11 @@ class PrefsRepository {
 
   /// تبديل تثبيت — ليس عديم الأثر ⇒ idempotency للفعل الواحد.
   Future<bool> togglePin(String token, {String? idempotencyKey}) async {
-    final data = await api.sendData(
+    final data = await api.sendOnce(
       'POST',
       'prefs/pin',
       body: {'token': token},
-      idempotencyKey: idempotencyKey ?? const Uuid().v4(),
+      idempotencyKey: idempotencyKey,
     );
     return data['pinned'] == true;
   }

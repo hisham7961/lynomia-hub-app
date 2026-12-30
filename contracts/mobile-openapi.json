@@ -3,7 +3,7 @@
     "info": {
         "title": "Lynomia Hub — Mobile API",
         "version": "1",
-        "x-hub-version": "2.637.0",
+        "x-hub-version": "2.639.0",
         "description": "سطحُ الجوال الأصيل (first-party) لتطبيق iOS/Android — **مستقلٌّ عن `/api/v1`** (مفتاح التكامل) ولا يمسّه.\nالمصادقةُ جلسةٌ من زوجِ رمزَين: وصولٌ قصيرُ الأجل (Bearer) + تحديثٌ متجدّدٌ لمرّة، كلاهما مُجزّأٌ خادميّاً ومربوطٌ بالجهاز.\nكلُّ ردٍّ يحمل `X-Request-Id` و`X-API-Version`، وكلُّ خطأٍ يحمل `code` آليّاً (لا يُطالَب العميلُ بقراءة العربية) و`request_id`.\nالقفلُ التفاؤليّ عبر `If-Match` (نسخةُ السجل) ⇒ `VERSION_CONFLICT`، وعدمُ الأثرِ عبر `Idempotency-Key` على كلِّ جانبٍ قابلٍ للإعادة.\nترويساتُ السياق/التليمتري (X-Lynomia-*) **تضييقُ عرضٍ ووسمٌ لا تخويل** — راجع `x-context-headers`. المعرّفاتُ الخارجيّة (FCM/APNs/App-Attest/Play-Integrity/الروابط العالميّة/روابط المتجر) **NOT_CONFIGURED** — راجع `x-not-configured`."
     },
     "servers": [
@@ -9366,6 +9366,666 @@
                 }
             }
         },
+        "/api/mobile/v1/ops/compliance": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "ما يحتاج قراراً هذا الأسبوع، ثم الالتزاماتُ بحالتها المحسوبة من الدليل، والمخاطر. الحالةُ حسابٌ لا رأيٌ قانونيّ",
+                "operationId": "mobile_ops_compliance",
+                "x-route-name": "mobile.ops.compliance",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    },
+                    {
+                        "name": "state",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "late · soon · none · unknown · ok · closed"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "الصفحة (٥٠)"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "companies": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "company": {
+                                                    "type": "string"
+                                                },
+                                                "sections": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "states": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "counts": {
+                                                    "type": "object",
+                                                    "additionalProperties": {
+                                                        "type": "integer"
+                                                    }
+                                                },
+                                                "week": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsDutyWeek"
+                                                    }
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsDuty"
+                                                    }
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                },
+                                                "page": {
+                                                    "type": "integer"
+                                                },
+                                                "pages": {
+                                                    "type": "integer"
+                                                },
+                                                "risks": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsRisk"
+                                                    }
+                                                },
+                                                "risks_count": {
+                                                    "type": "integer"
+                                                },
+                                                "exposure": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "known": {
+                                                            "type": "object",
+                                                            "additionalProperties": {
+                                                                "type": "string"
+                                                            },
+                                                            "description": "لكلِّ عملةٍ مجموعُها وحدَها"
+                                                        },
+                                                        "unknown": {
+                                                            "type": "integer"
+                                                        }
+                                                    }
+                                                },
+                                                "followup": {
+                                                    "allOf": [
+                                                        {
+                                                            "$ref": "#/components/schemas/OpsCaseFollowUp"
+                                                        }
+                                                    ],
+                                                    "nullable": true
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/compliance/{module}/{id}": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "التزامٌ أو خطرٌ واحدٌ بحكمه وأدلّته. `module` = compliance · obligations · issues",
+                "operationId": "mobile_ops_compliance_record",
+                "x-route-name": "mobile.ops.compliance.record",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "module",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مفتاحُ الوحدة (من GET schema/modules)"
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ السجل (UUID)"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OpsDutyRecord"
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/compliance/{module}/{id}/evidence": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "إسنادُ ملفٍّ دليلاً بتاريخه وسريانه (Idempotency). و`next_due` ينقل موعدَ الالتزام لمن يملك تعديلَه",
+                "operationId": "mobile_ops_compliance_evidence",
+                "x-route-name": "mobile.ops.compliance.evidence",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "module",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "مفتاحُ الوحدة (من GET schema/modules)"
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ السجل (UUID)"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Idempotency-Key"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "file": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "issued_at": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "valid_until": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "note": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "next_due": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "file"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OpsDutyRecord"
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "413": {
+                        "$ref": "#/components/responses/413"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/continuity": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "خططُ الاستمرارية: زمنُ التعافي وما تعتمد عليه وآخرُ تمرين. وما لم يُتمرَّن في مدّته متأخّر",
+                "operationId": "mobile_ops_continuity",
+                "x-route-name": "mobile.ops.continuity",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "companies": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "company": {
+                                                    "type": "string"
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsPlan"
+                                                    }
+                                                },
+                                                "followup": {
+                                                    "$ref": "#/components/schemas/OpsCaseFollowUp"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/continuity/{id}": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "خطّةٌ وتمارينُها، وخياراتُ تسجيل تمرين",
+                "operationId": "mobile_ops_continuity_show",
+                "x-route-name": "mobile.ops.continuity.show",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ السجل (UUID)"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OpsPlanRecord"
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/continuity/{id}/exercises": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "نتيجةُ تمرينٍ وما كشفه (Idempotency)، ومهمّتُه إن طُلبت",
+                "operationId": "mobile_ops_continuity_exercise",
+                "x-route-name": "mobile.ops.continuity.exercise",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ السجل (UUID)"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Idempotency-Key"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "day": {
+                                        "type": "string"
+                                    },
+                                    "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                            "tabletop",
+                                            "restore",
+                                            "full"
+                                        ]
+                                    },
+                                    "outcome": {
+                                        "type": "string",
+                                        "enum": [
+                                            "passed",
+                                            "partly",
+                                            "failed"
+                                        ]
+                                    },
+                                    "took_minutes": {
+                                        "type": "integer",
+                                        "nullable": true
+                                    },
+                                    "found": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "open_task": {
+                                        "type": "boolean"
+                                    },
+                                    "assignee_id": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "task_due": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "day",
+                                    "kind",
+                                    "outcome"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "exercise_id": {
+                                                            "type": "string"
+                                                        },
+                                                        "task_id": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/OpsPlanRecord"
+                                                }
+                                            ]
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
         "/api/mobile/v1/ops/customers": {
             "get": {
                 "tags": [
@@ -9762,7 +10422,7 @@
                 "tags": [
                     "operations"
                 ],
-                "summary": "القائمةُ خلف عددٍ: شريحةٌ أو من توقّف (لمن يرى الأسماء) أو اشتراكاتُ أودو — ٥٠ للصفحة",
+                "summary": "القائمةُ خلف عددٍ: شريحةٌ أو من توقّف (لمن يرى الأسماء) أو اشتراكاتُ أودو — ٥٠ للصفحة. وما لم يكتمل استيرادُه `state` ليس `ok` ومعه `reason`، والقائمةُ فارغة",
                 "operationId": "mobile_ops_customers_list",
                 "x-route-name": "mobile.ops.customers.list",
                 "security": [
@@ -9825,6 +10485,13 @@
                                                 },
                                                 "title": {
                                                     "type": "string"
+                                                },
+                                                "state": {
+                                                    "type": "string"
+                                                },
+                                                "reason": {
+                                                    "type": "string",
+                                                    "nullable": true
                                                 },
                                                 "names_visible": {
                                                     "type": "boolean"
@@ -10467,6 +11134,377 @@
                     },
                     "401": {
                         "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/plans": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "خططُ الشركات التي أقرؤها، وأين نحن من كلٍّ منها اليوم",
+                "operationId": "mobile_ops_plans_index",
+                "x-route-name": "mobile.ops.plans.index",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "company",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ الشركة"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "companies": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsPlanHead"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/plans/{id}": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "الخطةُ سطراً سطراً: الحالُ والتقدمُ وما كان يُنتظر، والتحليلُ بمقام دليله. وما لا أقرأ سجلَّه حالُه `withheld` بلا اسمٍ ولا رقم",
+                "operationId": "mobile_ops_plans_show",
+                "x-route-name": "mobile.ops.plans.show",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ السجل (UUID)"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OpsPlan"
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/plans/{id}/reviews": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "تسجيلُ مراجعة اليوم: `why` بمفتاح كلِّ سطرٍ متأخر كما في `review.asks`، وواحدةٌ في اليوم",
+                "operationId": "mobile_ops_plans_take",
+                "x-route-name": "mobile.ops.plans.take",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ السجل (UUID)"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "why": {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "note": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "next_on": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "review_id": {
+                                                            "type": "string"
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/OpsPlan"
+                                                }
+                                            ]
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/plans/{id}/reviews/{rid}": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "مراجعةٌ بأرقام يومها وقرارِها",
+                "operationId": "mobile_ops_plans_review",
+                "x-route-name": "mobile.ops.plans.review",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "معرّفُ السجل (UUID)"
+                    },
+                    {
+                        "name": "rid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "plan_id": {
+                                                    "type": "string"
+                                                },
+                                                "day": {
+                                                    "type": "string"
+                                                },
+                                                "sentence": {
+                                                    "type": "string"
+                                                },
+                                                "note": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "next_on": {
+                                                    "type": "string",
+                                                    "nullable": true
+                                                },
+                                                "lines": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsPlanLine"
+                                                    }
+                                                },
+                                                "decision": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "string"
+                                                        },
+                                                        "title": {
+                                                            "type": "string"
+                                                        },
+                                                        "status": {
+                                                            "type": "string",
+                                                            "nullable": true
+                                                        }
+                                                    },
+                                                    "nullable": true
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
                     },
                     "404": {
                         "$ref": "#/components/responses/404"
@@ -11849,6 +12887,869 @@
                     },
                     "404": {
                         "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/workforce": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "الموظفون الرقميون: من هم ومن المسؤول وماذا يعملون الآن وكلفتُهم، وما ينتظر قرار القارئ، والإيقافاتُ القائمة",
+                "operationId": "mobile_ops_workforce",
+                "x-route-name": "mobile.ops.workforce",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "employees": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsWorkforceEmployee"
+                                                    }
+                                                },
+                                                "waiting": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "kind": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "terms",
+                                                                    "review",
+                                                                    "blocked"
+                                                                ]
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            },
+                                                            "deployment_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            },
+                                                            "run_id": {
+                                                                "type": "string",
+                                                                "nullable": true
+                                                            },
+                                                            "task_id": {
+                                                                "type": "string",
+                                                                "nullable": true
+                                                            },
+                                                            "title": {
+                                                                "type": "string",
+                                                                "nullable": true
+                                                            },
+                                                            "why": {
+                                                                "type": "string",
+                                                                "nullable": true
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "holds": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsWorkforceHold"
+                                                    }
+                                                },
+                                                "can_stop": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "scope": {
+                                                                "type": "string"
+                                                            },
+                                                            "company_id": {
+                                                                "type": "string",
+                                                                "nullable": true
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "off": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "description": "شركاتٌ أُطفئت لها القدرة"
+                                                },
+                                                "not_working": {
+                                                    "type": "string",
+                                                    "nullable": true,
+                                                    "description": "سببُ توقّفهم جميعاً (نموذجٌ غير جاهز)، أو null"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/workforce/holds": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "إيقافُ موظفٍ رقميٍّ أو شركةٍ أو الكل. يمنع الخطوةَ التالية من عملٍ بدأ قبله",
+                "operationId": "mobile_ops_workforce_hold",
+                "x-route-name": "mobile.ops.workforce.hold",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "scope": {
+                                        "type": "string",
+                                        "enum": [
+                                            "deployment",
+                                            "company",
+                                            "everything"
+                                        ]
+                                    },
+                                    "deployment": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "company": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "why": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "scope",
+                                    "why"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "hold": {
+                                                    "$ref": "#/components/schemas/OpsWorkforceHold"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/workforce/holds/{hold}/lift": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "رفعُ إيقاف: يُكمل ما وقف من مكانه",
+                "operationId": "mobile_ops_workforce_lift",
+                "x-route-name": "mobile.ops.workforce.lift",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "hold",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "why": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "why"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "lifted": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/workforce/runs/{run}/accept": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "قبولُ المسودة: تكتمل مهمّتُها. لا يُرسل ولا يُنشر شيء",
+                "operationId": "mobile_ops_workforce_accept",
+                "x-route-name": "mobile.ops.workforce.accept",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "round": {
+                                                    "$ref": "#/components/schemas/OpsWorkforceRound"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/workforce/runs/{run}/return": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "إعادةُ المسودة بسبب: جولةٌ جديدةٌ تحمله",
+                "operationId": "mobile_ops_workforce_return",
+                "x-route-name": "mobile.ops.workforce.return",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "why": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "why"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "round": {
+                                                    "$ref": "#/components/schemas/OpsWorkforceRound"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/workforce/tasks/{task}": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "جولاتُ الموظف الرقمي على مهمّةٍ يراها القارئ، الأحدثُ أوّلاً",
+                "operationId": "mobile_ops_workforce_task",
+                "x-route-name": "mobile.ops.workforce.task",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "task",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "task": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "string"
+                                                        },
+                                                        "title": {
+                                                            "type": "string"
+                                                        },
+                                                        "status": {
+                                                            "type": "string"
+                                                        },
+                                                        "digital": {
+                                                            "type": "boolean"
+                                                        }
+                                                    }
+                                                },
+                                                "rounds": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsWorkforceRound"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/workforce/{deployment}": {
+            "get": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "موظفٌ رقميٌّ وشروطُه السارية وآخرُ عمله. الشروطُ تُكتب وتُعتمد على الويب",
+                "operationId": "mobile_ops_workforce_show",
+                "x-route-name": "mobile.ops.workforce.show",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "deployment",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "employee": {
+                                                    "$ref": "#/components/schemas/OpsWorkforceEmployee"
+                                                },
+                                                "terms": {
+                                                    "allOf": [
+                                                        {
+                                                            "$ref": "#/components/schemas/OpsWorkforceTerms"
+                                                        }
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "not_working": {
+                                                    "type": "string",
+                                                    "nullable": true,
+                                                    "description": "سببُ توقّفهم جميعاً (نموذجٌ غير جاهز)، أو null"
+                                                },
+                                                "runs": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/OpsWorkforceRun"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/{what}/followup": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "مهمّةٌ واحدةٌ لما تأخّر بقرار إنسان، والإعادةُ تعيد المهمّةَ نفسَها. `what` = compliance · continuity",
+                "operationId": "mobile_ops_duties_followup",
+                "x-route-name": "mobile.ops.duties.followup",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "what",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "company": {
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "assignee_id": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "due": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "company"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "created": {
+                                                            "type": "boolean"
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/OpsCaseFollowUp"
+                                                }
+                                            ]
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/429"
+                    }
+                }
+            }
+        },
+        "/api/mobile/v1/ops/{what}/followup/reject": {
+            "post": {
+                "tags": [
+                    "operations"
+                ],
+                "summary": "رفضُ الاقتراح بسببه، ولا يعود للحالات نفسِها",
+                "operationId": "mobile_ops_duties_followup_reject",
+                "x-route-name": "mobile.ops.duties.followup_reject",
+                "security": [
+                    {
+                        "mobileBearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "what",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "company": {
+                                        "type": "string"
+                                    },
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "company",
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "نجاح",
+                        "headers": {
+                            "X-Request-Id": {
+                                "$ref": "#/components/headers/X-Request-Id"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "rejected": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        },
+                                        "request_id": {
+                                            "type": "string",
+                                            "nullable": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/422"
                     },
                     "429": {
                         "$ref": "#/components/responses/429"
@@ -16337,6 +18238,1298 @@
                     }
                 }
             },
+            "OpsWorkforceHold": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "scope": {
+                        "type": "string",
+                        "enum": [
+                            "deployment",
+                            "company",
+                            "everything"
+                        ]
+                    },
+                    "scope_label": {
+                        "type": "string"
+                    },
+                    "company_id": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "company": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "why": {
+                        "type": "string"
+                    },
+                    "at": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "by": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "can_lift": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "OpsWorkforceRun": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "task_id": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "null إن كانت المهمّة خارج ما يراه القارئ"
+                    },
+                    "task": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "round": {
+                        "type": "integer"
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "queued",
+                            "running",
+                            "held",
+                            "blocked",
+                            "review",
+                            "accepted",
+                            "returned",
+                            "stopped"
+                        ]
+                    },
+                    "state_label": {
+                        "type": "string"
+                    },
+                    "why": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "by_itself": {
+                        "type": "boolean"
+                    },
+                    "at": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                }
+            },
+            "OpsWorkforceRound": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "task_id": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "null إن كانت المهمّة خارج ما يراه القارئ"
+                    },
+                    "task": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "round": {
+                        "type": "integer"
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "queued",
+                            "running",
+                            "held",
+                            "blocked",
+                            "review",
+                            "accepted",
+                            "returned",
+                            "stopped"
+                        ]
+                    },
+                    "state_label": {
+                        "type": "string"
+                    },
+                    "why": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "by_itself": {
+                        "type": "boolean"
+                    },
+                    "at": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "deployment": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "role_label": {
+                                "type": "string"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "note": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "سببُ الإعادة لمن تُفتح له المسودةُ التي أُعيدت وحدَه"
+                    },
+                    "figures_until": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "الأرقامُ حتى هذا اليوم"
+                    },
+                    "followup": {
+                        "type": "object",
+                        "properties": {
+                            "title": {
+                                "type": "string"
+                            },
+                            "why": {
+                                "type": "string"
+                            },
+                            "state": {
+                                "type": "string"
+                            },
+                            "state_label": {
+                                "type": "string"
+                            },
+                            "task_id": {
+                                "type": "string",
+                                "nullable": true
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "draft": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "caveat": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "يُعرض مع المسودة دائماً"
+                    },
+                    "hidden": {
+                        "type": "boolean",
+                        "description": "له مسودةٌ لا يرى القارئُ مصادرَها"
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "n": {
+                                    "type": "integer"
+                                },
+                                "label": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "decided_by": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "decision_note": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "cost": {
+                        "type": "object",
+                        "properties": {
+                            "spent": {
+                                "type": "string"
+                            },
+                            "unknown": {
+                                "type": "integer",
+                                "description": "نداءاتٌ كلفتُها غيرُ معلومة، ولم تُجمع صفراً"
+                            },
+                            "currency": {
+                                "type": "string"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "can_decide": {
+                        "type": "boolean"
+                    },
+                    "can_return": {
+                        "type": "boolean"
+                    },
+                    "can_restart": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "OpsWorkforceEmployee": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string"
+                    },
+                    "role_label": {
+                        "type": "string"
+                    },
+                    "about": {
+                        "type": "string"
+                    },
+                    "company": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "responsible": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "active",
+                            "retired"
+                        ]
+                    },
+                    "state_label": {
+                        "type": "string"
+                    },
+                    "level": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "level_label": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "hold": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/OpsWorkforceHold"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "stopped_why": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "now": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/OpsWorkforceRun"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "queued": {
+                        "type": "integer"
+                    },
+                    "waiting": {
+                        "type": "integer"
+                    },
+                    "draft_terms": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "number": {
+                                "type": "integer"
+                            },
+                            "can_decide": {
+                                "type": "boolean"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "cost": {
+                        "type": "object",
+                        "properties": {
+                            "month": {
+                                "type": "string"
+                            },
+                            "total": {
+                                "type": "string"
+                            },
+                            "cap": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "unknown": {
+                                "type": "integer",
+                                "description": "نداءاتٌ كلفتُها غيرُ معلومة، ولم تُجمع صفراً"
+                            },
+                            "currency": {
+                                "type": "string"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "can": {
+                        "type": "object",
+                        "properties": {
+                            "give": {
+                                "type": "boolean"
+                            },
+                            "hold": {
+                                "type": "boolean"
+                            },
+                            "manage": {
+                                "type": "boolean"
+                            }
+                        }
+                    }
+                }
+            },
+            "OpsWorkforceTerms": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "number": {
+                        "type": "integer"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "responsible": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "skills": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "level": {
+                        "type": "integer"
+                    },
+                    "level_label": {
+                        "type": "string"
+                    },
+                    "cadence": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "cadence_label": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "run_cap": {
+                        "type": "string"
+                    },
+                    "month_cap": {
+                        "type": "string"
+                    },
+                    "instructions": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "seal": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "بصمةُ مسودةٍ تنتظر، يرسلها من يعتمدها"
+                    },
+                    "written_by": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "decided_by": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "decided_at": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "note": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                }
+            },
+            "OpsPlanHead": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "company_id": {
+                        "type": "string"
+                    },
+                    "company": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "in_force",
+                            "ended"
+                        ]
+                    },
+                    "state_label": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "version_state": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "waiting",
+                            "in_force",
+                            "replaced"
+                        ]
+                    },
+                    "from": {
+                        "type": "string"
+                    },
+                    "to": {
+                        "type": "string"
+                    },
+                    "gone_pct": {
+                        "type": "integer"
+                    },
+                    "sentence": {
+                        "type": "string"
+                    },
+                    "counts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "count": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "as_of": {
+                        "type": "string"
+                    }
+                }
+            },
+            "OpsPlanLine": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "goal",
+                            "measure",
+                            "initiative"
+                        ]
+                    },
+                    "kind_label": {
+                        "type": "string"
+                    },
+                    "key": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "late",
+                            "behind",
+                            "stopped",
+                            "unknown",
+                            "on_track",
+                            "done",
+                            "not_started",
+                            "withheld"
+                        ]
+                    },
+                    "state_label": {
+                        "type": "string"
+                    },
+                    "late": {
+                        "type": "boolean"
+                    },
+                    "why": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "pct": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "expected": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "ما كان يُنتظر حتى يومها"
+                    },
+                    "value": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "target": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "unit": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "from": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "due": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "as_of": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "source": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                            "measured",
+                            "by_hand",
+                            "mixed"
+                        ],
+                        "description": "`by_hand` = كتبه إنسانٌ ولم يُقس"
+                    },
+                    "person": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "module": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "record_id": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "record_name": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "record_status": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "period": {
+                        "type": "object",
+                        "properties": {
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            }
+                        },
+                        "nullable": true
+                    },
+                    "notes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "said": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "لماذا تأخر، كما كُتب في المراجعة"
+                    },
+                    "parts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "value": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "start": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "target": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "unit": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "pct": {
+                                    "type": "integer",
+                                    "nullable": true
+                                },
+                                "counted": {
+                                    "type": "boolean"
+                                },
+                                "by_hand": {
+                                    "type": "boolean"
+                                },
+                                "as_of": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "why": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "OpsPlan": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "company_id": {
+                        "type": "string"
+                    },
+                    "company": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "in_force",
+                            "ended"
+                        ]
+                    },
+                    "state_label": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "version_state": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "waiting",
+                            "in_force",
+                            "replaced"
+                        ]
+                    },
+                    "from": {
+                        "type": "string"
+                    },
+                    "to": {
+                        "type": "string"
+                    },
+                    "gone_pct": {
+                        "type": "integer"
+                    },
+                    "sentence": {
+                        "type": "string"
+                    },
+                    "counts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "count": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "as_of": {
+                        "type": "string"
+                    },
+                    "aim": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "owner": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "lines": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OpsPlanLine"
+                        }
+                    },
+                    "analysis": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                        "swot",
+                                        "pestle"
+                                    ]
+                                },
+                                "place": {
+                                    "type": "string"
+                                },
+                                "place_label": {
+                                    "type": "string"
+                                },
+                                "text": {
+                                    "type": "string"
+                                },
+                                "standing": {
+                                    "type": "string",
+                                    "description": "بدليل · رأي · بلا دليل"
+                                },
+                                "proven": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "review": {
+                        "type": "object",
+                        "properties": {
+                            "may": {
+                                "type": "boolean"
+                            },
+                            "asks": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "key": {
+                                            "type": "string"
+                                        },
+                                        "label": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "due_on": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "late": {
+                                "type": "boolean"
+                            }
+                        }
+                    },
+                    "reviews": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "day": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "OpsDuty": {
+                "type": "object",
+                "properties": {
+                    "module": {
+                        "type": "string",
+                        "enum": [
+                            "compliance",
+                            "obligations"
+                        ]
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "authority": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "source": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "owner": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "every": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "كلَّ كم شهر"
+                    },
+                    "due": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "كما كُتب، قبل قاعدة العطل"
+                    },
+                    "written": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "الحالةُ المكتوبة"
+                    },
+                    "proofs": {
+                        "type": "integer"
+                    },
+                    "impact": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "late",
+                            "soon",
+                            "none",
+                            "unknown",
+                            "ok",
+                            "closed"
+                        ]
+                    },
+                    "state_label": {
+                        "type": "string"
+                    },
+                    "why": {
+                        "type": "string"
+                    },
+                    "deadline": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "days": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "notes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "claim": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "ما كُتب يدويّاً ولا دليلَ يثبته"
+                    }
+                }
+            },
+            "OpsRisk": {
+                "type": "object",
+                "properties": {
+                    "module": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "score": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "من ١٦، و`null` = لم يُقيَّم"
+                    },
+                    "band": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "tone": {
+                        "type": "string"
+                    },
+                    "likelihood": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "severity": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "amount": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "نصٌّ عشريّ، و`null` = مجهولٌ لسببه لا صفر"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "amount_why": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "basis": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "controls": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "owner": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "review_on": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "needs": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "late": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "OpsDutyWeek": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "duty",
+                            "risk",
+                            "plan",
+                            "version",
+                            "extract",
+                            "many"
+                        ]
+                    },
+                    "tone": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "why": {
+                        "type": "string"
+                    },
+                    "act": {
+                        "type": "string",
+                        "description": "المطلوب"
+                    },
+                    "day": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "days": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "owner": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "module": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "id": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "tab": {
+                        "type": "string",
+                        "enum": [
+                            "week",
+                            "duties",
+                            "risks",
+                            "plans",
+                            "procedures",
+                            "calendar"
+                        ]
+                    }
+                }
+            },
+            "OpsDutyRecord": {
+                "type": "object",
+                "properties": {
+                    "module": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "duty": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/OpsDuty"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "risk": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/OpsRisk"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "evidence": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "statement": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "dated": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "added": {
+                                    "type": "string"
+                                },
+                                "valid_until": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "stale": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "description": "لماذا لم يعد قائماً، أو `null`"
+                                }
+                            }
+                        }
+                    },
+                    "evidence_withheld": {
+                        "type": "boolean",
+                        "description": "له دليلٌ لا يراه هذا القارئ، ولا يُسمّى"
+                    },
+                    "can_attach": {
+                        "type": "boolean"
+                    },
+                    "can_move_due": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "OpsPlanRecord": {
+                "type": "object",
+                "properties": {
+                    "plan": {
+                        "$ref": "#/components/schemas/OpsPlan"
+                    },
+                    "exercises": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "day": {
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                        "tabletop",
+                                        "restore",
+                                        "full"
+                                    ]
+                                },
+                                "kind_label": {
+                                    "type": "string"
+                                },
+                                "outcome": {
+                                    "type": "string",
+                                    "enum": [
+                                        "passed",
+                                        "partly",
+                                        "failed"
+                                    ]
+                                },
+                                "outcome_label": {
+                                    "type": "string"
+                                },
+                                "took_minutes": {
+                                    "type": "integer",
+                                    "nullable": true
+                                },
+                                "in_time": {
+                                    "type": "boolean",
+                                    "nullable": true,
+                                    "description": "`null` = لم يُقَس زمن"
+                                },
+                                "found": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "version": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "can_record": {
+                        "type": "boolean"
+                    },
+                    "can_open_task": {
+                        "type": "boolean"
+                    },
+                    "kinds": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "outcomes": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "assignees": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "OpsDaily": {
                 "type": "object",
                 "properties": {
@@ -19032,7 +22225,8 @@
                             "books",
                             "stock",
                             "stock_item",
-                            "customers"
+                            "customers",
+                            "compliance"
                         ]
                     },
                     "params": {

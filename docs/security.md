@@ -8,6 +8,7 @@
 | سباق التحديث | Future واحد مشترك؛ تزامن 401 ⇒ تدوير واحد | اختبار `api_client_test` «تحديث واحد لا خمسة» |
 | تدوير الرمز | استبدال ذري؛ `REFRESH_TOKEN_INVALID` يمسح ويعيد للدخول | اختبار الاستمرار بعد التدوير |
 | تسجيل الرموز | `RedactingLogger` يطمس `lyma_/lymr_/Bearer` والمفاتيح الحساسة حتى في التطوير | `redacting_logger_test` |
+| رمز الاسترداد | في خانته حتى يُرسل: لا قرص ولا سجل ولا إعادة تلقائية؛ وشكله `XXXXX-XXXXX` يُطمس أينما ظهر | `login_recovery_test` + `redacting_logger_test` |
 | تشفير الخبيئة | AES-256-GCM بمفتاح في المخزن الآمن؛ البايتات ليست نصاً | `encrypted_cache_test` |
 | sensitive no-persist | رفض بنيوي + محو بقايا + لا بث خادمي أصلاً | `sync_engine_test` + `encrypted_cache_test` + `platform_app_test` |
 | تسرب السياق | مفاتيح الخبيئة تتضمن (مستخدم/شركة/عميل)؛ التبديل يعيد الجلب؛ الترويسات تضيق ولا توسع خادمياً | `sync_engine_test` عزل السياق |
@@ -38,4 +39,4 @@
 
 App Attest / DeviceCheck / Play Integrity / كشف الجذر: واجهات خادمية محجوزة
 NOT_CONFIGURED — أي تفعيل لاحق تحقق **خادمي** ولا يُخوَّل على ادعاء عميل.
-WebAuthn للجوال مؤجل خادمياً (`methods: ["totp"]` حصراً).
+WebAuthn للجوال مؤجل خادمياً (الطرق المعلنة `totp`، و`recovery` من v2.640.0).

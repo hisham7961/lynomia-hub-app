@@ -6,11 +6,17 @@
 POST auth/login {email, password, installation_uuid, platform,
                  app_version, app_build, device_model, os_version, locale, tz}
   ├─ 200 زوج رموز + user            → تبنٍّ ذري في SessionManager
-  ├─ 401 MFA_REQUIRED {challenge_id, methods:["totp"], expires_at}
+  ├─ 401 MFA_REQUIRED {challenge_id, methods, expires_at}   methods: totp، ومعها recovery لمن بقي له رمز
   │      → شاشة الرمز → POST auth/mfa/verify {challenge_id, code} → زوج
   └─ 401 UNAUTHENTICATED            → رسالة واحدة لا تميز (لا تعداد)
 ```
 
+- **رمز الاسترداد:** حين يعلن الخادم `recovery` في `details.methods` (من v2.640.0،
+  لمن بقي له رمز) تظهر «ليس معي الهاتف» وخانة من عشر خانات `XXXXX-XXXXX`، ويُرسل في
+  `code` نفسه. وبلا `recovery` لا يظهر شيء. لا يُحفظ ولا يُسجَّل ولا يُعاد إرساله من نفسه،
+  ولا تتعلمه لوحة المفاتيح.
+- **بعد رمز مرفوض:** `MFA_REQUIRED` يعود للخاطئ وللمنتهي معاً، فيُعرف المنتهي بمهلته
+  وبسقوط `recovery` من الطرق، وحينها يبدأ الدخول من أوله. وغيره من الأكواد يُقال بسببه.
 - **الوصول** قصير (~15 د) — في الذاكرة + المخزن الآمن لصحة الإقلاع البارد؛
   لا يُسجل ولا يُعرض ولا يوضع في رابط أو تحليلات (§34).
 - **التحديث** متجدد لمرة — المخزن الآمن حصراً (§35).

@@ -2463,7 +2463,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get figuresSource => 'Where these figures come from';
 
   @override
-  String get figuresNotThrough => 'The import is not complete yet';
+  String get figuresNotThrough => 'When the last import completed is unknown';
 
   @override
   String figuresAsOf(String day) {

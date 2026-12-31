@@ -1310,7 +1310,7 @@
   "askOpenFigures": "افتح الأرقام ومستنداتها",
   "daysN": "{n, plural, =0{0 يوم} one{يوم واحد} two{يومان} few{{n} أيام} many{{n} يوماً} other{{n} يوم}}",
   "figuresSource": "من أين هذه الأرقام",
-  "figuresNotThrough": "لم يكتمل الاستيراد بعد",
+  "figuresNotThrough": "لا يُعرف متى اكتمل آخر استيراد",
   "figuresAsOf": "آخر يوم مكتمل: {day}",
   "figuresOneTask": "تُنشأ مهمة واحدة لهذه الشركة، ورابطها يعود إلى هذه الأرقام.",
   "figuresLastTask": "المتابعة السابقة",

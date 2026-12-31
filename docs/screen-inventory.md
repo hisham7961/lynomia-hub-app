@@ -44,4 +44,8 @@
 | `/ops/compliance/:module/:id/evidence` | إسناد ملف دليلاً بتاريخه | `…/evidence` (multipart) | `can_attach`، والموعد لمن له `can_move_due` | يتطلب اتصالاً؛ ما كُتب يبقى | — |
 | `/ops/continuity`, `/ops/continuity/:id` | خطط الاستمرارية وتمارينها | `ops/continuity*` | `access.continuity` | يتطلب اتصالاً | `screen: compliance` بقسم `plans` |
 | `/ops/continuity/:id/exercise` | تسجيل نتيجة تمرين، ومهمة لما كشفه | `…/exercises` | `can_record` و`can_open_task` | يتطلب اتصالاً؛ ما كُتب يبقى | المهمة ⇒ `/r/tasks/*` |
+| `/ops/plans/:id/versions/:number`, `/ops/plans/:id/difference` | نسخة من الخطة كما كُتبت، والفرق بين نسختين | `ops/plans/{id}/versions`, `difference` | `can_open` و`has_difference` | يتطلب اتصالاً | — |
+| `/ops/compliance/:module/:id/link` | ربط سجل دليلاً | `…/evidence/link` | `linkable` | يتطلب اتصالاً؛ ما كُتب يبقى | — |
+| `/ops/outlook` | إلى أين نتجه: المبيعات والنقد، وماذا لو | `ops/outlook*` | `access.outlook`، والنقد لمن يراه | يتطلب اتصالاً | `screen: outlook` |
+| `/ops/reports`, `/ops/reports/run/:key` | مركز التقارير، والتقرير بسؤاله | `ops/reports*` | ما يتيحه الخادم لكل تقرير | يتطلب اتصالاً | `screen: report` |
 | `/portal/tickets`, `/portal/tickets/:id` | طلبات دعم العميل | `portal/tickets*` | حساب عميل | يتطلب اتصالاً | — |

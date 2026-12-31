@@ -214,9 +214,8 @@ void main() {
       // إدارة مالك: مركز المنصة في الويب.
       'GET push/admin/status',
       'POST push/admin/test',
-      // يغني عنها غيرها: ask/stream، bootstrap، schema، work/today?date=، اللقطة.
+      // يغني عنها غيرها: ask/stream، schema، work/today?date=، اللقطة.
       'POST ask',
-      'GET context',
       'GET schema/modules',
       'GET work/daily-report',
       'GET openapi.json',

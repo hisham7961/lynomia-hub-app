@@ -2448,7 +2448,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get figuresSource => 'من أين هذه الأرقام';
 
   @override
-  String get figuresNotThrough => 'لم يكتمل الاستيراد بعد';
+  String get figuresNotThrough => 'لا يُعرف متى اكتمل آخر استيراد';
 
   @override
   String figuresAsOf(String day) {

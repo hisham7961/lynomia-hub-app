@@ -291,6 +291,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               FilterChip(
                 label: Text(c.str('label')),
                 selected: t.strings('on').contains(c.str('key')),
+                backgroundColor: ctx.lyn.up,
                 onSelected: t.strings('locked').contains(c.str('key'))
                     ? null
                     : (on) async {

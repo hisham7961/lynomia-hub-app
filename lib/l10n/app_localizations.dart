@@ -4541,7 +4541,7 @@ abstract class AppLocalizations {
   /// No description provided for @figuresNotThrough.
   ///
   /// In ar, this message translates to:
-  /// **'لم يكتمل الاستيراد بعد'**
+  /// **'لا يُعرف متى اكتمل آخر استيراد'**
   String get figuresNotThrough;
 
   /// No description provided for @figuresAsOf.

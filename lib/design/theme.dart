@@ -198,7 +198,12 @@ ThemeData lynTheme(Brightness brightness) {
       backgroundColor: c.card,
       selectedColor: c.brand,
       side: BorderSide.none,
-      labelStyle: text.labelMedium,
+      // رقاقة الاختيار المتعدد تأخذ هذا في الحالين، فاللون يتبع حالها.
+      labelStyle: text.labelMedium!.copyWith(
+        color: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? c.onBrand : c.ink,
+        ),
+      ),
       secondaryLabelStyle: text.labelMedium!.copyWith(color: c.onBrand),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
       shape: const StadiumBorder(),

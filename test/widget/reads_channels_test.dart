@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lynomia_hub_app/core/api/api_envelope.dart';
 import 'package:lynomia_hub_app/features/notifications/notification_repository.dart';
@@ -190,6 +191,23 @@ void main() {
       expect(has('لا يُطفأ لهذا النوع'), findsOneWidget);
       // ساعات الهدوء مطفأة: لا تُذكر.
       expect(has('ساعات الهدوء'), findsNothing);
+    });
+
+    testWidgets('اسم القناة المختارة يُقرأ على لونها', (tester) async {
+      await open(tester, 'prefs2');
+      final chip = find.widgetWithText(FilterChip, 'الجوال').first;
+      final label = tester
+          .renderObject<RenderParagraph>(
+            find.descendant(of: chip, matching: find.byType(RichText)),
+          )
+          .text
+          .style!
+          .color!;
+      final fill = Theme.of(tester.element(chip)).chipTheme.selectedColor!;
+      expect(
+        (label.computeLuminance() - fill.computeLuminance()).abs(),
+        greaterThan(.5),
+      );
     });
 
     testWidgets('ساعات الهدوء تُعرض بساعتيها', (tester) async {
@@ -385,6 +403,8 @@ void main() {
       testWidgets(path, (tester) async {
         await openOps(tester, path, {get: name});
         expect(has('المصدرُ حُذف'), findsWidgets);
+        // حُذف ولم «يتأخر»: لا يُقال إن الاستيراد لم يكتمل بعد.
+        expect(has('لم يكتمل الاستيراد بعد'), findsNothing);
         for (final zero in ['0', '0.00', '0.000', '0%']) {
           expect(find.text(zero), findsNothing);
         }

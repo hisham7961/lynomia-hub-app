@@ -39,7 +39,8 @@ class RecordExtrasRepository extends FeatureApi {
   );
 
   /// من قرأ السجل: يُقرأ ويُعرض، ولا يُحفظ.
-  Future<J> reads(String module, String id) => read('$module/$id/reads');
+  Future<J> reads(String module, String id) =>
+      read('$module/$id/reads', {'limit': '100'});
 
   Future<J> versions(String module, String id) => read('$module/$id/versions');
 }

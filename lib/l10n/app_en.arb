@@ -872,7 +872,7 @@
   "askOpenFigures": "Open the figures and documents",
   "daysN": "{n, plural, =0{0 days} one{1 day} other{{n} days}}",
   "figuresSource": "Where these figures come from",
-  "figuresNotThrough": "The import is not complete yet",
+  "figuresNotThrough": "When the last import completed is unknown",
   "figuresAsOf": "Last complete day: {day}",
   "figuresOneTask": "One task is created for this company, and it links back to these figures.",
   "figuresLastTask": "Previous follow-up",

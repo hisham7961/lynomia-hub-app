@@ -16,6 +16,7 @@ import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../profile/prefs_repository.dart';
+import '../ops/company_parts.dart' show ltr;
 import 'notification_repository.dart';
 
 (IconData, Hue) _look(String kind) => switch (kind.split(':').first) {
@@ -170,7 +171,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (!go) return;
     final path = opened.path ?? n.home;
     path == null
-        ? lynToast(context, context.l.notificationNoTarget)
+        ? lynToast(
+            context,
+            n.onWeb ? context.l.notifOnWeb : context.l.notificationNoTarget,
+          )
         : await context.push(path);
   }
 
@@ -246,12 +250,89 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     if (ctx.mounted) refresh(() {});
                   },
                 ),
+              if (_prefs!.channels.isNotEmpty && _prefs!.types.isNotEmpty)
+                ..._channels(ctx, refresh),
             ],
           ),
         ),
       ),
     ),
   );
+
+  /// أين يصل كل نوع غير الجرس. وما لا يُطفأ يُقال، وقناة لا تعمل بسببها.
+  List<Widget> _channels(BuildContext ctx, StateSetter refresh) {
+    final l = ctx.l;
+    final p = _prefs!;
+    final quiet = p.quiet;
+    String hour(int h) => ltr('${h.toString().padLeft(2, '0')}:00');
+    return [
+      const SizedBox(height: Gap.l),
+      Text(l.notifChannels, style: ctx.text.titleLarge),
+      const SizedBox(height: Gap.xs),
+      Text(l.notifChannelsHint, style: ctx.text.bodySmall),
+      for (final c in p.channels)
+        if (c.s('closed') case final why?)
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.xs),
+            child: Text(
+              '${c.str('label')}: $why',
+              style: ctx.text.bodySmall!.copyWith(color: ctx.lyn.fg(Tone.warn)),
+            ),
+          ),
+      for (final t in p.types) ...[
+        const SizedBox(height: Gap.m),
+        Text(t.str('label'), style: ctx.text.titleSmall),
+        const SizedBox(height: Gap.xs),
+        Wrap(
+          spacing: Gap.s,
+          runSpacing: Gap.xs,
+          children: [
+            for (final c in p.channels)
+              FilterChip(
+                label: Text(c.str('label')),
+                selected: t.strings('on').contains(c.str('key')),
+                onSelected: t.strings('locked').contains(c.str('key'))
+                    ? null
+                    : (on) async {
+                        await _setChannel(t, c.str('key'), on);
+                        if (ctx.mounted) refresh(() {});
+                      },
+              ),
+          ],
+        ),
+        if (t.strings('locked').isNotEmpty)
+          Text(
+            l.notifLocked(
+              [
+                for (final c in p.channels)
+                  if (t.strings('locked').contains(c.str('key')))
+                    c.str('label'),
+              ].join('، '),
+            ),
+            style: ctx.text.bodySmall,
+          ),
+      ],
+      if (quiet != null && quiet.b('on')) ...[
+        const SizedBox(height: Gap.l),
+        Text(
+          l.notifQuiet(hour(quiet.i('from')), hour(quiet.i('to'))),
+          style: ctx.text.bodySmall,
+        ),
+      ],
+    ];
+  }
+
+  /// قنوات هذا النوع وحده، والكتم لا يُمس.
+  Future<void> _setChannel(J type, String channel, bool on) async {
+    final now = {...type.strings('on')};
+    on ? now.add(channel) : now.remove(channel);
+    if (await lynRun(
+      context,
+      () => context.hub.serverPrefs.setChannels(type.str('key'), [...now]),
+    )) {
+      await _loadPrefs();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -265,7 +346,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             icon: const Icon(LynIcons.checkCheck),
             onPressed: _unread == 0 ? null : _markAll,
           ),
-          if (_prefs?.muteable.isNotEmpty ?? false)
+          if ((_prefs?.muteable.isNotEmpty ?? false) ||
+              (_prefs?.types.isNotEmpty ?? false))
             IconButton(
               tooltip: l.notifPrefs,
               icon: const Icon(LynIcons.settings),
@@ -459,7 +541,10 @@ class _Tile extends StatelessWidget {
                 Text(say, style: context.text.bodySmall),
                 const SizedBox(height: Gap.s),
               ] else if (n.path == null)
-                Text(l.notifNoTarget, style: context.text.bodySmall),
+                Text(
+                  n.onWeb ? l.notifOnWeb : l.notifNoTarget,
+                  style: context.text.bodySmall,
+                ),
               Wrap(
                 spacing: Gap.s,
                 runSpacing: Gap.s,

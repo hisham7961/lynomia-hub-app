@@ -251,9 +251,6 @@ void main() {
       'GET ops/strategy/value',
       'GET ops/strategy/value/*',
       'POST ops/strategy/value/*/attest',
-      // بنود v1.5.0 التي لم تُبن بعد: يخرج كل سطر مع بنده.
-      'POST client-errors',
-      'GET */*/reads',
     };
     final source = [
       for (final f in Directory('lib').listSync(recursive: true))

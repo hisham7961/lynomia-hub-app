@@ -9169,6 +9169,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حساب المستند إن كان له'**
   String get payBankMaybe;
+
+  /// No description provided for @notifOnWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الشاشة في Hub على الويب.'**
+  String get notifOnWeb;
+
+  /// No description provided for @notifChannels.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين يصلك كل نوع'**
+  String get notifChannels;
+
+  /// No description provided for @notifChannelsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجرس في Hub يصله كل شيء. وهذه قنوات فوقه.'**
+  String get notifChannelsHint;
+
+  /// No description provided for @notifLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'{names}: لا يُطفأ لهذا النوع.'**
+  String notifLocked(String names);
+
+  /// No description provided for @notifQuiet.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات الهدوء من {from} إلى {to} بتوقيت المنشأة: يتأجل الدفع إلى نهايتها، والحرج يصل في وقته.'**
+  String notifQuiet(String from, String to);
+
+  /// No description provided for @readsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'من قرأ السجل'**
+  String get readsTitle;
+
+  /// No description provided for @readsSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأ التسجيل {day}.'**
+  String readsSince(String day);
+
+  /// No description provided for @readsStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'وتوقف {day}.'**
+  String readsStopped(String day);
+
+  /// No description provided for @readsOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'والتسجيل متوقف الآن.'**
+  String get readsOff;
+
+  /// No description provided for @readsKeep.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, one{يُحفظ يوماً واحداً.} two{يُحفظ يومين.} few{يُحفظ {n} أيام.} many{يُحفظ {n} يوماً.} other{يُحفظ {n} يوم.}}'**
+  String readsKeep(int n);
+
+  /// No description provided for @readsNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُسجل له قراءة قبل قراءتك هذه.'**
+  String get readsNone;
+
+  /// No description provided for @readsGone.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب محذوف'**
+  String get readsGone;
+
+  /// No description provided for @readsSaw.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُرض له: {names}'**
+  String readsSaw(String names);
+
+  /// No description provided for @readsMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه أحدث القراءات، وقبلها غيرها في Hub على الويب.'**
+  String get readsMore;
+
+  /// No description provided for @recordKept.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقي على حاله'**
+  String get recordKept;
+
+  /// No description provided for @recordKeptHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُعيدت النسخة، إلا هذه الحقول.'**
+  String get recordKeptHint;
+
+  /// No description provided for @recordKeptAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتغير شيء: هذه الحقول لا تُستعاد من النسخة.'**
+  String get recordKeptAll;
 }
 
 class _AppLocalizationsDelegate

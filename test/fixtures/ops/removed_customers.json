@@ -1,0 +1,160 @@
+{
+    "data": {
+        "basis": [
+            "المرتجعُ لا يُطرح: ما رُدّ بعد البيع يبقى محسوباً بكميّته ومبلغه، لأن الأرقامَ من أوامر البيع لا من فواتيرها."
+        ],
+        "companies": [
+            {
+                "key": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+                "label": "شركة ألف"
+            }
+        ],
+        "company": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+        "lists": [
+            {
+                "key": "champions",
+                "label": "الأفضل"
+            },
+            {
+                "key": "cannot_lose",
+                "label": "لا يُحتمل فقدُهم"
+            },
+            {
+                "key": "loyal",
+                "label": "الأوفياء"
+            },
+            {
+                "key": "new",
+                "label": "جدد"
+            },
+            {
+                "key": "big_spender",
+                "label": "قليلو الأوامر كبارُها"
+            },
+            {
+                "key": "potential",
+                "label": "وفاءٌ محتمل"
+            },
+            {
+                "key": "attention",
+                "label": "يحتاجون متابعة"
+            },
+            {
+                "key": "at_risk",
+                "label": "معرَّضون للفقد"
+            },
+            {
+                "key": "lost",
+                "label": "مفقودون"
+            },
+            {
+                "key": "hibernating",
+                "label": "خاملون"
+            },
+            {
+                "key": "subscribed",
+                "label": "مشتركون"
+            },
+            {
+                "key": "lapsed",
+                "label": "توقّفوا عن الشراء بعد انتظام"
+            },
+            {
+                "key": "subs_active",
+                "label": "اشتراكات أودو: الجارية"
+            },
+            {
+                "key": "subs_renewing",
+                "label": "اشتراكات أودو: تنتهي مدّتُها قريباً"
+            },
+            {
+                "key": "subs_overdue",
+                "label": "اشتراكات أودو: فات موعدُ فاتورتها"
+            },
+            {
+                "key": "subs_started",
+                "label": "اشتراكات أودو: بدأت أو جُدّدت"
+            },
+            {
+                "key": "subs_ended",
+                "label": "اشتراكات أودو: انتهت"
+            },
+            {
+                "key": "subs_paused",
+                "label": "اشتراكات أودو: موقوفةٌ مؤقّتاً"
+            }
+        ],
+        "names_visible": true,
+        "as_of": null,
+        "notes": [],
+        "segments": {
+            "currency_label": null,
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "window": null,
+            "currency": null,
+            "customers": 0,
+            "total": null,
+            "segments": [],
+            "unnamed": null,
+            "cuts": null,
+            "cuts_currency": "KWD"
+        },
+        "lapsed": {
+            "currency_label": null,
+            "count": 0,
+            "important": 0,
+            "rows": [],
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "window": null,
+            "currency": null,
+            "regular": 0,
+            "irregular": 0,
+            "subscribed": 0
+        },
+        "subscriptions": {
+            "currency_label": null,
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "name": "اشتراكات أودو شهرياً",
+            "currency": null,
+            "monthly": null,
+            "monthly_reason": null,
+            "unpriced": 0,
+            "closed_undated": 0,
+            "period": null,
+            "soon_until": null,
+            "counts": {
+                "active": 0,
+                "renewing": 0,
+                "overdue": 0,
+                "started": 0,
+                "ended": 0,
+                "paused": 0
+            }
+        },
+        "followup": {
+            "task": null,
+            "taken": false,
+            "proposed": false,
+            "can_decide": true,
+            "draft": null,
+            "assignees": [
+                {
+                    "id": "4bccdd18-c462-46d8-8f3c-f2be2b840fd9",
+                    "name": "المالك"
+                },
+                {
+                    "id": "fd9be77e-7dff-4fc8-9116-3053c539d5fe",
+                    "name": "مشاهد"
+                },
+                {
+                    "id": "1d6e1409-8a5f-4309-9824-74c47cb5a717",
+                    "name": "موظفة"
+                }
+            ]
+        }
+    },
+    "request_id": "d6dd6417-8785-4378-aa45-c514c722e448"
+}

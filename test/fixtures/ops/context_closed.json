@@ -1,0 +1,24 @@
+{
+    "data": {
+        "user": {
+            "id": "e816cdb7-1773-46fc-b5a4-dd60e6e9c29e",
+            "is_owner": false
+        },
+        "companies": {
+            "restricted": true,
+            "active": null,
+            "count": 0,
+            "has_more": false,
+            "items": []
+        },
+        "clients": {
+            "restricted": false,
+            "active": null,
+            "count": 0,
+            "has_more": false,
+            "items": []
+        },
+        "company_notice": "لا شركة في نطاقك الآن. تُفتح لك شركةٌ يوم 2027-02-08."
+    },
+    "request_id": "618235e4-7619-418b-aaa2-263d94e9ff8b"
+}

@@ -160,14 +160,48 @@ class _RecordScreenState extends State<RecordScreen> {
       restorable: restore != null,
     );
     if (version == null || restore == null || !mounted) return;
+    J? back;
     await _guarded(
-      () => context.hub.modules.runAction(
-        widget.module,
-        widget.id,
-        restore,
-        input: {'version': version},
+      () async => back = J(
+        await context.hub.modules.runAction(
+          widget.module,
+          widget.id,
+          restore,
+          input: {'version': version},
+        ),
       ),
       context.l.actionDone,
+    );
+    // ما لم يعد إلى ما كان عليه يُقال بأسبابه، فلا يُظن أن النسخة عادت كلها.
+    final kept = back?.l('kept') ?? const <J>[];
+    if (kept.isEmpty || !mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.l),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(ctx.l.recordKept, style: ctx.text.titleLarge),
+              const SizedBox(height: Gap.xs),
+              Text(
+                (back?.b('changed') ?? true)
+                    ? ctx.l.recordKeptHint
+                    : ctx.l.recordKeptAll,
+                style: ctx.text.bodyMedium,
+              ),
+              for (final k in kept)
+                LynRow(
+                  title: k.str('label'),
+                  subtitle: k.str('why'),
+                  subtitleLines: 5,
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -270,6 +304,12 @@ class _RecordScreenState extends State<RecordScreen> {
                         .firstOrNull,
                   ),
                 ),
+                if (schema.reads)
+                  _menu(
+                    LynIcons.eye,
+                    l.readsTitle,
+                    () => showReads(context, widget.module, widget.id),
+                  ),
                 if (schema.can.d)
                   _menu(LynIcons.trash2, l.actionDelete, _delete),
               ],
@@ -762,6 +802,69 @@ Future<int?> showVersions(
             ),
         ],
       ),
+    ),
+  ),
+);
+
+/// من قرأ السجل: كل قارئ في ساعته وبابه وما عُرض له. ومتى بدأ التسجيل وما لا
+/// يشمله، فلا يُظن خلو القائمة أن أحداً لم يره.
+Future<void> showReads(
+  BuildContext context,
+  String module,
+  String id,
+) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  builder: (ctx) => SizedBox(
+    height: MediaQuery.sizeOf(ctx).height * .75,
+    child: LoadView<J>(
+      load: () => context.hub.extras.reads(module, id),
+      builder: (ctx, d, _) {
+        final l = ctx.l;
+        final all = d.l('reads');
+        String day(String key) => ctx.date(d.at(key)!.toLocal());
+        String names(J x, String key) =>
+            [for (final e in x.l(key)) e.str('label')].join('، ');
+        return LynList(
+          children: [
+            Text(l.readsTitle, style: ctx.text.titleLarge),
+            const SizedBox(height: Gap.xs),
+            Text(
+              [
+                if (d.at('since') != null) l.readsSince(day('since')),
+                if (!d.b('tracked'))
+                  d.at('until') != null
+                      ? l.readsStopped(day('until'))
+                      : l.readsOff,
+                if (d.has('keep_days')) l.readsKeep(d.i('keep_days')),
+              ].join(' '),
+              style: ctx.text.bodySmall,
+            ),
+            const SizedBox(height: Gap.m),
+            if (all.isEmpty)
+              Text(l.readsNone, style: ctx.text.bodyMedium)
+            else
+              for (final x in all)
+                LynRow(
+                  leading: LynAvatar(x.o('by').str('name'), size: 36),
+                  title: x.o('by').s('name') ?? l.readsGone,
+                  subtitle: [
+                    if (x.at('at') case final at?)
+                      '${ctx.date(at.toLocal())} ${ctx.clock(at.toLocal())}',
+                    if (x.l('doors').isNotEmpty) names(x, 'doors'),
+                    if (x.l('fields').isNotEmpty)
+                      l.readsSaw(names(x, 'fields')),
+                  ].join('\n'),
+                  subtitleLines: 60,
+                ),
+            if (d.b('more')) Text(l.readsMore, style: ctx.text.bodySmall),
+            if (d.s('not_recorded') case final not?) ...[
+              const SizedBox(height: Gap.m),
+              Text(not, style: ctx.text.bodySmall),
+            ],
+          ],
+        );
+      },
     ),
   ),
 );

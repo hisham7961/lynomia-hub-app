@@ -1,0 +1,16 @@
+{
+    "data": {
+        "module": "vault",
+        "id": "dead8662-0025-47ab-bddb-927a105e980c",
+        "action": "restore-version",
+        "version": 1,
+        "changed": true,
+        "kept": [
+            {
+                "label": "المعلومة السرية",
+                "why": "لا تحفظ النسخ إلا بصمة السر"
+            }
+        ]
+    },
+    "request_id": "f5d4e357-a4ff-489d-9505-a5975324a30a"
+}

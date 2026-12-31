@@ -125,6 +125,13 @@ class BootstrapRepository {
 
   final ApiClient api;
 
+  /// سبب خلو القوائم لمن لا شركة له الآن (انتهت منحته أو لم تبدأ)، كما قاله
+  /// الخادم. ويغيب لغيره ومن خادم أقدم.
+  Future<String?> companyNotice() async {
+    final said = (await api.getData('context'))['company_notice']?.toString();
+    return said == null || said.isEmpty ? null : said;
+  }
+
   String? _etag;
   Bootstrap? _cached;
 

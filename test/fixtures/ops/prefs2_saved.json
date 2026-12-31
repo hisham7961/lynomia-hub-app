@@ -1,0 +1,109 @@
+{
+    "data": {
+        "notify": {
+            "mute": [],
+            "channels": [
+                {
+                    "key": "push",
+                    "label": "الجوال",
+                    "closed": "لا جهازَ مسجَّلاً لك بعد. يبدأ الدفعُ حين تدخل من التطبيق."
+                },
+                {
+                    "key": "tg",
+                    "label": "تلجرام",
+                    "closed": "لم يُضبط بوتُ تلجرام في النظام."
+                },
+                {
+                    "key": "mail",
+                    "label": "البريد",
+                    "closed": "لم يُضبط بريدُ النظام."
+                }
+            ],
+            "types": [
+                {
+                    "key": "work",
+                    "label": "إسنادُ العمل ومواعيدُه",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "approval",
+                    "label": "الموافقات والتواقيع والإقرارات",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "dm",
+                    "label": "الرسائل المباشرة",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "mention",
+                    "label": "الإشارات والردود والتفاعلات",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "alert",
+                    "label": "تنبيهات الأعمال والأعطال",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "rule",
+                    "label": "قواعد التنبيه، على القنوات التي تحددها القاعدة",
+                    "locked": [],
+                    "on": [
+                        "push",
+                        "tg",
+                        "mail"
+                    ]
+                },
+                {
+                    "key": "digest",
+                    "label": "التقرير التنفيذي الدوري",
+                    "locked": [],
+                    "on": [
+                        "push",
+                        "tg"
+                    ]
+                },
+                {
+                    "key": "brief",
+                    "label": "موجز الأسبوع",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "security",
+                    "label": "الأمن",
+                    "locked": [
+                        "push"
+                    ],
+                    "on": [
+                        "push"
+                    ]
+                }
+            ],
+            "quiet": {
+                "on": false,
+                "from": 22,
+                "to": 7
+            }
+        }
+    },
+    "request_id": "b10090e4-3a26-4777-8bf2-7899c0b563b4"
+}

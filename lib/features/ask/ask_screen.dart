@@ -213,7 +213,7 @@ class _Turn extends StatelessWidget {
     final l = context.l;
     final c = context.lyn;
     final text = a.b('hidden')
-        ? l.askHidden
+        ? (a.s('hidden_note') ?? l.askHidden)
         : a.s('answer') ?? a.s('message') ?? a.s('failure') ?? '';
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.xl),

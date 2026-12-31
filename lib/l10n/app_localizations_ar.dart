@@ -5441,4 +5441,76 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get payBankMaybe => 'حساب المستند إن كان له';
+
+  @override
+  String get notifOnWeb => 'هذه الشاشة في Hub على الويب.';
+
+  @override
+  String get notifChannels => 'أين يصلك كل نوع';
+
+  @override
+  String get notifChannelsHint => 'الجرس في Hub يصله كل شيء. وهذه قنوات فوقه.';
+
+  @override
+  String notifLocked(String names) {
+    return '$names: لا يُطفأ لهذا النوع.';
+  }
+
+  @override
+  String notifQuiet(String from, String to) {
+    return 'ساعات الهدوء من $from إلى $to بتوقيت المنشأة: يتأجل الدفع إلى نهايتها، والحرج يصل في وقته.';
+  }
+
+  @override
+  String get readsTitle => 'من قرأ السجل';
+
+  @override
+  String readsSince(String day) {
+    return 'بدأ التسجيل $day.';
+  }
+
+  @override
+  String readsStopped(String day) {
+    return 'وتوقف $day.';
+  }
+
+  @override
+  String get readsOff => 'والتسجيل متوقف الآن.';
+
+  @override
+  String readsKeep(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'يُحفظ $n يوم.',
+      many: 'يُحفظ $n يوماً.',
+      few: 'يُحفظ $n أيام.',
+      two: 'يُحفظ يومين.',
+      one: 'يُحفظ يوماً واحداً.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readsNone => 'لم تُسجل له قراءة قبل قراءتك هذه.';
+
+  @override
+  String get readsGone => 'حساب محذوف';
+
+  @override
+  String readsSaw(String names) {
+    return 'عُرض له: $names';
+  }
+
+  @override
+  String get readsMore => 'هذه أحدث القراءات، وقبلها غيرها في Hub على الويب.';
+
+  @override
+  String get recordKept => 'بقي على حاله';
+
+  @override
+  String get recordKeptHint => 'استُعيدت النسخة، إلا هذه الحقول.';
+
+  @override
+  String get recordKeptAll => 'لم يتغير شيء: هذه الحقول لا تُستعاد من النسخة.';
 }

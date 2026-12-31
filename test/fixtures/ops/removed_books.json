@@ -1,0 +1,216 @@
+{
+    "data": {
+        "companies": [
+            {
+                "key": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+                "label": "شركة ألف"
+            }
+        ],
+        "periods": [
+            {
+                "key": "month",
+                "label": "الشهر حتى أمس"
+            },
+            {
+                "key": "last_month",
+                "label": "الشهر الماضي كاملاً"
+            },
+            {
+                "key": "days30",
+                "label": "آخر ٣٠ يوماً"
+            },
+            {
+                "key": "quarter",
+                "label": "الربع حتى أمس"
+            },
+            {
+                "key": "year",
+                "label": "السنة حتى أمس"
+            },
+            {
+                "key": "custom",
+                "label": "فترة أحدّدها"
+            }
+        ],
+        "comparisons": [
+            {
+                "key": "previous",
+                "label": "الفترة السابقة"
+            },
+            {
+                "key": "last_year",
+                "label": "الفترة نفسها من العام الماضي"
+            }
+        ],
+        "statements": [
+            {
+                "key": "profit",
+                "label": "قائمة الدخل",
+                "about": "من أين جاء الربحُ وأين ذهب"
+            },
+            {
+                "key": "balance",
+                "label": "الميزانية العموميّة",
+                "about": "ما للشركة وما عليها في نهاية يوم"
+            },
+            {
+                "key": "trial",
+                "label": "ميزان المراجعة",
+                "about": "كلُّ حسابٍ: رصيدُه وما تحرّك فيه"
+            },
+            {
+                "key": "cashflow",
+                "label": "حركة النقد",
+                "about": "ما الذي زاد النقدَ وما الذي نقّصه"
+            }
+        ],
+        "profit": {
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "kind": "profit",
+            "label": "الربح في الدفاتر",
+            "definition": "إيرادُ الدفاتر ناقصَ التكلفة والمصروفات، من القيود المرحّلة وحدها وبتاريخ القيد، بعملة دفاتر الشركة. وليس ما قُبض.",
+            "company_id": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+            "currency": null,
+            "decimals": null,
+            "period": {
+                "from": "2026-08-16",
+                "to": "2026-09-14",
+                "days": 30
+            },
+            "complete_through": null,
+            "notes": [],
+            "comparison": {
+                "mode": "previous",
+                "from": "2026-07-17",
+                "to": "2026-08-15",
+                "days": 30
+            },
+            "comparison_reason": null,
+            "figures": null,
+            "gaps": []
+        },
+        "receipts": {
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "kind": "receipts",
+            "label": "التحصيل",
+            "definition": "دفعاتٌ واردةٌ من العملاء، مرحّلةٌ أو مدفوعة، بيوم الدفع. لا تدخلها التحويلاتُ بين حسابات الشركة، ولا يُطرح منها ما رُدّ إلى العملاء.",
+            "company_id": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+            "currency": null,
+            "decimals": null,
+            "period": {
+                "from": "2026-08-16",
+                "to": "2026-09-14",
+                "days": 30
+            },
+            "complete_through": null,
+            "notes": [],
+            "comparison": {
+                "mode": "previous",
+                "from": "2026-07-17",
+                "to": "2026-08-15",
+                "days": 30
+            },
+            "comparison_reason": null,
+            "current": null,
+            "previous": null,
+            "delta": null,
+            "pct": null,
+            "pct_reason": null,
+            "direction": "unknown",
+            "count": null,
+            "unclassified": null
+        },
+        "cash": {
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "kind": "cash",
+            "label": "النقد في الدفتر",
+            "definition": "أرصدةُ حسابات الصندوق والبنوك كما هي في الدفتر، لا كما يقول كشفُ البنك.",
+            "company_id": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+            "currency": null,
+            "decimals": null,
+            "period": {
+                "from": "2026-09-14",
+                "to": "2026-09-14",
+                "days": 1
+            },
+            "complete_through": null,
+            "notes": [],
+            "as_of": "2026-09-14",
+            "total": null,
+            "accounts": [],
+            "weeks": []
+        },
+        "receivable": {
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "kind": "receivable",
+            "label": "المستحقُّ لنا",
+            "definition": "المتبقّي من سطور حسابات ذمم العملاء بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
+            "company_id": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+            "currency": null,
+            "decimals": null,
+            "period": {
+                "from": "2026-09-14",
+                "to": "2026-09-14",
+                "days": 1
+            },
+            "complete_through": null,
+            "notes": [],
+            "side": "receivable",
+            "as_of": "2026-09-14",
+            "total": null,
+            "overdue": null,
+            "unapplied": null,
+            "documents": null,
+            "parties": null,
+            "buckets": [],
+            "gaps": [],
+            "names": true,
+            "top": null
+        },
+        "payable": {
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "kind": "payable",
+            "label": "المستحقُّ علينا",
+            "definition": "المتبقّي من سطور حسابات ذمم المورّدين بعد التسويات المؤرّخة حتى ذلك اليوم. والعمرُ من تاريخ الاستحقاق، وإلا فمن تاريخ القيد.",
+            "company_id": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+            "currency": null,
+            "decimals": null,
+            "period": {
+                "from": "2026-09-14",
+                "to": "2026-09-14",
+                "days": 1
+            },
+            "complete_through": null,
+            "notes": [],
+            "side": "payable",
+            "as_of": "2026-09-14",
+            "total": null,
+            "overdue": null,
+            "unapplied": null,
+            "documents": null,
+            "parties": null,
+            "buckets": [],
+            "gaps": [],
+            "names": true,
+            "top": null
+        },
+        "filters": {
+            "company": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+            "period": "days30",
+            "compare": "previous",
+            "from": "2026-08-16",
+            "to": "2026-09-14",
+            "span": "days"
+        },
+        "filter_error": null,
+        "currency_label": null,
+        "names_visible": true,
+        "cash_visible": true
+    },
+    "request_id": "992f1893-79b5-4869-91ff-51d1afc9dc67"
+}

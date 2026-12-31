@@ -5444,4 +5444,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payBankMaybe => 'Document’s account, if any';
+
+  @override
+  String get notifOnWeb => 'This screen is in Hub on the web.';
+
+  @override
+  String get notifChannels => 'Where each type reaches you';
+
+  @override
+  String get notifChannelsHint =>
+      'The bell in Hub gets everything. These are extra channels.';
+
+  @override
+  String notifLocked(String names) {
+    return '$names: cannot be turned off for this type.';
+  }
+
+  @override
+  String notifQuiet(String from, String to) {
+    return 'Quiet hours from $from to $to, company time: pushes wait until they end; urgent ones arrive at once.';
+  }
+
+  @override
+  String get readsTitle => 'Who read this record';
+
+  @override
+  String readsSince(String day) {
+    return 'Recording started $day.';
+  }
+
+  @override
+  String readsStopped(String day) {
+    return 'It stopped $day.';
+  }
+
+  @override
+  String get readsOff => 'Recording is off now.';
+
+  @override
+  String readsKeep(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Kept for $n days.',
+      one: 'Kept for one day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readsNone => 'No reading was recorded before yours.';
+
+  @override
+  String get readsGone => 'Deleted account';
+
+  @override
+  String readsSaw(String names) {
+    return 'Saw: $names';
+  }
+
+  @override
+  String get readsMore =>
+      'These are the latest reads. Older ones are in Hub on the web.';
+
+  @override
+  String get recordKept => 'Left as it was';
+
+  @override
+  String get recordKeptHint =>
+      'The version was restored, except for these fields.';
+
+  @override
+  String get recordKeptAll =>
+      'Nothing changed: these fields are not restored from the version.';
 }

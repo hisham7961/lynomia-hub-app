@@ -1,0 +1,148 @@
+{
+    "data": {
+        "companies": [
+            {
+                "key": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+                "label": "شركة ألف"
+            }
+        ],
+        "metrics": [
+            {
+                "key": "sales.confirmed",
+                "label": "المبيعات المؤكدة",
+                "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
+                "by": [
+                    "product",
+                    "channel",
+                    "customer"
+                ]
+            },
+            {
+                "key": "sales.invoiced",
+                "label": "صافي المبيعات المفوترة",
+                "definition": "الفواتيرُ المرحّلة ناقصَ المرتجعات قبل الضريبة، بتاريخ الفاتورة، بلا إيصالات البيع.",
+                "by": [
+                    "product",
+                    "customer"
+                ]
+            }
+        ],
+        "periods": [
+            {
+                "key": "month",
+                "label": "الشهر حتى أمس"
+            },
+            {
+                "key": "last_month",
+                "label": "الشهر الماضي كاملاً"
+            },
+            {
+                "key": "days30",
+                "label": "آخر ٣٠ يوماً"
+            },
+            {
+                "key": "quarter",
+                "label": "الربع حتى أمس"
+            },
+            {
+                "key": "year",
+                "label": "السنة حتى أمس"
+            },
+            {
+                "key": "custom",
+                "label": "فترة أحدّدها"
+            }
+        ],
+        "comparisons": [
+            {
+                "key": "previous",
+                "label": "الفترة السابقة"
+            },
+            {
+                "key": "last_year",
+                "label": "الفترة نفسها من العام الماضي"
+            }
+        ],
+        "dimensions": [
+            {
+                "key": "product",
+                "label": "المنتج"
+            },
+            {
+                "key": "channel",
+                "label": "القناة"
+            },
+            {
+                "key": "customer",
+                "label": "العميل"
+            }
+        ],
+        "filters": {
+            "company": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+            "metric": "sales.confirmed",
+            "period": "days30",
+            "compare": "previous",
+            "by": "product",
+            "from": "2026-08-16",
+            "to": "2026-09-14",
+            "span": "days"
+        },
+        "filter_error": null,
+        "currency_label": null,
+        "answer": {
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "metric": "sales.confirmed",
+            "label": "المبيعات المؤكدة",
+            "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
+            "company_id": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+            "currency": null,
+            "decimals": null,
+            "period": {
+                "from": "2026-08-16",
+                "to": "2026-09-14",
+                "days": 30
+            },
+            "comparison": {
+                "mode": "previous",
+                "from": "2026-07-17",
+                "to": "2026-08-15",
+                "days": 30
+            },
+            "current": null,
+            "previous": null,
+            "delta": null,
+            "pct": null,
+            "pct_reason": null,
+            "direction": "unknown",
+            "by": "product",
+            "groups": [],
+            "groups_reason": null,
+            "complete_through": null,
+            "partial_day": false,
+            "notes": []
+        },
+        "followup": {
+            "task": null,
+            "taken": false,
+            "proposed": false,
+            "can_decide": true,
+            "draft": null,
+            "assignees": [
+                {
+                    "id": "4bccdd18-c462-46d8-8f3c-f2be2b840fd9",
+                    "name": "المالك"
+                },
+                {
+                    "id": "fd9be77e-7dff-4fc8-9116-3053c539d5fe",
+                    "name": "مشاهد"
+                },
+                {
+                    "id": "1d6e1409-8a5f-4309-9824-74c47cb5a717",
+                    "name": "موظفة"
+                }
+            ]
+        }
+    },
+    "request_id": "0b189dc6-8a62-4a99-aca5-c814b61ca7e8"
+}

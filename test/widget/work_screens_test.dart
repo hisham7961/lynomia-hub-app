@@ -204,6 +204,29 @@ void main() {
     expect(find.text('نص سري'), findsNothing);
   });
 
+  testWidgets('اسأل: سبب الحجب كما قاله الخادم', (tester) async {
+    await openAt(
+      tester,
+      '/ask?q=%D9%83%D9%85',
+      wire: (t) => t.onStream(
+        'POST ask/stream',
+        () => Stream.value(
+          sse('done', {
+            'data': {
+              'ok': true,
+              'hidden': true,
+              'hidden_note': 'بُنيت على شركة لم تعد في نطاقك',
+              'answer': 'نص سري',
+              'sources': <dynamic>[],
+            },
+          }),
+        ),
+      ),
+    );
+    expect(find.text('بُنيت على شركة لم تعد في نطاقك'), findsOneWidget);
+    expect(find.text('نص سري'), findsNothing);
+  });
+
   testWidgets('القناة: الرسالة تُنشر على قناتها', (tester) async {
     final h = await openAt(
       tester,

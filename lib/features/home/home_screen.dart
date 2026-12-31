@@ -20,7 +20,12 @@ import '../profile/prefs_repository.dart';
 import '../shell/app_shell.dart';
 import 'home_repository.dart';
 
-typedef HomeData = ({HomeSnapshot home, J? ops, List<PinTarget> pins});
+typedef HomeData = ({
+  HomeSnapshot home,
+  J? ops,
+  List<PinTarget> pins,
+  String? notice,
+});
 
 /// اللقطتان معاً — النظرة التشغيلية إضافة: غيابها (خادم أقدم/لا صلاحية) لا يُسقط البيت.
 Future<HomeData> fetchHome(BuildContext context) async {
@@ -31,7 +36,20 @@ Future<HomeData> fetchHome(BuildContext context) async {
     (p) => p.pinned,
     onError: (Object _) => const <PinTarget>[],
   );
-  return (home: await c.home.fetch(), ops: await ops, pins: await pins);
+  // من لا شركة في نطاقه الآن قوائمه كلها فارغة: يُقال السبب ومتى تُفتح.
+  final companies = c.account.bootstrap?.companies;
+  final notice = companies != null && companies.items.isEmpty
+      ? c.bootstrap.companyNotice().then<String?>(
+          (v) => v,
+          onError: (Object _) => null,
+        )
+      : Future<String?>.value();
+  return (
+    home: await c.home.fetch(),
+    ops: await ops,
+    pins: await pins,
+    notice: await notice,
+  );
 }
 
 class HomeScreen extends StatelessWidget {
@@ -101,6 +119,7 @@ class _Body extends StatelessWidget {
     final statuses = ops?.l('tasks_by_status') ?? const <J>[];
 
     final first = <Widget>[
+      if (data.notice case final why?) NoticeBar(why, icon: LynIcons.building2),
       _Turn(data: data, open: (p) => _open(context, p)),
       if (inbox.length > 1) ...[
         const SizedBox(height: Gap.s),

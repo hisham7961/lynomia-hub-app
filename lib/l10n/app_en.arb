@@ -2121,5 +2121,22 @@
   "proofWithdrawn": "Evidence withdrawn",
   "contDepHidden": "Recovery time hidden from you",
   "payBankMasked": "This document’s account is hidden from you. If it has one, the payment goes to it unless you choose another.",
-  "payBankMaybe": "Document’s account, if any"
+  "payBankMaybe": "Document’s account, if any",
+  "notifOnWeb": "This screen is in Hub on the web.",
+  "notifChannels": "Where each type reaches you",
+  "notifChannelsHint": "The bell in Hub gets everything. These are extra channels.",
+  "notifLocked": "{names}: cannot be turned off for this type.",
+  "notifQuiet": "Quiet hours from {from} to {to}, company time: pushes wait until they end; urgent ones arrive at once.",
+  "readsTitle": "Who read this record",
+  "readsSince": "Recording started {day}.",
+  "readsStopped": "It stopped {day}.",
+  "readsOff": "Recording is off now.",
+  "readsKeep": "{n, plural, one{Kept for one day.} other{Kept for {n} days.}}",
+  "readsNone": "No reading was recorded before yours.",
+  "readsGone": "Deleted account",
+  "readsSaw": "Saw: {names}",
+  "readsMore": "These are the latest reads. Older ones are in Hub on the web.",
+  "recordKept": "Left as it was",
+  "recordKeptHint": "The version was restored, except for these fields.",
+  "recordKeptAll": "Nothing changed: these fields are not restored from the version."
 }

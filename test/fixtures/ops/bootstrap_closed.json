@@ -1,0 +1,2089 @@
+{
+    "data": {
+        "user": {
+            "id": "e816cdb7-1773-46fc-b5a4-dd60e6e9c29e",
+            "name": "شخص dated@test.local",
+            "email": "dated@test.local",
+            "role": "دور dated@test.local",
+            "is_owner": false,
+            "account_type": "internal"
+        },
+        "memberships": [],
+        "context": {
+            "companies": {
+                "restricted": true,
+                "active": null,
+                "count": 0,
+                "has_more": false,
+                "items": []
+            },
+            "clients": {
+                "restricted": false,
+                "active": null,
+                "count": 0,
+                "has_more": false,
+                "items": []
+            }
+        },
+        "feature_flags": {
+            "can_approve": false,
+            "can_monitor": false,
+            "can_secrets": false,
+            "mfa_enrolled": false,
+            "restricted_company": true,
+            "restricted_client": false,
+            "is_client": false,
+            "can_ask": false,
+            "can_ask_waiting": false,
+            "collab_typing": true,
+            "collab_presence": true
+        },
+        "timezone": "Asia/Kuwait",
+        "versions": {
+            "app": "2.650.0",
+            "mobile_api": "1",
+            "schema": "c4b44955649c"
+        },
+        "unread_notifications": 2,
+        "nav": [
+            {
+                "g": "الكيانات",
+                "icon": "🏢",
+                "items": [
+                    {
+                        "key": "companies",
+                        "label": "الشركات"
+                    },
+                    {
+                        "key": "projects",
+                        "label": "المشاريع"
+                    },
+                    {
+                        "key": "clients",
+                        "label": "العملاء (CRM)"
+                    },
+                    {
+                        "key": "engagements",
+                        "label": "ارتباطات العملاء"
+                    },
+                    {
+                        "key": "services",
+                        "label": "الخدمات والمنتجات"
+                    },
+                    {
+                        "key": "brands",
+                        "label": "العلامات التجارية"
+                    },
+                    {
+                        "key": "competitors",
+                        "label": "المنافسون"
+                    }
+                ]
+            },
+            {
+                "g": "الأصول الرقمية",
+                "icon": "💠",
+                "items": [
+                    {
+                        "key": "apps",
+                        "label": "التطبيقات"
+                    },
+                    {
+                        "key": "code",
+                        "label": "الكود المصدري"
+                    },
+                    {
+                        "key": "websites",
+                        "label": "المواقع"
+                    },
+                    {
+                        "key": "domains",
+                        "label": "الدومينات"
+                    },
+                    {
+                        "key": "servers",
+                        "label": "السيرفرات"
+                    },
+                    {
+                        "key": "changes",
+                        "label": "التغييرات التقنية"
+                    },
+                    {
+                        "key": "accounts",
+                        "label": "حسابات المنصات"
+                    },
+                    {
+                        "key": "vault",
+                        "label": "الخزنة الآمنة"
+                    },
+                    {
+                        "key": "dbs",
+                        "label": "قواعد البيانات"
+                    },
+                    {
+                        "key": "apis",
+                        "label": "التكاملات و APIs"
+                    },
+                    {
+                        "key": "social",
+                        "label": "السوشال ميديا"
+                    },
+                    {
+                        "key": "posts",
+                        "label": "منشورات ومشاهدات"
+                    },
+                    {
+                        "key": "emails",
+                        "label": "البريد الإلكتروني"
+                    },
+                    {
+                        "key": "phones",
+                        "label": "أرقام الهواتف"
+                    },
+                    {
+                        "key": "carriers",
+                        "label": "مزوّدو الاتصالات"
+                    },
+                    {
+                        "key": "incidents",
+                        "label": "إدارة الحوادث التقنية"
+                    },
+                    {
+                        "key": "deploys",
+                        "label": "سجل النشر والإصدارات"
+                    },
+                    {
+                        "key": "deps",
+                        "label": "سجل الاعتماديات"
+                    }
+                ]
+            },
+            {
+                "g": "العمل",
+                "icon": "🗂️",
+                "items": [
+                    {
+                        "key": "tasks",
+                        "label": "المهام"
+                    },
+                    {
+                        "key": "designs",
+                        "label": "التصاميم"
+                    },
+                    {
+                        "key": "updates",
+                        "label": "تحديثات العمل"
+                    },
+                    {
+                        "key": "issues",
+                        "label": "المشاكل والمخاطر"
+                    },
+                    {
+                        "key": "tickets",
+                        "label": "تذاكر العملاء"
+                    },
+                    {
+                        "key": "meetings",
+                        "label": "الاجتماعات"
+                    },
+                    {
+                        "key": "decisions",
+                        "label": "سجل القرارات"
+                    },
+                    {
+                        "key": "approvals",
+                        "label": "الموافقات"
+                    },
+                    {
+                        "key": "okrs",
+                        "label": "الأهداف والنتائج (OKR)"
+                    },
+                    {
+                        "key": "krs",
+                        "label": "النتائج الرئيسية (KR)"
+                    },
+                    {
+                        "key": "feats",
+                        "label": "خطة العمل والمزايا"
+                    },
+                    {
+                        "key": "requests",
+                        "label": "الطلبات الواردة"
+                    }
+                ]
+            },
+            {
+                "g": "المالية والمشتريات",
+                "icon": "💰",
+                "items": [
+                    {
+                        "key": "fin",
+                        "label": "المحاسبة والفواتير"
+                    },
+                    {
+                        "key": "banks",
+                        "label": "البنوك والصناديق"
+                    },
+                    {
+                        "key": "quotes",
+                        "label": "عروض الأسعار"
+                    },
+                    {
+                        "key": "changeorders",
+                        "label": "أوامر التغيير"
+                    },
+                    {
+                        "key": "budgets",
+                        "label": "الميزانيات"
+                    },
+                    {
+                        "key": "subs",
+                        "label": "الاشتراكات والتجديدات"
+                    },
+                    {
+                        "key": "recur",
+                        "label": "المصروفات المتكررة"
+                    },
+                    {
+                        "key": "costc",
+                        "label": "مراكز التكلفة"
+                    },
+                    {
+                        "key": "entries",
+                        "label": "قيود اليومية"
+                    },
+                    {
+                        "key": "accounts2",
+                        "label": "دليل الحسابات"
+                    },
+                    {
+                        "key": "suppliers",
+                        "label": "الموردون"
+                    },
+                    {
+                        "key": "purchases",
+                        "label": "المشتريات"
+                    }
+                ]
+            },
+            {
+                "g": "الموارد البشرية",
+                "icon": "👥",
+                "items": [
+                    {
+                        "key": "hr",
+                        "label": "ملفات الموظفين"
+                    },
+                    {
+                        "key": "attend",
+                        "label": "الحضور والانصراف"
+                    },
+                    {
+                        "key": "leaves",
+                        "label": "الإجازات والطلبات"
+                    },
+                    {
+                        "key": "payroll",
+                        "label": "مسيّرات الرواتب"
+                    },
+                    {
+                        "key": "recruit",
+                        "label": "التوظيف"
+                    },
+                    {
+                        "key": "hrlog",
+                        "label": "سجلات الموظفين"
+                    },
+                    {
+                        "key": "skills",
+                        "label": "المهارات والشهادات"
+                    },
+                    {
+                        "key": "stations",
+                        "label": "المحطات"
+                    }
+                ]
+            },
+            {
+                "g": "العمليات الميدانية",
+                "icon": "🧭",
+                "items": [
+                    {
+                        "key": "hcps",
+                        "label": "مقدمو الرعاية الصحية"
+                    },
+                    {
+                        "key": "facilities",
+                        "label": "المنشآت الصحية"
+                    },
+                    {
+                        "key": "territories",
+                        "label": "المناطق الميدانية"
+                    },
+                    {
+                        "key": "terrassigns",
+                        "label": "إسناد المناطق"
+                    },
+                    {
+                        "key": "cycles",
+                        "label": "الدورات والحملات"
+                    },
+                    {
+                        "key": "visits",
+                        "label": "الزيارات"
+                    }
+                ]
+            },
+            {
+                "g": "الأصول والعقود",
+                "icon": "📦",
+                "items": [
+                    {
+                        "key": "products",
+                        "label": "سجل المنتجات"
+                    },
+                    {
+                        "key": "assets",
+                        "label": "الأصول والعهد"
+                    },
+                    {
+                        "key": "assetlog",
+                        "label": "سجل الصيانة"
+                    },
+                    {
+                        "key": "stock",
+                        "label": "المخزون"
+                    },
+                    {
+                        "key": "stockmv",
+                        "label": "حركات المخزون"
+                    },
+                    {
+                        "key": "contracts",
+                        "label": "العقود والالتزامات"
+                    },
+                    {
+                        "key": "obligations",
+                        "label": "التزامات العقود"
+                    },
+                    {
+                        "key": "ip",
+                        "label": "الملكية الفكرية"
+                    },
+                    {
+                        "key": "compliance",
+                        "label": "سجل الامتثال"
+                    }
+                ]
+            },
+            {
+                "g": "المعرفة والملفات",
+                "icon": "📚",
+                "items": [
+                    {
+                        "key": "kb",
+                        "label": "قاعدة المعرفة والسياسات"
+                    },
+                    {
+                        "key": "files",
+                        "label": "الملفات والمستندات"
+                    },
+                    {
+                        "key": "rules",
+                        "label": "قواعد التنبيه"
+                    },
+                    {
+                        "key": "policies",
+                        "label": "السياسات والإقرارات"
+                    },
+                    {
+                        "key": "policyacks",
+                        "label": "إقرارات السياسات"
+                    },
+                    {
+                        "key": "media",
+                        "label": "مركز الإعلام"
+                    },
+                    {
+                        "key": "events",
+                        "label": "الأحداث والمعارض"
+                    },
+                    {
+                        "key": "plans",
+                        "label": "الباقات والتسعير"
+                    },
+                    {
+                        "key": "ideas",
+                        "label": "مركز الابتكار"
+                    }
+                ]
+            }
+        ],
+        "ia": {
+            "surfaces": [
+                {
+                    "key": "home",
+                    "label": "الرئيسية",
+                    "icon": "🏠",
+                    "sections": [
+                        {
+                            "key": "dashboard",
+                            "label": "لوحة التحكم",
+                            "destinations": [
+                                {
+                                    "label": "لوحة التحكم",
+                                    "type": "personal",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "dashboard"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "discovery",
+                            "label": "البحث وخريطة النظام",
+                            "destinations": [
+                                {
+                                    "label": "البحث الموحّد",
+                                    "type": "personal",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "search"
+                                },
+                                {
+                                    "label": "بحث سريع",
+                                    "type": "personal",
+                                    "importance": "advanced",
+                                    "mobile": "suitable",
+                                    "route": "search.mini"
+                                },
+                                {
+                                    "label": "خريطة النظام",
+                                    "type": "system",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "system-map"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "mywork",
+                    "label": "مهامّي",
+                    "icon": "✅",
+                    "sections": [
+                        {
+                            "key": "daily",
+                            "label": "يومي",
+                            "destinations": [
+                                {
+                                    "label": "☀️ تشغيل اليوم",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "morning"
+                                },
+                                {
+                                    "label": "🔔 ينتهي قريباً",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "alerts"
+                                },
+                                {
+                                    "label": "📅 التقويم",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "calendar"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "tasks",
+                            "label": "مهامّي وموافقاتي",
+                            "destinations": [
+                                {
+                                    "label": "💡 اقتراحات الذكاء",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "ai.proposals"
+                                },
+                                {
+                                    "label": "المهام",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "tasks",
+                                    "route": "m.index",
+                                    "args": [
+                                        "tasks"
+                                    ]
+                                },
+                                {
+                                    "label": "الموافقات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "approvals",
+                                    "route": "m.index",
+                                    "args": [
+                                        "approvals"
+                                    ]
+                                },
+                                {
+                                    "label": "المشاكل والمخاطر",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "issues",
+                                    "route": "m.index",
+                                    "args": [
+                                        "issues"
+                                    ]
+                                },
+                                {
+                                    "label": "الطلبات الواردة",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "requests",
+                                    "route": "m.index",
+                                    "args": [
+                                        "requests"
+                                    ]
+                                },
+                                {
+                                    "label": "اللوحات",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "boards.index"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "messages",
+                            "label": "رسائلي",
+                            "destinations": [
+                                {
+                                    "label": "💬 مركز التواصل",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "collab.center"
+                                },
+                                {
+                                    "label": "💬 الرسائل",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "dm.inbox"
+                                },
+                                {
+                                    "label": "المجموعات",
+                                    "type": "personal",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "groups.index"
+                                },
+                                {
+                                    "label": "المحادثات",
+                                    "type": "personal",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "conversations.index"
+                                },
+                                {
+                                    "label": "📣 قناة الفريق",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "feed"
+                                },
+                                {
+                                    "label": "المحفوظات",
+                                    "type": "personal",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "saved.index"
+                                },
+                                {
+                                    "label": "بحثُ الرسائل",
+                                    "type": "personal",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "search.messages"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "inbox",
+                            "label": "صندوقي",
+                            "destinations": [
+                                {
+                                    "label": "📥 صندوق الوثائق",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "inboxdocs.index"
+                                },
+                                {
+                                    "label": "الإشعارات",
+                                    "type": "personal",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "notifications.index"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "account",
+                            "label": "حسابي",
+                            "destinations": [
+                                {
+                                    "label": "👤 بوابتي",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "portal.me"
+                                },
+                                {
+                                    "label": "ملفّي الشخصي",
+                                    "type": "personal",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "profile.edit"
+                                },
+                                {
+                                    "label": "التخصيص",
+                                    "type": "personal",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "prefs.edit"
+                                },
+                                {
+                                    "label": "أماني وجلساتي",
+                                    "type": "personal",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "mysec.index"
+                                },
+                                {
+                                    "label": "تأكيد الهوية",
+                                    "type": "personal",
+                                    "importance": "advanced",
+                                    "mobile": "suitable",
+                                    "route": "stepup.show"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "domains": [
+                {
+                    "key": "entities",
+                    "label": "الكيانات والعلاقات",
+                    "icon": "🏢",
+                    "plane": "work",
+                    "sections": [
+                        {
+                            "key": "companies",
+                            "label": "الشركات والمشاريع",
+                            "destinations": [
+                                {
+                                    "label": "الشركات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "companies",
+                                    "route": "m.index",
+                                    "args": [
+                                        "companies"
+                                    ]
+                                },
+                                {
+                                    "label": "المشاريع",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "projects",
+                                    "route": "m.index",
+                                    "args": [
+                                        "projects"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "crm",
+                            "label": "العملاء والـCRM",
+                            "destinations": [
+                                {
+                                    "label": "العملاء (CRM)",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "clients",
+                                    "route": "m.index",
+                                    "args": [
+                                        "clients"
+                                    ]
+                                },
+                                {
+                                    "label": "ارتباطات العملاء",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "engagements",
+                                    "route": "m.index",
+                                    "args": [
+                                        "engagements"
+                                    ]
+                                },
+                                {
+                                    "label": "رحلة العميل",
+                                    "type": "entity",
+                                    "importance": "advanced",
+                                    "mobile": "suitable",
+                                    "route": "journey"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "offerings",
+                            "label": "العروض والعلامات",
+                            "destinations": [
+                                {
+                                    "label": "الخدمات والمنتجات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "services",
+                                    "route": "m.index",
+                                    "args": [
+                                        "services"
+                                    ]
+                                },
+                                {
+                                    "label": "العلامات التجارية",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "brands",
+                                    "route": "m.index",
+                                    "args": [
+                                        "brands"
+                                    ]
+                                },
+                                {
+                                    "label": "المنافسون",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "competitors",
+                                    "route": "m.index",
+                                    "args": [
+                                        "competitors"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "relationships",
+                            "label": "الأثر والعلاقات",
+                            "destinations": [
+                                {
+                                    "label": "مستكشف العلاقات",
+                                    "type": "center",
+                                    "importance": "advanced",
+                                    "mobile": "suitable",
+                                    "route": "graph.explore"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "work",
+                    "label": "العمل والتسليم",
+                    "icon": "🗂️",
+                    "plane": "work",
+                    "sections": [
+                        {
+                            "key": "exec",
+                            "label": "المهام والتنفيذ",
+                            "destinations": [
+                                {
+                                    "label": "المهام",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "tasks",
+                                    "route": "m.index",
+                                    "args": [
+                                        "tasks"
+                                    ]
+                                },
+                                {
+                                    "label": "تحديثات العمل",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "updates",
+                                    "route": "m.index",
+                                    "args": [
+                                        "updates"
+                                    ]
+                                },
+                                {
+                                    "label": "📊 مركز التقارير اليومية",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "reports.index"
+                                },
+                                {
+                                    "label": "📥 تقارير للمراجعة",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "reports.review"
+                                },
+                                {
+                                    "label": "📁 تقارير حسب المشروع",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "reports.projects"
+                                },
+                                {
+                                    "label": "📈 تقارير الأداء",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "reports.performance"
+                                },
+                                {
+                                    "label": "🗓️ الحضور الشهري",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "reports.monthly"
+                                },
+                                {
+                                    "label": "التصاميم",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "designs",
+                                    "route": "m.index",
+                                    "args": [
+                                        "designs"
+                                    ]
+                                },
+                                {
+                                    "label": "المشاكل والمخاطر",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "issues",
+                                    "route": "m.index",
+                                    "args": [
+                                        "issues"
+                                    ]
+                                },
+                                {
+                                    "label": "اللوحات",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "boards.index"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "support",
+                            "label": "التذاكر والدعم",
+                            "destinations": [
+                                {
+                                    "label": "تذاكر العملاء",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "tickets",
+                                    "route": "m.index",
+                                    "args": [
+                                        "tickets"
+                                    ]
+                                },
+                                {
+                                    "label": "🎫 لوحة الدعم",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "support"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "meetings",
+                            "label": "الاجتماعات والقرارات",
+                            "destinations": [
+                                {
+                                    "label": "الاجتماعات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "meetings",
+                                    "route": "m.index",
+                                    "args": [
+                                        "meetings"
+                                    ]
+                                },
+                                {
+                                    "label": "سجل القرارات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "decisions",
+                                    "route": "m.index",
+                                    "args": [
+                                        "decisions"
+                                    ]
+                                },
+                                {
+                                    "label": "الموافقات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "approvals",
+                                    "route": "m.index",
+                                    "args": [
+                                        "approvals"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "goals",
+                            "label": "الأهداف والخطة",
+                            "destinations": [
+                                {
+                                    "label": "الأهداف والنتائج (OKR)",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "okrs",
+                                    "route": "m.index",
+                                    "args": [
+                                        "okrs"
+                                    ]
+                                },
+                                {
+                                    "label": "النتائج الرئيسية (KR)",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "krs",
+                                    "route": "m.index",
+                                    "args": [
+                                        "krs"
+                                    ]
+                                },
+                                {
+                                    "label": "🎯 لوحة الأهداف",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "okrs.board"
+                                },
+                                {
+                                    "label": "خطة العمل والمزايا",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "feats",
+                                    "route": "m.index",
+                                    "args": [
+                                        "feats"
+                                    ]
+                                },
+                                {
+                                    "label": "🛤️ مسار التسليم",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "delivery"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "requests",
+                            "label": "الطلبات والإشراف",
+                            "destinations": [
+                                {
+                                    "label": "الطلبات الواردة",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "requests",
+                                    "route": "m.index",
+                                    "args": [
+                                        "requests"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "finance",
+                    "label": "المالية والمشتريات",
+                    "icon": "💰",
+                    "plane": "work",
+                    "sections": [
+                        {
+                            "key": "invoices",
+                            "label": "الفواتير والمحاسبة",
+                            "destinations": [
+                                {
+                                    "label": "المحاسبة والفواتير",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "fin",
+                                    "route": "m.index",
+                                    "args": [
+                                        "fin"
+                                    ]
+                                },
+                                {
+                                    "label": "قيود اليومية",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "entries",
+                                    "route": "m.index",
+                                    "args": [
+                                        "entries"
+                                    ]
+                                },
+                                {
+                                    "label": "دليل الحسابات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "accounts2",
+                                    "route": "m.index",
+                                    "args": [
+                                        "accounts2"
+                                    ]
+                                },
+                                {
+                                    "label": "البنوك والصناديق",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "banks",
+                                    "route": "m.index",
+                                    "args": [
+                                        "banks"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "quotes",
+                            "label": "العروض وأوامر التغيير",
+                            "destinations": [
+                                {
+                                    "label": "عروض الأسعار",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "quotes",
+                                    "route": "m.index",
+                                    "args": [
+                                        "quotes"
+                                    ]
+                                },
+                                {
+                                    "label": "أوامر التغيير",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "changeorders",
+                                    "route": "m.index",
+                                    "args": [
+                                        "changeorders"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "budgets",
+                            "label": "الميزانيات والتكاليف",
+                            "destinations": [
+                                {
+                                    "label": "الميزانيات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "budgets",
+                                    "route": "m.index",
+                                    "args": [
+                                        "budgets"
+                                    ]
+                                },
+                                {
+                                    "label": "مراكز التكلفة",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "costc",
+                                    "route": "m.index",
+                                    "args": [
+                                        "costc"
+                                    ]
+                                },
+                                {
+                                    "label": "المصروفات المتكررة",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "recur",
+                                    "route": "m.index",
+                                    "args": [
+                                        "recur"
+                                    ]
+                                },
+                                {
+                                    "label": "الاشتراكات والتجديدات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "subs",
+                                    "route": "m.index",
+                                    "args": [
+                                        "subs"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "procurement",
+                            "label": "المشتريات والموردون",
+                            "destinations": [
+                                {
+                                    "label": "الموردون",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "suppliers",
+                                    "route": "m.index",
+                                    "args": [
+                                        "suppliers"
+                                    ]
+                                },
+                                {
+                                    "label": "المشتريات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "purchases",
+                                    "route": "m.index",
+                                    "args": [
+                                        "purchases"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "reports",
+                            "label": "التقارير والتسعير",
+                            "destinations": [
+                                {
+                                    "label": "📊 التقارير المالية",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "reports.finance"
+                                },
+                                {
+                                    "label": "كلُّ التقارير",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "reportcenter.index"
+                                },
+                                {
+                                    "label": "💳 الباقات والتسعير",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "pricing"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "hr",
+                    "label": "الموظفون والموارد البشرية",
+                    "icon": "👥",
+                    "plane": "work",
+                    "sections": [
+                        {
+                            "key": "files",
+                            "label": "ملفات الموظفين",
+                            "destinations": [
+                                {
+                                    "label": "ملفات الموظفين",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "hr",
+                                    "route": "m.index",
+                                    "args": [
+                                        "hr"
+                                    ]
+                                },
+                                {
+                                    "label": "سجلات الموظفين",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "hrlog",
+                                    "route": "m.index",
+                                    "args": [
+                                        "hrlog"
+                                    ]
+                                },
+                                {
+                                    "label": "المهارات والشهادات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "skills",
+                                    "route": "m.index",
+                                    "args": [
+                                        "skills"
+                                    ]
+                                },
+                                {
+                                    "label": "👥 دليل الفريق",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "team"
+                                },
+                                {
+                                    "label": "🪪 الموظفون وحساباتهم",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "staff.index"
+                                },
+                                {
+                                    "label": "ملفّ موظّف",
+                                    "type": "entity",
+                                    "importance": "advanced",
+                                    "mobile": "suitable",
+                                    "route": "portal.employee"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "attendance",
+                            "label": "الحضور والإجازات",
+                            "destinations": [
+                                {
+                                    "label": "الحضور والانصراف",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "attend",
+                                    "route": "m.index",
+                                    "args": [
+                                        "attend"
+                                    ]
+                                },
+                                {
+                                    "label": "الإجازات والطلبات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "leaves",
+                                    "route": "m.index",
+                                    "args": [
+                                        "leaves"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "payroll",
+                            "label": "الرواتب والتوظيف",
+                            "destinations": [
+                                {
+                                    "label": "مسيّرات الرواتب",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "payroll",
+                                    "route": "m.index",
+                                    "args": [
+                                        "payroll"
+                                    ]
+                                },
+                                {
+                                    "label": "التوظيف",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "recruit",
+                                    "route": "m.index",
+                                    "args": [
+                                        "recruit"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "workforce",
+                            "label": "القوى والأداء",
+                            "destinations": [
+                                {
+                                    "label": "المحطات (مقاعد الموظفين)",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "stations",
+                                    "route": "m.index",
+                                    "args": [
+                                        "stations"
+                                    ]
+                                },
+                                {
+                                    "label": "🕗 فريقي اليوم",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "workforce.team"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "digital",
+                    "label": "التقنية والبنية الرقمية",
+                    "icon": "💠",
+                    "plane": "work",
+                    "sections": [
+                        {
+                            "key": "apps",
+                            "label": "التطبيقات والكود",
+                            "destinations": [
+                                {
+                                    "label": "التطبيقات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "apps",
+                                    "route": "m.index",
+                                    "args": [
+                                        "apps"
+                                    ]
+                                },
+                                {
+                                    "label": "الكود المصدري",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "code",
+                                    "route": "m.index",
+                                    "args": [
+                                        "code"
+                                    ]
+                                },
+                                {
+                                    "label": "سجل النشر والإصدارات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "deploys",
+                                    "route": "m.index",
+                                    "args": [
+                                        "deploys"
+                                    ]
+                                },
+                                {
+                                    "label": "سجل الاعتماديات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "deps",
+                                    "route": "m.index",
+                                    "args": [
+                                        "deps"
+                                    ]
+                                },
+                                {
+                                    "label": "التغييرات التقنية",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "changes",
+                                    "route": "m.index",
+                                    "args": [
+                                        "changes"
+                                    ]
+                                },
+                                {
+                                    "label": "🌿 مركز الكود",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "code.center"
+                                },
+                                {
+                                    "label": "🔗 التطبيقات والمشاريع",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "appsprojects"
+                                },
+                                {
+                                    "label": "مركز التطبيق",
+                                    "type": "entity",
+                                    "importance": "advanced",
+                                    "mobile": "suitable",
+                                    "route": "apps.center"
+                                },
+                                {
+                                    "label": "أودو للمشروع",
+                                    "type": "entity",
+                                    "importance": "advanced",
+                                    "mobile": "suitable",
+                                    "route": "odoo.project"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "infra",
+                            "label": "البنية التحتية",
+                            "destinations": [
+                                {
+                                    "label": "السيرفرات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "servers",
+                                    "route": "m.index",
+                                    "args": [
+                                        "servers"
+                                    ]
+                                },
+                                {
+                                    "label": "الدومينات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "domains",
+                                    "route": "m.index",
+                                    "args": [
+                                        "domains"
+                                    ]
+                                },
+                                {
+                                    "label": "المواقع",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "websites",
+                                    "route": "m.index",
+                                    "args": [
+                                        "websites"
+                                    ]
+                                },
+                                {
+                                    "label": "قواعد البيانات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "dbs",
+                                    "route": "m.index",
+                                    "args": [
+                                        "dbs"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "accounts",
+                            "label": "الحسابات والاتصالات",
+                            "destinations": [
+                                {
+                                    "label": "حسابات المنصات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "accounts",
+                                    "route": "m.index",
+                                    "args": [
+                                        "accounts"
+                                    ]
+                                },
+                                {
+                                    "label": "البريد الإلكتروني",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "emails",
+                                    "route": "m.index",
+                                    "args": [
+                                        "emails"
+                                    ]
+                                },
+                                {
+                                    "label": "أرقام الهواتف",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "phones",
+                                    "route": "m.index",
+                                    "args": [
+                                        "phones"
+                                    ]
+                                },
+                                {
+                                    "label": "مزوّدو الاتصالات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "carriers",
+                                    "route": "m.index",
+                                    "args": [
+                                        "carriers"
+                                    ]
+                                },
+                                {
+                                    "label": "الخزنة الآمنة",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "vault",
+                                    "route": "m.index",
+                                    "args": [
+                                        "vault"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "integrations",
+                            "label": "التكاملات والحوادث",
+                            "destinations": [
+                                {
+                                    "label": "التكاملات و APIs",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "apis",
+                                    "route": "m.index",
+                                    "args": [
+                                        "apis"
+                                    ]
+                                },
+                                {
+                                    "label": "إدارة الحوادث التقنية",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "incidents",
+                                    "route": "m.index",
+                                    "args": [
+                                        "incidents"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "social",
+                            "label": "السوشال والرقمنة",
+                            "destinations": [
+                                {
+                                    "label": "السوشال ميديا",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "social",
+                                    "route": "m.index",
+                                    "args": [
+                                        "social"
+                                    ]
+                                },
+                                {
+                                    "label": "منشورات ومشاهدات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "posts",
+                                    "route": "m.index",
+                                    "args": [
+                                        "posts"
+                                    ]
+                                },
+                                {
+                                    "label": "📣 مركز السوشال",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "social.index"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "legalws",
+                    "label": "الأصول والعقود والامتثال",
+                    "icon": "📜",
+                    "plane": "work",
+                    "sections": [
+                        {
+                            "key": "assets",
+                            "label": "الأصول والعهد",
+                            "destinations": [
+                                {
+                                    "label": "الأصول والعهد",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "assets",
+                                    "route": "m.index",
+                                    "args": [
+                                        "assets"
+                                    ]
+                                },
+                                {
+                                    "label": "سجل الصيانة",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "assetlog",
+                                    "route": "m.index",
+                                    "args": [
+                                        "assetlog"
+                                    ]
+                                },
+                                {
+                                    "label": "🏷️ كتالوج العهد",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "custody.catalog"
+                                },
+                                {
+                                    "label": "💼 العهدة ودورة الحياة",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "assets.life"
+                                },
+                                {
+                                    "label": "📷 مركز الهوية والمسح",
+                                    "type": "center",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "route": "identity.center"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "inventory",
+                            "label": "المخزون والمنتجات",
+                            "destinations": [
+                                {
+                                    "label": "سجل المنتجات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "products",
+                                    "route": "m.index",
+                                    "args": [
+                                        "products"
+                                    ]
+                                },
+                                {
+                                    "label": "المخزون",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "stock",
+                                    "route": "m.index",
+                                    "args": [
+                                        "stock"
+                                    ]
+                                },
+                                {
+                                    "label": "حركات المخزون",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "stockmv",
+                                    "route": "m.index",
+                                    "args": [
+                                        "stockmv"
+                                    ]
+                                },
+                                {
+                                    "label": "مركز الجرد",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "inventory.center"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "contracts",
+                            "label": "العقود والتوقيع",
+                            "destinations": [
+                                {
+                                    "label": "العقود والالتزامات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "contracts",
+                                    "route": "m.index",
+                                    "args": [
+                                        "contracts"
+                                    ]
+                                },
+                                {
+                                    "label": "التزامات العقود",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "obligations",
+                                    "route": "m.index",
+                                    "args": [
+                                        "obligations"
+                                    ]
+                                },
+                                {
+                                    "label": "⚖️ القانوني",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "legal"
+                                },
+                                {
+                                    "label": "✍️ توقيع العقود",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "web-only",
+                                    "route": "esign.index"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "compliance",
+                            "label": "الملكية والامتثال",
+                            "destinations": [
+                                {
+                                    "label": "الملكية الفكرية",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "ip",
+                                    "route": "m.index",
+                                    "args": [
+                                        "ip"
+                                    ]
+                                },
+                                {
+                                    "label": "سجل الامتثال",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "compliance",
+                                    "route": "m.index",
+                                    "args": [
+                                        "compliance"
+                                    ]
+                                },
+                                {
+                                    "label": "⚖️ الامتثال والالتزامات",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "compliance.board"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "fieldops",
+                    "label": "العمليات الميدانية",
+                    "icon": "🧭",
+                    "plane": "work",
+                    "sections": [
+                        {
+                            "key": "network",
+                            "label": "الشبكة الميدانية",
+                            "destinations": [
+                                {
+                                    "label": "مقدمو الرعاية الصحية",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "hcps",
+                                    "route": "m.index",
+                                    "args": [
+                                        "hcps"
+                                    ]
+                                },
+                                {
+                                    "label": "المنشآت الصحية",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "facilities",
+                                    "route": "m.index",
+                                    "args": [
+                                        "facilities"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "territories",
+                            "label": "المناطق والتغطية",
+                            "destinations": [
+                                {
+                                    "label": "المناطق الميدانية",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "territories",
+                                    "route": "m.index",
+                                    "args": [
+                                        "territories"
+                                    ]
+                                },
+                                {
+                                    "label": "إسناد المناطق",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "terrassigns",
+                                    "route": "m.index",
+                                    "args": [
+                                        "terrassigns"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "cycles",
+                            "label": "الدورات والزيارات",
+                            "destinations": [
+                                {
+                                    "label": "الدورات والحملات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "cycles",
+                                    "route": "m.index",
+                                    "args": [
+                                        "cycles"
+                                    ]
+                                },
+                                {
+                                    "label": "الزيارات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "visits",
+                                    "route": "m.index",
+                                    "args": [
+                                        "visits"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "knowledge",
+                    "label": "المعرفة والمستندات",
+                    "icon": "📚",
+                    "plane": "work",
+                    "sections": [
+                        {
+                            "key": "kb",
+                            "label": "قاعدة المعرفة",
+                            "destinations": [
+                                {
+                                    "label": "قاعدة المعرفة والسياسات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "kb",
+                                    "route": "m.index",
+                                    "args": [
+                                        "kb"
+                                    ]
+                                },
+                                {
+                                    "label": "مركز الابتكار",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "ideas",
+                                    "route": "m.index",
+                                    "args": [
+                                        "ideas"
+                                    ]
+                                },
+                                {
+                                    "label": "💡 مركز الابتكار",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "innovation"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "files",
+                            "label": "الملفات والمستندات",
+                            "destinations": [
+                                {
+                                    "label": "الملفات والمستندات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "files",
+                                    "route": "m.index",
+                                    "args": [
+                                        "files"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "policies",
+                            "label": "السياسات والإقرارات",
+                            "destinations": [
+                                {
+                                    "label": "السياسات والإقرارات",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "policies",
+                                    "route": "m.index",
+                                    "args": [
+                                        "policies"
+                                    ]
+                                },
+                                {
+                                    "label": "إقرارات السياسات",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "policyacks",
+                                    "route": "m.index",
+                                    "args": [
+                                        "policyacks"
+                                    ]
+                                },
+                                {
+                                    "label": "📜 السياسات والإقرارات",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "policies.board"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "media",
+                            "label": "الإعلام والفعاليات",
+                            "destinations": [
+                                {
+                                    "label": "مركز الإعلام",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "media",
+                                    "route": "m.index",
+                                    "args": [
+                                        "media"
+                                    ]
+                                },
+                                {
+                                    "label": "الأحداث والمعارض",
+                                    "type": "module",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "module": "events",
+                                    "route": "m.index",
+                                    "args": [
+                                        "events"
+                                    ]
+                                },
+                                {
+                                    "label": "📣 مركز الإعلام",
+                                    "type": "center",
+                                    "importance": "primary",
+                                    "mobile": "suitable",
+                                    "route": "media.center"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "alerts",
+                            "label": "التنبيهات والباقات",
+                            "destinations": [
+                                {
+                                    "label": "قواعد التنبيه",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "rules",
+                                    "route": "m.index",
+                                    "args": [
+                                        "rules"
+                                    ]
+                                },
+                                {
+                                    "label": "الباقات والتسعير",
+                                    "type": "module",
+                                    "importance": "secondary",
+                                    "mobile": "suitable",
+                                    "module": "plans",
+                                    "route": "m.index",
+                                    "args": [
+                                        "plans"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "schema_version": "c4b44955649c",
+        "server_time": "2027-02-05T10:00:00+03:00"
+    },
+    "request_id": "1c6b6703-9ce1-41be-9a8e-98557f35089f"
+}

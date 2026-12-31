@@ -1,0 +1,115 @@
+{
+    "data": {
+        "basis": [
+            "الكميّاتُ بوحدة القياس المسجَّلة للصنف في أودو، وما بيع أو طُلب بوحدةٍ أخرى من فئتها حُوّل إليها بمعامل أودو. وما لا معاملَ له فصنفُه غيرُ معلوم: بلا معدّلٍ ولا اقتراح.",
+            "المرتجعُ لا يُطرح: ما رُدّ بعد البيع يبقى محسوباً بكميّته ومبلغه، لأن الأرقامَ من أوامر البيع لا من فواتيرها."
+        ],
+        "companies": [
+            {
+                "key": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+                "label": "شركة ألف"
+            }
+        ],
+        "company": "05004b9e-4a92-4de9-8de8-7816fbf4ee31",
+        "states": [
+            {
+                "key": "needs",
+                "label": "يحتاج قراراً"
+            },
+            {
+                "key": "out",
+                "label": "نفد"
+            },
+            {
+                "key": "short",
+                "label": "ينفد قبل وصول التوريد"
+            },
+            {
+                "key": "reorder",
+                "label": "حان طلبُه"
+            },
+            {
+                "key": "ok",
+                "label": "يكفي"
+            },
+            {
+                "key": "idle",
+                "label": "لا بيعَ حديثاً"
+            },
+            {
+                "key": "unknown",
+                "label": "غيرُ معلوم"
+            },
+            {
+                "key": "all",
+                "label": "كلُّ الأصناف"
+            }
+        ],
+        "items": [],
+        "count": 0,
+        "page": 1,
+        "pages": 1,
+        "followup": {
+            "task": null,
+            "taken": false,
+            "proposed": false,
+            "can_decide": true,
+            "draft": null,
+            "assignees": [
+                {
+                    "id": "4bccdd18-c462-46d8-8f3c-f2be2b840fd9",
+                    "name": "المالك"
+                },
+                {
+                    "id": "fd9be77e-7dff-4fc8-9116-3053c539d5fe",
+                    "name": "مشاهد"
+                },
+                {
+                    "id": "1d6e1409-8a5f-4309-9824-74c47cb5a717",
+                    "name": "موظفة"
+                }
+            ]
+        },
+        "state": "source_removed",
+        "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+        "stock": {
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "as_of": null,
+            "complete_through": null,
+            "notes": []
+        },
+        "sales": {
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "as_of": null,
+            "complete_through": null,
+            "notes": []
+        },
+        "purchases": {
+            "state": "source_removed",
+            "reason": "المصدرُ حُذف: لم تعد هذه الشركةُ مربوطةً باتصال أودو الذي جاءت منه أرقامُها، فالرقمُ مجهولٌ لا صفر",
+            "as_of": null,
+            "complete_through": null,
+            "notes": []
+        },
+        "policy": {
+            "lead": 10,
+            "safety": 7,
+            "order": 30
+        },
+        "unclassified": 0,
+        "counts": {
+            "needs": 0,
+            "out": 0,
+            "short": 0,
+            "reorder": 0,
+            "ok": 0,
+            "idle": 0,
+            "unknown": 0,
+            "all": 0
+        },
+        "filter": "needs"
+    },
+    "request_id": "177a0d7e-6402-4e16-8282-62c31a929f4c"
+}

@@ -74,6 +74,13 @@ class DeepTarget {
       module == 'approvals' ? '/approvals/$id' : '/r/$module/$id';
 }
 
+/// شاشة سماها الخادم ولا مثيل لها هنا (السوق، والموصلات، والعمليات…): بابها
+/// في Hub على الويب، ويُقال ذلك بدل زر لا يفتح.
+bool screenOnWeb(Object? json) =>
+    json is Map &&
+    (json['name']?.toString() ?? '').isNotEmpty &&
+    screenPath(json) == null;
+
 /// مسار شاشة لا سجل وراءها (`screen`: مبيعات شركة، دفاترها، مخزونها، عملاؤها،
 /// خطتها).
 /// اسم أو قسم لا يعرفه هذا الإصدار يعود null كغيابه.
@@ -102,6 +109,10 @@ String? screenPath(Object? json) {
     'stock_item' => '/ops/stock/item',
     'customers' => '/ops/customers',
     'outlook' => '/ops/outlook',
+    'workforce' => switch (params.remove('id')) {
+      final id? => '/ops/workforce/$id',
+      _ => '/ops/workforce',
+    },
     'report' => switch (params.remove('report')) {
       final key? => '/ops/reports/run/$key',
       _ => '/ops/reports',

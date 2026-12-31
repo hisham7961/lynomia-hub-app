@@ -71,6 +71,7 @@ class ModuleSchema {
     required this.syncClass,
     required this.can,
     required this.fields,
+    this.reads = false,
   });
 
   factory ModuleSchema.fromJson(Map<String, dynamic> j) => ModuleSchema(
@@ -84,10 +85,14 @@ class ModuleSchema {
         .whereType<Map>()
         .map((e) => FieldSpec.fromJson(e.cast<String, dynamic>()))
         .toList(),
+    reads: j['reads'] == true,
   );
 
   final String key;
   final String label;
+
+  /// للمستخدم أن يرى من قرأ سجلاتها. والخادم يعيد الفحص.
+  final bool reads;
   final String syncClass;
   final ModuleCan can;
   final List<FieldSpec> fields;

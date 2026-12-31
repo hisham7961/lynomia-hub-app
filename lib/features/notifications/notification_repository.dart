@@ -13,6 +13,7 @@ class HubNotificationItem {
     required this.read,
     this.target,
     this.screen,
+    this.onWeb = false,
     this.createdAt,
     this.escalated = false,
     this.alert,
@@ -26,6 +27,7 @@ class HubNotificationItem {
         read: j['read'] == true,
         target: DeepTarget.fromJson(j['target']),
         screen: screenPath(j['screen']),
+        onWeb: screenOnWeb(j['screen']),
         createdAt: DateTime.tryParse(j['created_at']?.toString() ?? ''),
         escalated: j['escalated'] == true,
         alert: J(j).has('alert') ? J(j).o('alert') : null,
@@ -41,6 +43,9 @@ class HubNotificationItem {
 
   /// شاشة لا سجل وراءها (مبيعات شركة) — مسارها في التطبيق.
   final String? screen;
+
+  /// شاشته في Hub على الويب وحده.
+  final bool onWeb;
   final DateTime? createdAt;
 
   /// لم يتابع التنبيه من أُبلغ به أولاً، فصعد إلى هذا القارئ.
@@ -57,6 +62,7 @@ class HubNotificationItem {
     read: true,
     target: target,
     screen: screen,
+    onWeb: onWeb,
     createdAt: createdAt,
     escalated: escalated,
     alert: alert ?? this.alert,

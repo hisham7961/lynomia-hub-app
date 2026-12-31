@@ -38,5 +38,8 @@ class RecordExtrasRepository extends FeatureApi {
     {'at': WorkRepository.ymd(DateTime.now()), 'note': note},
   );
 
+  /// من قرأ السجل: يُقرأ ويُعرض، ولا يُحفظ.
+  Future<J> reads(String module, String id) => read('$module/$id/reads');
+
   Future<J> versions(String module, String id) => read('$module/$id/versions');
 }

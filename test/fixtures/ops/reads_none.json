@@ -1,0 +1,14 @@
+{
+    "data": {
+        "module": "hr",
+        "id": "4be3f06d-e354-431a-9b56-f3c7c4c5c89f",
+        "tracked": true,
+        "since": "2026-12-31T19:05:00+03:00",
+        "until": null,
+        "keep_days": 365,
+        "more": false,
+        "not_recorded": "ولا يُسجَّل ما يظهر من السجل في اللوحات والملخّصات والبحث والقوائم التي تجمع أكثر من وحدة، ولا اسمُه داخل سجلٍّ آخر.",
+        "reads": []
+    },
+    "request_id": "cea8dceb-203e-4c9f-bc63-230280d1ad2a"
+}

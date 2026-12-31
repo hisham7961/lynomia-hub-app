@@ -4,6 +4,7 @@ library;
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/api/json.dart';
 
 class MuteableKind {
   const MuteableKind({
@@ -51,6 +52,9 @@ class ServerPrefs {
     required this.pinned,
     required this.pinTargets,
     required this.pinMax,
+    this.channels = const [],
+    this.types = const [],
+    this.quiet,
   });
 
   factory ServerPrefs.fromJson(Map<String, dynamic> j) {
@@ -71,6 +75,9 @@ class ServerPrefs {
       pinned: targets(pins['pinned']),
       pinTargets: targets(pins['targets']),
       pinMax: (pins['max'] as num?)?.toInt() ?? 12,
+      channels: J(notify).l('channels'),
+      types: J(notify).l('types'),
+      quiet: notify['quiet'] is Map ? J(notify).o('quiet') : null,
     );
   }
 
@@ -79,6 +86,11 @@ class ServerPrefs {
   final List<PinTarget> pinned;
   final List<PinTarget> pinTargets;
   final int pinMax;
+
+  /// قنوات الخادم (`key، label، closed`)، وأنواعه (`key، label، on، locked`)،
+  /// وساعات الهدوء. تغيب من خادم أقدم.
+  final List<J> channels, types;
+  final J? quiet;
 }
 
 class PrefsRepository {
@@ -98,6 +110,15 @@ class PrefsRepository {
         .map((e) => e.toString())
         .toList();
   }
+
+  /// بلا `mute`: الكتم لا يُمس، والنوع المذكور وحده يتغير.
+  Future<void> setChannels(String type, List<String> on) => api.sendData(
+    'PUT',
+    'prefs',
+    body: {
+      'channels': {type: on},
+    },
+  );
 
   /// تبديل تثبيت — ليس عديم الأثر ⇒ idempotency للفعل الواحد.
   Future<bool> togglePin(String token, {String? idempotencyKey}) async {

@@ -1,0 +1,916 @@
+{
+    "data": {
+        "notify": {
+            "mute": [],
+            "muteable": [
+                {
+                    "key": "react",
+                    "label": "التفاعلات على منشوراتي",
+                    "muted": false
+                },
+                {
+                    "key": "reply",
+                    "label": "الردود على تعليقاتي",
+                    "muted": false
+                },
+                {
+                    "key": "mention",
+                    "label": "الإشارات إليّ (@)",
+                    "muted": false
+                },
+                {
+                    "key": "flow",
+                    "label": "تنبيهات مسارات العمل",
+                    "muted": false
+                },
+                {
+                    "key": "error",
+                    "label": "تنبيهات الأعطال التقنية (للمالكين والمراقبين)",
+                    "muted": false
+                },
+                {
+                    "key": "followup",
+                    "label": "أسئلة المتابعة من مساعد Hub عن التزامات تقاريري",
+                    "muted": false
+                }
+            ],
+            "channels": [
+                {
+                    "key": "push",
+                    "label": "الجوال",
+                    "closed": "لا جهازَ مسجَّلاً لك بعد. يبدأ الدفعُ حين تدخل من التطبيق."
+                },
+                {
+                    "key": "tg",
+                    "label": "تلجرام",
+                    "closed": "لم يُضبط بوتُ تلجرام في النظام."
+                },
+                {
+                    "key": "mail",
+                    "label": "البريد",
+                    "closed": "لم يُضبط بريدُ النظام."
+                }
+            ],
+            "types": [
+                {
+                    "key": "work",
+                    "label": "إسنادُ العمل ومواعيدُه",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "approval",
+                    "label": "الموافقات والتواقيع والإقرارات",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "dm",
+                    "label": "الرسائل المباشرة",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "mention",
+                    "label": "الإشارات والردود والتفاعلات",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "alert",
+                    "label": "تنبيهات الأعمال والأعطال",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "rule",
+                    "label": "قواعد التنبيه، على القنوات التي تحددها القاعدة",
+                    "locked": [],
+                    "on": [
+                        "push",
+                        "tg",
+                        "mail"
+                    ]
+                },
+                {
+                    "key": "digest",
+                    "label": "التقرير التنفيذي الدوري",
+                    "locked": [],
+                    "on": [
+                        "push",
+                        "tg"
+                    ]
+                },
+                {
+                    "key": "brief",
+                    "label": "موجز الأسبوع",
+                    "locked": [],
+                    "on": [
+                        "push"
+                    ]
+                },
+                {
+                    "key": "security",
+                    "label": "الأمن",
+                    "locked": [
+                        "push"
+                    ],
+                    "on": [
+                        "push"
+                    ]
+                }
+            ],
+            "quiet": {
+                "on": false,
+                "from": 22,
+                "to": 7
+            }
+        },
+        "pins": {
+            "pinned": [],
+            "targets": [
+                {
+                    "token": "morning",
+                    "label": "☀️ تشغيل اليوم",
+                    "pinned": false
+                },
+                {
+                    "token": "ask",
+                    "label": "🤖 اسأل Hub",
+                    "pinned": false
+                },
+                {
+                    "token": "collab",
+                    "label": "💬 مركز التواصل",
+                    "pinned": false
+                },
+                {
+                    "token": "me",
+                    "label": "👤 بوابتي",
+                    "pinned": false
+                },
+                {
+                    "token": "alerts",
+                    "label": "🔔 ينتهي قريباً",
+                    "pinned": false
+                },
+                {
+                    "token": "calendar",
+                    "label": "📅 التقويم",
+                    "pinned": false
+                },
+                {
+                    "token": "feed",
+                    "label": "📣 قناة الفريق",
+                    "pinned": false
+                },
+                {
+                    "token": "dm",
+                    "label": "💬 الرسائل",
+                    "pinned": false
+                },
+                {
+                    "token": "inboxdocs",
+                    "label": "📥 صندوق الوثائق",
+                    "pinned": false
+                },
+                {
+                    "token": "ceo",
+                    "label": "👑 لوحة CEO",
+                    "pinned": false
+                },
+                {
+                    "token": "perf",
+                    "label": "📈 لوحة الأداء",
+                    "pinned": false
+                },
+                {
+                    "token": "sales",
+                    "label": "💼 العروض والفرص",
+                    "pinned": false
+                },
+                {
+                    "token": "finrep",
+                    "label": "📊 التقارير المالية",
+                    "pinned": false
+                },
+                {
+                    "token": "costs",
+                    "label": "💰 التكاليف والربحية",
+                    "pinned": false
+                },
+                {
+                    "token": "svccosts",
+                    "label": "🧮 تكلفة الخدمات",
+                    "pinned": false
+                },
+                {
+                    "token": "kpis",
+                    "label": "📈 مؤشرات KPI",
+                    "pinned": false
+                },
+                {
+                    "token": "capacity",
+                    "label": "📊 القدرات والموارد",
+                    "pinned": false
+                },
+                {
+                    "token": "recs",
+                    "label": "💡 مركز التوصيات",
+                    "pinned": false
+                },
+                {
+                    "token": "impact",
+                    "label": "🕸️ خريطة الأثر",
+                    "pinned": false
+                },
+                {
+                    "token": "appq",
+                    "label": "🧪 جودة البرمجيات",
+                    "pinned": false
+                },
+                {
+                    "token": "delivery",
+                    "label": "🛤️ مسار التسليم",
+                    "pinned": false
+                },
+                {
+                    "token": "custody",
+                    "label": "🏷️ كتالوج العهد",
+                    "pinned": false
+                },
+                {
+                    "token": "inventory",
+                    "label": "📦 مركز الجرد",
+                    "pinned": false
+                },
+                {
+                    "token": "endpointsc",
+                    "label": "💻 النقاط الطرفية",
+                    "pinned": false
+                },
+                {
+                    "token": "fieldsup",
+                    "label": "🧭 لوحة المشرف الميدانيّ",
+                    "pinned": false
+                },
+                {
+                    "token": "custwallet",
+                    "label": "👛 محفظة العهدة",
+                    "pinned": false
+                },
+                {
+                    "token": "identity",
+                    "label": "📷 مركز الهوية والمسح",
+                    "pinned": false
+                },
+                {
+                    "token": "workteam",
+                    "label": "🕗 فريقي اليوم",
+                    "pinned": false
+                },
+                {
+                    "token": "reportsc",
+                    "label": "📊 مركز التقارير اليومية",
+                    "pinned": false
+                },
+                {
+                    "token": "reportsr",
+                    "label": "📥 تقارير للمراجعة",
+                    "pinned": false
+                },
+                {
+                    "token": "reportsp",
+                    "label": "📁 تقارير حسب المشروع",
+                    "pinned": false
+                },
+                {
+                    "token": "aiprop",
+                    "label": "💡 اقتراحات الذكاء",
+                    "pinned": false
+                },
+                {
+                    "token": "followups",
+                    "label": "🔁 متابعاتي",
+                    "pinned": false
+                },
+                {
+                    "token": "brief",
+                    "label": "🗓️ موجز الأسبوع",
+                    "pinned": false
+                },
+                {
+                    "token": "perfai",
+                    "label": "📈 تقارير الأداء",
+                    "pinned": false
+                },
+                {
+                    "token": "attmonth",
+                    "label": "🗓️ الحضور الشهري",
+                    "pinned": false
+                },
+                {
+                    "token": "codehub",
+                    "label": "🌿 مركز الكود",
+                    "pinned": false
+                },
+                {
+                    "token": "assetlife",
+                    "label": "💼 العهدة ودورة الحياة",
+                    "pinned": false
+                },
+                {
+                    "token": "compb",
+                    "label": "⚖️ الامتثال والالتزامات",
+                    "pinned": false
+                },
+                {
+                    "token": "appsproj",
+                    "label": "🔗 التطبيقات والمشاريع",
+                    "pinned": false
+                },
+                {
+                    "token": "dassets",
+                    "label": "🔐 الأصول الرقمية",
+                    "pinned": false
+                },
+                {
+                    "token": "pricing",
+                    "label": "💳 الباقات والتسعير",
+                    "pinned": false
+                },
+                {
+                    "token": "mediac",
+                    "label": "📣 مركز الإعلام",
+                    "pinned": false
+                },
+                {
+                    "token": "teamdir",
+                    "label": "👥 دليل الفريق",
+                    "pinned": false
+                },
+                {
+                    "token": "staff",
+                    "label": "🪪 الموظفون وحساباتهم",
+                    "pinned": false
+                },
+                {
+                    "token": "okrb",
+                    "label": "🎯 لوحة الأهداف",
+                    "pinned": false
+                },
+                {
+                    "token": "polb",
+                    "label": "📜 السياسات والإقرارات",
+                    "pinned": false
+                },
+                {
+                    "token": "social",
+                    "label": "📣 مركز السوشال",
+                    "pinned": false
+                },
+                {
+                    "token": "legal",
+                    "label": "⚖️ القانوني",
+                    "pinned": false
+                },
+                {
+                    "token": "esign",
+                    "label": "✍️ توقيع العقود",
+                    "pinned": false
+                },
+                {
+                    "token": "support",
+                    "label": "🎫 لوحة الدعم",
+                    "pinned": false
+                },
+                {
+                    "token": "innov",
+                    "label": "💡 مركز الابتكار",
+                    "pinned": false
+                },
+                {
+                    "token": "supscores",
+                    "label": "🏅 تقييم الموردين",
+                    "pinned": false
+                },
+                {
+                    "token": "m:companies",
+                    "label": "🏢 الشركات",
+                    "pinned": false,
+                    "module": "companies"
+                },
+                {
+                    "token": "m:projects",
+                    "label": "🚀 المشاريع",
+                    "pinned": false,
+                    "module": "projects"
+                },
+                {
+                    "token": "m:apps",
+                    "label": "📱 التطبيقات",
+                    "pinned": false,
+                    "module": "apps"
+                },
+                {
+                    "token": "m:code",
+                    "label": "💠 الكود المصدري",
+                    "pinned": false,
+                    "module": "code"
+                },
+                {
+                    "token": "m:websites",
+                    "label": "💠 المواقع",
+                    "pinned": false,
+                    "module": "websites"
+                },
+                {
+                    "token": "m:domains",
+                    "label": "🌐 الدومينات",
+                    "pinned": false,
+                    "module": "domains"
+                },
+                {
+                    "token": "m:servers",
+                    "label": "🖥️ السيرفرات",
+                    "pinned": false,
+                    "module": "servers"
+                },
+                {
+                    "token": "m:accounts",
+                    "label": "💠 حسابات المنصات",
+                    "pinned": false,
+                    "module": "accounts"
+                },
+                {
+                    "token": "m:emails",
+                    "label": "💠 البريد الإلكتروني",
+                    "pinned": false,
+                    "module": "emails"
+                },
+                {
+                    "token": "m:phones",
+                    "label": "💠 أرقام الهواتف",
+                    "pinned": false,
+                    "module": "phones"
+                },
+                {
+                    "token": "m:carriers",
+                    "label": "💠 مزوّدو الاتصالات",
+                    "pinned": false,
+                    "module": "carriers"
+                },
+                {
+                    "token": "m:vault",
+                    "label": "🔐 الخزنة الآمنة",
+                    "pinned": false,
+                    "module": "vault"
+                },
+                {
+                    "token": "m:tasks",
+                    "label": "✅ المهام",
+                    "pinned": false,
+                    "module": "tasks"
+                },
+                {
+                    "token": "m:updates",
+                    "label": "🗂️ تحديثات العمل",
+                    "pinned": false,
+                    "module": "updates"
+                },
+                {
+                    "token": "m:issues",
+                    "label": "🗂️ المشاكل والمخاطر",
+                    "pinned": false,
+                    "module": "issues"
+                },
+                {
+                    "token": "m:files",
+                    "label": "📚 الملفات والمستندات",
+                    "pinned": false,
+                    "module": "files"
+                },
+                {
+                    "token": "m:subs",
+                    "label": "💰 الاشتراكات والتجديدات",
+                    "pinned": false,
+                    "module": "subs"
+                },
+                {
+                    "token": "m:meetings",
+                    "label": "🪑 الاجتماعات",
+                    "pinned": false,
+                    "module": "meetings"
+                },
+                {
+                    "token": "m:decisions",
+                    "label": "🗂️ سجل القرارات",
+                    "pinned": false,
+                    "module": "decisions"
+                },
+                {
+                    "token": "m:approvals",
+                    "label": "🗂️ الموافقات",
+                    "pinned": false,
+                    "module": "approvals"
+                },
+                {
+                    "token": "m:social",
+                    "label": "💠 السوشال ميديا",
+                    "pinned": false,
+                    "module": "social"
+                },
+                {
+                    "token": "m:posts",
+                    "label": "💠 منشورات ومشاهدات",
+                    "pinned": false,
+                    "module": "posts"
+                },
+                {
+                    "token": "m:fin",
+                    "label": "💵 المحاسبة والفواتير",
+                    "pinned": false,
+                    "module": "fin"
+                },
+                {
+                    "token": "m:accounts2",
+                    "label": "💰 دليل الحسابات",
+                    "pinned": false,
+                    "module": "accounts2"
+                },
+                {
+                    "token": "m:entries",
+                    "label": "💰 قيود اليومية",
+                    "pinned": false,
+                    "module": "entries"
+                },
+                {
+                    "token": "m:engagements",
+                    "label": "🏢 ارتباطات العملاء",
+                    "pinned": false,
+                    "module": "engagements"
+                },
+                {
+                    "token": "m:hcps",
+                    "label": "🩺 مقدمو الرعاية الصحية",
+                    "pinned": false,
+                    "module": "hcps"
+                },
+                {
+                    "token": "m:facilities",
+                    "label": "🏥 المنشآت الصحية",
+                    "pinned": false,
+                    "module": "facilities"
+                },
+                {
+                    "token": "m:territories",
+                    "label": "🗺️ المناطق الميدانية",
+                    "pinned": false,
+                    "module": "territories"
+                },
+                {
+                    "token": "m:terrassigns",
+                    "label": "🧭 إسناد المناطق",
+                    "pinned": false,
+                    "module": "terrassigns"
+                },
+                {
+                    "token": "m:cycles",
+                    "label": "🔄 الدورات والحملات",
+                    "pinned": false,
+                    "module": "cycles"
+                },
+                {
+                    "token": "m:visits",
+                    "label": "📋 الزيارات",
+                    "pinned": false,
+                    "module": "visits"
+                },
+                {
+                    "token": "m:clients",
+                    "label": "🤝 العملاء (CRM)",
+                    "pinned": false,
+                    "module": "clients"
+                },
+                {
+                    "token": "m:services",
+                    "label": "🏢 الخدمات والمنتجات",
+                    "pinned": false,
+                    "module": "services"
+                },
+                {
+                    "token": "m:contracts",
+                    "label": "📜 العقود والالتزامات",
+                    "pinned": false,
+                    "module": "contracts"
+                },
+                {
+                    "token": "m:products",
+                    "label": "📦 سجل المنتجات",
+                    "pinned": false,
+                    "module": "products"
+                },
+                {
+                    "token": "m:assets",
+                    "label": "📦 الأصول والعهد",
+                    "pinned": false,
+                    "module": "assets"
+                },
+                {
+                    "token": "m:stations",
+                    "label": "👥 المحطات",
+                    "pinned": false,
+                    "module": "stations"
+                },
+                {
+                    "token": "m:endpoints",
+                    "label": "📁 النقاط الطرفية",
+                    "pinned": false,
+                    "module": "endpoints"
+                },
+                {
+                    "token": "m:assetlog",
+                    "label": "📦 سجل الصيانة",
+                    "pinned": false,
+                    "module": "assetlog"
+                },
+                {
+                    "token": "m:stock",
+                    "label": "📦 المخزون",
+                    "pinned": false,
+                    "module": "stock"
+                },
+                {
+                    "token": "m:hr",
+                    "label": "👥 ملفات الموظفين",
+                    "pinned": false,
+                    "module": "hr"
+                },
+                {
+                    "token": "m:leaves",
+                    "label": "🗓️ الإجازات والطلبات",
+                    "pinned": false,
+                    "module": "leaves"
+                },
+                {
+                    "token": "m:banks",
+                    "label": "💰 البنوك والصناديق",
+                    "pinned": false,
+                    "module": "banks"
+                },
+                {
+                    "token": "m:okrs",
+                    "label": "🗂️ الأهداف والنتائج (OKR)",
+                    "pinned": false,
+                    "module": "okrs"
+                },
+                {
+                    "token": "m:krs",
+                    "label": "🗂️ النتائج الرئيسية (KR)",
+                    "pinned": false,
+                    "module": "krs"
+                },
+                {
+                    "token": "m:kb",
+                    "label": "📚 قاعدة المعرفة والسياسات",
+                    "pinned": false,
+                    "module": "kb"
+                },
+                {
+                    "token": "m:autos",
+                    "label": "📁 الأتمتة (مؤرشفة — انظر مسارات العمل)",
+                    "pinned": false,
+                    "module": "autos"
+                },
+                {
+                    "token": "m:dbs",
+                    "label": "💠 قواعد البيانات",
+                    "pinned": false,
+                    "module": "dbs"
+                },
+                {
+                    "token": "m:apis",
+                    "label": "💠 التكاملات و APIs",
+                    "pinned": false,
+                    "module": "apis"
+                },
+                {
+                    "token": "m:quotes",
+                    "label": "📝 عروض الأسعار",
+                    "pinned": false,
+                    "module": "quotes"
+                },
+                {
+                    "token": "m:changeorders",
+                    "label": "📋 أوامر التغيير",
+                    "pinned": false,
+                    "module": "changeorders"
+                },
+                {
+                    "token": "m:budgets",
+                    "label": "💰 الميزانيات",
+                    "pinned": false,
+                    "module": "budgets"
+                },
+                {
+                    "token": "m:costc",
+                    "label": "💰 مراكز التكلفة",
+                    "pinned": false,
+                    "module": "costc"
+                },
+                {
+                    "token": "m:recur",
+                    "label": "💰 المصروفات المتكررة",
+                    "pinned": false,
+                    "module": "recur"
+                },
+                {
+                    "token": "m:stockmv",
+                    "label": "📦 حركات المخزون",
+                    "pinned": false,
+                    "module": "stockmv"
+                },
+                {
+                    "token": "m:attend",
+                    "label": "👥 الحضور والانصراف",
+                    "pinned": false,
+                    "module": "attend"
+                },
+                {
+                    "token": "m:payroll",
+                    "label": "👥 مسيّرات الرواتب",
+                    "pinned": false,
+                    "module": "payroll"
+                },
+                {
+                    "token": "m:recruit",
+                    "label": "👥 التوظيف",
+                    "pinned": false,
+                    "module": "recruit"
+                },
+                {
+                    "token": "m:hrlog",
+                    "label": "👥 سجلات الموظفين",
+                    "pinned": false,
+                    "module": "hrlog"
+                },
+                {
+                    "token": "m:rules",
+                    "label": "📚 قواعد التنبيه",
+                    "pinned": false,
+                    "module": "rules"
+                },
+                {
+                    "token": "m:feats",
+                    "label": "🗂️ خطة العمل والمزايا",
+                    "pinned": false,
+                    "module": "feats"
+                },
+                {
+                    "token": "m:designs",
+                    "label": "🗂️ التصاميم",
+                    "pinned": false,
+                    "module": "designs"
+                },
+                {
+                    "token": "m:tickets",
+                    "label": "🎫 تذاكر العملاء",
+                    "pinned": false,
+                    "module": "tickets"
+                },
+                {
+                    "token": "m:suppliers",
+                    "label": "🚚 الموردون",
+                    "pinned": false,
+                    "module": "suppliers"
+                },
+                {
+                    "token": "m:purchases",
+                    "label": "🛒 المشتريات",
+                    "pinned": false,
+                    "module": "purchases"
+                },
+                {
+                    "token": "m:changes",
+                    "label": "💠 التغييرات التقنية",
+                    "pinned": false,
+                    "module": "changes"
+                },
+                {
+                    "token": "m:skills",
+                    "label": "👥 المهارات والشهادات",
+                    "pinned": false,
+                    "module": "skills"
+                },
+                {
+                    "token": "m:policies",
+                    "label": "📚 السياسات والإقرارات",
+                    "pinned": false,
+                    "module": "policies"
+                },
+                {
+                    "token": "m:obligations",
+                    "label": "📦 التزامات العقود",
+                    "pinned": false,
+                    "module": "obligations"
+                },
+                {
+                    "token": "m:compliance",
+                    "label": "📦 سجل الامتثال",
+                    "pinned": false,
+                    "module": "compliance"
+                },
+                {
+                    "token": "m:ideas",
+                    "label": "💡 مركز الابتكار",
+                    "pinned": false,
+                    "module": "ideas"
+                },
+                {
+                    "token": "m:policyacks",
+                    "label": "📚 إقرارات السياسات",
+                    "pinned": false,
+                    "module": "policyacks"
+                },
+                {
+                    "token": "m:incidents",
+                    "label": "💠 إدارة الحوادث التقنية",
+                    "pinned": false,
+                    "module": "incidents"
+                },
+                {
+                    "token": "m:deploys",
+                    "label": "💠 سجل النشر والإصدارات",
+                    "pinned": false,
+                    "module": "deploys"
+                },
+                {
+                    "token": "m:restores",
+                    "label": "📁 اختبار استعادة النسخ",
+                    "pinned": false,
+                    "module": "restores"
+                },
+                {
+                    "token": "m:requests",
+                    "label": "🗂️ الطلبات الواردة",
+                    "pinned": false,
+                    "module": "requests"
+                },
+                {
+                    "token": "m:deps",
+                    "label": "💠 سجل الاعتماديات",
+                    "pinned": false,
+                    "module": "deps"
+                },
+                {
+                    "token": "m:competitors",
+                    "label": "🏢 المنافسون",
+                    "pinned": false,
+                    "module": "competitors"
+                },
+                {
+                    "token": "m:brands",
+                    "label": "🏢 العلامات التجارية",
+                    "pinned": false,
+                    "module": "brands"
+                },
+                {
+                    "token": "m:media",
+                    "label": "📚 مركز الإعلام",
+                    "pinned": false,
+                    "module": "media"
+                },
+                {
+                    "token": "m:ip",
+                    "label": "📦 الملكية الفكرية",
+                    "pinned": false,
+                    "module": "ip"
+                },
+                {
+                    "token": "m:events",
+                    "label": "📚 الأحداث والمعارض",
+                    "pinned": false,
+                    "module": "events"
+                },
+                {
+                    "token": "m:plans",
+                    "label": "📚 الباقات والتسعير",
+                    "pinned": false,
+                    "module": "plans"
+                }
+            ],
+            "max": 12
+        }
+    },
+    "request_id": "8a57cb6e-5ef6-4aba-b22c-7aef32a10133"
+}

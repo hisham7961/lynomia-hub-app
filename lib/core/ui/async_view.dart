@@ -193,8 +193,7 @@ class LoadView<T> extends StatefulWidget {
   const LoadView({
     super.key,
     required this.load,
-    this.single = false,
-    this.onDropped,
+    this.keepRefused = false,
     required this.builder,
     this.onShown,
     this.emptyWhen,
@@ -205,18 +204,19 @@ class LoadView<T> extends StatefulWidget {
 
   final Future<T> Function() load;
 
-  /// صفحة شيء واحد: رفضها أو غيابها سحبٌ له، فلا يبقى معروضاً. أما قائمة تُختار
-  /// شركتها فرفض المختارة لا يمحو التي قبلها.
-  final bool single;
+  /// ما رفضه الخادم أو غاب لا يبقى معروضاً. إلا شاشة يُختار فيها ما يُقرأ (شركة،
+  /// فترة): رفض المختار لا يمحو الذي قبله.
+  final bool keepRefused;
 
-  /// حين يصير الرد هو المعروض، لا حين يصل: رد تجاوزه غيره لا يغير شيئاً.
-  final void Function(T value)? onShown;
-
-  /// سُحب ما كان معروضاً ([single]) أو حُسم ولم يُقرأ بعده.
-  final VoidCallback? onDropped;
+  /// يتبع المعروض: حين يصير الرد هو المعروض، لا حين يصل، و null حين يُسقَط.
+  final void Function(T? now)? onShown;
 
   /// يبني قائمة قابلة للتمرير (غالباً [LynList]) — السحب للتحديث حولها.
-  final Widget Function(BuildContext, T, Future<void> Function() reload)
+  final Widget Function(
+    BuildContext,
+    T,
+    Future<void> Function({bool acted}) reload,
+  )
   builder;
   final bool Function(T)? emptyWhen;
   final String? emptyMessage;
@@ -249,15 +249,15 @@ class LoadViewState<T> extends State<LoadView<T>> {
   /// المعروض سبقه فعل: قراءة تفشل بعده تُسقطه، فلا يُقرَّر على ما قد حُسم.
   bool _acted = false;
 
-  Future<void> reloadActed() {
-    _acted = true;
-    return reload();
-  }
-
   /// آخر قراءة بدأت: من تجاوزته غيره ينتظرها، فلا يُقال «قُرئ» والمعروض قديم.
   Future<void> _last = Future.value();
 
-  Future<void> reload() => _last = _read();
+  /// [acted] بعد فعل على المعروض. ومن غادر الشاشة لا يُقرأ له.
+  Future<void> reload({bool acted = false}) {
+    if (!mounted) return Future.value();
+    _acted |= acted;
+    return _last = _read();
+  }
 
   Future<void> _read() async {
     final gen = ++_gen;
@@ -278,9 +278,10 @@ class LoadViewState<T> extends State<LoadView<T>> {
       if (gen != _gen) return await _last;
       setState(() {
         _error = e;
-        if (_acted || (widget.single && isWithdrawn(e))) {
+        if (_acted || (!widget.keepRefused && isWithdrawn(e))) {
           _has = false;
-          widget.onDropped?.call();
+          _value = null;
+          widget.onShown?.call(null);
         }
       });
     }

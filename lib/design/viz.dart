@@ -136,6 +136,105 @@ class _DailyBarsState extends State<DailyBars> {
   }
 }
 
+/// أعمدة قدر لكل فترة: من الصفر، والسالب تحته، والصفر لا عمود له. لمس العمود (أو
+/// السحب) يقول ما عنده بنص الخادم، والأخير معروض أولاً.
+class LevelBars extends StatefulWidget {
+  const LevelBars(this.items, {super.key});
+
+  /// (قدره للهندسة، ونصه المعروض).
+  final List<(double, String)> items;
+
+  @override
+  State<LevelBars> createState() => _LevelBarsState();
+}
+
+class _LevelBarsState extends State<LevelBars> {
+  int? _sel;
+
+  static const _height = 72.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.lyn, items = widget.items, n = items.length;
+    if (n == 0) return const SizedBox.shrink();
+    final sel = (_sel ?? n - 1).clamp(0, n - 1);
+    final values = [for (final x in items) x.$1];
+    final top = values.fold(0.0, math.max), low = values.fold(0.0, math.min);
+    final k = top == low ? 0.0 : _height / (top - low);
+    void pick(double dx, double width) {
+      final i = (dx / width * n).floor().clamp(0, n - 1);
+      if (i == sel) return;
+      HapticFeedback.selectionClick();
+      setState(() => _sel = i);
+    }
+
+    return Semantics(
+      label: [for (final x in items) x.$2].join('؛ '),
+      child: ExcludeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(items[sel].$2, style: context.text.bodySmall),
+            const SizedBox(height: Gap.s),
+            LayoutBuilder(
+              builder: (context, box) => GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapDown: (d) => pick(d.localPosition.dx, box.maxWidth),
+                onHorizontalDragUpdate: (d) =>
+                    pick(d.localPosition.dx, box.maxWidth),
+                child: SizedBox(
+                  height: _height,
+                  // الزمن من اليسار إلى اليمين في كل لغة، كما بالويب.
+                  child: Row(
+                    textDirection: TextDirection.ltr,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final (i, v) in values.indexed)
+                        Expanded(
+                          child: Stack(
+                            children: [
+                              Positioned(
+                                left: 0,
+                                right: 0,
+                                top: math.min(top * k, _height - 1),
+                                height: 1,
+                                child: ColoredBox(color: c.lineStrong),
+                              ),
+                              if (v != 0)
+                                Positioned(
+                                  left: 2,
+                                  right: 2,
+                                  top: (top - math.max(v, 0)) * k,
+                                  height: math.max(v.abs() * k, 1.5),
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color:
+                                          (v < 0
+                                                  ? c.hue(Hue.coral)
+                                                  : c.hue(Hue.teal))
+                                              .mark
+                                              .withValues(
+                                                alpha: i == sel ? 1 : .55,
+                                              ),
+                                      borderRadius: BorderRadius.circular(3),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// خط اتجاه صغير مع هدف اختياري.
 class SparkLine extends StatelessWidget {
   const SparkLine(

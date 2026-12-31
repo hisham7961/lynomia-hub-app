@@ -129,7 +129,7 @@ class _ClientMembersScreenState extends State<ClientMembersScreen> {
     String? successMessage,
   }) async {
     if (await lynRun(context, op, done: successMessage)) {
-      await _view.currentState?.reload();
+      await _view.currentState?.reload(acted: true);
     }
   }
 

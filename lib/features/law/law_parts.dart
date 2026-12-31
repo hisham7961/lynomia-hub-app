@@ -289,8 +289,8 @@ mixin ServerFields<W extends StatefulWidget> on State<W> {
   final _said = <String, String>{};
   final _touched = <String>{};
   Map<String, String> errors = const {};
-  bool dirty = false, saving = false;
-  final page = GlobalKey<WritingPageState>();
+  bool dirty = false;
+  final page = GlobalKey<WritingPageState<J>>();
 
   @override
   void dispose() {
@@ -317,19 +317,15 @@ mixin ServerFields<W extends StatefulWidget> on State<W> {
     errors = {...errors}..remove(key);
   });
 
-  /// الحفظ مرة واحدة، وما رُدّ بجانب حقله، وما كُتب يبقى.
+  /// ما رُدّ بجانب حقله، وما كُتب يبقى.
   Future<void> save(Future<J?> Function() op) async {
-    if (saving) return;
-    setState(() {
-      saving = true;
-      errors = const {};
-    });
+    setState(() => errors = const {});
     try {
       final r = await op();
       if (r == null || !mounted) return;
       dirty = false;
       if (r.has('said')) lynToast(context, serverText(context, r.str('said')));
-      closePage(context, r.s('id'));
+      closePage(context, r.s('id') ?? '');
     } on ApiException catch (e) {
       if (!mounted) return;
       final refused = refusedOf(context, e);
@@ -339,8 +335,6 @@ mixin ServerFields<W extends StatefulWidget> on State<W> {
     } on NetworkException catch (e) {
       // إعادة الحفظ نفسه تحمل مفتاحه: لا سجلان.
       if (mounted) lynToast(context, describeError(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => saving = false);
     }
   }
 

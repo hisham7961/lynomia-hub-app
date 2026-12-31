@@ -41,12 +41,26 @@ class SessionManager extends ChangeNotifier {
   /// نهايات الجلسة (انتهاء/إبطال/خروج) — يستمع لها الموجه لإعادة التوجيه.
   Stream<SessionEndReason> get endEvents => _ends.stream;
 
+  /// قُرئ المخزن أول مرة: قبلها لا يُعرف أله جلسة أم لا.
+  Future<void> get restored => _restored.future;
+  bool get isRestored => _restored.isCompleted;
+  final _restored = Completer<void>();
+
+  /// يتغير متى انتهت الجلسة أو بدأت غيرها، لا بالتدوير: طلب بدأ قبله ليس لمن دخل بعده.
+  int get epoch => _epoch;
+  int _epoch = 0;
+
   bool get hasSession => _tokens != null;
   String? get accessToken => _tokens?.accessToken;
   String? get sessionId => _tokens?.sessionId;
 
-  /// تبني زوجاً جديداً (دخول/MFA/تدوير): استبدال ذري في المخزن الآمن ثم الذاكرة.
-  Future<void> adopt(SessionTokens t) async {
+  /// تبني زوجاً جديداً (دخول/MFA): استبدال ذري في المخزن الآمن ثم الذاكرة.
+  Future<void> adopt(SessionTokens t) {
+    _epoch++;
+    return _replace(t);
+  }
+
+  Future<void> _replace(SessionTokens t) async {
     await _store.replace(t);
     _tokens = t;
     notifyListeners();
@@ -55,6 +69,7 @@ class SessionManager extends ChangeNotifier {
   /// استرجاع الجلسة عند الإقلاع البارد.
   Future<bool> restore() async {
     _tokens = await _store.read();
+    if (!_restored.isCompleted) _restored.complete();
     return _tokens != null;
   }
 
@@ -84,7 +99,7 @@ class SessionManager extends ChangeNotifier {
     }
     try {
       final fresh = await exec(t.refreshToken);
-      await adopt(fresh); // §37: استبدال ذري — القديم مات
+      await _replace(fresh); // §37: استبدال ذري — القديم مات
       _log.info('تدوير جلسة ناجح');
     } on ApiException catch (e) {
       if (e.code == ApiErrorCode.refreshTokenInvalid ||
@@ -107,6 +122,7 @@ class SessionManager extends ChangeNotifier {
 
   /// إنهاء الجلسة محلياً (بعد logout خادمي أو حكم إبطال) وبث السبب.
   Future<void> end(SessionEndReason reason) async {
+    _epoch++;
     _tokens = null;
     await _store.clear();
     _ends.add(reason);

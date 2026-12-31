@@ -6869,4 +6869,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String domainAccessUnknown(String why) {
     return 'قد تغيب مداخل عن هذه القائمة: لم يُعرف ما تفتحه منها. $why';
   }
+
+  @override
+  String booksChartsFailed(String why) {
+    return 'تعذّر رسم هذه القائمة: $why';
+  }
+
+  @override
+  String get formSavingTitle => 'الحفظ جارٍ';
+
+  @override
+  String get formSavingBody =>
+      'إن خرجت الآن فقد يُحفظ ما أرسلته ولا تعرف نتيجته.';
+
+  @override
+  String get formLeave => 'خروج';
+
+  @override
+  String get formWait => 'انتظار النتيجة';
 }

@@ -27,14 +27,14 @@ class PlanReviewForm extends StatefulWidget {
 }
 
 class _PlanReviewFormState extends State<PlanReviewForm> {
-  final _page = GlobalKey<WritingPageState>();
+  final _page = GlobalKey<WritingPageState<J>>();
   final _why = <String, TextEditingController>{};
   final _focus = <String, FocusNode>{};
   final _note = TextEditingController();
   Map<String, String> _errors = const {};
   late DateTime? _next = _month();
   String? _nextError;
-  bool _dirty = false, _saving = false;
+  bool _dirty = false;
 
   static DateTime _month() {
     final now = DateTime.now();
@@ -83,7 +83,6 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
   }
 
   Future<void> _save(J d) async {
-    if (_saving) return;
     final l = context.l;
     final asks = [for (final a in d.o('review').l('asks')) a.str('key')];
     final blank = {
@@ -96,7 +95,6 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
       return;
     }
     setState(() {
-      _saving = true;
       _errors = const {};
       _nextError = null;
     });
@@ -114,15 +112,13 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
       if (!mounted) return;
       _dirty = false;
       lynToast(context, l.planSaved);
-      closePage(context);
+      closePage(context, true);
     } on ApiException catch (e) {
       if (!mounted) return;
       await _refused(e, asks);
     } on NetworkException catch (e) {
       // ما كُتب يبقى، والحفظ ثانيةً يحمل مفتاحه: لا مراجعتان.
       if (mounted) lynToast(context, describeError(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -157,7 +153,7 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
   }
 
   @override
-  Widget build(BuildContext context) => WritingPage(
+  Widget build(BuildContext context) => WritingPage<J>(
     key: _page,
     title: context.l.planReviewTitle,
     load: () => context.hub.ops.plan(widget.plan),
@@ -166,7 +162,6 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
     fields: _fields,
     action: context.l.planSave,
     dirty: _dirty,
-    saving: _saving,
     onSave: _save,
   );
 

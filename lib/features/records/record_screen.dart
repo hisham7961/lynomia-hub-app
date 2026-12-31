@@ -25,6 +25,7 @@ import '../modules/module_repository.dart';
 import '../modules/module_schema.dart';
 import '../modules/record_view.dart';
 import '../law/law_panels.dart';
+import '../ops/company_parts.dart' show ActsOnce;
 import '../ops/compliance_screens.dart' show JudgedPanel;
 import '../ops/workforce_screens.dart';
 import 'field_display.dart';
@@ -47,86 +48,79 @@ class RecordScreen extends StatefulWidget {
   State<RecordScreen> createState() => _RecordScreenState();
 }
 
-class _RecordScreenState extends State<RecordScreen> {
-  ModuleSchema? _schema;
-  RecordData? _record;
-  ActionsEnvelope? _actions;
-  Object? _error;
+/// السجل وما يُعرض معه: يُقرأ كله معاً ويُعرض معاً.
+typedef _Page = ({
+  ModuleSchema schema,
+  RecordData record,
+  ActionsEnvelope? actions,
+  LawRead law,
+});
 
-  /// لِمَ لم تنجح آخر قراءة: المعروض أقدم من السجل.
-  Object? _behind;
+class _RecordScreenState extends State<RecordScreen> with ActsOnce {
+  final _view = GlobalKey<LoadViewState<_Page>>();
+  _Page? _page;
+  bool _deleted = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  /// رقم القراءة: متأخرة سبقتها أخرى لا تعيد سجلاً سُحب ولا تُنسي ما قُرئ.
-  int _gen = 0;
-
-  Future<void> _load() async {
-    final gen = ++_gen;
-    setState(() => _error = null);
-    final c = context.hub;
-    try {
-      final snapshot = await c.modules.schema();
-      final record = await c.modules.show(widget.module, widget.id);
-      ActionsEnvelope? actions;
+  Future<_Page> _load() async {
+    final c = context.hub, missing = context.l.recordNotFound;
+    final snapshot = await c.modules.schema();
+    final record = await c.modules.show(widget.module, widget.id);
+    final schema = snapshot.modules[widget.module];
+    if (schema == null) {
+      throw ApiException(
+        code: ApiErrorCode.resourceNotFound,
+        httpStatus: 404,
+        message: missing,
+      );
+    }
+    Future<ActionsEnvelope?> actions() async {
       try {
-        actions = await c.modules.actions(widget.module, widget.id);
+        return await c.modules.actions(widget.module, widget.id);
       } on ApiException {
         // لا إجراءات (صلاحية/حالة) — تبويب الإجراءات يغيب بصدق.
+        return null;
       }
-      if (!mounted || gen != _gen) return;
-      setState(() {
-        _schema = snapshot.modules[widget.module];
-        _record = record;
-        _behind = null;
-        _actions = actions;
-      });
-    } on Object catch (e) {
-      if (!mounted || gen != _gen) return;
-      // فشل التحديث لا يمحو سجلاً معروضاً — يُقال ويبقى.
-      if (_record != null && !isWithdrawn(e)) {
-        lynToast(context, describeError(context, e), error: true);
-      }
-      setState(() {
-        _error = _behind = e;
-        // ما سُحب أو حُذف لا يبقى معروضاً.
-        if (isWithdrawn(e)) _record = null;
-      });
     }
+
+    final law = readLaw(c.law, widget.module, widget.id); // معاً
+    final acts = await actions();
+    return (schema: schema, record: record, actions: acts, law: await law);
   }
 
-  Future<void> _guarded(Future<void> Function() op, String done) async {
-    try {
-      // التصعيد يعالج STEP_UP_REQUIRED ويعيد مرة (§41).
-      await runWithStepUp(context, op);
-      if (!mounted) return;
-      lynToast(context, done);
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      if (e.code == ApiErrorCode.approvalRequired) {
-        _showApprovalQueued(e);
-      } else {
-        lynToast(context, describeError(context, e), error: true);
-      }
-      return;
-    } on NetworkException catch (e) {
-      if (mounted) lynToast(context, describeError(context, e), error: true);
-      return;
-    }
-    if (done == context.l.recordDeleted) {
-      closePage(context);
-    } else {
-      await _load();
-    }
-  }
+  /// بعد كل فعل: ما حُذف تُغلق صفحته، وغيره يُقرأ من جديد.
+  @override
+  Future<void> reread() async =>
+      _deleted ? closePage(context, true) : await shown(_view.currentState);
+
+  /// يُرسل ويُقال ما جرى، ثم يُقرأ السجل ولو رُدّ: قد يكون تغيّر أو سُحب.
+  Future<void> _guarded(Future<void> Function() op, String done) =>
+      once(() async {
+        acted = true;
+        try {
+          // التصعيد يعالج STEP_UP_REQUIRED ويعيد مرة (§41).
+          await runWithStepUp(context, op);
+          if (mounted) lynToast(context, done);
+        } on ApiException catch (e) {
+          if (!mounted) return false;
+          if (e.code == ApiErrorCode.approvalRequired) {
+            _showApprovalQueued(e);
+          } else {
+            lynToast(context, describeError(context, e), error: true);
+          }
+          return e.code != ApiErrorCode.stepUpRequired;
+        } on NetworkException catch (e) {
+          if (mounted) {
+            lynToast(context, describeError(context, e), error: true);
+          }
+          return false;
+        }
+        return true;
+      });
 
   void _showApprovalQueued(ApiException e) {
     final l = context.l;
     final target = e.approvalTarget;
+    final router = GoRouter.of(context); // الشريط يبقى بعد صفحته
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(l.approvalQueued),
@@ -134,7 +128,7 @@ class _RecordScreenState extends State<RecordScreen> {
             ? null
             : SnackBarAction(
                 label: l.actionOpen,
-                onPressed: () => context.push('/approvals/${target['id']}'),
+                onPressed: () => router.push('/approvals/${target['id']}'),
               ),
       ),
     );
@@ -232,64 +226,31 @@ class _RecordScreenState extends State<RecordScreen> {
         !mounted) {
       return;
     }
-    await _guarded(
-      () => context.hub.modules.destroy(
+    final version = _page?.record.version;
+    await _guarded(() async {
+      await context.hub.modules.destroy(
         widget.module,
         widget.id,
-        ifMatchVersion: _record?.version,
-      ),
-      l.recordDeleted,
-    );
+        ifMatchVersion: version,
+      );
+      _deleted = true;
+    }, l.recordDeleted);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final schema = _schema;
-    final record = _record;
-
-    if (record == null || schema == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: _error == null && record == null
-            ? const SkeletonList()
-            : ErrorView(
-                error:
-                    _error ??
-                    ApiException(
-                      code: ApiErrorCode.resourceNotFound,
-                      httpStatus: 404,
-                      message: l.recordNotFound,
-                    ),
-                onRetry: _load,
-              ),
-      );
-    }
-
-    final v = RecordView(widget.module, schema, record);
-    final hasActions = (_actions?.actions.isNotEmpty ?? false) || hasExtras(v);
-    final tabs = [
-      l.recordFields,
-      if (hasActions) l.recordActions,
-      l.recordComments,
-      l.recordAttachments,
-    ];
-
-    return DefaultTabController(
-      length: tabs.length,
-      initialIndex: widget.tab == 'comments' ? tabs.length - 2 : 0,
-      child: Scaffold(
-        appBar: AppBar(
-          title: BarTitle(schema.label),
-          actions: [
+    final page = _page, schema = page?.schema;
+    return Scaffold(
+      appBar: AppBar(
+        title: schema == null ? null : BarTitle(schema.label),
+        actions: [
+          if (page != null && schema != null) ...[
             if (schema.can.e)
               IconButton(
                 tooltip: l.actionEdit,
                 icon: const Icon(LynIcons.pencil),
-                onPressed: () async {
-                  await context.push('/r/${widget.module}/${widget.id}/edit');
-                  await _load();
-                },
+                onPressed: () => visit('/r/${widget.module}/${widget.id}/edit'),
               ),
             PopupMenuButton<VoidCallback>(
               tooltip: l.recordMore,
@@ -305,7 +266,13 @@ class _RecordScreenState extends State<RecordScreen> {
                     () => context.push(
                       Uri(
                         path: '/clients/${widget.id}/members',
-                        queryParameters: {'name': v.title},
+                        queryParameters: {
+                          'name': RecordView(
+                            widget.module,
+                            schema,
+                            page.record,
+                          ).title,
+                        },
                       ).toString(),
                     ),
                   ),
@@ -313,7 +280,7 @@ class _RecordScreenState extends State<RecordScreen> {
                   LynIcons.history,
                   l.recordHistory,
                   () => _versions(
-                    _actions?.actions
+                    page.actions?.actions
                         .where((a) => a.needs.contains('version'))
                         .firstOrNull,
                   ),
@@ -329,47 +296,70 @@ class _RecordScreenState extends State<RecordScreen> {
               ],
             ),
           ],
-        ),
-        body: NestedScrollView(
-          headerSliverBuilder: (context, _) => [
-            SliverToBoxAdapter(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1100),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(Gap.l, Gap.xs, Gap.l, 0),
-                    child: _Hero(v, trashed: _actions?.trashed ?? false),
-                  ),
+        ],
+      ),
+      body: LoadView<_Page>(
+        key: _view,
+        load: _load,
+        onShown: (p) => setState(() => _page = p),
+        builder: (context, page, _) => _body(context, page),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context, _Page page) {
+    final l = context.l;
+    final v = RecordView(widget.module, page.schema, page.record);
+    final hasActions =
+        (page.actions?.actions.isNotEmpty ?? false) || hasExtras(v);
+    final tabs = [
+      l.recordFields,
+      if (hasActions) l.recordActions,
+      l.recordComments,
+      l.recordAttachments,
+    ];
+    return DefaultTabController(
+      length: tabs.length,
+      initialIndex: widget.tab == 'comments' ? tabs.length - 2 : 0,
+      child: NestedScrollView(
+        headerSliverBuilder: (context, _) => [
+          SliverToBoxAdapter(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1100),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(Gap.l, Gap.xs, Gap.l, 0),
+                  child: _Hero(v, trashed: page.actions?.trashed ?? false),
                 ),
               ),
             ),
-            SliverToBoxAdapter(
-              child: TabBar(
-                isScrollable: true,
-                tabAlignment: TabAlignment.center,
-                tabs: [for (final t in tabs) Tab(text: t)],
+          ),
+          SliverToBoxAdapter(
+            child: TabBar(
+              isScrollable: true,
+              tabAlignment: TabAlignment.center,
+              tabs: [for (final t in tabs) Tab(text: t)],
+            ),
+          ),
+        ],
+        body: TabBarView(
+          children: [
+            _FieldsTab(v, law: page.law, locked: busy, onChanged: changed),
+            if (hasActions)
+              _ActionsTab(
+                v: v,
+                envelope: page.actions,
+                onRun: busy ? null : _runAction,
+                onChanged: changed,
               ),
+            CommentsPanel(module: widget.module, recordId: widget.id),
+            AttachmentsPanel(
+              module: widget.module,
+              recordId: widget.id,
+              schema: page.schema,
+              record: page.record,
             ),
           ],
-          body: TabBarView(
-            children: [
-              _FieldsTab(v, behind: _behind, onChanged: _load),
-              if (hasActions)
-                _ActionsTab(
-                  v: v,
-                  envelope: _actions,
-                  onRun: _runAction,
-                  onChanged: _load,
-                ),
-              CommentsPanel(module: widget.module, recordId: widget.id),
-              AttachmentsPanel(
-                module: widget.module,
-                recordId: widget.id,
-                schema: schema,
-                record: record,
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -470,12 +460,17 @@ class _OnBlockPill extends StatelessWidget {
 }
 
 class _FieldsTab extends StatefulWidget {
-  const _FieldsTab(this.v, {this.behind, required this.onChanged});
-
-  final Object? behind;
+  const _FieldsTab(
+    this.v, {
+    required this.law,
+    required this.locked,
+    required this.onChanged,
+  });
 
   final RecordView v;
-  final Future<void> Function() onChanged;
+  final LawRead law;
+  final bool locked;
+  final Future<void> Function({bool acted}) onChanged;
 
   @override
   State<_FieldsTab> createState() => _FieldsTabState();
@@ -561,8 +556,8 @@ class _FieldsTabState extends State<_FieldsTab>
         LawPanel(
           v.module,
           v.rec.id,
-          of: v.rec,
-          behind: widget.behind,
+          read: widget.law,
+          locked: widget.locked,
           onChanged: widget.onChanged,
         ),
       if (at >= 0 && stages.length > 1) ...[
@@ -681,7 +676,9 @@ class _ActionsTab extends StatelessWidget {
 
   final RecordView v;
   final ActionsEnvelope? envelope;
-  final Future<void> Function(ActionSpec) onRun;
+
+  /// فعل واحد في كل مرة: يغيب حتى يعود رده ويُقرأ السجل بعده.
+  final Future<void> Function(ActionSpec)? onRun;
   final Future<void> Function() onChanged;
 
   @override
@@ -719,7 +716,7 @@ class _ActionsTab extends StatelessWidget {
               excludeSemantics: true,
               child: InkWell(
                 borderRadius: BorderRadius.circular(Radii.m),
-                onTap: () => onRun(a),
+                onTap: onRun == null ? null : () => onRun!(a),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   child: Row(
@@ -760,7 +757,7 @@ class _ActionsTab extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: Gap.s),
               child: OutlinedButton.icon(
-                onPressed: () => onRun(a),
+                onPressed: onRun == null ? null : () => onRun!(a),
                 icon: Icon(switch (a.action) {
                   'restore' => LynIcons.archiveRestore,
                   'restore-version' => LynIcons.history,

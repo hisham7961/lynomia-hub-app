@@ -125,6 +125,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.customersTitle)),
       body: LoadView<J>(
+        keepRefused: true,
         key: _view,
         load: () => _picks.load(context.hub.ops.customers),
         builder: (context, d, reload) {
@@ -504,12 +505,6 @@ class _CustomerListScreenState extends State<CustomerListScreen>
   @override
   Future<J> fetchPage(Map<String, String> q) => context.hub.ops.customerList(q);
 
-  Future<J> _load() async {
-    final d = await loadFirst();
-    if (mounted) setState(() => _title = d.s('title'));
-    return d;
-  }
-
   /// مصدر لم يكتمل: القائمة مجهولة بسببه لا فارغة.
   static bool _known(J d) => (d.s('state') ?? 'ok') == 'ok';
 
@@ -519,7 +514,8 @@ class _CustomerListScreenState extends State<CustomerListScreen>
     return Scaffold(
       appBar: AppBar(title: BarTitle(_title ?? l.customersTitle)),
       body: LoadView<J>(
-        load: _load,
+        load: loadFirst,
+        onShown: (d) => setState(() => _title = d?.s('title')),
         emptyWhen: (d) => _known(d) && d.l('items').isEmpty,
         emptyMessage: l.customersListEmpty,
         builder: (context, d, _) {

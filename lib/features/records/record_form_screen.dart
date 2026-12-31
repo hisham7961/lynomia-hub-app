@@ -39,64 +39,52 @@ class RecordFormScreen extends StatefulWidget {
   State<RecordFormScreen> createState() => _RecordFormScreenState();
 }
 
+typedef _Base = ({ModuleSchema schema, RecordData? existing});
+
 class _RecordFormScreenState extends State<RecordFormScreen> {
   final _form = GlobalKey<FormState>();
+  final _page = GlobalKey<WritingPageState<_Base>>();
 
-  ModuleSchema? _schema;
-  RecordData? _existing;
+  /// ما بُني عليه النموذج: لا يتبدل تحت ما كُتب إلا بطلب صاحبه.
+  _Base? _base;
+  bool _replace = false;
   final Map<String, Object?> _values = {};
   Map<String, List<String>> _serverErrors = const {};
-  Object? _error;
-  bool _loading = true;
-  bool _saving = false;
   bool _dirty = false;
   bool _more = false;
 
   bool get isEdit => widget.recordId != null;
 
-  @override
-  void initState() {
-    super.initState();
-    _load();
+  Future<_Base> _load() async {
+    final c = context.hub, denied = context.l.recordNoAccess;
+    final schema = (await c.modules.schema()).modules[widget.module];
+    if (schema == null) {
+      throw ApiException(
+        code: ApiErrorCode.forbidden,
+        httpStatus: 403,
+        message: denied,
+      );
+    }
+    return (
+      schema: schema,
+      existing: isEdit
+          ? await c.modules.show(widget.module, widget.recordId!)
+          : null,
+    );
   }
 
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    final c = context.hub;
-    try {
-      final snapshot = await c.modules.schema();
-      final schema = snapshot.modules[widget.module];
-      RecordData? existing;
-      if (isEdit) {
-        existing = await c.modules.show(widget.module, widget.recordId!);
+  void _start(_Base d) {
+    if (_dirty && !_replace) return;
+    _base = d;
+    _replace = _dirty = false;
+    _serverErrors = const {};
+    _values.clear();
+    for (final f in d.schema.fields) {
+      if (d.existing case final had?) {
+        _values[f.key] = had[f.key];
+      } else if (!f.readonly && widget.initial[f.key] != null) {
+        _values[f.key] = widget.initial[f.key];
       }
-      if (!mounted) return;
-      setState(() {
-        _schema = schema;
-        _existing = existing;
-        _values.clear();
-        if (existing != null && schema != null) {
-          for (final f in schema.fields) {
-            _values[f.key] = existing[f.key];
-          }
-        } else if (schema != null) {
-          for (final f in schema.fields) {
-            if (!f.readonly && widget.initial[f.key] != null) {
-              _values[f.key] = widget.initial[f.key];
-            }
-          }
-        }
-        _loading = false;
-      });
-    } on Object catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _error = e;
-        _loading = false;
-      });
     }
   }
 
@@ -108,7 +96,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
 
   static bool _on(Object? v) => v == true || v == 1 || v == '1';
 
-  Future<void> _save() async {
+  Future<void> _save(_Base _) async {
     final l = context.l;
     final form = _form.currentState!;
     // التحقق يفتح التفاصيل إن كان الخطأ فيها — لا رفض بلا سبب ظاهر.
@@ -119,7 +107,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
       return;
     }
     form.save();
-    final schema = _schema!;
+    final (:schema, :existing) = _base!;
     final c = context.hub;
 
     // يُرسل القابل للكتابة فقط — file/img تدار من المرفقات، وreadonly لا يُبث.
@@ -130,7 +118,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
       final v = _values[f.key];
       final blank = v == null || v == '' || v is List && v.isEmpty;
       if (isEdit) {
-        final old = _existing?[f.key];
+        final old = existing?[f.key];
         final kept = switch (f.type) {
           'sec' => blank, // الفارغ يُبقي السر القائم
           'bool' => _on(v) == _on(old), // غير المضبوط مُطفأ — لا «لا» لم تُختر
@@ -147,10 +135,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
       return;
     }
 
-    setState(() {
-      _saving = true;
-      _serverErrors = const {};
-    });
+    setState(() => _serverErrors = const {});
     try {
       await runWithStepUp(
         context,
@@ -159,14 +144,14 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
                 widget.module,
                 widget.recordId!,
                 body,
-                ifMatchVersion: _existing?.version,
+                ifMatchVersion: existing?.version,
               )
             : c.modules.create(widget.module, body),
       );
       if (!mounted) return;
       _dirty = false;
       lynToast(context, isEdit ? l.recordSaved : l.recordCreated);
-      closePage(context);
+      closePage(context, true);
     } on ApiException catch (e) {
       if (!mounted) return;
       switch (e.code) {
@@ -189,6 +174,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
           // الكتابة المحمية صُفّت طلباً حقيقياً (§54) — ليس فشلاً.
           _dirty = false;
           final target = e.approvalTarget;
+          final router = GoRouter.of(context); // الشريط يبقى بعد صفحته
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(l.approvalQueued),
@@ -197,20 +183,20 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
                   : SnackBarAction(
                       label: l.actionOpen,
                       onPressed: () =>
-                          context.push('/approvals/${target['id']}'),
+                          router.push('/approvals/${target['id']}'),
                     ),
             ),
           );
-          closePage(context);
+          closePage(context, true);
         default:
           lynToast(context, describeError(context, e), error: true);
+          // سُحب السجل أو الحق فيه: لا يبقى نموذجه.
+          if (isWithdrawn(e)) await _page.currentState?.reload();
       }
     } on NetworkException {
       if (!mounted) return;
       // إعادة الحفظ نفسه تحمل مفتاحه (`sendOnce`) — لا سجلين (§58).
       lynToast(context, l.errNetwork, error: true);
-    } finally {
-      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -234,98 +220,83 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
         ],
       ),
     );
-    if (reload == true) await _load();
+    if (reload != true) return;
+    _replace = true;
+    await _page.currentState?.reload();
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final schema = _schema;
+    final schema = _base?.schema;
+    return WritingPage<_Base>(
+      key: _page,
+      title: schema == null
+          ? ''
+          : '${isEdit ? l.actionEdit : l.actionCreate} · ${schema.label}',
+      load: _load,
+      onShown: _start,
+      allowed: (_) => true,
+      denied: '',
+      action: l.actionSave,
+      dirty: _dirty,
+      onSave: _save,
+      fields: (context, _) => [_body(context, _base!)],
+    );
+  }
 
-    if (_loading) return Scaffold(appBar: AppBar(), body: const SkeletonList());
-    if (schema == null || _error != null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: ErrorView(
-          error:
-              _error ??
-              ApiException(
-                code: ApiErrorCode.forbidden,
-                httpStatus: 403,
-                message: l.recordNoAccess,
-              ),
-          onRetry: _load,
-        ),
-      );
-    }
-
+  Widget _body(BuildContext context, _Base base) {
+    final l = context.l;
     // الأساسي أولاً: الإلزامي وأول أربعة حقول؛ وما بقي تفاصيل تُفتح عند الحاجة.
     final main = <FieldSpec>[], more = <FieldSpec>[];
-    for (final (i, f) in schema.fields.indexed) {
+    for (final (i, f) in base.schema.fields.indexed) {
       (f.required || i < 4 ? main : more).add(f);
     }
+    void touched() {
+      if (!_dirty) setState(() => _dirty = true);
+    }
 
-    return DraftGuard(
-      dirty: _dirty,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            '${isEdit ? l.actionEdit : l.actionCreate} · ${schema.label}',
-          ),
-        ),
-        // الحفظ في متناول الإبهام، ثابت مهما طال النموذج.
-        bottomNavigationBar: SaveBar(
-          l.actionSave,
-          saving: _saving,
-          onSave: _save,
-        ),
-        body: Form(
-          key: _form,
-          autovalidateMode: AutovalidateMode.onUnfocus,
-          onChanged: () {
-            if (!_dirty) setState(() => _dirty = true);
-          },
-          child: NotificationListener<FieldTouched>(
-            onNotification: (_) {
-              if (!_dirty) setState(() => _dirty = true);
-              return true;
-            },
-            child: LynList(
-              children: [
-                if (isEdit)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: Gap.s),
-                    child: Text(
-                      _existing!.display(schema),
-                      style: context.text.titleLarge,
-                    ),
-                  ),
-                SectionHead(l.formRequired),
-                _fields(main),
-                if (more.isNotEmpty) ...[
-                  const SizedBox(height: Gap.s),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      onPressed: () => setState(() => _more = !_more),
-                      icon: Icon(
-                        _more ? LynIcons.minus : LynIcons.plus,
-                        size: 18,
-                      ),
-                      label: Text(l.formMore(more.length)),
-                    ),
-                  ),
-                  const SizedBox(height: Gap.s),
-                  // تبقى حية وهي مطوية — قيمها تُحفظ ولا تضيع.
-                  Visibility(
-                    visible: _more,
-                    maintainState: true,
-                    child: _fields(more),
-                  ),
-                ],
-              ],
-            ),
-          ),
+    return Form(
+      key: _form,
+      autovalidateMode: AutovalidateMode.onUnfocus,
+      onChanged: touched,
+      child: NotificationListener<FieldTouched>(
+        onNotification: (_) {
+          touched();
+          return true;
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (base.existing case final had?)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Gap.s),
+                child: Text(
+                  had.display(base.schema),
+                  style: context.text.titleLarge,
+                ),
+              ),
+            SectionHead(l.formRequired),
+            _fields(main),
+            if (more.isNotEmpty) ...[
+              const SizedBox(height: Gap.s),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: () => setState(() => _more = !_more),
+                  icon: Icon(_more ? LynIcons.minus : LynIcons.plus, size: 18),
+                  label: Text(l.formMore(more.length)),
+                ),
+              ),
+              const SizedBox(height: Gap.s),
+              // تبقى حية وهي مطوية — قيمها تُحفظ ولا تضيع.
+              Visibility(
+                visible: _more,
+                maintainState: true,
+                child: _fields(more),
+              ),
+            ],
+          ],
         ),
       ),
     );
@@ -337,11 +308,11 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
       padding: const EdgeInsets.only(bottom: Gap.xs),
       child: FieldEditor(
         // محتوى أُعيد تحميله يبني محرراته من جديد بقيم الخادم.
-        key: ValueKey('${f.key}@${_existing?.version}'),
+        key: ValueKey('${f.key}@${_base?.existing?.version}'),
         field: f,
         initialValue: _values[f.key],
         serverError: _serverErrors[f.key]?.join('\n'),
-        record: _existing,
+        record: _base?.existing,
         creating: !isEdit,
         onSaved: (v) => _values[f.key] = v,
       ),

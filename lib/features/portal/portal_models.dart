@@ -62,7 +62,7 @@ class PortalProject {
     name: j['name']?.toString() ?? '',
     status: j['status']?.toString(),
     priority: j['priority']?.toString(),
-    progress: (j['progress'] as num?)?.toInt(),
+    progress: num.tryParse('${j['progress']}')?.toInt(),
     startDate: j['start_date']?.toString(),
     launchExpected: j['launch_exp']?.toString(),
     launchActual: j['launch_act']?.toString(),

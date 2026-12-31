@@ -290,29 +290,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('5: سؤال مفتوح والسجل يصل، ثم يُلغى: لا زر حي قبل القراءة', (
-    tester,
-  ) async {
+  testWidgets('5: عاد بما حفظه في السجل: لا زر حي قبل القراءة', (tester) async {
     final h = await act(tester);
-    final rec = Completer<void>(), law = Completer<void>();
-    await backWith(tester, h, rec);
-    await tester.tap(find.widgetWithText(OutlinedButton, 'رفض'));
+    final law = Completer<void>();
+    await tester.tap(find.byTooltip('تعديل'));
     await _beat(tester);
-    var reads = 0;
-    h.net.gate = (r) {
-      if (!isLaw(r)) return null;
-      reads++;
-      return law.future;
-    };
-    rec.complete();
-    await _beat(tester);
-    expect(reads, 1);
-    await tester.binding.handlePopRoute();
+    h.net.gate = (r) => isLaw(r) ? law.future : null;
+    GoRouter.of(tester.element(find.byType(Scaffold).last)).pop(true);
     await _beat(tester);
     final stale = _live(tester, approve);
     law.complete();
     await tester.pumpAndSettle();
     expect(stale, isFalse, reason: 'القراءة دائرة، والزر حي على ما قبلها');
+    expect(_live(tester, approve), isTrue);
   });
 
   testWidgets('6: اختار صاحب الدفعة والسجل يُقرأ: الاختيار لا يضيع بصمت', (

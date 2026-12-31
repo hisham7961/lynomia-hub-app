@@ -51,7 +51,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
       () => context.hub.work.review(e.str('id'), action, feedback),
       done: l.reportsReviewed,
     )) {
-      await _view.currentState?.reload();
+      await _view.currentState?.reload(acted: true);
     }
   }
 
@@ -78,6 +78,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
           ),
           Expanded(
             child: LoadView<J>(
+              keepRefused: true,
               key: _view,
               load: () => context.hub.work.reports(
                 date: WorkRepository.ymd(_day),

@@ -31,7 +31,7 @@
 | `/ops/flows`, `integrations`, `security`, `kpis`, `team`, `activity` | مراكز التشغيل | `ops/*` | لكل مركز صلاحيته (403 صادقة) | يتطلب اتصالاً | — |
 | `/ops/sales`, `/ops/sales/evidence` | مبيعات الشركة: ما الذي تغيّر، ومستنداته | `ops/sales*` | `access.sales`، والعميل لمن يرى اسمه | يتطلب اتصالاً | المهمة ⇒ `/r/tasks/*` |
 | `/ops/books` | هل ربحنا، وما لنا وما علينا، والنقد | `ops/books` | `access.books`، والأسماء لمن يراها | يتطلب اتصالاً | كل رقم ⇒ دليله |
-| `/ops/books/statement/:kind` | القائمة سطراً سطراً | `ops/books/statement/{kind}` | كذلك | يتطلب اتصالاً | السطر ⇒ `lines` |
+| `/ops/books/statement/:kind` | القائمة سطراً سطراً، ورسومها تحتها | `ops/books/statement/{kind}`, `ops/reports/run/{kind}` | كذلك | يتطلب اتصالاً | السطر ⇒ `lines` |
 | `/ops/books/aging` | الذمم وأعمارها، ثم مستنداتها | `ops/books/aging` | كذلك | يتطلب اتصالاً | الطرف ⇒ مستنداته |
 | `/ops/books/lines`, `/ops/books/receipts` | القيود والدفعات خلف الرقم | `ops/books/lines`, `receipts` | كذلك | يتطلب اتصالاً | — |
 | `/ops/books/audit`, `/ops/books/audit/:id` | ملاحظات التدقيق، والقرار فيها | `ops/books/audit…` | `access.books_audit` | يتطلب اتصالاً | الملاحظة ⇒ مستندها |

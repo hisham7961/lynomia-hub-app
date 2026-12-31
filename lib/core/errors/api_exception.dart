@@ -75,6 +75,10 @@ class ApiException implements Exception {
   /// الكود الخام كما ورد (يفيد حين يكون [code] == unknown).
   final String? rawCode;
 
+  /// عُرف مصير الكتابة: رُدّت ولم تُنفذ. وما سواه قد يكون نُفذ.
+  bool get settled =>
+      httpStatus < 500 && code != ApiErrorCode.idempotencyInProgress;
+
   /// أخطاء 422 لكل حقل — الخادم يرسلها `details = {field: [msgs]}` مباشرة،
   /// ويُقبل الشكل المتداخل `details.errors` أيضاً.
   Map<String, List<String>> get fieldErrors {

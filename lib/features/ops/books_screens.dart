@@ -14,6 +14,7 @@ import '../../design/tokens.dart';
 import '../../design/viz.dart';
 import '../../design/widgets.dart';
 import 'company_parts.dart';
+import 'money_chart_view.dart';
 
 /// الفترة نفسها حيث يُنتقل: المسماة باسمها، والمخصصة بيوميها.
 Map<String, String> _period(J f) => {
@@ -52,6 +53,7 @@ class _BooksScreenState extends State<BooksScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.booksTitle)),
       body: LoadView<J>(
+        keepRefused: true,
         key: _view,
         load: () => _picks.load(context.hub.ops.books),
         builder: (context, d, _) {
@@ -679,25 +681,15 @@ class _Cash extends StatelessWidget {
           ),
           if (weeks.length > 1) ...[
             const SizedBox(height: Gap.m),
-            SparkLine([for (final w in weeks) w.n('amount')], height: 64),
-            const SizedBox(height: Gap.xs),
-            // محور الرسم من اليسار في كل لغة، فيومه الأول تحته يساراً.
-            Row(
-              textDirection: TextDirection.ltr,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(
-                  child: Text(
-                    dayText(context, weeks.first.str('day')),
-                    style: context.text.bodySmall,
-                  ),
+            // رصيد لكل أسبوع لا خط يصل بينها، وعموده يُلمس فيقول قدره.
+            LevelBars([
+              for (final w in weeks)
+                (
+                  w.n('amount'),
+                  '${dayText(context, w.str('day'))}: '
+                      '${money(w.str('amount'))} $currency',
                 ),
-                Text(
-                  dayText(context, weeks.last.str('day')),
-                  style: context.text.bodySmall,
-                ),
-              ],
-            ),
+            ]),
           ],
           const SizedBox(height: Gap.s),
           for (final x in a.l('accounts'))
@@ -844,6 +836,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
         ),
       ),
       body: LoadView<J>(
+        keepRefused: true,
         key: _view,
         load: () => _picks.load(
           (q) => context.hub.ops.booksStatement(
@@ -851,7 +844,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
             {...q}..remove('kind'),
           ),
         ),
-        onShown: (d) => setState(() => _label = d.o('statement').s('label')),
+        onShown: (d) => setState(() => _label = d?.o('statement').s('label')),
         builder: (context, d, _) {
           final s = d.o('statement'), f = d.o('filters');
           final kind = s.str('kind'); // ما وصل، لا ما طُلب للتو
@@ -933,6 +926,8 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
                     ],
                   ),
                 ),
+                if (StatementCharts.kinds.contains(kind))
+                  StatementCharts(d, _period(f)),
               ],
               _Gaps(
                 s.l('gaps').where((g) => !_closes(g)),
@@ -1097,6 +1092,7 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
         title: BarTitle(side == 'payable' ? l.booksPayable : l.booksReceivable),
       ),
       body: LoadView<J>(
+        keepRefused: true,
         key: _view,
         load: loadFirst,
         // العنوان والجانب خارج القائمة، ويتبعان المعروض.

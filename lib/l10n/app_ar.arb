@@ -3169,5 +3169,15 @@
   "@lawSomeOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
   "closeNothingLeft": "أُقفل حتى أمس، فلا يوم يُقفل الآن.",
   "domainAccessUnknown": "قد تغيب مداخل عن هذه القائمة: لم يُعرف ما تفتحه منها. {why}",
-  "@domainAccessUnknown": {"placeholders": {"why": {"type": "String"}}}
+  "@domainAccessUnknown": {"placeholders": {"why": {"type": "String"}}},
+  "booksChartsFailed": "تعذّر رسم هذه القائمة: {why}",
+  "@booksChartsFailed": {"placeholders": {"why": {"type": "String"}}},
+  "formSavingTitle": "الحفظ جارٍ",
+  "@formSavingTitle": {"placeholders": {}},
+  "formSavingBody": "إن خرجت الآن فقد يُحفظ ما أرسلته ولا تعرف نتيجته.",
+  "@formSavingBody": {"placeholders": {}},
+  "formLeave": "خروج",
+  "@formLeave": {"placeholders": {}},
+  "formWait": "انتظار النتيجة",
+  "@formWait": {"placeholders": {}}
 }

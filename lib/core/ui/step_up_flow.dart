@@ -28,7 +28,8 @@ Future<T> runWithStepUp<T>(
       purpose: purpose,
       method: method,
     );
-    if (!granted) rethrow;
+    // من خرج قبل أن تصل المنحة عدل عن فعله: لا يُرسل بعده.
+    if (!granted || !context.mounted) rethrow;
     return operation(); // المنحة مثبتة خادمياً — إعادة واحدة
   }
 }

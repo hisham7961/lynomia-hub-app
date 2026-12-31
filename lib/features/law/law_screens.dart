@@ -38,8 +38,8 @@ class _LawScreenState extends State<LawScreen> {
   final _view = GlobalKey<LoadViewState<J>>();
 
   Future<void> _open(String path) async {
-    await context.push(path);
-    if (mounted) await _view.currentState?.reload();
+    final saved = await context.push(path);
+    await _view.currentState?.reload(acted: saved != null);
   }
 
   Future<void> _start([String? company]) async {
@@ -47,7 +47,7 @@ class _LawScreenState extends State<LawScreen> {
       pathOf('/ops/law/new', {'company': company}),
     );
     if (!mounted) return;
-    id == null
+    id == null || id.isEmpty
         ? await _view.currentState?.reload()
         : await _open(entityPath(id));
   }
@@ -239,8 +239,8 @@ class _LawEntityScreenState extends State<LawEntityScreen> with ActsOnce {
   }
 
   Future<void> _open(String path) async {
-    await context.push(path);
-    if (mounted) await _view.currentState?.reload();
+    final saved = await context.push(path);
+    await _view.currentState?.reload(acted: saved != null);
   }
 
   void _fact(Map<String, String?> q) =>
@@ -301,7 +301,6 @@ class _LawEntityScreenState extends State<LawEntityScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawEntity)),
       body: LoadView<J>(
-        single: true,
         key: _view,
         load: () =>
             _picks.load((q) => context.hub.law.entity(widget.id, q['on'])),
@@ -688,8 +687,8 @@ class _LawCompanyScreenState extends State<LawCompanyScreen> {
   final _picks = Picks(const {});
 
   Future<void> _open(String path) async {
-    await context.push(path);
-    if (mounted) await _view.currentState?.reload();
+    final saved = await context.push(path);
+    await _view.currentState?.reload(acted: saved != null);
   }
 
   void _fact(Map<String, String?> q) =>
@@ -701,7 +700,6 @@ class _LawCompanyScreenState extends State<LawCompanyScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawCompany)),
       body: LoadView<J>(
-        single: true,
         key: _view,
         load: () =>
             _picks.load((q) => context.hub.law.company(widget.id, q['on'])),
@@ -815,7 +813,6 @@ class LawLogScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawLog)),
       body: LoadView<J>(
-        single: true,
         load: () => context.hub.law.log(of, id),
         emptyWhen: (d) => d.l('items').isEmpty,
         emptyMessage: l.lawLogNone,
@@ -899,7 +896,6 @@ class _LawAccessScreenState extends State<LawAccessScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawAccess)),
       body: LoadView<J>(
-        single: true,
         key: _view,
         load: () => context.hub.law.access(widget.id),
         builder: (context, d, reload) => LynList(

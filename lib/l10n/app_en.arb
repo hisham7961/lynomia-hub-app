@@ -2500,5 +2500,10 @@
   "lawGiveFromHint": "Without a day: it starts today.",
   "lawSomeOf": "Showing {n} of {total}",
   "closeNothingLeft": "Closed through yesterday, so there is no day to close now.",
-  "domainAccessUnknown": "Some entries may be missing here: what you can open is not known yet. {why}"
+  "domainAccessUnknown": "Some entries may be missing here: what you can open is not known yet. {why}",
+  "booksChartsFailed": "This statement could not be drawn: {why}",
+  "formSavingTitle": "Saving is in progress",
+  "formSavingBody": "If you leave now, what you sent may still be saved and you will not see the result.",
+  "formLeave": "Leave",
+  "formWait": "Wait for the result"
 }

@@ -66,7 +66,7 @@ class _EntityFormState extends State<EntityForm> with ServerFields {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return WritingPage(
+    return WritingPage<J>(
       key: page,
       title: widget.id == null ? l.lawStart : l.lawIdentity,
       load: _load,
@@ -75,7 +75,6 @@ class _EntityFormState extends State<EntityForm> with ServerFields {
       denied: '',
       action: l.actionSave,
       dirty: dirty,
-      saving: saving,
       onSave: _save,
       fields: (context, d) => [
         if (d.has('company')) Said(l.lawForCompany(d.o('company').str('name'))),
@@ -173,7 +172,7 @@ class _FactFormState extends State<FactForm> with ServerFields {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return WritingPage(
+    return WritingPage<J>(
       key: page,
       title: widget.query['fact'] == null ? l.lawAdd : l.lawFact,
       load: _load,
@@ -183,7 +182,6 @@ class _FactFormState extends State<FactForm> with ServerFields {
       denied: '',
       action: l.actionSave,
       dirty: dirty,
-      saving: saving,
       onSave: _save,
       fields: _fields,
     );
@@ -212,7 +210,7 @@ class _FactFormState extends State<FactForm> with ServerFields {
         FilterChips<String>(
           items: [for (final x in does) (x.str('key'), x.str('label'))],
           value: what,
-          onChanged: saving ? (_) {} : _turn,
+          onChanged: _turn,
         ),
         for (final x in does)
           if (x.str('key') == what) Said(x.str('about')),
@@ -283,7 +281,7 @@ class _GrantFormState extends State<GrantForm> with ServerFields {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return WritingPage(
+    return WritingPage<J>(
       key: page,
       title: l.lawGive,
       load: () => context.hub.law.access(widget.id),
@@ -291,7 +289,6 @@ class _GrantFormState extends State<GrantForm> with ServerFields {
       denied: l.lawGiveNobody,
       action: l.lawGive,
       dirty: dirty,
-      saving: saving,
       onSave: _save,
       fields: (context, d) => [
         Text(
@@ -400,7 +397,7 @@ class _CaseCostFormState extends State<CaseCostForm> with ServerFields {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return WritingPage(
+    return WritingPage<J>(
       key: page,
       title: widget.replaces == null ? l.lawCostAdd : l.lawCostPaper,
       load: () => context.hub.law.lawsuit(widget.id),
@@ -411,7 +408,6 @@ class _CaseCostFormState extends State<CaseCostForm> with ServerFields {
       denied: widget.replaces == null ? l.lawCostDenied : l.lawNoPapers,
       action: l.actionSave,
       dirty: dirty,
-      saving: saving,
       onSave: _save,
       fields: (context, d) => [
         choiceField('kind', l.lawCostKind, [
@@ -476,7 +472,7 @@ class _DividendPayFormState extends State<DividendPayForm> with ServerFields {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return WritingPage(
+    return WritingPage<J>(
       key: page,
       title: l.lawPay,
       load: () => context.hub.law.minute(widget.id),
@@ -485,7 +481,6 @@ class _DividendPayFormState extends State<DividendPayForm> with ServerFields {
       denied: l.lawPayDenied,
       action: l.lawPay,
       dirty: dirty,
-      saving: saving,
       onSave: _save,
       fields: (context, d) {
         final div = d.o('dividend');

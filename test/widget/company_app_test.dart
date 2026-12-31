@@ -57,6 +57,13 @@ Future<TestHarness> _open(
     tester,
     path,
     wire: (t) {
+      // رسوم القوائم لها اختبارها (`statement_charts_test`).
+      for (final k in ['profit', 'balance', 'cashflow']) {
+        t.on(
+          'GET ops/reports/run/$k',
+          (_) => apiError('RESOURCE_NOT_FOUND', 404),
+        );
+      }
       for (final e in answers.entries) {
         t.on('GET ${e.key}', (_) => _fx(e.value));
       }
@@ -244,7 +251,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('صيدلية الواحة'), findsOneWidget);
-      expect(_has(ltr('57,889.000')), findsOneWidget);
+      // الرصيد، وعمود أسبوعه الأخير.
+      expect(_has(ltr('57,889.000')), findsNWidgets(2));
       expect(_has('بلا مقارنة'), findsOneWidget); // تحصيل بلا فترة مقابلة
 
       // رصيد الحساب من أول قيد، فلا تاريخ بدء يُخترع له.

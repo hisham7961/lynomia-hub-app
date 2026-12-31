@@ -82,6 +82,7 @@ class _PlansScreenState extends State<PlansScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.planTitle)),
       body: LoadView<J>(
+        keepRefused: true,
         key: _view,
         load: () => context.hub.ops.plans(_company),
         builder: (context, d, reload) {

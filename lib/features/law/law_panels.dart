@@ -15,137 +15,78 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../ops/company_parts.dart';
 import 'law_forms.dart' show ownerOptions;
+import 'law_repository.dart';
 import 'law_parts.dart';
 
+/// الملف القانوني لسجل كما قُرئ معه. ومن لا قسم له، أو خادم لا يعرفه: لا شيء.
+typedef LawRead = ({J? d, Object? error});
+
+Future<LawRead> readLaw(LawRepository law, String module, String id) async {
+  if (!LawPanel.modules.contains(module)) return (d: null, error: null);
+  try {
+    final d = await switch (module) {
+      'cases' => law.lawsuit(id),
+      'acts' => law.minute(id),
+      'letters' => law.letter(id),
+      'files' => law.paper('document', id),
+      _ => law.company(id),
+    };
+    return (d: d, error: null);
+  } on ApiException catch (e) {
+    return (d: null, error: isWithdrawn(e) ? null : e);
+  } on NetworkException catch (e) {
+    return (d: null, error: e);
+  }
+}
+
+/// يُقرأ مع سجله ويُعرض معه: لا قراءة له وحده، فلا يسبق أحدهما الآخر.
 class LawPanel extends StatefulWidget {
   const LawPanel(
     this.module,
     this.id, {
     super.key,
-    this.of,
-    this.behind,
-    this.onChanged,
+    required this.read,
+    required this.locked,
+    required this.onChanged,
   });
 
   static const modules = {'cases', 'acts', 'letters', 'companies', 'files'};
 
   final String module, id;
+  final LawRead read;
 
-  /// السجل كما قُرئ: نسخة جديدة منه تعني قراءة جديدة هنا.
-  final Object? of;
-
-  /// لِمَ لم يُقرأ السجل بعد آخر تغيير: لا قرار على ما كان فيه.
-  final Object? behind;
+  /// السجل يُقرأ من جديد: لا قرار على ما قبله.
+  final bool locked;
 
   /// السجل نفسه يتغير بالفعل (حاله، تاريخ اعتماده): يُقرأ من جديد.
-  final VoidCallback? onChanged;
+  final Future<void> Function({bool acted}) onChanged;
 
   @override
   State<LawPanel> createState() => _LawPanelState();
 }
 
 class _LawPanelState extends State<LawPanel> with ActsOnce {
-  J? _d;
-  Object? _error;
+  bool get _locked => busy || widget.locked;
 
   @override
-  void initState() {
-    super.initState();
-    _load();
-  }
+  Future<void> reread() => widget.onChanged(acted: acted);
 
-  @override
-  void didUpdateWidget(LawPanel old) {
-    super.didUpdateWidget(old);
-    if (identical(old.of, widget.of)) return;
-    // لا زر حي على ما قبل التعديل حتى يُقرأ ما بعده.
-    _reading = true;
-    _load();
-  }
-
-  /// السجل تغيّر ولم يُقرأ هنا بعد. وليس [busy]: ما فُتح من ورقة يمضي في سبيله.
-  bool _reading = false;
-
-  bool get _locked => busy || _reading;
-
-  /// رقم القراءة: متأخرة سبقتها أخرى لا تعيد زراً حُسم طلبه.
-  int _gen = 0;
-
-  /// آخر قراءة بدأت: من تجاوزته غيره ينتظرها.
-  Future<void> _last = Future.value();
-
-  Future<void> _load() => _last = _read();
-
-  Future<void> _read() async {
-    final gen = ++_gen;
-    final law = context.hub.law;
-    try {
-      final d = await switch (widget.module) {
-        'cases' => law.lawsuit(widget.id),
-        'acts' => law.minute(widget.id),
-        'letters' => law.letter(widget.id),
-        'files' => law.paper('document', widget.id),
-        _ => law.company(widget.id),
-      };
-      if (!mounted) return;
-      if (gen != _gen) return await _last;
-      setState(() {
-        _d = d;
-        _error = null;
-      });
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      if (gen != _gen) return await _last;
-      // القسم مطفأ أو محجوب، أو خادم لا يعرفه: لا شيء يُقال.
-      final none =
-          e.code == ApiErrorCode.forbidden ||
-          e.code == ApiErrorCode.resourceNotFound;
-      setState(() {
-        _d = null;
-        _error = none ? null : e;
-      });
-    } on NetworkException catch (e) {
-      // قرار على ما لم يُقرأ من جديد لا يُعرض: قد يكون حُسم.
-      if (!mounted) return;
-      if (gen != _gen) return await _last;
-      setState(() {
-        _d = null;
-        _error = e;
-      });
-    } finally {
-      if (mounted && gen == _gen && _reading) {
-        setState(() => _reading = false);
-      }
-    }
-  }
-
-  @override
-  Future<void> reread() async {
-    await _load();
-    widget.onChanged?.call();
-  }
-
-  Future<void> _open(String path) async {
-    await context.push(path);
-    if (mounted) await _load();
-  }
+  Future<void> _open(String path) => visit(path);
 
   Future<J> _decide(String what, [Map<String, dynamic>? body]) =>
       context.hub.law.decide(widget.id, what, body);
 
   @override
   Widget build(BuildContext context) {
-    final d = _d;
-    // من لا قسم له هنا لا يُقال له إن ملفه تعذّر.
-    final behind = d == null && _error == null ? null : widget.behind;
-    if (behind ?? _error case final e?) {
+    final d = widget.read.d;
+    if (widget.read.error case final e?) {
       return Padding(
         padding: const EdgeInsets.only(top: Gap.m),
         child: NoticeBar(
           context.l.lawPanelFailed(describeError(context, e)),
           tone: Tone.warn,
           action: context.l.actionRetry,
-          onAction: behind == null ? _load : widget.onChanged,
+          onAction: () => widget.onChanged(acted: false),
         ),
       );
     }
@@ -744,7 +685,6 @@ class _LawPaperScreenState extends State<LawPaperScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawPrivilege)),
       body: LoadView<J>(
-        single: true,
         key: _view,
         load: () => context.hub.law.paper(widget.of, widget.id),
         builder: (context, d, _) {

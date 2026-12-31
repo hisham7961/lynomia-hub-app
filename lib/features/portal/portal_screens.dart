@@ -597,11 +597,8 @@ class _PortalConversationScreenState extends State<PortalConversationScreen> {
           Expanded(
             child: LoadView<PortalConversationThread>(
               key: _view,
-              load: () async {
-                final t = await context.hub.portal.conversation(widget.id);
-                if (mounted) setState(() => _title = t.conversation.title);
-                return t;
-              },
+              load: () => context.hub.portal.conversation(widget.id),
+              onShown: (t) => setState(() => _title = t?.conversation.title),
               emptyWhen: (t) => t.messages.isEmpty,
               emptyMessage: l.conversationEmpty,
               builder: (context, t, _) => ChatList(
@@ -619,21 +616,23 @@ class _PortalConversationScreenState extends State<PortalConversationScreen> {
               ),
             ),
           ),
-          Composer(
-            hint: l.conversationWrite,
-            onSend: (body) async {
-              final ok = await lynRun(
-                context,
-                () => context.hub.comments.post(
-                  module: 'channel',
-                  recordId: widget.id,
-                  body: body,
-                ),
-              );
-              if (ok) await _view.currentState?.reload();
-              return ok;
-            },
-          ),
+          // لا يُكتب في محادثة سُحبت.
+          if (_title != null)
+            Composer(
+              hint: l.conversationWrite,
+              onSend: (body) async {
+                final ok = await lynRun(
+                  context,
+                  () => context.hub.comments.post(
+                    module: 'channel',
+                    recordId: widget.id,
+                    body: body,
+                  ),
+                );
+                if (ok) await _view.currentState?.reload();
+                return ok;
+              },
+            ),
         ],
       ),
     );

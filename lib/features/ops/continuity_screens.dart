@@ -75,6 +75,7 @@ class _ContinuityScreenState extends State<ContinuityScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.contTitle)),
       body: LoadView<J>(
+        keepRefused: true,
         key: _view,
         load: () => context.hub.ops.continuity(_company),
         builder: (context, d, reload) {
@@ -422,14 +423,14 @@ class ExerciseForm extends StatefulWidget {
 }
 
 class _ExerciseFormState extends State<ExerciseForm> {
-  final _page = GlobalKey<WritingPageState>();
+  final _page = GlobalKey<WritingPageState<J>>();
   final _hours = TextEditingController(), _minutes = TextEditingController();
   final _found = TextEditingController();
   final _foundAt = FocusNode();
   DateTime _day = _today();
   DateTime _due = _today().add(const Duration(days: 14));
   String _kind = '', _outcome = '', _who = '';
-  bool _task = false, _dirty = false, _saving = false;
+  bool _task = false, _dirty = false;
   Map<String, String> _errors = const {};
 
   static DateTime _today() {
@@ -471,7 +472,6 @@ class _ExerciseFormState extends State<ExerciseForm> {
   }
 
   Future<void> _save(J d) async {
-    if (_saving) return;
     final l = context.l;
     final found = _found.text.trim();
     // ما اختير قبل أن يسحب الخادم إذنه لا يُرسل بعده.
@@ -487,10 +487,7 @@ class _ExerciseFormState extends State<ExerciseForm> {
           'found': l.exFoundForTask,
     };
     if (missing.isNotEmpty) return _wrong(missing);
-    setState(() {
-      _saving = true;
-      _errors = const {};
-    });
+    setState(() => _errors = const {});
     J? r;
     final body = {
       'day': isoDay(_day),
@@ -522,7 +519,7 @@ class _ExerciseFormState extends State<ExerciseForm> {
                 onPressed: () => router.push('/r/tasks/$opened'),
               ),
       );
-      closePage(context);
+      closePage(context, true);
     } on ApiException catch (e) {
       if (!mounted) return;
       final said = {
@@ -536,13 +533,11 @@ class _ExerciseFormState extends State<ExerciseForm> {
     } on NetworkException catch (e) {
       // ما كُتب يبقى، والحفظ ثانيةً يحمل مفتاحه: لا تمرينان.
       if (mounted) lynToast(context, describeError(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => _saving = false);
     }
   }
 
   @override
-  Widget build(BuildContext context) => WritingPage(
+  Widget build(BuildContext context) => WritingPage<J>(
     key: _page,
     title: context.l.exTitle,
     load: () => context.hub.ops.continuityPlan(widget.plan),
@@ -551,7 +546,6 @@ class _ExerciseFormState extends State<ExerciseForm> {
     fields: _fields,
     action: context.l.exSave,
     dirty: _dirty,
-    saving: _saving,
     onSave: _save,
   );
 

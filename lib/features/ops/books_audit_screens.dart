@@ -61,6 +61,7 @@ class _BooksAuditScreenState extends State<BooksAuditScreen> with PagedItems {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.auditTitle)),
       body: LoadView<J>(
+        keepRefused: true,
         key: _view,
         load: loadFirst,
         onShown: (_) => setState(() {}),
@@ -316,7 +317,6 @@ class _BooksFindingScreenState extends State<BooksFindingScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.auditOne)),
       body: LoadView<J>(
-        single: true,
         key: _view,
         load: () => context.hub.ops.booksFinding(widget.id),
         builder: (context, d, _) {

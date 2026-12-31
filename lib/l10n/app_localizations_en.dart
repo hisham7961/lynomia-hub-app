@@ -6849,4 +6849,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String domainAccessUnknown(String why) {
     return 'Some entries may be missing here: what you can open is not known yet. $why';
   }
+
+  @override
+  String booksChartsFailed(String why) {
+    return 'This statement could not be drawn: $why';
+  }
+
+  @override
+  String get formSavingTitle => 'Saving is in progress';
+
+  @override
+  String get formSavingBody =>
+      'If you leave now, what you sent may still be saved and you will not see the result.';
+
+  @override
+  String get formLeave => 'Leave';
+
+  @override
+  String get formWait => 'Wait for the result';
 }

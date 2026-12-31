@@ -193,6 +193,7 @@ class FieldEditor extends StatelessWidget {
       ...?field.options,
     ];
     return DropdownButtonFormField<String>(
+      isExpanded: true,
       initialValue: options.contains(current) ? current : null,
       decoration: _decoration(context),
       items: [

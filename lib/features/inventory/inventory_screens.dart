@@ -171,7 +171,7 @@ class _InventorySessionState extends State<InventorySessionScreen> {
       return;
     }
     if (mounted && await lynRun(context, op, done: title)) {
-      await _view.currentState?.reload();
+      await _view.currentState?.reload(acted: true);
     }
   }
 

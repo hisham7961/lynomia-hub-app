@@ -27,11 +27,13 @@ class FaultReporter {
   String? Function()? screenOf;
 
   static const _most = 25;
+  static const _mostEarly = 5;
   static const _again = Duration(minutes: 5);
 
   final _seen = <String, DateTime>{};
   String? _session;
   int _sent = 0;
+  int _early = 0;
   bool _off = false;
   final _stopped = <String?, DateTime>{};
 
@@ -52,8 +54,14 @@ class FaultReporter {
   void report(Object error, StackTrace? stack) {
     try {
       if (_expected(error)) return;
+      if (!api.session.hasSession) {
+        // عطل الإقلاع يسبق قراءة الجلسة: ينتظرها في الذاكرة، وبلا جلسة يسقط.
+        if (!api.session.isRestored && _early++ < _mostEarly) {
+          unawaited(api.session.restored.then((_) => report(error, stack)));
+        }
+        return;
+      }
       final session = api.session.sessionId;
-      if (!api.session.hasSession) return;
       if (session != _session) {
         _session = session;
         _sent = 0;

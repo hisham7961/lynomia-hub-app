@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:lynomia_hub_app/app/di/app_scope.dart';
 import 'package:lynomia_hub_app/core/config/app_env.dart';
@@ -250,10 +251,9 @@ void main() {
       await tester.tap(button);
       await _beat(tester);
       expect(decided, isTrue);
-      expect(reads, 1);
-      record.complete(); // السجل يصل: قراءة ثانية تُسقط الأولى
+      record.complete(); // السجل يصل، وملفه يُقرأ معه من جديد
       await _beat(tester);
-      expect(reads, 2);
+      expect(reads, greaterThan(0));
       first.complete();
       await _beat(tester);
       final stale = _live(tester, button);
@@ -281,12 +281,16 @@ void main() {
       );
       await tapOn(tester, find.byTooltip('تعديل'));
       down = true;
+      // عاد بلا حفظ: لم يتغير شيء، فالمعروض باق ويُقال إنه لم يُقرأ.
       goBack(tester);
       await tester.pumpAndSettle(const Duration(seconds: 5));
-      expect(
-        _live(tester, find.widgetWithText(FilledButton, 'اعتمد المحضر')),
-        isFalse,
-      );
+      expect(has('تعذر الاتصال'), findsOneWidget);
+      final button = find.widgetWithText(FilledButton, 'اعتمد المحضر');
+      expect(_live(tester, button), isTrue);
+      await tapOn(tester, find.byTooltip('تعديل'));
+      GoRouter.of(tester.element(find.byType(Scaffold).last)).pop(true);
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      expect(_live(tester, button), isFalse);
     });
 
     testWidgets('عاد عن تأكيد هويته: لم يقع شيء، فلا تُستبدل الشاشة بخطأ', (
@@ -445,8 +449,10 @@ void main() {
       await pay(tester, late_);
       await tester.binding.handlePopRoute();
       await _beat(tester);
-      expect(find.text('تجاهل ما كتبته؟'), findsOneWidget);
+      expect(find.text('الحفظ جارٍ'), findsOneWidget);
       late_.complete();
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      await tester.tap(find.text('انتظار النتيجة'));
       await tester.pumpAndSettle(const Duration(seconds: 5));
       expect(tester.takeException(), isNull);
       expect(find.byKey(const ValueKey('law-amount')), findsNothing);

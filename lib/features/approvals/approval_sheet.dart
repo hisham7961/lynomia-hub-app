@@ -44,7 +44,8 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
 
   /// الورقة كما هي الآن عند الخادم تغلب ما سُجل هنا قبلها: قد يكون غيره أعاد
   /// فتح الطلب. وكل قرار يتبعه سؤال جديد، فما طُلب قبله لا يصل إلى هنا.
-  void _shown(ApprovalSheet a) {
+  void _shown(ApprovalSheet? a) {
+    if (a == null) return;
     _decided = null;
     if (a.canDecide) _stepTaken = false;
   }

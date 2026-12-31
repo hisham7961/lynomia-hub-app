@@ -206,13 +206,21 @@ class ApiClient {
   /// أو `error` يعود رداً عادياً — المصادقة والأخطاء بمسار واحد للنوعين.
   /// والمهلة حينها لانقطاع البث لا لطوله.
   Future<ApiRawResponse> send(ApiRequest r, {ApiEventSink? onEvent}) async {
+    // الطلب لجلسته: إعادته بعد خروج صاحبها لا تحمل رمز من دخل بعده.
+    final epoch = session.epoch;
+    bool orphan() => r.auth == AuthMode.required && session.epoch != epoch;
     var refreshedOnce = false;
     var attempt = 0;
     while (true) {
       attempt++;
       final http.Response resp;
       try {
-        final run = _execute(r, refreshed: refreshedOnce, onEvent: onEvent);
+        final run = _execute(
+          r,
+          refreshed: refreshedOnce,
+          orphan: orphan,
+          onEvent: onEvent,
+        );
         resp = await (onEvent == null ? run.timeout(r.timeout) : run);
       } on TimeoutException catch (e) {
         if (r.retriable && attempt < _maxAttempts) {
@@ -249,6 +257,7 @@ class ApiClient {
       }
 
       final error = _asException(resp);
+      if (orphan()) throw error;
 
       // انتهاء وصول على نقطة مصادقة ⇒ تدوير واحد ثم إعادة المرة الوحيدة.
       if (error.code == ApiErrorCode.unauthenticated &&
@@ -285,9 +294,17 @@ class ApiClient {
   Future<http.Response> _execute(
     ApiRequest r, {
     required bool refreshed,
+    required bool Function() orphan,
     ApiEventSink? onEvent,
   }) async {
     final headers = await _headers(r, refreshed: refreshed);
+    if (orphan()) {
+      throw ApiException(
+        code: ApiErrorCode.unauthenticated,
+        httpStatus: 401,
+        message: 'انتهت جلسة الطلب',
+      );
+    }
     final uri = _uri(r);
     _log.info('${r.method} ${uri.path}');
     final req = http.Request(r.method, uri)..headers.addAll(headers);
@@ -440,7 +457,7 @@ class ApiClient {
     }
     final now = DateTime.now();
     _unsettled.removeWhere((_, v) => now.difference(v.at) > _unsettledFor);
-    final what = '$method $path ${jsonEncode(body)}';
+    final what = '${session.epoch} $method $path ${jsonEncode(body)}';
     final key = _unsettled[what]?.key ?? const Uuid().v4();
     _unsettled[what] = (key: key, at: now);
     try {
@@ -453,9 +470,7 @@ class ApiClient {
       _unsettled.remove(what);
       return data;
     } on ApiException catch (e) {
-      if (e.httpStatus < 500 && e.code != ApiErrorCode.idempotencyInProgress) {
-        _unsettled.remove(what);
-      }
+      if (e.settled) _unsettled.remove(what);
       rethrow;
     }
   }

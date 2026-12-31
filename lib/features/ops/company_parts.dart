@@ -921,13 +921,26 @@ mixin ActsOnce<W extends StatefulWidget> on State<W> {
   bool busy = false;
 
   /// ما كان معروضاً قد حُسم. ولا يُنفى إلا حين يعود صاحبه عن تأكيد هويته.
-  bool _acted = true;
+  bool acted = true;
 
   Future<void> reread();
 
   /// يُقرأ [view] بعد الفعل: وما حُسم لا يبقى معروضاً إن لم يُقرأ.
   Future<void> shown(LoadViewState<Object?>? view) async =>
-      _acted ? view?.reloadActed() : view?.reload();
+      view?.reload(acted: acted);
+
+  /// يُفتح [path] ثم يُقرأ ما هنا: وما حُفظ هناك كفعل هنا.
+  Future<void> visit(String path) async {
+    final saved = await context.push(path);
+    if (mounted) await changed(acted: saved != null);
+  }
+
+  /// تغيّر هنا أو في جزء من الشاشة ([acted])، أو يُقرأ ما قد يكون جدّ: وما لم
+  /// يُفعل شيء لا تُقفل له الأزرار.
+  Future<void> changed({bool acted = true}) async {
+    this.acted = acted;
+    await (busy || !acted ? reread() : once(() async => true));
+  }
 
   Future<void> once(Future<bool> Function() op) async {
     if (busy) return;
@@ -950,11 +963,11 @@ mixin ActsOnce<W extends StatefulWidget> on State<W> {
   Future<bool> tell(Future<Object?> Function() op, {String? done}) async {
     Object? r;
     Future<void> send() async {
-      _acted = true;
+      acted = true;
       try {
         r = await op();
       } on ApiException catch (e) {
-        _acted = e.code != ApiErrorCode.stepUpRequired;
+        acted = e.code != ApiErrorCode.stepUpRequired;
         rethrow;
       }
     }
@@ -1122,3 +1135,9 @@ mixin PagedItems<W extends StatefulWidget> on State<W> {
       ? TextButton(onPressed: _next, child: Text(context.l.loadMore))
       : const SizedBox.shrink();
 }
+
+/// وسائط رابط كما أرسلها الخادم.
+Map<String, String> paramsOf(J of, String key) => {
+  for (final e in of.o(key).m.entries)
+    if (e.value != null) e.key: '${e.value}',
+};

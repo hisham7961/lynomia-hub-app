@@ -8,34 +8,39 @@ import 'package:flutter/services.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
-import '../api/json.dart';
 import 'async_view.dart';
 import 'context_x.dart';
 
-/// رجوع عن صفحة كُتب فيها ولم تُحفظ يُسأل عنه أولاً.
+/// رجوع عن صفحة كُتب فيها ولم تُحفظ يُسأل عنه أولاً. وما أُرسل لا يُستعاد
+/// بالخروج: من يخرج قبل رده يعرف أن نتيجته لن تُقال له.
 class DraftGuard extends StatelessWidget {
-  const DraftGuard({super.key, required this.dirty, required this.child});
+  const DraftGuard({
+    super.key,
+    required this.dirty,
+    this.saving = false,
+    required this.child,
+  });
 
-  final bool dirty;
+  final bool dirty, saving;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
     return PopScope(
-      canPop: !dirty,
+      canPop: !dirty && !saving,
       onPopInvokedWithResult: (popped, _) async {
         if (popped) return;
         if (await lynConfirm(
               context,
-              title: l.formDiscardTitle,
-              body: l.formDiscardBody,
-              action: l.formDiscard,
-              cancel: l.formKeep,
+              title: saving ? l.formSavingTitle : l.formDiscardTitle,
+              body: saving ? l.formSavingBody : l.formDiscardBody,
+              action: saving ? l.formLeave : l.formDiscard,
+              cancel: saving ? l.formWait : l.formKeep,
               danger: true,
             ) &&
             context.mounted) {
-          Navigator.pop(context);
+          closePage(context);
         }
       },
       child: child,
@@ -43,27 +48,21 @@ class DraftGuard extends StatelessWidget {
   }
 }
 
-/// يُغلق صفحة [context] نفسها ومعها ما فوقها من ورقة أو سؤال، لا أعلى ما في
-/// الشاشة. وما أغلقه صاحبه من قبل لا يُغلق غيره بدلاً منه. وصفحة فُتحت فوقها قد
-/// يُكتب فيها: تبقى، وتُغلق هذه حين يعود منها.
+/// تُغلق صفحة [context] حين تكون الأعلى. وما فوقها، ورقةً كان أو صفحة، ليس لها:
+/// يبقى حتى يغلقه صاحبه. وما أُغلق من قبل لا يُغلق غيره بدلاً منه.
 void closePage(BuildContext context, [Object? result]) {
   final route = ModalRoute.of(context);
   if (route == null || !route.isActive) return;
-  Route<Object?>? above;
+  Route<Object?>? top;
   final nav = Navigator.of(context)
     ..popUntil((r) {
-      if (r == route) return true;
-      if (r is PopupRoute) return false;
-      above = r;
+      top = r;
       return true;
     });
-  if (above case final page?) {
-    page.popped.then((_) {
-      if (context.mounted) closePage(context, result);
-    });
-    return;
-  }
-  nav.pop(result);
+  if (top == null || top == route) return nav.pop(result);
+  top!.popped.then((_) {
+    if (context.mounted) closePage(context, result);
+  });
 }
 
 /// زر الحفظ تحت الصفحة، ثابت مهما طالت.
@@ -106,7 +105,7 @@ class SaveBar extends StatelessWidget {
 /// صفحة كتابة: تقرأ الحال من الخادم أولاً، ثم حقولها وحفظها، أو [denied] لمن لا
 /// يملكها. والحفظ في مكان الشريط السفلي، فرسالة الرفض فوقه لا عليه: من يعيد
 /// المحاولة يجده.
-class WritingPage extends StatefulWidget {
+class WritingPage<T> extends StatefulWidget {
   const WritingPage({
     super.key,
     required this.title,
@@ -118,30 +117,42 @@ class WritingPage extends StatefulWidget {
     required this.fields,
     required this.action,
     required this.dirty,
-    required this.saving,
     required this.onSave,
   });
 
   final String title, denied, action;
-  final Future<J> Function() load;
+  final Future<T> Function() load;
 
   /// قبل رسم ما وصل: قيم الحقول تبدأ منه.
-  final ValueChanged<J>? onShown;
-  final bool Function(J d) allowed;
+  final ValueChanged<T>? onShown;
+  final bool Function(T d) allowed;
 
   /// ما يُحفظ الآن: بغيره تبقى الحقول ويغيب الحفظ، والسبب بينها.
-  final bool Function(J d)? ready;
-  final List<Widget> Function(BuildContext context, J d) fields;
-  final bool dirty, saving;
-  final ValueChanged<J> onSave;
+  final bool Function(T d)? ready;
+  final List<Widget> Function(BuildContext context, T d) fields;
+  final bool dirty;
+
+  /// يُنتظر حتى يعود: لا حفظ ثانٍ ولا تعديل ولا خروج صامت قبله.
+  final Future<void> Function(T d) onSave;
 
   @override
-  State<WritingPage> createState() => WritingPageState();
+  State<WritingPage<T>> createState() => WritingPageState<T>();
 }
 
-class WritingPageState extends State<WritingPage> {
-  final _view = GlobalKey<LoadViewState<J>>();
-  J? _d;
+class WritingPageState<T> extends State<WritingPage<T>> {
+  final _view = GlobalKey<LoadViewState<T>>();
+  T? _d;
+  bool _saving = false;
+
+  Future<void> _save(T d) async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await widget.onSave(d);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
 
   /// الحال من جديد: ما كُتب يبقى، والحفظ يغيب إن سُحب الحق.
   Future<void> reload() async => _view.currentState?.reload();
@@ -151,24 +162,19 @@ class WritingPageState extends State<WritingPage> {
     final d = _d;
     return DraftGuard(
       dirty: widget.dirty,
+      saving: _saving,
       child: Scaffold(
         appBar: AppBar(title: BarTitle(widget.title)),
         bottomNavigationBar:
             d != null && widget.allowed(d) && (widget.ready?.call(d) ?? true)
-            ? SaveBar(
-                widget.action,
-                saving: widget.saving,
-                onSave: () => widget.onSave(d),
-              )
+            ? SaveBar(widget.action, saving: _saving, onSave: () => _save(d))
             : null,
-        body: LoadView<J>(
+        body: LoadView<T>(
           key: _view,
-          single: true,
-          onDropped: () => setState(() => _d = null),
           load: widget.load,
           // ما يُحفظ هو المعروض: رد متأخر سقط لا يُحفظ منه شيء.
           onShown: (d) {
-            widget.onShown?.call(d);
+            if (d != null) widget.onShown?.call(d);
             setState(() => _d = d);
           },
           builder: (context, d, _) => widget.allowed(d)
@@ -186,9 +192,9 @@ class WritingPageState extends State<WritingPage> {
                       constraints: const BoxConstraints(maxWidth: kReadable),
                       // ما أُرسل لا يُعدَّل وهو في الطريق: لا بلمس ولا بمفاتيح.
                       child: ExcludeFocus(
-                        excluding: widget.saving,
+                        excluding: _saving,
                         child: AbsorbPointer(
-                          absorbing: widget.saving,
+                          absorbing: _saving,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: widget.fields(context, d),

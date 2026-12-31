@@ -46,7 +46,7 @@
 | اسأل Hub (٦) | `ask…` | `AskRepository` | البحث ← اسأل | ONLINE | `live_and_ops_test`, `api_client_test` | IMPLEMENTED (`ask/stream`: المراحل حية، والرد كامل بعد التحقق من مصادره) |
 | مراكز التشغيل (١٢) | `ops/…` | `OpsRepository` | المجالات ← مراكز التشغيل | ONLINE + تصعيد | `work_screens_test` (المسارات والأمن)، `live_and_ops_test` (النشاط والفريق والمؤشرات)، والباقي معاينة | IMPLEMENTED |
 | مبيعات الشركة (٤) | `ops/sales[/evidence·/followup·/followup/reject]` | `OpsRepository.sales*` | المجالات ← مبيعات الشركة، والإشعار، واسأل Hub | ONLINE | `sales_app_test` | IMPLEMENTED |
-| دفاتر الشركة (٥) | `ops/books[/statement/{kind}·/aging·/lines·/receipts]` | `OpsRepository.books*` | المجالات ← دفاتر الشركة، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
+| دفاتر الشركة (٥) | `ops/books[/statement/{kind}·/aging·/lines·/receipts]` | `OpsRepository.books*` | المجالات ← دفاتر الشركة، والإشعار، واسأل Hub | ONLINE | `company_app_test`, `statement_charts_test` | IMPLEMENTED (الرسوم تحت القوائم من `ops/reports/run/{kind}`) |
 | ماذا سينفد ومتى (٤) | `ops/stock[/item·/followup·/followup/reject]` | `OpsRepository.stock*` | المجالات ← ماذا سينفد ومتى، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
 | عملاؤنا ومن نخسره (٤) | `ops/customers[/list·/followup·/followup/reject]` | `OpsRepository.customers*` | المجالات ← عملاؤنا ومن نخسره، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
 | الموظفون الرقميون (١٣) | `ops/workforce…` ومعها `terms`، `tasks`، `take`، `again`، `followup[/reject]` | `OpsRepository.workforce*` | المجالات ← الموظفون الرقميون، والإشعار، وسجل المهمة وقائمتها | ONLINE + تصعيد | `workforce_app_test`, `workforce_actions_test` | IMPLEMENTED (كتابة الشروط من الويب) |
@@ -63,7 +63,7 @@
 | إقفال الفترات (٢) | `ops/closing` | `OpsRepository.closing/changeClosing` | المجالات ← إقفال الفترات | ONLINE + تصعيد | `law_app_test`, `v2652_sweep_test` | IMPLEMENTED |
 | أسعار الصرف (١) | `ops/exchange-rates` | `OpsRepository.exchangeRates` | المجالات ← أسعار الصرف | ONLINE | `v2652_sweep_test` | IMPLEMENTED (قراءة؛ الكتابة من الويب) |
 | من قرأ السجل | `{module}/{id}/reads` | `RecordExtrasRepository.reads` | قائمة السجل، حين يقول المخطط `reads` | ONLINE (لا يُحفظ) | `reads_channels_test` | IMPLEMENTED |
-| أعطال التطبيق | `client-errors` | `core/telemetry/FaultReporter` | تلقائي بعد الدخول | ONLINE (لا يُحفظ ولا يُعاد) | `fault_reporter_test` | IMPLEMENTED (لم يُجرَّب على جهاز) |
+| أعطال التطبيق | `client-errors` | `core/telemetry/FaultReporter` | تلقائي بعد الدخول، ومعه عطل الإقلاع | ONLINE (لا يُحفظ ولا يُعاد) | `fault_reporter_test`, `boot_test` | IMPLEMENTED لأعطال Dart. ما يغلق التطبيق من النظام لا يُرسل: طلب العقد ١٤ |
 | طلبات دعم العميل (٤) | `portal/tickets…` | `PortalRepository` | بيت العميل ← طلبات الدعم | ONLINE | screens | IMPLEMENTED |
 | الحضور الآني | `presence`, `…/typing` | — | — | — | — | NOT_APPLICABLE (أُزيل بقرار موثق؛ يلزمه اتصال حي) |
 

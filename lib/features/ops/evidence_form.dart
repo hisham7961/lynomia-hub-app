@@ -33,12 +33,12 @@ class _EvidenceFormState extends State<EvidenceForm> {
   /// الملف يُرسل دفعة واحدة من الذاكرة: ما فوق هذا يُسقط التطبيق قبل أن يصل.
   static const _most = 64 << 20;
 
-  final _page = GlobalKey<WritingPageState>();
+  final _page = GlobalKey<WritingPageState<J>>();
   final _note = TextEditingController();
   PickedFile? _file;
   DateTime? _issued, _until, _next;
   Map<String, String> _errors = const {};
-  bool _dirty = false, _saving = false;
+  bool _dirty = false;
 
   /// مفتاح هذا الملف بحقوله هذه: يبقى بعد رد ضائع، ويسقط متى تغير شيء.
   String? _key;
@@ -88,7 +88,6 @@ class _EvidenceFormState extends State<EvidenceForm> {
   }
 
   Future<void> _save(J d) async {
-    if (_saving) return;
     final l = context.l;
     final file = _file;
     final missing = {
@@ -97,10 +96,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
         'issued_at': l.proofDateMissing,
     };
     if (missing.isNotEmpty) return _wrong(missing);
-    setState(() {
-      _saving = true;
-      _errors = const {};
-    });
+    setState(() => _errors = const {});
     final key = _key ??= const Uuid().v4();
     final note = _note.text.trim();
     final fields = {
@@ -125,10 +121,10 @@ class _EvidenceFormState extends State<EvidenceForm> {
       );
       if (!mounted) return;
       lynToast(context, l.proofSaved);
-      closePage(context);
+      closePage(context, true);
     } on ApiException catch (e) {
       if (!mounted) return;
-      _key = null;
+      if (e.settled) _key = null;
       final said = _said(e);
       if (said.isNotEmpty) return _wrong(said);
       lynToast(context, describeError(context, e), error: true);
@@ -140,8 +136,6 @@ class _EvidenceFormState extends State<EvidenceForm> {
     } on FileSystemException {
       // ملف حُذف من الجهاز بين اختياره وإرساله.
       if (mounted) _wrong({'file': l.filesUploadFailed});
-    } finally {
-      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -163,7 +157,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
   };
 
   @override
-  Widget build(BuildContext context) => WritingPage(
+  Widget build(BuildContext context) => WritingPage<J>(
     key: _page,
     title: context.l.proofFormTitle,
     load: () => context.hub.ops.duty(widget.module, widget.id),
@@ -172,7 +166,6 @@ class _EvidenceFormState extends State<EvidenceForm> {
     fields: _fields,
     action: context.l.proofSend,
     dirty: _dirty,
-    saving: _saving,
     onSave: _save,
   );
 
@@ -273,7 +266,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
           child: Text(fileText(file.name), style: context.text.titleSmall),
         ),
         TextButton(
-          onPressed: _saving ? null : () => _set('file', () => _file = null),
+          onPressed: () => _set('file', () => _file = null),
           child: Text(context.l.proofFileOther),
         ),
       ],
@@ -293,12 +286,12 @@ class EvidenceLinkForm extends StatefulWidget {
 }
 
 class _EvidenceLinkFormState extends State<EvidenceLinkForm> {
-  final _page = GlobalKey<WritingPageState>();
+  final _page = GlobalKey<WritingPageState<J>>();
   String _from = '';
   RefItem? _record;
   DateTime? _seen, _until;
   Map<String, String> _errors = const {};
-  bool _dirty = false, _saving = false;
+  bool _dirty = false;
 
   void _set(String field, VoidCallback change) => setState(() {
     change();
@@ -336,14 +329,10 @@ class _EvidenceLinkFormState extends State<EvidenceLinkForm> {
   }
 
   Future<void> _save(J d) async {
-    if (_saving) return;
     final l = context.l;
     final record = _record;
     if (record == null) return _wrong({'link': l.proofLinkMissing});
-    setState(() {
-      _saving = true;
-      _errors = const {};
-    });
+    setState(() => _errors = const {});
     final body = {
       'link': 'm/$_from/${record.id}',
       if (_seen case final d?) 'seen_on': isoDay(d),
@@ -356,7 +345,7 @@ class _EvidenceLinkFormState extends State<EvidenceLinkForm> {
       );
       if (!mounted) return;
       lynToast(context, l.proofLinked);
-      closePage(context);
+      closePage(context, true);
     } on ApiException catch (e) {
       if (!mounted) return;
       final said = {
@@ -369,13 +358,11 @@ class _EvidenceLinkFormState extends State<EvidenceLinkForm> {
       unawaited(_page.currentState?.reload());
     } on NetworkException catch (e) {
       if (mounted) lynToast(context, describeError(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => _saving = false);
     }
   }
 
   @override
-  Widget build(BuildContext context) => WritingPage(
+  Widget build(BuildContext context) => WritingPage<J>(
     key: _page,
     title: context.l.proofLink,
     load: () => context.hub.ops.duty(widget.module, widget.id),
@@ -384,7 +371,6 @@ class _EvidenceLinkFormState extends State<EvidenceLinkForm> {
     fields: _fields,
     action: context.l.proofLinkSend,
     dirty: _dirty,
-    saving: _saving,
     onSave: _save,
   );
 
@@ -407,7 +393,7 @@ class _EvidenceLinkFormState extends State<EvidenceLinkForm> {
             trailing: _from == m.str('key')
                 ? const Icon(LynIcons.check, size: 18)
                 : null,
-            onTap: _saving ? null : () => _pick(m),
+            onTap: () => _pick(m),
           ),
       ]),
       FieldError(_errors['link']),

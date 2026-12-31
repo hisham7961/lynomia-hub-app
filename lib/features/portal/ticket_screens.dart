@@ -286,6 +286,9 @@ class TicketScreen extends StatefulWidget {
 class _TicketScreenState extends State<TicketScreen> {
   final _view = GlobalKey<LoadViewState<J>>();
 
+  /// لا يُرد على تذكرة سُحبت.
+  bool _here = false;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -297,6 +300,7 @@ class _TicketScreenState extends State<TicketScreen> {
             child: LoadView<J>(
               key: _view,
               load: () => context.hub.portal.ticket(widget.id),
+              onShown: (d) => setState(() => _here = d != null),
               builder: (context, d, _) {
                 final t = d.o('ticket');
                 return LynList(
@@ -336,17 +340,18 @@ class _TicketScreenState extends State<TicketScreen> {
               },
             ),
           ),
-          Composer(
-            hint: l.ticketsReply,
-            onSend: (body) async {
-              final ok = await lynRun(
-                context,
-                () => context.hub.portal.replyTicket(widget.id, body),
-              );
-              if (ok) await _view.currentState?.reload();
-              return ok;
-            },
-          ),
+          if (_here)
+            Composer(
+              hint: l.ticketsReply,
+              onSend: (body) async {
+                final ok = await lynRun(
+                  context,
+                  () => context.hub.portal.replyTicket(widget.id, body),
+                );
+                if (ok) await _view.currentState?.reload();
+                return ok;
+              },
+            ),
         ],
       ),
     );

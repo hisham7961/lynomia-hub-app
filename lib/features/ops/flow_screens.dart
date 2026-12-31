@@ -44,7 +44,9 @@ class _FlowsScreenState extends State<FlowsScreen> {
   String _q = '';
 
   Future<void> _toggle(J flow, bool on) async {
-    if (await toggleFlow(context, flow, on)) _view.currentState?.reload();
+    if (await toggleFlow(context, flow, on)) {
+      await _view.currentState?.reload(acted: true);
+    }
   }
 
   @override
@@ -314,7 +316,9 @@ class _FlowScreenState extends State<FlowScreen> {
                     const SizedBox(height: Gap.l),
                     FilledButton.icon(
                       onPressed: () async {
-                        if (await toggleFlow(context, f, !on)) await reload();
+                        if (await toggleFlow(context, f, !on)) {
+                          await reload(acted: true);
+                        }
                       },
                       icon: Icon(on ? LynIcons.pause : LynIcons.play, size: 18),
                       label: Text(on ? l.flowDisable : l.flowEnable),

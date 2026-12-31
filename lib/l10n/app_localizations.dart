@@ -11443,6 +11443,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قد تغيب مداخل عن هذه القائمة: لم يُعرف ما تفتحه منها. {why}'**
   String domainAccessUnknown(String why);
+
+  /// No description provided for @booksChartsFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر رسم هذه القائمة: {why}'**
+  String booksChartsFailed(String why);
+
+  /// No description provided for @formSavingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ جارٍ'**
+  String get formSavingTitle;
+
+  /// No description provided for @formSavingBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'إن خرجت الآن فقد يُحفظ ما أرسلته ولا تعرف نتيجته.'**
+  String get formSavingBody;
+
+  /// No description provided for @formLeave.
+  ///
+  /// In ar, this message translates to:
+  /// **'خروج'**
+  String get formLeave;
+
+  /// No description provided for @formWait.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتظار النتيجة'**
+  String get formWait;
 }
 
 class _AppLocalizationsDelegate

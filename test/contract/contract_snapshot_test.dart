@@ -258,12 +258,6 @@ void main() {
       'POST ops/compliance/*/*/evidence/*/withdraw',
       'GET ops/plans/*/difference',
       'GET ops/plans/*/versions/*',
-      'POST ops/workforce/*/tasks',
-      'POST ops/workforce/*/terms/*',
-      'POST ops/workforce/tasks/*/take',
-      'POST ops/workforce/runs/*/again',
-      'POST ops/workforce/runs/*/followup',
-      'POST ops/workforce/runs/*/followup/reject',
       'GET */*/reads',
     };
     final source = [

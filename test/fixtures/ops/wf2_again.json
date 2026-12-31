@@ -1,0 +1,38 @@
+{
+    "data": {
+        "round": {
+            "sources": [],
+            "id": "45e89463-c1a2-4523-a772-a533cce58e9e",
+            "task_id": "25ad0cfa-9c0f-4f4e-8dce-1dcece991c12",
+            "task": "ماذا سينفد قريباً؟",
+            "round": 1,
+            "state": "queued",
+            "state_label": "ينتظر دوره",
+            "why": null,
+            "by_itself": false,
+            "at": "2026-12-31T08:25:00+03:00",
+            "deployment": {
+                "id": "41abd50c-049e-4117-bdcf-8cb164e8903b",
+                "name": "سعد",
+                "role_label": "مراقب مخزون"
+            },
+            "note": null,
+            "figures_until": null,
+            "followup": null,
+            "draft": null,
+            "caveat": null,
+            "hidden": false,
+            "decided_by": null,
+            "decision_note": null,
+            "cost": {
+                "spent": "0.0000",
+                "unknown": 0,
+                "currency": "USD"
+            },
+            "can_decide": false,
+            "can_return": false,
+            "can_restart": false
+        }
+    },
+    "request_id": "8e6a7895-ce74-48bf-a624-7a36b31296d8"
+}

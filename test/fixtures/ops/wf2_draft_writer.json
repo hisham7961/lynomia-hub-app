@@ -1,0 +1,73 @@
+{
+    "data": {
+        "employee": {
+            "id": "0e0c0e6f-c3de-45b4-a536-405d9ba274d5",
+            "name": "سعد",
+            "role": "stock_watcher",
+            "role_label": "مراقب مخزون",
+            "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+            "company": {
+                "id": "344da4b7-2d5c-42dc-97ac-31ad455400aa",
+                "name": "شركةُ ألِف"
+            },
+            "responsible": {
+                "id": "466f4147-999b-40de-b5e3-4c2e8382f715",
+                "name": "مسؤول المخزون"
+            },
+            "state": "draft",
+            "state_label": "لم تُعتمد شروطه بعد",
+            "level": null,
+            "level_label": null,
+            "hold": null,
+            "stopped_why": null,
+            "now": null,
+            "queued": 0,
+            "waiting": 0,
+            "draft_terms": {
+                "id": "11862019-b84e-4e54-92af-a2616f547285",
+                "number": 1,
+                "can_decide": false
+            },
+            "cost": null,
+            "can": {
+                "give": false,
+                "hold": false,
+                "manage": true
+            }
+        },
+        "terms": null,
+        "draft": {
+            "id": "11862019-b84e-4e54-92af-a2616f547285",
+            "number": 1,
+            "state": "draft",
+            "responsible": {
+                "id": "466f4147-999b-40de-b5e3-4c2e8382f715",
+                "name": "مسؤول المخزون"
+            },
+            "skills": [
+                {
+                    "key": "hub_stock_cover",
+                    "label": "ما سينفد من المخزون ومتى"
+                }
+            ],
+            "level": 1,
+            "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+            "cadence": null,
+            "cadence_label": null,
+            "run_cap": "1.0000",
+            "month_cap": "5.0000",
+            "instructions": null,
+            "seal": "9a234a59dcc7a8d896cccac8f8abb0821f5666ab6eca19efec57eb4a398527ea",
+            "written_by": "مدير الذكاء",
+            "decided_by": null,
+            "decided_at": null,
+            "note": null,
+            "can_decide": false,
+            "why_not": "كتبتها أنت، فيعتمدها غيرك"
+        },
+        "not_working": null,
+        "give": null,
+        "runs": []
+    },
+    "request_id": "aed6011e-33a4-47f2-80fa-65ee53274064"
+}

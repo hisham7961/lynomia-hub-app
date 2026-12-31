@@ -1,0 +1,81 @@
+{
+    "data": {
+        "employee": {
+            "id": "0e0c0e6f-c3de-45b4-a536-405d9ba274d5",
+            "name": "سعد",
+            "role": "stock_watcher",
+            "role_label": "مراقب مخزون",
+            "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+            "company": {
+                "id": "344da4b7-2d5c-42dc-97ac-31ad455400aa",
+                "name": "شركةُ ألِف"
+            },
+            "responsible": {
+                "id": "466f4147-999b-40de-b5e3-4c2e8382f715",
+                "name": "مسؤول المخزون"
+            },
+            "state": "active",
+            "state_label": "يعمل",
+            "level": 1,
+            "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+            "hold": null,
+            "stopped_why": null,
+            "now": null,
+            "queued": 0,
+            "waiting": 0,
+            "draft_terms": null,
+            "cost": {
+                "month": "0.0000",
+                "total": "0.0000",
+                "cap": "5.0000",
+                "unknown": 0,
+                "currency": "USD"
+            },
+            "can": {
+                "give": true,
+                "hold": true,
+                "manage": false
+            }
+        },
+        "terms": {
+            "id": "11862019-b84e-4e54-92af-a2616f547285",
+            "number": 1,
+            "state": "approved",
+            "responsible": {
+                "id": "466f4147-999b-40de-b5e3-4c2e8382f715",
+                "name": "مسؤول المخزون"
+            },
+            "skills": [
+                {
+                    "key": "hub_stock_cover",
+                    "label": "ما سينفد من المخزون ومتى"
+                }
+            ],
+            "level": 1,
+            "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+            "cadence": null,
+            "cadence_label": null,
+            "run_cap": "1.0000",
+            "month_cap": "5.0000",
+            "instructions": null,
+            "seal": null,
+            "written_by": "مدير الذكاء",
+            "decided_by": "مسؤول المخزون",
+            "decided_at": "2026-12-31T08:25:00+03:00",
+            "note": null
+        },
+        "draft": null,
+        "not_working": null,
+        "give": {
+            "needs_project": true,
+            "projects": [
+                {
+                    "id": "dcb45150-6bcd-4d97-a8d9-525994fbd359",
+                    "name": "مشروعُ ألِف 771234"
+                }
+            ]
+        },
+        "runs": []
+    },
+    "request_id": "b7fe5320-5099-43de-a0e0-b4733c547faa"
+}

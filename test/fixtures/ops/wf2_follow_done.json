@@ -1,0 +1,50 @@
+{
+    "data": {
+        "round": {
+            "sources": [
+                {
+                    "n": 1,
+                    "label": "ما سينفد من المخزون ومتى"
+                }
+            ],
+            "id": "e32ca1b8-fe92-463c-9e5d-6e3131e05c39",
+            "task_id": "6e0edb31-19e7-4b76-bc3a-b0b828a17bb7",
+            "task": "ماذا سينفد قريباً؟",
+            "round": 1,
+            "state": "review",
+            "state_label": "مسودة تنتظر قرار إنسان",
+            "why": null,
+            "by_itself": false,
+            "at": "2026-12-31T08:25:00+03:00",
+            "deployment": {
+                "id": "6cf754ee-ab56-4909-b782-faebaaed2d78",
+                "name": "سعد",
+                "role_label": "مراقب مخزون"
+            },
+            "note": null,
+            "figures_until": "2026-12-31",
+            "followup": {
+                "title": "مراجعة طلب كريم الشمس",
+                "why": "يكفي 3 أيام",
+                "state": "applied",
+                "state_label": "فُتحت",
+                "task_id": "f7d174e7-e4a4-483f-97fc-41755c880130",
+                "can_decide": false
+            },
+            "draft": "كريم الشمس يكفي 3 أيام، والمقترح طلب 88 وحدة [#1].",
+            "caveat": null,
+            "hidden": false,
+            "decided_by": null,
+            "decision_note": null,
+            "cost": {
+                "spent": "0.0005",
+                "unknown": 0,
+                "currency": "USD"
+            },
+            "can_decide": true,
+            "can_return": true,
+            "can_restart": false
+        }
+    },
+    "request_id": "23453c8f-7705-4ace-a9e3-cef0f6f35782"
+}

@@ -5141,4 +5141,106 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get repSavedFailed =>
       'تعذرت قراءة تقاريرك المحفوظة الآن. اسحب للتحديث.';
+
+  @override
+  String get wfDraftWait => 'تنتظر من يعتمدها، ولا يُعمل بها قبل ذلك.';
+
+  @override
+  String get wfApprove => 'اعتماد الشروط';
+
+  @override
+  String wfApproveAsk(int n) {
+    return 'اعتماد النسخة $n؟';
+  }
+
+  @override
+  String wfApproveBody(String name) {
+    return 'يعمل بها «$name» من الآن بدل ما قبلها.';
+  }
+
+  @override
+  String get wfApproved => 'اعتُمدت الشروط';
+
+  @override
+  String get wfRefuse => 'رفض الشروط';
+
+  @override
+  String get wfRefuseWhy => 'سبب الرفض';
+
+  @override
+  String get wfRefuseDo => 'رفض';
+
+  @override
+  String get wfRefused => 'رُفضت الشروط';
+
+  @override
+  String get wfTermsWho => 'المسؤول عنه';
+
+  @override
+  String get wfGive => 'أسند إليه عملاً';
+
+  @override
+  String get wfGiveDo => 'إسناد';
+
+  @override
+  String get wfGiven => 'أُسند العمل';
+
+  @override
+  String get wfGiveTitle => 'المطلوب';
+
+  @override
+  String get wfGiveWhat => 'التفصيل';
+
+  @override
+  String get wfGiveDue => 'الموعد';
+
+  @override
+  String get wfGiveProject => 'المشروع';
+
+  @override
+  String get wfGiveProjectMaybe => 'المشروع، إن وُجد';
+
+  @override
+  String get wfGiveNoProjects =>
+      'لا مشروع في شركته تراه، والإسناد يحتاج واحداً.';
+
+  @override
+  String get wfHand => 'أسندها إلى موظف رقمي';
+
+  @override
+  String get wfTake => 'اسحبها منه';
+
+  @override
+  String get wfTakeAsk => 'سحب المهمة من الموظف الرقمي؟';
+
+  @override
+  String get wfTakeBody => 'تعود المهمة بلا مسؤول، وتنتهي جولته المفتوحة.';
+
+  @override
+  String get wfTaken => 'سُحبت المهمة';
+
+  @override
+  String get wfAgain => 'أعد تشغيلها';
+
+  @override
+  String get wfAgainDone => 'عادت إلى الصف';
+
+  @override
+  String get wfDigitalHidden =>
+      'مسؤول هذه المهمة محجوب عن دورك، فلا يُقال من يعملها.';
+
+  @override
+  String get wfFollowAsk => 'فتح مهمة بهذه المتابعة؟';
+
+  @override
+  String get wfFollowDo => 'افتح مهمتها';
+
+  @override
+  String get wfFollowDone => 'فُتحت المهمة باسمك';
+
+  @override
+  String get wfFollowNo => 'رفض المتابعة';
+
+  @override
+  String get wfFollowNoDone => 'رُفضت المتابعة';
 }

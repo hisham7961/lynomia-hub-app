@@ -1,0 +1,60 @@
+{
+    "data": {
+        "task": {
+            "id": "6e0edb31-19e7-4b76-bc3a-b0b828a17bb7",
+            "title": "ماذا سينفد قريباً؟",
+            "status": "قيد التنفيذ",
+            "digital": true
+        },
+        "rounds": [
+            {
+                "sources": [
+                    {
+                        "n": 1,
+                        "label": "ما سينفد من المخزون ومتى"
+                    }
+                ],
+                "id": "e32ca1b8-fe92-463c-9e5d-6e3131e05c39",
+                "task_id": "6e0edb31-19e7-4b76-bc3a-b0b828a17bb7",
+                "task": "ماذا سينفد قريباً؟",
+                "round": 1,
+                "state": "review",
+                "state_label": "مسودة تنتظر قرار إنسان",
+                "why": null,
+                "by_itself": false,
+                "at": "2026-12-31T08:25:00+03:00",
+                "deployment": {
+                    "id": "6cf754ee-ab56-4909-b782-faebaaed2d78",
+                    "name": "سعد",
+                    "role_label": "مراقب مخزون"
+                },
+                "note": null,
+                "figures_until": "2026-12-31",
+                "followup": {
+                    "title": "مراجعة طلب كريم الشمس",
+                    "why": "يكفي 3 أيام",
+                    "state": "open",
+                    "state_label": "تنتظر اعتماداً",
+                    "task_id": null,
+                    "can_decide": true
+                },
+                "draft": "كريم الشمس يكفي 3 أيام، والمقترح طلب 88 وحدة [#1].",
+                "caveat": null,
+                "hidden": false,
+                "decided_by": null,
+                "decision_note": null,
+                "cost": {
+                    "spent": "0.0005",
+                    "unknown": 0,
+                    "currency": "USD"
+                },
+                "can_decide": true,
+                "can_return": true,
+                "can_restart": false
+            }
+        ],
+        "can_take": true,
+        "give_to": []
+    },
+    "request_id": "3b31f2ae-0f02-440a-95b8-2233a213e50f"
+}

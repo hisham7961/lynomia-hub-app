@@ -1,0 +1,48 @@
+{
+    "data": {
+        "task": {
+            "id": "675126d1-8ff3-4242-ad03-9db8166228b6",
+            "title": "ماذا سينفد؟",
+            "status": "جديدة",
+            "digital": true
+        },
+        "rounds": [
+            {
+                "sources": [],
+                "id": "05bf1cc7-7015-4b20-9201-afaeebe826f9",
+                "task_id": "675126d1-8ff3-4242-ad03-9db8166228b6",
+                "task": "ماذا سينفد؟",
+                "round": 1,
+                "state": "queued",
+                "state_label": "ينتظر دوره",
+                "why": null,
+                "by_itself": false,
+                "at": "2026-12-31T08:25:00+03:00",
+                "deployment": {
+                    "id": "46f62597-65c4-4b3d-b92f-4291f7deb57c",
+                    "name": "سعد",
+                    "role_label": "مراقب مخزون"
+                },
+                "note": null,
+                "figures_until": null,
+                "followup": null,
+                "draft": null,
+                "caveat": null,
+                "hidden": false,
+                "decided_by": null,
+                "decision_note": null,
+                "cost": {
+                    "spent": "0.0000",
+                    "unknown": 0,
+                    "currency": "USD"
+                },
+                "can_decide": false,
+                "can_return": false,
+                "can_restart": false
+            }
+        ],
+        "can_take": true,
+        "give_to": []
+    },
+    "request_id": "e161f9b1-7efe-4b4e-ac42-9110f4ead3f6"
+}

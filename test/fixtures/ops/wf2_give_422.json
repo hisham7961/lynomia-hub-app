@@ -1,0 +1,16 @@
+{
+    "error": "اختر المشروع",
+    "code": "VALIDATION_FAILED",
+    "message": "اختر المشروع",
+    "details": {
+        "project": [
+            "اختر المشروع"
+        ]
+    },
+    "errors": {
+        "project": [
+            "اختر المشروع"
+        ]
+    },
+    "request_id": "50129f9e-53fd-428a-aafa-2c7433e6837e"
+}

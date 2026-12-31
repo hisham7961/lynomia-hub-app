@@ -8647,6 +8647,198 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذرت قراءة تقاريرك المحفوظة الآن. اسحب للتحديث.'**
   String get repSavedFailed;
+
+  /// No description provided for @wfDraftWait.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتظر من يعتمدها، ولا يُعمل بها قبل ذلك.'**
+  String get wfDraftWait;
+
+  /// No description provided for @wfApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد الشروط'**
+  String get wfApprove;
+
+  /// No description provided for @wfApproveAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد النسخة {n}؟'**
+  String wfApproveAsk(int n);
+
+  /// No description provided for @wfApproveBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل بها «{name}» من الآن بدل ما قبلها.'**
+  String wfApproveBody(String name);
+
+  /// No description provided for @wfApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتُمدت الشروط'**
+  String get wfApproved;
+
+  /// No description provided for @wfRefuse.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض الشروط'**
+  String get wfRefuse;
+
+  /// No description provided for @wfRefuseWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الرفض'**
+  String get wfRefuseWhy;
+
+  /// No description provided for @wfRefuseDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض'**
+  String get wfRefuseDo;
+
+  /// No description provided for @wfRefused.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفضت الشروط'**
+  String get wfRefused;
+
+  /// No description provided for @wfTermsWho.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسؤول عنه'**
+  String get wfTermsWho;
+
+  /// No description provided for @wfGive.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسند إليه عملاً'**
+  String get wfGive;
+
+  /// No description provided for @wfGiveDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد'**
+  String get wfGiveDo;
+
+  /// No description provided for @wfGiven.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُسند العمل'**
+  String get wfGiven;
+
+  /// No description provided for @wfGiveTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطلوب'**
+  String get wfGiveTitle;
+
+  /// No description provided for @wfGiveWhat.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفصيل'**
+  String get wfGiveWhat;
+
+  /// No description provided for @wfGiveDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد'**
+  String get wfGiveDue;
+
+  /// No description provided for @wfGiveProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع'**
+  String get wfGiveProject;
+
+  /// No description provided for @wfGiveProjectMaybe.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع، إن وُجد'**
+  String get wfGiveProjectMaybe;
+
+  /// No description provided for @wfGiveNoProjects.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مشروع في شركته تراه، والإسناد يحتاج واحداً.'**
+  String get wfGiveNoProjects;
+
+  /// No description provided for @wfHand.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسندها إلى موظف رقمي'**
+  String get wfHand;
+
+  /// No description provided for @wfTake.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسحبها منه'**
+  String get wfTake;
+
+  /// No description provided for @wfTakeAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب المهمة من الموظف الرقمي؟'**
+  String get wfTakeAsk;
+
+  /// No description provided for @wfTakeBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعود المهمة بلا مسؤول، وتنتهي جولته المفتوحة.'**
+  String get wfTakeBody;
+
+  /// No description provided for @wfTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُحبت المهمة'**
+  String get wfTaken;
+
+  /// No description provided for @wfAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد تشغيلها'**
+  String get wfAgain;
+
+  /// No description provided for @wfAgainDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'عادت إلى الصف'**
+  String get wfAgainDone;
+
+  /// No description provided for @wfDigitalHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسؤول هذه المهمة محجوب عن دورك، فلا يُقال من يعملها.'**
+  String get wfDigitalHidden;
+
+  /// No description provided for @wfFollowAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح مهمة بهذه المتابعة؟'**
+  String get wfFollowAsk;
+
+  /// No description provided for @wfFollowDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح مهمتها'**
+  String get wfFollowDo;
+
+  /// No description provided for @wfFollowDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'فُتحت المهمة باسمك'**
+  String get wfFollowDone;
+
+  /// No description provided for @wfFollowNo.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض المتابعة'**
+  String get wfFollowNo;
+
+  /// No description provided for @wfFollowNoDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفضت المتابعة'**
+  String get wfFollowNoDone;
 }
 
 class _AppLocalizationsDelegate

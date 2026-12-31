@@ -100,6 +100,28 @@ class OpsRepository extends FeatureApi {
       write('POST', 'ops/workforce/holds/$hold/lift', {'why': why});
   Future<J> acceptWorkforceRun(String run) =>
       write('POST', 'ops/workforce/runs/$run/accept');
+
+  /// شروط تنتظر: `seal` بصمة ما قُرئ، وما تغير بعده 409.
+  Future<J> decideWorkforceTerms(
+    String deployment,
+    String terms, {
+    String? seal,
+    String? why,
+  }) => write('POST', 'ops/workforce/$deployment/terms/$terms', {
+    'decision': why == null ? 'approve' : 'reject',
+    'seal': ?seal,
+    'why': ?why,
+  });
+  Future<J> giveWorkforceTask(String deployment, Map<String, String?> body) =>
+      write('POST', 'ops/workforce/$deployment/tasks', body);
+  Future<J> takeWorkforceTask(String task) =>
+      write('POST', 'ops/workforce/tasks/$task/take');
+  Future<J> workforceAgain(String run) =>
+      write('POST', 'ops/workforce/runs/$run/again');
+  Future<J> workforceFollowUp(String run) =>
+      write('POST', 'ops/workforce/runs/$run/followup');
+  Future<J> rejectWorkforceFollowUp(String run, String why) =>
+      write('POST', 'ops/workforce/runs/$run/followup/reject', {'reason': why});
   Future<J> returnWorkforceRun(String run, String why) =>
       write('POST', 'ops/workforce/runs/$run/return', {'why': why});
 

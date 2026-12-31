@@ -493,7 +493,12 @@ class _FieldsTabState extends State<_FieldsTab>
     ];
 
     final first = <Widget>[
-      if (v.digital) DigitalWorkPanel(v.rec.id, onChanged: widget.onChanged),
+      if (v.digital || v.unassigned)
+        DigitalWorkPanel(
+          v.rec.id,
+          onChanged: widget.onChanged,
+          free: v.unassigned,
+        ),
       if (JudgedPanel.modules.contains(v.module))
         JudgedPanel(v.module, v.rec.id),
       if (at >= 0 && stages.length > 1) ...[

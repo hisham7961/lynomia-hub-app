@@ -5141,4 +5141,107 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get repSavedFailed =>
       'Could not read your saved reports now. Pull to refresh.';
+
+  @override
+  String get wfDraftWait => 'Waiting for approval. Not in force until then.';
+
+  @override
+  String get wfApprove => 'Approve the terms';
+
+  @override
+  String wfApproveAsk(int n) {
+    return 'Approve version $n?';
+  }
+
+  @override
+  String wfApproveBody(String name) {
+    return '“$name” works under them from now on, in place of the earlier ones.';
+  }
+
+  @override
+  String get wfApproved => 'Terms approved';
+
+  @override
+  String get wfRefuse => 'Reject the terms';
+
+  @override
+  String get wfRefuseWhy => 'Why you reject it';
+
+  @override
+  String get wfRefuseDo => 'Reject';
+
+  @override
+  String get wfRefused => 'Terms rejected';
+
+  @override
+  String get wfTermsWho => 'Responsible person';
+
+  @override
+  String get wfGive => 'Give it work';
+
+  @override
+  String get wfGiveDo => 'Assign';
+
+  @override
+  String get wfGiven => 'Work assigned';
+
+  @override
+  String get wfGiveTitle => 'What is needed';
+
+  @override
+  String get wfGiveWhat => 'Details';
+
+  @override
+  String get wfGiveDue => 'Due date';
+
+  @override
+  String get wfGiveProject => 'Project';
+
+  @override
+  String get wfGiveProjectMaybe => 'Project, if any';
+
+  @override
+  String get wfGiveNoProjects =>
+      'You see no project in its company, and assigning needs one.';
+
+  @override
+  String get wfHand => 'Give it to a digital worker';
+
+  @override
+  String get wfTake => 'Take it back';
+
+  @override
+  String get wfTakeAsk => 'Take the task back from the digital worker?';
+
+  @override
+  String get wfTakeBody =>
+      'The task goes back to having no assignee, and its open round ends.';
+
+  @override
+  String get wfTaken => 'Task taken back';
+
+  @override
+  String get wfAgain => 'Run it again';
+
+  @override
+  String get wfAgainDone => 'Back in the queue';
+
+  @override
+  String get wfDigitalHidden =>
+      'This task\'s assignee is hidden from your role, so who works on it is not shown.';
+
+  @override
+  String get wfFollowAsk => 'Open a task for this follow-up?';
+
+  @override
+  String get wfFollowDo => 'Open the task';
+
+  @override
+  String get wfFollowDone => 'Task opened in your name';
+
+  @override
+  String get wfFollowNo => 'Reject the follow-up';
+
+  @override
+  String get wfFollowNoDone => 'Follow-up rejected';
 }

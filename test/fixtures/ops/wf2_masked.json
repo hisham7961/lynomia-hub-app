@@ -1,0 +1,14 @@
+{
+    "data": {
+        "task": {
+            "id": "57bcc19d-77c8-41c5-b0cf-d527ebfbb446",
+            "title": "راجع المخزون",
+            "status": "جديدة",
+            "digital": null
+        },
+        "rounds": [],
+        "can_take": false,
+        "give_to": []
+    },
+    "request_id": "3b1f03af-d903-481c-bf6b-258b2c627f4d"
+}

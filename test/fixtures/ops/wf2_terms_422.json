@@ -1,0 +1,16 @@
+{
+    "error": "اكتب سبب الرفض",
+    "code": "VALIDATION_FAILED",
+    "message": "اكتب سبب الرفض",
+    "details": {
+        "why": [
+            "اكتب سبب الرفض"
+        ]
+    },
+    "errors": {
+        "why": [
+            "اكتب سبب الرفض"
+        ]
+    },
+    "request_id": "eb8ed51a-5867-4e2e-b503-dfbd4cbf3f52"
+}

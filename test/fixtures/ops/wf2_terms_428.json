@@ -1,0 +1,10 @@
+{
+    "error": "هذا الإجراءُ يتطلّب تأكيدَ الهوية — نفّذ auth/step-up بالغرض المرفق ثم أعد المحاولة",
+    "code": "STEP_UP_REQUIRED",
+    "message": "هذا الإجراءُ يتطلّب تأكيدَ الهوية — نفّذ auth/step-up بالغرض المرفق ثم أعد المحاولة",
+    "details": {
+        "purpose": "action:workforce:terms",
+        "method": "password"
+    },
+    "request_id": "9e299936-3a24-426a-bd62-f6da395b01e9"
+}

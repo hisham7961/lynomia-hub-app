@@ -119,6 +119,13 @@ class RecordView {
       (rec['assigneeId']?.toString() ?? '').isEmpty &&
       (rec['assignee_deployment_id']?.toString() ?? '').isNotEmpty;
 
+  /// مهمة يُعرف أن لا مسؤول لها: قد تُسند إلى موظف رقمي.
+  bool get unassigned =>
+      module == 'tasks' &&
+      schema?.field('assigneeId') != null &&
+      !digital &&
+      (rec['assigneeId']?.toString() ?? '').isEmpty;
+
   FieldSpec? get stage => schema == null ? null : stageField(schema!);
 
   String? get status {

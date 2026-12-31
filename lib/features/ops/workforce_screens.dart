@@ -1,6 +1,7 @@
 /// الموظفون الرقميون: من هم، وما بيدهم الآن، وما ينتظر إنساناً، والإيقاف. ثم
-/// المهمة بجولاتها: مسودة بمصادرها يقبلها إنسان أو يعيدها بسبب. الشروط والإسناد
-/// وإعادة التشغيل لا نقطة لها في العقد، فيُقال إنها في Hub على الويب.
+/// المهمة بجولاتها: مسودة بمصادرها يقبلها إنسان أو يعيدها بسبب. والشروط
+/// المنتظرة والإسناد والسحب وإعادة المتوقف والمتابعة هنا، وكتابة الشروط على الويب.
+/// خادم أقدم لا يعرف هذه الأفعال: يُقال إنها على الويب ولا يُعرض زرها.
 library;
 
 import 'package:decimal/decimal.dart';
@@ -11,6 +12,8 @@ import '../../core/api/json.dart';
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
+import '../../core/ui/step_up_flow.dart';
+import '../../core/ui/writing.dart';
 import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
@@ -113,6 +116,29 @@ mixin _ByReason<W extends StatefulWidget> on State<W> {
         _kept.remove(title);
       }
     });
+  }
+
+  /// فعل بتأكيد: سؤاله، ثم الكتابة مرة واحدة، ثم الحال من جديد.
+  Future<void> bySure(
+    Future<void> Function() reload, {
+    required String title,
+    String? body,
+    required String action,
+    required String done,
+    required Future<J> Function() send,
+    bool danger = false,
+  }) async {
+    if (busy) return;
+    final sure = await lynConfirm(
+      context,
+      title: title,
+      body: body,
+      action: action,
+      cancel: context.l.actionCancel,
+      danger: danger,
+    );
+    if (!sure || !mounted) return;
+    await once(reload, () => lynRun(context, send, done: done));
   }
 
   Future<void> lift(J hold, Future<void> Function() reload) => byReason(
@@ -461,6 +487,56 @@ class WorkforceEmployeeScreen extends StatefulWidget {
 
 class _WorkforceEmployeeScreenState extends State<WorkforceEmployeeScreen>
     with _ByReason {
+  Future<void> _approve(J e, J draft, Future<void> Function() reload) => bySure(
+    reload,
+    title: context.l.wfApproveAsk(draft.i('number')),
+    body: context.l.wfApproveBody(e.str('name')),
+    action: context.l.wfApprove,
+    done: context.l.wfApproved,
+    send: () => context.hub.ops.decideWorkforceTerms(
+      widget.id,
+      draft.str('id'),
+      seal: draft.str('seal'),
+    ),
+  );
+
+  Future<void> _refuse(J draft, Future<void> Function() reload) {
+    var shut = false;
+    return byReason(
+      // من سُمي في المرفوضة وحدها لا يفتح الموظف بعدها.
+      () async {
+        if (!shut) return reload();
+        if (mounted && context.canPop()) context.pop();
+      },
+      title: context.l.wfRefuse,
+      label: context.l.wfRefuseWhy,
+      action: context.l.wfRefuseDo,
+      done: context.l.wfRefused,
+      send: (why) async {
+        final d = await context.hub.ops.decideWorkforceTerms(
+          widget.id,
+          draft.str('id'),
+          why: why,
+        );
+        shut = !d.has('employee');
+        return d;
+      },
+    );
+  }
+
+  Future<void> _give(J give, Future<void> Function() reload) async {
+    if (busy) return;
+    final task = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _GiveSheet(widget.id, give),
+    );
+    if (task == null || !mounted) return;
+    lynToast(context, context.l.wfGiven);
+    await context.push('/ops/workforce/tasks/$task');
+    if (mounted) await reload();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -519,13 +595,52 @@ class _WorkforceEmployeeScreenState extends State<WorkforceEmployeeScreen>
                 )
               else if (active && off != null)
                 NoticeBar(l.wfOff(serverText(context, off))),
-              if (e.has('draft_terms')) ...[
+              if (d.o('draft') case final full when d.has('draft')) ...[
+                SectionHead(l.wfDraftTerms(full.i('number'))),
+                Panel(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _Terms(full, responsible: true),
+                      const SizedBox(height: Gap.m),
+                      if (full.b('can_decide')) ...[
+                        FilledButton.icon(
+                          onPressed: busy
+                              ? null
+                              : () => _approve(e, full, reload),
+                          icon: const Icon(LynIcons.check, size: 18),
+                          label: Text(l.wfApprove),
+                        ),
+                        const SizedBox(height: Gap.s),
+                        OutlinedButton(
+                          onPressed: busy ? null : () => _refuse(full, reload),
+                          child: Text(l.wfRefuse),
+                        ),
+                      ] else
+                        Text(
+                          full.has('why_not')
+                              ? serverText(context, full.str('why_not'))
+                              : l.wfDraftWait,
+                          style: context.text.bodyMedium,
+                        ),
+                    ],
+                  ),
+                ),
+              ] else if (e.has('draft_terms')) ...[
                 SectionHead(l.wfDraftTerms(draft.i('number'))),
                 Panel(
                   child: Text(
                     draft.b('can_decide') ? l.wfDraftMine : l.wfDraftOther,
                     style: context.text.bodyMedium,
                   ),
+                ),
+              ],
+              if (d.has('give')) ...[
+                const SizedBox(height: Gap.m),
+                FilledButton.tonalIcon(
+                  onPressed: busy ? null : () => _give(d.o('give'), reload),
+                  icon: const Icon(LynIcons.plus, size: 18),
+                  label: Text(l.wfGive),
                 ),
               ],
               SectionHead(l.wfWork),
@@ -639,17 +754,22 @@ class _Run extends StatelessWidget {
   }
 }
 
-/// الشروط السارية كما اعتُمدت. ومن المسؤول في رأس الصفحة.
+/// الشروط بنصها: السارية كما اعتُمدت، والمنتظرة كما كُتبت.
 class _Terms extends StatelessWidget {
-  const _Terms(this.t);
+  const _Terms(this.t, {this.responsible = false});
 
   final J t;
+
+  /// في المنتظرة: من ستُسأل عنه، وقد يختلف عمن في رأس الصفحة.
+  final bool responsible;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
     final at = t.at('decided_at');
     final facts = [
+      if (responsible)
+        (l.wfTermsWho, [t.o('responsible').s('name') ?? l.wfNoResponsible]),
       (l.wfTermsReads, [for (final s in t.l('skills')) s.str('label')]),
       (l.wfTermsLevel, [t.str('level_label')]),
       (l.wfTermsCadence, [t.str('cadence_label')]),
@@ -734,6 +854,84 @@ class _WorkforceTaskScreenState extends State<WorkforceTaskScreen>
     );
   }
 
+  Future<void> _take(Future<void> Function() reload) => bySure(
+    reload,
+    title: context.l.wfTakeAsk,
+    body: context.l.wfTakeBody,
+    action: context.l.wfTake,
+    done: context.l.wfTaken,
+    danger: true,
+    send: () => context.hub.ops.takeWorkforceTask(widget.task),
+  );
+
+  Future<void> _hand(List<J> to, Future<void> Function() reload) async {
+    if (busy) return;
+    final who = await pickOption(context, context.l.wfHand, [
+      for (final e in to) J({'key': e.str('id'), 'label': e.str('name')}),
+    ]);
+    if (who == null || !mounted) return;
+    await once(
+      reload,
+      () => lynRun(
+        context,
+        () => context.hub.ops.giveWorkforceTask(who, {'task': widget.task}),
+        done: context.l.wfGiven,
+      ),
+    );
+  }
+
+  Future<void> _again(J round, Future<void> Function() reload) => once(
+    reload,
+    () => lynRun(
+      context,
+      () => context.hub.ops.workforceAgain(round.str('id')),
+      done: context.l.wfAgainDone,
+    ),
+  );
+
+  /// المتابعة المقترحة: تُفتح مهمتها باسم من اعتمدها، ولا تحسم المسودة.
+  Widget? _judge(J round, Future<void> Function() reload) {
+    final l = context.l;
+    final f = round.o('followup');
+    if (!f.b('can_decide')) return null;
+    return Wrap(
+      spacing: Gap.s,
+      runSpacing: Gap.s,
+      children: [
+        FilledButton.tonal(
+          onPressed: busy
+              ? null
+              : () => bySure(
+                  reload,
+                  title: l.wfFollowAsk,
+                  body: serverText(context, f.str('title')),
+                  action: l.wfFollowDo,
+                  done: l.wfFollowDone,
+                  send: () =>
+                      context.hub.ops.workforceFollowUp(round.str('id')),
+                ),
+          child: Text(l.wfFollowDo),
+        ),
+        TextButton(
+          onPressed: busy
+              ? null
+              : () => byReason(
+                  reload,
+                  title: l.wfFollowNo,
+                  label: l.wfRefuseWhy,
+                  action: l.wfFollowNo,
+                  done: l.wfFollowNoDone,
+                  send: (why) => context.hub.ops.rejectWorkforceFollowUp(
+                    round.str('id'),
+                    why,
+                  ),
+                ),
+          child: Text(l.wfFollowNo),
+        ),
+      ],
+    );
+  }
+
   Future<void> _return(J round, Future<void> Function() reload) => byReason(
     reload,
     title: context.l.wfReturn,
@@ -753,6 +951,9 @@ class _WorkforceTaskScreenState extends State<WorkforceTaskScreen>
         load: () => context.hub.ops.workforceTask(widget.task),
         builder: (context, d, reload) {
           final task = d.o('task'), rounds = d.l('rounds');
+          // خادم أقدم لا يذكر السحب: أفعال هذه الدفعة كلها ليست عنده.
+          final acts = d.m.containsKey('can_take');
+          final to = d.l('give_to');
           return LynList(
             children: [
               Text(
@@ -776,14 +977,18 @@ class _WorkforceTaskScreenState extends State<WorkforceTaskScreen>
               if (rounds.isEmpty)
                 Panel(
                   child: Text(
-                    task.b('digital') ? l.wfNoRounds : l.wfNotDigital,
+                    !task.has('digital')
+                        ? l.wfDigitalHidden
+                        : task.b('digital')
+                        ? l.wfNoRounds
+                        : l.wfNotDigital,
                     style: context.text.bodyMedium,
                   ),
                 )
               else ...[
                 _RoundHead(rounds.first),
                 const SizedBox(height: Gap.m),
-                _Round(rounds.first),
+                _Round(rounds.first, judge: _judge(rounds.first, reload)),
                 if (rounds.first.b('can_decide')) ...[
                   const SizedBox(height: Gap.l),
                   FilledButton.icon(
@@ -804,11 +1009,39 @@ class _WorkforceTaskScreenState extends State<WorkforceTaskScreen>
                     label: Text(l.wfReturn),
                   ),
                 ],
-                if (rounds.first.b('can_restart'))
+                if (rounds.first.b('can_restart') && acts) ...[
+                  const SizedBox(height: Gap.s),
+                  FilledButton.icon(
+                    onPressed: busy ? null : () => _again(rounds.first, reload),
+                    icon: const Icon(LynIcons.refreshCw, size: 18),
+                    label: Text(l.wfAgain),
+                  ),
+                ] else if (rounds.first.b('can_restart'))
                   Padding(
                     padding: const EdgeInsets.only(top: Gap.s),
                     child: Text(l.wfRestartWeb, style: context.text.bodyMedium),
                   ),
+                if (!task.has('digital')) ...[
+                  const SizedBox(height: Gap.m),
+                  Text(l.wfDigitalHidden, style: context.text.bodySmall),
+                ],
+              ],
+              if (to.isNotEmpty) ...[
+                const SizedBox(height: Gap.m),
+                FilledButton.tonalIcon(
+                  onPressed: busy ? null : () => _hand(to, reload),
+                  icon: const Icon(LynIcons.plus, size: 18),
+                  label: Text(l.wfHand),
+                ),
+              ],
+              if (d.b('can_take')) ...[
+                const SizedBox(height: Gap.s),
+                OutlinedButton(
+                  onPressed: busy ? null : () => _take(reload),
+                  child: Text(l.wfTake),
+                ),
+              ],
+              if (rounds.isNotEmpty) ...[
                 if (rounds.length > 1) ...[
                   SectionHead(l.wfEarlier),
                   for (final r in rounds.skip(1)) _Earlier(r),
@@ -867,9 +1100,12 @@ class _RoundHead extends StatelessWidget {
 
 /// متن الجولة: ما طُلب إصلاحه، والمسودة بمصادرها، والمتابعة المقترحة، والقرار.
 class _Round extends StatelessWidget {
-  const _Round(this.r, {this.folded = false});
+  const _Round(this.r, {this.folded = false, this.judge});
 
   final J r;
+
+  /// زرّا الحكم على المتابعة المقترحة لمن يملكه.
+  final Widget? judge;
 
   /// داخل لوح مطوي: خلفية هادئة بدل ورقة على ورقة.
   final bool folded;
@@ -969,7 +1205,11 @@ class _Round extends StatelessWidget {
                     },
                   ),
                 ),
-                if (f.str('state') == 'open') ...[
+                if (judge case final buttons?) ...[
+                  const SizedBox(height: Gap.m),
+                  buttons,
+                ] else if (f.str('state') == 'open' &&
+                    !f.m.containsKey('can_decide')) ...[
                   const SizedBox(height: Gap.s),
                   Text(l.wfProposedWeb, style: context.text.bodySmall),
                 ],
@@ -1124,11 +1364,17 @@ class _EarlierState extends State<_Earlier> {
 }
 
 /// في سجل المهمة: من يعملها وأين وصلت، والباب إلى جولاتها. وإن تعذر السؤال بقي
-/// الباب.
+/// الباب. ومهمة بلا مسؤول ([free]) بابها إسنادها، ولا يظهر إلا لمن له ذلك.
 class DigitalWorkPanel extends StatefulWidget {
-  const DigitalWorkPanel(this.task, {super.key, required this.onChanged});
+  const DigitalWorkPanel(
+    this.task, {
+    super.key,
+    required this.onChanged,
+    this.free = false,
+  });
 
   final String task;
+  final bool free;
   final Future<void> Function() onChanged;
 
   @override
@@ -1137,6 +1383,7 @@ class DigitalWorkPanel extends StatefulWidget {
 
 class _DigitalWorkPanelState extends State<DigitalWorkPanel> {
   J? _last;
+  bool _canGive = false;
 
   @override
   void initState() {
@@ -1147,7 +1394,12 @@ class _DigitalWorkPanelState extends State<DigitalWorkPanel> {
   Future<void> _load() async {
     try {
       final d = await context.hub.ops.workforceTask(widget.task);
-      if (mounted) setState(() => _last = d.l('rounds').firstOrNull);
+      if (mounted) {
+        setState(() {
+          _last = d.l('rounds').firstOrNull;
+          _canGive = d.l('give_to').isNotEmpty;
+        });
+      }
     } on ApiException {
       // الصفحة نفسها تقول السبب حين تُفتح.
     } on NetworkException {
@@ -1158,6 +1410,7 @@ class _DigitalWorkPanelState extends State<DigitalWorkPanel> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    if (widget.free && !_canGive) return const SizedBox.shrink();
     final r = _last;
     final name = r?.o('deployment').s('name');
     return Padding(
@@ -1167,7 +1420,7 @@ class _DigitalWorkPanelState extends State<DigitalWorkPanel> {
         child: LynRow(
           glyph: kRobot,
           hue: Hue.violet,
-          title: l.wfTaskTitle,
+          title: widget.free ? l.wfHand : l.wfTaskTitle,
           titleLines: 2,
           subtitle: [
             if (name != null) '$name · ${l.wfRound(r!.i('round'))}',
@@ -1181,6 +1434,156 @@ class _DigitalWorkPanelState extends State<DigitalWorkPanel> {
             await widget.onChanged();
           },
         ),
+      ),
+    );
+  }
+}
+
+/// عمل جديد له: ما المطلوب، وتفصيله، وموعده، ومشروعه حين يلزم. تُغلق بمعرّف
+/// المهمة، ورفض الخادم يبقى فيها بحقله.
+class _GiveSheet extends StatefulWidget {
+  const _GiveSheet(this.deployment, this.give);
+
+  final String deployment;
+  final J give;
+
+  @override
+  State<_GiveSheet> createState() => _GiveSheetState();
+}
+
+class _GiveSheetState extends State<_GiveSheet> {
+  final _title = TextEditingController(), _what = TextEditingController();
+  DateTime? _due;
+  String? _project;
+  bool _busy = false;
+  Map<String, String> _errors = const {};
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _what.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _errors = const {};
+    });
+    try {
+      J? d;
+      await runWithStepUp(
+        context,
+        () async =>
+            d = await context.hub.ops.giveWorkforceTask(widget.deployment, {
+              'title': _title.text.trim(),
+              if (_what.text.trim().isNotEmpty) 'what': _what.text.trim(),
+              if (_due case final at?) 'due': isoDay(at),
+              'project': ?_project,
+            }),
+      );
+      if (mounted) Navigator.pop(context, d!.o('task').str('id'));
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(
+        () => _errors = {
+          for (final f in e.fieldErrors.entries) f.key: f.value.join('\n'),
+        },
+      );
+      if (e.fieldErrors.isEmpty) {
+        lynToast(context, describeError(context, e), error: true);
+      }
+    } on NetworkException catch (e) {
+      if (mounted) lynToast(context, describeError(context, e), error: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final now = DateTime.now();
+    final projects = widget.give.l('projects');
+    final needs = widget.give.b('needs_project');
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(
+        Gap.l,
+        0,
+        Gap.l,
+        MediaQuery.viewInsetsOf(context).bottom + Gap.xl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.wfGive, style: context.text.titleLarge),
+          const SizedBox(height: Gap.m),
+          TextField(
+            controller: _title,
+            maxLength: 200,
+            maxLines: null,
+            decoration: InputDecoration(
+              labelText: l.wfGiveTitle,
+              errorText: _errors['title'],
+              errorMaxLines: 4,
+            ),
+          ),
+          TextField(
+            controller: _what,
+            maxLines: 4,
+            minLines: 2,
+            decoration: InputDecoration(
+              labelText: l.wfGiveWhat,
+              errorText: _errors['what'],
+              errorMaxLines: 4,
+            ),
+          ),
+          const SizedBox(height: Gap.m),
+          DayField(
+            l.wfGiveDue,
+            value: _due,
+            onChanged: (d) => setState(() => _due = d),
+            first: DateTime(now.year, now.month, now.day),
+            last: DateTime(now.year + 2, 12, 31),
+            error: _errors['due'],
+          ),
+          if (projects.isNotEmpty || needs) ...[
+            const SizedBox(height: Gap.m),
+            DropdownButtonFormField<String>(
+              initialValue: _project,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: needs ? l.wfGiveProject : l.wfGiveProjectMaybe,
+                helperText: projects.isEmpty ? l.wfGiveNoProjects : null,
+                helperMaxLines: 3,
+                errorText: _errors['project'],
+                errorMaxLines: 4,
+              ),
+              items: [
+                for (final p in projects)
+                  DropdownMenuItem(
+                    value: p.str('id'),
+                    child: Text(p.str('name')),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _project = v),
+            ),
+          ],
+          const SizedBox(height: Gap.l),
+          ListenableBuilder(
+            listenable: _title,
+            builder: (_, _) => FilledButton(
+              onPressed:
+                  _busy ||
+                      _title.text.trim().isEmpty ||
+                      (needs && _project == null)
+                  ? null
+                  : _send,
+              child: Text(l.wfGiveDo),
+            ),
+          ),
+        ],
       ),
     );
   }

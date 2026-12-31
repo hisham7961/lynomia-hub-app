@@ -1,0 +1,70 @@
+{
+ "data": {
+  "approval": {
+   "id": "d55741b7-b103-4c40-8db1-8d5bf0383e1f",
+   "title": "تعديل المهام: تركيب الأرفف والإضاءة",
+   "type": "عملية محمية",
+   "status": "ملغى",
+   "op": "e",
+   "amount": null,
+   "currency": null,
+   "due": "2026-12-23",
+   "reason": null,
+   "requested_by": "344dd50c-8a7e-439d-87b6-caec3113d67a",
+   "target": {
+    "module": "tasks",
+    "id": "8a56481c-cf06-4391-8fd2-af9acd831272"
+   },
+   "record_version": 2,
+   "created_at": "2026-12-20T12:00:00+03:00",
+   "expires_at": null,
+   "can_decide": false,
+   "can_reject": false,
+   "decide_blocked": null,
+   "chain": null,
+   "decided_by": null,
+   "decided_at": null,
+   "decision_note": null,
+   "version": 2,
+   "content_digest": "3a1ef622adc9e404d4394d1f7e835305d7543c44072c78b44679459b1b1ec933",
+   "changes": [
+    {
+     "key": "title",
+     "label": "عنوان المهمة",
+     "current": "تركيب الأرفف والستائر",
+     "requested": "تركيب الأرفف فقط",
+     "applies": true,
+     "why": null
+    }
+   ],
+   "hidden_changes": 0,
+   "can_withdraw": false,
+   "can_take_back": false,
+   "take_back_blocked": null,
+   "closed": {
+    "as": "superseded",
+    "label": "حلّ محلَّه أحدث",
+    "at": "2026-12-20T12:00:00+03:00",
+    "note": null,
+    "superseded_by": "3fc8da45-b335-4141-bcb5-e2e9bb89c0bf"
+   },
+   "history": [
+    {
+     "action": "requested",
+     "label": "قُدّم الطلب",
+     "by": "مريم الخالد",
+     "at": "2026-12-20T12:00:00+03:00",
+     "note": null
+    },
+    {
+     "action": "superseded",
+     "label": "حلّ محلَّه طلبٌ أحدث",
+     "by": "مريم الخالد",
+     "at": "2026-12-20T12:00:00+03:00",
+     "note": null
+    }
+   ]
+  }
+ },
+ "request_id": "2e556f5d-1908-4515-946d-954945a86470"
+}

@@ -3,6 +3,7 @@ library;
 
 import '../../core/api/api_client.dart';
 import '../../core/api/api_envelope.dart';
+import '../../core/api/json.dart';
 
 class HubNotificationItem {
   const HubNotificationItem({
@@ -13,6 +14,8 @@ class HubNotificationItem {
     this.target,
     this.screen,
     this.createdAt,
+    this.escalated = false,
+    this.alert,
   });
 
   factory HubNotificationItem.fromJson(Map<String, dynamic> j) =>
@@ -24,6 +27,8 @@ class HubNotificationItem {
         target: DeepTarget.fromJson(j['target']),
         screen: screenPath(j['screen']),
         createdAt: DateTime.tryParse(j['created_at']?.toString() ?? ''),
+        escalated: j['escalated'] == true,
+        alert: J(j).has('alert') ? J(j).o('alert') : null,
       );
 
   final String id;
@@ -37,6 +42,25 @@ class HubNotificationItem {
   /// شاشة لا سجل وراءها (مبيعات شركة) — مسارها في التطبيق.
   final String? screen;
   final DateTime? createdAt;
+
+  /// لم يتابع التنبيه من أُبلغ به أولاً، فصعد إلى هذا القارئ.
+  final bool escalated;
+
+  /// حال التنبيه وراء الإشعار، أو null لما لا تنبيه وراءه:
+  /// `{status, acknowledged_by, acknowledged_at, can_acknowledge}`.
+  final J? alert;
+
+  HubNotificationItem seen({J? alert}) => HubNotificationItem(
+    id: id,
+    kind: kind,
+    text: text,
+    read: true,
+    target: target,
+    screen: screen,
+    createdAt: createdAt,
+    escalated: escalated,
+    alert: alert ?? this.alert,
+  );
 
   /// شروط موظف رقمي تنتظر الموافقة تصل بلا وجهة: قسمهم يعرضها.
   String? get home => kind == 'workforce' ? '/ops/workforce' : null;
@@ -118,6 +142,15 @@ class NotificationRepository {
     return NotificationOpenResult(
       path: _path(data),
       unread: (data['unread'] as num?)?.toInt(),
+    );
+  }
+
+  /// «أتابعه»: يُقر به القارئ فلا يصعد إلى من فوقه. يعيد حاله وعداد غير المقروء.
+  Future<({J? alert, int? unread})> acknowledge(String id) async {
+    final d = J(await api.sendOnce('POST', 'notifications/$id/acknowledge'));
+    return (
+      alert: d.has('alert') ? d.o('alert') : null,
+      unread: d.has('unread') ? d.i('unread') : null,
     );
   }
 

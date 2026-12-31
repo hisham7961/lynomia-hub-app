@@ -6,10 +6,12 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_envelope.dart';
 import '../../core/links/deep_link.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../features/activation/activation_screen.dart';
+import '../../features/approvals/approval_sheet.dart';
 import '../../features/approvals/approvals_screen.dart';
 import '../../features/ask/ask_screen.dart';
 import '../../features/auth/login_screen.dart';
@@ -56,6 +58,12 @@ import '../../features/workday/workday_screen.dart';
 import '../../features/workspaces/domains_screen.dart';
 import '../bootstrap/launch_controller.dart';
 import '../di/app_scope.dart';
+
+/// رابط سجل قانوني ⇐ شاشته: الطلب ورقته، وغيره سجله.
+String _canonical(BuildContext context, GoRouterState state) => DeepTarget(
+  module: state.pathParameters['module']!,
+  id: state.pathParameters['id']!,
+).routePath;
 
 GoRouter buildRouter(AppContainer c) => GoRouter(
   initialLocation: '/launch',
@@ -303,16 +311,8 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
               RecordFormScreen(module: state.pathParameters['module']!),
         ),
         // الرابط العميق القانوني `/m/{module}/{id}[/{action}]`.
-        GoRoute(
-          path: ':id',
-          redirect: (context, state) =>
-              '/r/${state.pathParameters['module']}/${state.pathParameters['id']}',
-        ),
-        GoRoute(
-          path: ':id/:action',
-          redirect: (context, state) =>
-              '/r/${state.pathParameters['module']}/${state.pathParameters['id']}',
-        ),
+        GoRoute(path: ':id', redirect: _canonical),
+        GoRoute(path: ':id/:action', redirect: _canonical),
       ],
     ),
     GoRoute(

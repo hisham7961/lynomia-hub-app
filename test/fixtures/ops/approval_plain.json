@@ -1,0 +1,45 @@
+{
+ "data": {
+  "approval": {
+   "id": "1eaf600d-61e3-42df-9146-0da3448e299d",
+   "title": "شراء طابعة للاستقبال",
+   "type": "مصروف",
+   "status": "معلّق",
+   "op": null,
+   "amount": "148.250",
+   "currency": "د.ك",
+   "due": "2026-12-27",
+   "reason": "الطابعة الحالية تعطلت مرتين هذا الشهر، وعقد الصيانة انتهى.",
+   "requested_by": "c9716945-cba3-484e-964e-858e7a3cfa5a",
+   "target": null,
+   "record_version": null,
+   "created_at": "2026-12-20T10:00:00+03:00",
+   "expires_at": null,
+   "can_decide": true,
+   "can_reject": true,
+   "decide_blocked": null,
+   "chain": null,
+   "decided_by": null,
+   "decided_at": null,
+   "decision_note": null,
+   "version": 1,
+   "content_digest": "e1ddde16941bb6880f7e6b35e73029de4a6f01c400ffb8e4d85de53990b4602f",
+   "changes": [],
+   "hidden_changes": 0,
+   "can_withdraw": false,
+   "can_take_back": false,
+   "take_back_blocked": null,
+   "closed": null,
+   "history": [
+    {
+     "action": "requested",
+     "label": "قُدّم الطلب",
+     "by": "مريم الخالد",
+     "at": "2026-12-20T10:00:00+03:00",
+     "note": null
+    }
+   ]
+  }
+ },
+ "request_id": "908caa36-9ddc-4bb2-9ff0-4cadc8a34ed0"
+}

@@ -1,0 +1,64 @@
+{
+ "data": {
+  "approval": {
+   "id": "1e569c4d-df84-4242-92de-b9aa67197179",
+   "title": "تعديل المهام: تركيب الأرفف",
+   "type": "عملية محمية",
+   "status": "معتمد",
+   "op": "e",
+   "amount": null,
+   "currency": null,
+   "due": "2026-12-23",
+   "reason": null,
+   "requested_by": "344dd50c-8a7e-439d-87b6-caec3113d67a",
+   "target": {
+    "module": "tasks",
+    "id": "8a56481c-cf06-4391-8fd2-af9acd831272"
+   },
+   "record_version": 1,
+   "created_at": "2026-12-20T10:00:00+03:00",
+   "expires_at": null,
+   "can_decide": false,
+   "can_reject": false,
+   "decide_blocked": null,
+   "chain": null,
+   "decided_by": "89fdacea-2099-45c0-8db0-b3c9a85b0e5f",
+   "decided_at": "2026-12-20T12:00:00+03:00",
+   "decision_note": null,
+   "version": 2,
+   "content_digest": "849ab0713f8563d67a54b83d7f871195ae797f024b0fdc9149445cdac8da45af",
+   "changes": [
+    {
+     "key": "due",
+     "label": "الموعد النهائي",
+     "current": "2026-12-24",
+     "requested": "2027-01-05",
+     "applies": false,
+     "why": "لا تملك كتابتَه، فلا يُكتب باعتمادك"
+    }
+   ],
+   "hidden_changes": 1,
+   "can_withdraw": false,
+   "can_take_back": false,
+   "take_back_blocked": "نُفّذ هذا الطلب لحظةَ اعتماده، فاسترجاعُ القرار لا يعيد السجلَّ كما كان. عدّل السجلَّ أو قدّم طلباً جديداً.",
+   "closed": null,
+   "history": [
+    {
+     "action": "requested",
+     "label": "قُدّم الطلب",
+     "by": "مريم الخالد",
+     "at": "2026-12-20T10:00:00+03:00",
+     "note": null
+    },
+    {
+     "action": "approved",
+     "label": "اعتُمد",
+     "by": "يوسف الراشد",
+     "at": "2026-12-20T12:00:00+03:00",
+     "note": null
+    }
+   ]
+  }
+ },
+ "request_id": "53ff5b9e-3b7f-455e-9550-f7682717f401"
+}

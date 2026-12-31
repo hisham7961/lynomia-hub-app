@@ -1,0 +1,45 @@
+{
+ "data": {
+  "approval": {
+   "id": "517aca53-64ee-43d0-8660-6a7c93cc4d9e",
+   "title": "شراء طابعة للاستقبال",
+   "type": "مصروف",
+   "status": "معلّق",
+   "op": null,
+   "amount": "148.250",
+   "currency": "د.ك",
+   "due": "2026-12-27",
+   "reason": "الطابعة الحالية تعطلت مرتين هذا الشهر، وعقد الصيانة انتهى.",
+   "requested_by": "60195d4d-0605-4d57-bc19-da39af580793",
+   "target": null,
+   "record_version": null,
+   "created_at": "2026-12-20T10:00:00+03:00",
+   "expires_at": "2026-12-23T23:59:59+03:00",
+   "can_decide": false,
+   "can_reject": true,
+   "decide_blocked": "وضع مُقدِّمُه كلمةَ مرورك ولم تبدّلها بعد، فلا تُعدّان شخصين. بدّلها من ملفك ثم اعتمد، أو يعتمده غيرُك.",
+   "chain": null,
+   "decided_by": null,
+   "decided_at": null,
+   "decision_note": null,
+   "version": 1,
+   "content_digest": "e1ddde16941bb6880f7e6b35e73029de4a6f01c400ffb8e4d85de53990b4602f",
+   "changes": [],
+   "hidden_changes": 0,
+   "can_withdraw": false,
+   "can_take_back": false,
+   "take_back_blocked": null,
+   "closed": null,
+   "history": [
+    {
+     "action": "requested",
+     "label": "قُدّم الطلب",
+     "by": "مريم الخالد",
+     "at": "2026-12-20T10:00:00+03:00",
+     "note": null
+    }
+   ]
+  }
+ },
+ "request_id": "0fd90f57-d154-41d7-adbe-8ce72cfd2a49"
+}

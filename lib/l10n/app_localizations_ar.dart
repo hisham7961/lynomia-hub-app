@@ -4276,4 +4276,172 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mfaRecoverySubmit => 'دخول برمز الاسترداد';
+
+  @override
+  String approvalTabQueue(int n) {
+    return 'بانتظار قراري $n';
+  }
+
+  @override
+  String approvalTabMine(int n) {
+    return 'طلباتي $n';
+  }
+
+  @override
+  String get approvalMineEmpty => 'لا طلب لك ينتظر قراراً';
+
+  @override
+  String approvalTurnAt(String who) {
+    return 'الدور عند $who';
+  }
+
+  @override
+  String approvalExpires(String date) {
+    return 'ينتهي في $date إن لم يُحسم';
+  }
+
+  @override
+  String approvalInsteadTitle(String who) {
+    return 'توافق مكان $who؟';
+  }
+
+  @override
+  String get approvalInsteadBody =>
+      'الدور ليس دورك. تُسجل موافقتك باسمك في هذه الخطوة، وينتقل الطلب إلى من يليها.';
+
+  @override
+  String get approvalInsteadAction => 'وافق على هذه الخطوة';
+
+  @override
+  String approvalInsteadOf(String who) {
+    return 'الدور عند $who. موافقتك هنا تأخذ هذه الخطوة.';
+  }
+
+  @override
+  String get approvalWithdraw => 'سحب الطلب';
+
+  @override
+  String get approvalWithdrawNote => 'ملاحظة (اختياري)';
+
+  @override
+  String get approvalWithdrawn => 'سُحب الطلب، ولن يُنفذ منه شيء';
+
+  @override
+  String get approvalTakeBackStep => 'استرجاع موافقتي';
+
+  @override
+  String get approvalTakeBack => 'استرجاع القرار';
+
+  @override
+  String get approvalTakeBackWhy => 'سبب الاسترجاع';
+
+  @override
+  String get approvalTakenBack => 'عاد الطلب ينتظر القرار';
+
+  @override
+  String approvalStepTaken(String who) {
+    return 'وافقت على خطوتك، وينتظر $who';
+  }
+
+  @override
+  String get approvalStepTakenOn => 'وافقت على خطوتك، وينتظر الطلب من بعدك';
+
+  @override
+  String get approvalClosedWithdrawn => 'مسحوب';
+
+  @override
+  String get approvalClosedReplaced => 'حل محله أحدث';
+
+  @override
+  String get approvalClosedExpired => 'انتهت مهلته';
+
+  @override
+  String get approvalNewer => 'فتح الطلب الأحدث';
+
+  @override
+  String get approvalChanges => 'ما سيتغير';
+
+  @override
+  String get approvalNow => 'الآن';
+
+  @override
+  String get approvalAfter => 'يصير';
+
+  @override
+  String approvalHiddenChanges(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n حقل آخر لا يظهر لك',
+      many: '$n حقلاً آخر لا يظهر لك',
+      few: '$n حقول أخرى لا تظهر لك',
+      two: 'حقلان آخران لا يظهران لك',
+      one: 'حقل آخر لا يظهر لك',
+      zero: '',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get approvalChain => 'الموافقون بالترتيب';
+
+  @override
+  String get approvalStepYou => 'أنت';
+
+  @override
+  String get approvalStepDone => 'وافق';
+
+  @override
+  String approvalStepBy(String who) {
+    return 'الموافقة من $who';
+  }
+
+  @override
+  String get approvalStepNow => 'الدور هنا';
+
+  @override
+  String get approvalStepUnable => 'الدور هنا، ولا يملك هذا الحساب القرار الآن';
+
+  @override
+  String get approvalStepWait => 'لم يحن الدور بعد';
+
+  @override
+  String get approvalStepNo => 'رُفض هنا';
+
+  @override
+  String approvalStepNoBy(String who) {
+    return 'رفضه $who';
+  }
+
+  @override
+  String get approvalStepClosed => 'أُغلق الطلب عند هذه الخطوة';
+
+  @override
+  String get approvalHistory => 'سيرة الطلب';
+
+  @override
+  String approvalHistoryAll(int n) {
+    return 'عرض السيرة كاملة ($n)';
+  }
+
+  @override
+  String get notifEscalated => 'صعد إليك';
+
+  @override
+  String get notifResolved => 'زال سبب هذا التنبيه.';
+
+  @override
+  String notifFollowedBy(String who, String when) {
+    return 'يتابعه $who، $when.';
+  }
+
+  @override
+  String get notifFollowerGone => 'حساب لم يعد موجوداً';
+
+  @override
+  String get notifFollowHint =>
+      'لم يتابعه أحد بعد. إن تابعته لم يصعد إلى من فوقك.';
+
+  @override
+  String get notifFollow => 'أتابعه';
 }

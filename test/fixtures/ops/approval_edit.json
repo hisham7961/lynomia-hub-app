@@ -1,0 +1,73 @@
+{
+ "data": {
+  "approval": {
+   "id": "1e569c4d-df84-4242-92de-b9aa67197179",
+   "title": "تعديل المهام: تركيب الأرفف",
+   "type": "عملية محمية",
+   "status": "معلّق",
+   "op": "e",
+   "amount": null,
+   "currency": null,
+   "due": "2026-12-23",
+   "reason": null,
+   "requested_by": "344dd50c-8a7e-439d-87b6-caec3113d67a",
+   "target": {
+    "module": "tasks",
+    "id": "8a56481c-cf06-4391-8fd2-af9acd831272"
+   },
+   "record_version": 1,
+   "created_at": "2026-12-20T10:00:00+03:00",
+   "expires_at": null,
+   "can_decide": true,
+   "can_reject": true,
+   "decide_blocked": null,
+   "chain": null,
+   "decided_by": null,
+   "decided_at": null,
+   "decision_note": null,
+   "version": 1,
+   "content_digest": "df9427d45c143784f7f95f6d416c2bc971ef3bd510f66058df32d516138e6ab3",
+   "changes": [
+    {
+     "key": "title",
+     "label": "عنوان المهمة",
+     "current": "تركيب الأرفف",
+     "requested": "تركيب الأرفف والإضاءة",
+     "applies": true,
+     "why": null
+    },
+    {
+     "key": "priority",
+     "label": "الأولوية",
+     "current": "متوسطة",
+     "requested": "عالية",
+     "applies": true,
+     "why": null
+    },
+    {
+     "key": "due",
+     "label": "الموعد النهائي",
+     "current": "2026-12-24",
+     "requested": "2027-01-05",
+     "applies": false,
+     "why": "لا تملك كتابتَه، فلا يُكتب باعتمادك"
+    }
+   ],
+   "hidden_changes": 1,
+   "can_withdraw": false,
+   "can_take_back": false,
+   "take_back_blocked": null,
+   "closed": null,
+   "history": [
+    {
+     "action": "requested",
+     "label": "قُدّم الطلب",
+     "by": "مريم الخالد",
+     "at": "2026-12-20T10:00:00+03:00",
+     "note": null
+    }
+   ]
+  }
+ },
+ "request_id": "c20edaee-5f23-44b1-9bac-99e1749496ea"
+}

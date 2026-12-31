@@ -6,6 +6,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/json.dart';
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
@@ -17,18 +18,29 @@ import '../../design/widgets.dart';
 import '../profile/prefs_repository.dart';
 import 'notification_repository.dart';
 
-(IconData, Hue) _look(String kind) => switch (kind) {
-  'approval' || 'approvals' || 'sign' => (LynIcons.stamp, Hue.violet),
+(IconData, Hue) _look(String kind) => switch (kind.split(':').first) {
+  'approval' ||
+  'approvals' ||
+  'approval_due' ||
+  'approval_turn' ||
+  'quote_approval' ||
+  'sign' => (LynIcons.stamp, Hue.violet),
   'ack' || 'custody' => (LynIcons.packageCheck, Hue.amber),
   'assign' || 'task' => (LynIcons.listChecks, Hue.aqua),
   'dm' ||
   'reply' ||
   'mention' ||
-  'followup' => (LynIcons.messageCircle, Hue.orchid),
+  'followup' ||
+  'followup_team' => (LynIcons.messageCircle, Hue.orchid),
   'react' => (LynIcons.messageCircle, Hue.graphite),
   'ticket' => (LynIcons.lifeBuoy, Hue.sky),
   'leave' => (LynIcons.calendarDays, Hue.orchid),
   'flow' => (LynIcons.workflow, Hue.teal),
+  'report' || 'digest' || 'exec_brief' => (LynIcons.chartColumn, Hue.azure),
+  'alert' ||
+  'rule' ||
+  'sla' ||
+  'incident' => (LynIcons.triangleAlert, Hue.amber),
   'error' || 'security' || 'sec' => (LynIcons.triangleAlert, Hue.coral),
   _ => (LynIcons.bell, Hue.graphite),
 };
@@ -37,6 +49,9 @@ import 'notification_repository.dart';
 const _asks = {
   'approval',
   'approvals',
+  'approval_due',
+  'approval_turn',
+  'quote_approval',
   'sign',
   'ack',
   'custody',
@@ -147,15 +162,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     setState(() {
       final i = _items.indexWhere((x) => x.id == n.id);
       if (i >= 0 && !_items[i].read) {
-        _items[i] = HubNotificationItem(
-          id: n.id,
-          kind: n.kind,
-          text: n.text,
-          read: true,
-          target: n.target,
-          screen: n.screen,
-          createdAt: n.createdAt,
-        );
+        _items[i] = n.seen();
         _unread = opened.unread ?? (_unread > 0 ? _unread - 1 : 0);
         c.account.setUnread(_unread);
       }
@@ -165,6 +172,27 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     path == null
         ? lynToast(context, context.l.notificationNoTarget)
         : await context.push(path);
+  }
+
+  /// «أتابعه»: يبقى الإشعار مكانه، ويقول من يتابعه.
+  Future<void> _follow(HubNotificationItem n) async {
+    final c = context.hub;
+    ({J? alert, int? unread})? r;
+    final done = await lynRun(
+      context,
+      () async => r = await c.notifications.acknowledge(n.id),
+    );
+    if (!mounted) return;
+    // رد لغيرنا أو زال سببه: ما على الشاشة قديم.
+    if (!done) return _load();
+    setState(() {
+      final i = _items.indexWhere((x) => x.id == n.id);
+      if (i >= 0) _items[i] = n.seen(alert: r?.alert);
+      if (r?.unread case final left?) {
+        _unread = left;
+        c.account.setUnread(left);
+      }
+    });
   }
 
   Future<void> _markAll() async {
@@ -315,6 +343,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     onRead: () => _read(n),
     onGo: () => _read(n, go: true),
     onMute: (k) => _setMute(k, true),
+    onFollow: () => _follow(n),
   );
 }
 
@@ -361,12 +390,13 @@ class _Tile extends StatelessWidget {
     required this.onRead,
     required this.onGo,
     required this.onMute,
+    required this.onFollow,
   });
 
   final HubNotificationItem n;
   final bool open;
   final MuteableKind? muteable;
-  final VoidCallback onToggle, onRead, onGo;
+  final VoidCallback onToggle, onRead, onGo, onFollow;
   final ValueChanged<MuteableKind> onMute;
 
   @override
@@ -408,6 +438,10 @@ class _Tile extends StatelessWidget {
                         context.ago(n.createdAt?.toLocal()),
                         style: context.text.bodySmall,
                       ),
+                      if (n.escalated) ...[
+                        const SizedBox(height: Gap.xs),
+                        StatusPill(l.notifEscalated, tone: Tone.warn),
+                      ],
                     ],
                   ),
                 ),
@@ -421,7 +455,10 @@ class _Tile extends StatelessWidget {
             ),
             if (open) ...[
               const SizedBox(height: Gap.m),
-              if (n.path == null)
+              if (_standing(context) case final say?) ...[
+                Text(say, style: context.text.bodySmall),
+                const SizedBox(height: Gap.s),
+              ] else if (n.path == null)
                 Text(l.notifNoTarget, style: context.text.bodySmall),
               Wrap(
                 spacing: Gap.s,
@@ -430,6 +467,11 @@ class _Tile extends StatelessWidget {
                 children: [
                   if (n.path != null)
                     FilledButton(onPressed: onGo, child: Text(l.actionOpen)),
+                  if (n.alert?.b('can_acknowledge') ?? false)
+                    OutlinedButton(
+                      onPressed: onFollow,
+                      child: Text(l.notifFollow),
+                    ),
                   if (!n.read)
                     TextButton(onPressed: onRead, child: Text(l.notifMarkRead)),
                   if (muteable != null)
@@ -444,5 +486,23 @@ class _Tile extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// من يتابع التنبيه، أو أن سببه زال، أو ما يمنع صعوده.
+  String? _standing(BuildContext context) {
+    final a = n.alert;
+    if (a == null) return null;
+    final l = context.l;
+    final at = a.at('acknowledged_at');
+    return a.str('status') == 'resolved'
+        ? l.notifResolved
+        : at != null
+        ? l.notifFollowedBy(
+            a.s('acknowledged_by') ?? l.notifFollowerGone,
+            context.ago(at),
+          )
+        : a.b('can_acknowledge')
+        ? l.notifFollowHint
+        : null;
   }
 }

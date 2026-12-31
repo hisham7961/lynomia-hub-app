@@ -406,11 +406,7 @@ class _DueLine extends StatelessWidget {
 }
 
 /// وجهة بند «الدور عليك».
-String? inboxPath(J item) {
-  final t = item.target();
-  if (t == null) return null;
-  return t.module == 'approvals' ? '/approvals/${t.id}' : t.routePath;
-}
+String? inboxPath(J item) => item.target()?.routePath;
 
 /// بند «الدور عليك» — السبب ظاهر، والتأخر كلمة لا لون فقط.
 class InboxRow extends StatelessWidget {

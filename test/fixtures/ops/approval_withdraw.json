@@ -1,0 +1,12 @@
+{
+ "data": {
+  "code": "withdrawn",
+  "message": "سُحب الطلب ولن يُنفَّذ",
+  "did": false,
+  "approval": {
+   "id": "62846bde-07bb-4c62-8f6b-5f4a58fbcc4f",
+   "status": "ملغى"
+  }
+ },
+ "request_id": "ec85e423-12c1-434b-871f-be5b55384f45"
+}

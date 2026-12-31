@@ -1,0 +1,12 @@
+{
+ "data": {
+  "code": "approved",
+  "message": "اعتُمد الطلب وأُبلغ الطالب",
+  "did": false,
+  "approval": {
+   "id": "81604e06-126b-4104-99de-d5168468a995",
+   "status": "معتمد"
+  }
+ },
+ "request_id": "f01a409f-64e4-475a-8fde-90e7e02f305a"
+}

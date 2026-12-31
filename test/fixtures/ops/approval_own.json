@@ -1,0 +1,64 @@
+{
+ "data": {
+  "approval": {
+   "id": "62846bde-07bb-4c62-8f6b-5f4a58fbcc4f",
+   "title": "كراسي قاعة الاجتماع",
+   "type": "مصروف",
+   "status": "معلّق",
+   "op": null,
+   "amount": "620.500",
+   "currency": "د.ك",
+   "due": "2026-12-27",
+   "reason": "الطابعة الحالية تعطلت مرتين هذا الشهر، وعقد الصيانة انتهى.",
+   "requested_by": "c9716945-cba3-484e-964e-858e7a3cfa5a",
+   "target": null,
+   "record_version": null,
+   "created_at": "2026-12-20T11:26:00+03:00",
+   "expires_at": null,
+   "can_decide": false,
+   "can_reject": false,
+   "decide_blocked": null,
+   "chain": {
+    "step": 1,
+    "of": 1,
+    "turn": "188f0925-a297-4094-9c79-a18afff80c4f",
+    "turn_name": "سالم المطيري",
+    "steps": [
+     {
+      "n": 1,
+      "user_id": "188f0925-a297-4094-9c79-a18afff80c4f",
+      "name": "سالم المطيري",
+      "state": "now",
+      "by": null,
+      "at": null,
+      "able": true
+     }
+    ],
+    "instead_of": null,
+    "blocked": null,
+    "can_reject": false
+   },
+   "decided_by": null,
+   "decided_at": null,
+   "decision_note": null,
+   "version": 1,
+   "content_digest": "fdacfe07fecd3aa8ec7e29fdc283f55790ac45ce68246d9b5251be96aa1b4472",
+   "changes": [],
+   "hidden_changes": 0,
+   "can_withdraw": true,
+   "can_take_back": false,
+   "take_back_blocked": null,
+   "closed": null,
+   "history": [
+    {
+     "action": "requested",
+     "label": "قُدّم الطلب",
+     "by": "مريم الخالد",
+     "at": "2026-12-20T11:26:00+03:00",
+     "note": null
+    }
+   ]
+  }
+ },
+ "request_id": "dce2179a-505e-4cbd-8e64-013e6fbb8d58"
+}

@@ -1,0 +1,12 @@
+{
+ "data": {
+  "code": "rejected",
+  "message": "رُفضت العملية وأُبلغ الطالب",
+  "did": false,
+  "approval": {
+   "id": "ebb7d022-243d-4181-bccb-9e4a86afd597",
+   "status": "مرفوض"
+  }
+ },
+ "request_id": "8bbcf3b0-ac98-49f6-957d-8e24b9bbe604"
+}

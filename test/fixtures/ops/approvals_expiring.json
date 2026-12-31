@@ -1,0 +1,34 @@
+{
+ "data": [
+  {
+   "id": "517aca53-64ee-43d0-8660-6a7c93cc4d9e",
+   "title": "شراء طابعة للاستقبال",
+   "type": "مصروف",
+   "status": "معلّق",
+   "op": null,
+   "amount": "148.250",
+   "currency": "د.ك",
+   "due": "2026-12-27",
+   "reason": "الطابعة الحالية تعطلت مرتين هذا الشهر، وعقد الصيانة انتهى.",
+   "requested_by": "60195d4d-0605-4d57-bc19-da39af580793",
+   "target": null,
+   "record_version": null,
+   "created_at": "2026-12-20T10:00:00+03:00",
+   "expires_at": "2026-12-23T23:59:59+03:00",
+   "waiting_on": null
+  }
+ ],
+ "total": 1,
+ "page": 1,
+ "last_page": 1,
+ "meta": {
+  "status": "معلّق",
+  "mine": true,
+  "page": 1,
+  "per": 25,
+  "total": 1,
+  "last_page": 1,
+  "has_more": false
+ },
+ "request_id": "c6508f6a-2ae6-4297-85c6-80973b646a67"
+}

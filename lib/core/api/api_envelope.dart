@@ -10,6 +10,7 @@ class ListPage<T> {
     required this.lastPage,
     required this.hasMore,
     this.requestId,
+    this.meta = const {},
   });
 
   factory ListPage.fromJson(
@@ -27,6 +28,7 @@ class ListPage<T> {
       lastPage: (json['last_page'] as num?)?.toInt() ?? 1,
       hasMore: meta['has_more'] == true,
       requestId: json['request_id']?.toString(),
+      meta: meta,
     );
   }
 
@@ -36,6 +38,9 @@ class ListPage<T> {
   final int lastPage;
   final bool hasMore;
   final String? requestId;
+
+  /// ما قاله الخادم عن القائمة، ومنه ما فهمه من الطلب.
+  final Map<String, dynamic> meta;
 }
 
 /// وجهة الرابط العميق القانونية `{module, id, action}` (عقد §08).
@@ -64,8 +69,9 @@ class DeepTarget {
   final String id;
   final String action;
 
-  /// مسار شاشة السجل داخل التطبيق.
-  String get routePath => '/r/$module/$id';
+  /// مسار شاشته داخل التطبيق: لطلب الموافقة ورقة قراره، ولغيره سجله.
+  String get routePath =>
+      module == 'approvals' ? '/approvals/$id' : '/r/$module/$id';
 }
 
 /// مسار شاشة لا سجل وراءها (`screen`: مبيعات شركة، دفاترها، مخزونها، عملاؤها،

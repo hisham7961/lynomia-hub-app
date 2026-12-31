@@ -1,0 +1,48 @@
+{
+ "data": {
+  "approval": {
+   "id": "cb073fd3-1fab-42e5-8aa0-62257f73b6cc",
+   "title": "حذف المهام: مهمة مكررة",
+   "type": "عملية محمية",
+   "status": "معلّق",
+   "op": "d",
+   "amount": null,
+   "currency": null,
+   "due": "2026-12-23",
+   "reason": null,
+   "requested_by": "344dd50c-8a7e-439d-87b6-caec3113d67a",
+   "target": {
+    "module": "tasks",
+    "id": "69696a70-392f-4d89-9b83-3ce72a389221"
+   },
+   "record_version": 1,
+   "created_at": "2026-12-20T12:00:00+03:00",
+   "expires_at": null,
+   "can_decide": true,
+   "can_reject": true,
+   "decide_blocked": null,
+   "chain": null,
+   "decided_by": null,
+   "decided_at": null,
+   "decision_note": null,
+   "version": 1,
+   "content_digest": "a1d7d26541d428504a898c846c15183a770c608186b6d6a5618b6eac1f53b7d1",
+   "changes": [],
+   "hidden_changes": 0,
+   "can_withdraw": false,
+   "can_take_back": false,
+   "take_back_blocked": null,
+   "closed": null,
+   "history": [
+    {
+     "action": "requested",
+     "label": "قُدّم الطلب",
+     "by": "مريم الخالد",
+     "at": "2026-12-20T12:00:00+03:00",
+     "note": null
+    }
+   ]
+  }
+ },
+ "request_id": "7ba4f033-021e-4616-9a5c-b86cc2f2f2e9"
+}

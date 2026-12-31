@@ -7267,6 +7267,270 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'دخول برمز الاسترداد'**
   String get mfaRecoverySubmit;
+
+  /// No description provided for @approvalTabQueue.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار قراري {n}'**
+  String approvalTabQueue(int n);
+
+  /// No description provided for @approvalTabMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي {n}'**
+  String approvalTabMine(int n);
+
+  /// No description provided for @approvalMineEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا طلب لك ينتظر قراراً'**
+  String get approvalMineEmpty;
+
+  /// No description provided for @approvalTurnAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور عند {who}'**
+  String approvalTurnAt(String who);
+
+  /// No description provided for @approvalExpires.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتهي في {date} إن لم يُحسم'**
+  String approvalExpires(String date);
+
+  /// No description provided for @approvalInsteadTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توافق مكان {who}؟'**
+  String approvalInsteadTitle(String who);
+
+  /// No description provided for @approvalInsteadBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور ليس دورك. تُسجل موافقتك باسمك في هذه الخطوة، وينتقل الطلب إلى من يليها.'**
+  String get approvalInsteadBody;
+
+  /// No description provided for @approvalInsteadAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'وافق على هذه الخطوة'**
+  String get approvalInsteadAction;
+
+  /// No description provided for @approvalInsteadOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور عند {who}. موافقتك هنا تأخذ هذه الخطوة.'**
+  String approvalInsteadOf(String who);
+
+  /// No description provided for @approvalWithdraw.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب الطلب'**
+  String get approvalWithdraw;
+
+  /// No description provided for @approvalWithdrawNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة (اختياري)'**
+  String get approvalWithdrawNote;
+
+  /// No description provided for @approvalWithdrawn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُحب الطلب، ولن يُنفذ منه شيء'**
+  String get approvalWithdrawn;
+
+  /// No description provided for @approvalTakeBackStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع موافقتي'**
+  String get approvalTakeBackStep;
+
+  /// No description provided for @approvalTakeBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع القرار'**
+  String get approvalTakeBack;
+
+  /// No description provided for @approvalTakeBackWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الاسترجاع'**
+  String get approvalTakeBackWhy;
+
+  /// No description provided for @approvalTakenBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'عاد الطلب ينتظر القرار'**
+  String get approvalTakenBack;
+
+  /// No description provided for @approvalStepTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'وافقت على خطوتك، وينتظر {who}'**
+  String approvalStepTaken(String who);
+
+  /// No description provided for @approvalStepTakenOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'وافقت على خطوتك، وينتظر الطلب من بعدك'**
+  String get approvalStepTakenOn;
+
+  /// No description provided for @approvalClosedWithdrawn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسحوب'**
+  String get approvalClosedWithdrawn;
+
+  /// No description provided for @approvalClosedReplaced.
+  ///
+  /// In ar, this message translates to:
+  /// **'حل محله أحدث'**
+  String get approvalClosedReplaced;
+
+  /// No description provided for @approvalClosedExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت مهلته'**
+  String get approvalClosedExpired;
+
+  /// No description provided for @approvalNewer.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الطلب الأحدث'**
+  String get approvalNewer;
+
+  /// No description provided for @approvalChanges.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما سيتغير'**
+  String get approvalChanges;
+
+  /// No description provided for @approvalNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآن'**
+  String get approvalNow;
+
+  /// No description provided for @approvalAfter.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصير'**
+  String get approvalAfter;
+
+  /// No description provided for @approvalHiddenChanges.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{} one{حقل آخر لا يظهر لك} two{حقلان آخران لا يظهران لك} few{{n} حقول أخرى لا تظهر لك} many{{n} حقلاً آخر لا يظهر لك} other{{n} حقل آخر لا يظهر لك}}'**
+  String approvalHiddenChanges(int n);
+
+  /// No description provided for @approvalChain.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقون بالترتيب'**
+  String get approvalChain;
+
+  /// No description provided for @approvalStepYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت'**
+  String get approvalStepYou;
+
+  /// No description provided for @approvalStepDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'وافق'**
+  String get approvalStepDone;
+
+  /// No description provided for @approvalStepBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة من {who}'**
+  String approvalStepBy(String who);
+
+  /// No description provided for @approvalStepNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور هنا'**
+  String get approvalStepNow;
+
+  /// No description provided for @approvalStepUnable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور هنا، ولا يملك هذا الحساب القرار الآن'**
+  String get approvalStepUnable;
+
+  /// No description provided for @approvalStepWait.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يحن الدور بعد'**
+  String get approvalStepWait;
+
+  /// No description provided for @approvalStepNo.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفض هنا'**
+  String get approvalStepNo;
+
+  /// No description provided for @approvalStepNoBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفضه {who}'**
+  String approvalStepNoBy(String who);
+
+  /// No description provided for @approvalStepClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُغلق الطلب عند هذه الخطوة'**
+  String get approvalStepClosed;
+
+  /// No description provided for @approvalHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيرة الطلب'**
+  String get approvalHistory;
+
+  /// No description provided for @approvalHistoryAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض السيرة كاملة ({n})'**
+  String approvalHistoryAll(int n);
+
+  /// No description provided for @notifEscalated.
+  ///
+  /// In ar, this message translates to:
+  /// **'صعد إليك'**
+  String get notifEscalated;
+
+  /// No description provided for @notifResolved.
+  ///
+  /// In ar, this message translates to:
+  /// **'زال سبب هذا التنبيه.'**
+  String get notifResolved;
+
+  /// No description provided for @notifFollowedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتابعه {who}، {when}.'**
+  String notifFollowedBy(String who, String when);
+
+  /// No description provided for @notifFollowerGone.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب لم يعد موجوداً'**
+  String get notifFollowerGone;
+
+  /// No description provided for @notifFollowHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتابعه أحد بعد. إن تابعته لم يصعد إلى من فوقك.'**
+  String get notifFollowHint;
+
+  /// No description provided for @notifFollow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أتابعه'**
+  String get notifFollow;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,48 @@
+{
+ "data": [
+  {
+   "id": "81604e06-126b-4104-99de-d5168468a995",
+   "title": "تجديد عقد المستودع",
+   "type": "عقد",
+   "status": "معلّق",
+   "op": null,
+   "amount": "4800.000",
+   "currency": "د.ك",
+   "due": "2026-12-22",
+   "reason": "ينتهي العقد آخر السنة، والتجديد بالسعر نفسه.",
+   "requested_by": "c9716945-cba3-484e-964e-858e7a3cfa5a",
+   "target": null,
+   "record_version": null,
+   "created_at": "2026-12-20T11:00:00+03:00",
+   "expires_at": null
+  },
+  {
+   "id": "1eaf600d-61e3-42df-9146-0da3448e299d",
+   "title": "شراء طابعة للاستقبال",
+   "type": "مصروف",
+   "status": "معلّق",
+   "op": null,
+   "amount": "148.250",
+   "currency": "د.ك",
+   "due": "2026-12-27",
+   "reason": "الطابعة الحالية تعطلت مرتين هذا الشهر، وعقد الصيانة انتهى.",
+   "requested_by": "c9716945-cba3-484e-964e-858e7a3cfa5a",
+   "target": null,
+   "record_version": null,
+   "created_at": "2026-12-20T10:00:00+03:00",
+   "expires_at": null
+  }
+ ],
+ "total": 2,
+ "page": 1,
+ "last_page": 1,
+ "meta": {
+  "status": "معلّق",
+  "page": 1,
+  "per": 25,
+  "total": 2,
+  "last_page": 1,
+  "has_more": false
+ },
+ "request_id": "bb9bcd4e-2654-45f0-ac43-cf0649eab89c"
+}

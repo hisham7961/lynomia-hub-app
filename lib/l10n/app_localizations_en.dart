@@ -4276,4 +4276,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mfaRecoverySubmit => 'Sign in with code';
+
+  @override
+  String approvalTabQueue(int n) {
+    return 'For my decision $n';
+  }
+
+  @override
+  String approvalTabMine(int n) {
+    return 'My requests $n';
+  }
+
+  @override
+  String get approvalMineEmpty =>
+      'None of your requests is waiting for a decision';
+
+  @override
+  String approvalTurnAt(String who) {
+    return 'Waiting for $who';
+  }
+
+  @override
+  String approvalExpires(String date) {
+    return 'Expires on $date if not decided';
+  }
+
+  @override
+  String approvalInsteadTitle(String who) {
+    return 'Approve in place of $who?';
+  }
+
+  @override
+  String get approvalInsteadBody =>
+      'It is not your turn. Your approval is recorded in your name for this step, and the request moves to the next one.';
+
+  @override
+  String get approvalInsteadAction => 'Approve this step';
+
+  @override
+  String approvalInsteadOf(String who) {
+    return 'It is $who’s turn. Approving here takes that step.';
+  }
+
+  @override
+  String get approvalWithdraw => 'Withdraw the request';
+
+  @override
+  String get approvalWithdrawNote => 'Note (optional)';
+
+  @override
+  String get approvalWithdrawn =>
+      'Request withdrawn. None of it will be carried out.';
+
+  @override
+  String get approvalTakeBackStep => 'Take back my approval';
+
+  @override
+  String get approvalTakeBack => 'Take back the decision';
+
+  @override
+  String get approvalTakeBackWhy => 'Why are you taking it back?';
+
+  @override
+  String get approvalTakenBack => 'The request is waiting for a decision again';
+
+  @override
+  String approvalStepTaken(String who) {
+    return 'You approved your step. Now waiting for $who.';
+  }
+
+  @override
+  String get approvalStepTakenOn =>
+      'You approved your step. The request is waiting for the next person.';
+
+  @override
+  String get approvalClosedWithdrawn => 'Withdrawn';
+
+  @override
+  String get approvalClosedReplaced => 'Replaced';
+
+  @override
+  String get approvalClosedExpired => 'Expired';
+
+  @override
+  String get approvalNewer => 'Open the newer request';
+
+  @override
+  String get approvalChanges => 'What will change';
+
+  @override
+  String get approvalNow => 'Now';
+
+  @override
+  String get approvalAfter => 'After';
+
+  @override
+  String approvalHiddenChanges(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more fields you cannot see',
+      one: 'One more field you cannot see',
+      zero: '',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get approvalChain => 'Approvers, in order';
+
+  @override
+  String get approvalStepYou => 'You';
+
+  @override
+  String get approvalStepDone => 'Approved';
+
+  @override
+  String approvalStepBy(String who) {
+    return 'Approved by $who';
+  }
+
+  @override
+  String get approvalStepNow => 'Current step';
+
+  @override
+  String get approvalStepUnable =>
+      'Current step, but this account cannot decide right now';
+
+  @override
+  String get approvalStepWait => 'Not reached yet';
+
+  @override
+  String get approvalStepNo => 'Rejected here';
+
+  @override
+  String approvalStepNoBy(String who) {
+    return 'Rejected by $who';
+  }
+
+  @override
+  String get approvalStepClosed => 'The request closed at this step';
+
+  @override
+  String get approvalHistory => 'Request history';
+
+  @override
+  String approvalHistoryAll(int n) {
+    return 'Show the full history ($n)';
+  }
+
+  @override
+  String get notifEscalated => 'Escalated to you';
+
+  @override
+  String get notifResolved => 'The cause of this alert is gone.';
+
+  @override
+  String notifFollowedBy(String who, String when) {
+    return '$who is on it, $when.';
+  }
+
+  @override
+  String get notifFollowerGone => 'an account that no longer exists';
+
+  @override
+  String get notifFollowHint =>
+      'No one is on this yet. If you take it, it will not escalate above you.';
+
+  @override
+  String get notifFollow => 'I’m on it';
 }

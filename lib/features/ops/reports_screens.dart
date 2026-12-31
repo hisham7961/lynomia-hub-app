@@ -38,7 +38,7 @@ class ReportsCenterScreen extends StatefulWidget {
 }
 
 class _ReportsCenterScreenState extends State<ReportsCenterScreen> {
-  final _view = GlobalKey<LoadViewState<(J, J?)>>();
+  final _view = GlobalKey<LoadViewState<(J, J?, String)>>();
   final _ask = TextEditingController();
   String _q = '';
 
@@ -58,17 +58,19 @@ class _ReportsCenterScreenState extends State<ReportsCenterScreen> {
     final l = context.l;
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.repTitle)),
-      body: LoadView<(J, J?)>(
+      body: LoadView<(J, J?, String)>(
         key: _view,
         load: () async {
-          final list = context.hub.ops.reportList(q: _q);
+          final asked = _q;
+          final list = context.hub.ops.reportList(q: asked);
           final mine = context.hub.ops.savedReports();
           // فشل المحفوظ لا يحجب الدليل، ولا يُقرأ «لا محفوظ».
           final saved = await mine.then<J?>((d) => d, onError: (_) => null);
-          return (await list, saved);
+          return (await list, saved, asked);
         },
         builder: (context, both, _) {
-          final (d, mine) = both;
+          // القائمة تُسمى بالسؤال الذي أجابته، لا بما كُتب بعده ولم يصل رده.
+          final (d, mine, q) = both;
           final all = d.l('reports');
           final saved = mine?.l('saved') ?? [];
           final received = mine?.l('received') ?? [];
@@ -93,15 +95,15 @@ class _ReportsCenterScreenState extends State<ReportsCenterScreen> {
                         ),
                 ),
               ),
-              if (_q.isEmpty && mine == null) ...[
+              if (q.isEmpty && mine == null) ...[
                 const SizedBox(height: Gap.m),
                 NoticeBar(l.repSavedFailed),
               ],
-              if (_q.isEmpty && saved.isNotEmpty) ...[
+              if (q.isEmpty && saved.isNotEmpty) ...[
                 SectionHead(l.repSaved, count: saved.length),
                 Panel.rows([for (final s in saved) _Saved(s)]),
               ],
-              if (_q.isEmpty && received.isNotEmpty) ...[
+              if (q.isEmpty && received.isNotEmpty) ...[
                 SectionHead(l.repReceived, count: received.length),
                 Panel.rows([
                   for (final r in received)
@@ -120,12 +122,12 @@ class _ReportsCenterScreenState extends State<ReportsCenterScreen> {
                   padding: const EdgeInsets.only(top: Gap.l),
                   child: Panel(
                     child: Text(
-                      _q.isEmpty ? l.repNone : l.repNoMatch,
+                      q.isEmpty ? l.repNone : l.repNoMatch,
                       style: context.text.bodyMedium,
                     ),
                   ),
                 )
-              else if (_q.isNotEmpty) ...[
+              else if (q.isNotEmpty) ...[
                 SectionHead(l.repClosest, count: all.length),
                 Panel.rows([for (final r in all) _Report(r)]),
               ] else ...[
@@ -243,14 +245,34 @@ class ReportRunScreen extends StatefulWidget {
 
 class _ReportRunScreenState extends State<ReportRunScreen> with PagedItems {
   final _view = GlobalKey<LoadViewState<J>>();
-  late final Map<String, String> _q = {...widget.initial};
+  late Map<String, String> _q = {...widget.initial};
+
+  /// ما بُني عليه المعروض. واختيار رُدّ لا يعلق بما يُختار بعده.
+  late Map<String, String> _shown = {...widget.initial};
+  bool _failed = false;
 
   @override
-  Future<J> fetchPage(int page) =>
-      context.hub.ops.runReport(widget.report, {..._q, 'page': '$page'});
+  Future<J> fetchPage(int page) async {
+    final asked = _q;
+    try {
+      final d = await context.hub.ops.runReport(widget.report, {
+        ...asked,
+        'page': '$page',
+      });
+      if (identical(asked, _q)) {
+        _shown = asked;
+        _failed = false;
+      }
+      return d;
+    } on Object {
+      if (page == 1 && identical(asked, _q)) _failed = true;
+      rethrow;
+    }
+  }
 
   void _set(Map<String, String> change) {
-    setState(() => _q.addAll(change));
+    setState(() => _q = {..._failed ? _shown : _q, ...change});
+    _failed = false;
     _view.currentState?.reload();
   }
 

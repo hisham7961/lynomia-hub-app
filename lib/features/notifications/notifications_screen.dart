@@ -207,6 +207,19 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     await _load();
   }
 
+  /// كل حفظ يُبنى على ما قبله: لمسة أثناء حفظ أخرى كانت تلغيها.
+  bool _saving = false;
+
+  Future<void> _save(Future<void> Function() op) async {
+    if (_saving) return;
+    _saving = true;
+    try {
+      await op();
+    } finally {
+      _saving = false;
+    }
+  }
+
   Future<void> _setMute(MuteableKind k, bool muted) async {
     final p = _prefs!;
     if (await lynRun(
@@ -246,7 +259,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   title: Text(k.label),
                   value: !k.muted,
                   onChanged: (on) async {
-                    await _setMute(k, !on);
+                    await _save(() => _setMute(k, !on));
                     if (ctx.mounted) refresh(() {});
                   },
                 ),
@@ -292,10 +305,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 label: Text(c.str('label')),
                 selected: t.strings('on').contains(c.str('key')),
                 backgroundColor: ctx.lyn.up,
-                onSelected: t.strings('locked').contains(c.str('key'))
+                // المغلقة لا يحفظ الخادم اختيارها، إلا الدفع: يُختار قبل جهازه.
+                onSelected:
+                    t.strings('locked').contains(c.str('key')) ||
+                        c.has('closed') && c.str('key') != 'push'
                     ? null
                     : (on) async {
-                        await _setChannel(t, c.str('key'), on);
+                        await _save(() => _setChannel(t, c.str('key'), on));
                         if (ctx.mounted) refresh(() {});
                       },
               ),
@@ -308,7 +324,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 for (final c in p.channels)
                   if (t.strings('locked').contains(c.str('key')))
                     c.str('label'),
-              ].join('، '),
+              ].join(l.listJoin),
             ),
             style: ctx.text.bodySmall,
           ),
@@ -340,7 +356,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final l = context.l;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.notificationsTitle),
+        title: BarTitle(l.notificationsTitle),
         actions: [
           IconButton(
             tooltip: l.notificationsMarkAllRead,

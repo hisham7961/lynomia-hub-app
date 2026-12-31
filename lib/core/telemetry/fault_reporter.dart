@@ -15,10 +15,13 @@ import '../api/api_client.dart';
 import '../errors/api_exception.dart';
 
 class FaultReporter {
-  FaultReporter({required this.api, this.now = DateTime.now});
+  FaultReporter({required this.api, this.now = DateTime.now, this.userOf});
 
   final ApiClient api;
   final DateTime Function() now;
+
+  /// صاحب الجلسة: سقف اليوم له عند الخادم، لا للجهاز.
+  final String? Function()? userOf;
 
   /// قالب مسار الشاشة (`/m/:module/:id`)، لا عنوانها.
   String? Function()? screenOf;
@@ -30,7 +33,7 @@ class FaultReporter {
   String? _session;
   int _sent = 0;
   bool _off = false;
-  DateTime? _stopped;
+  final _stopped = <String?, DateTime>{};
 
   /// يستمع لما يلتقطه Flutter وما يفلت منه، ثم يستدعي من كان يستمع قبله.
   void listen() {
@@ -58,7 +61,7 @@ class FaultReporter {
         _seen.clear();
       }
       final at = now();
-      if (_off || _sent >= _most || _sameDay(_stopped, at)) return;
+      if (_off || _sent >= _most || _sameDay(_stopped[_who], at)) return;
       final kind = _cut('${error.runtimeType}', 200);
       final trace = _trace(stack);
       final same = '$kind|${trace.take(3).join('|')}';
@@ -72,8 +75,10 @@ class FaultReporter {
     }
   }
 
+  String? get _who => userOf?.call() ?? _session;
+
   Future<void> _send(String kind, String? message, List<String> trace) async {
-    final info = api.appInfo;
+    final info = api.appInfo, who = _who, session = _session;
     try {
       final d = await api.sendData(
         'POST',
@@ -90,10 +95,10 @@ class FaultReporter {
           },
         },
       );
-      if (d['stop'] == true) _stopped = now();
+      if (d['stop'] == true) _stopped[who] = now();
     } on ApiException catch (e) {
       // خادم أقدم لا يعرف النقطة، أو رفضها: سكوت بقية الجلسة. وعطل فيه يمر.
-      if (e.httpStatus < 500) _off = true;
+      if (e.httpStatus < 500 && session == _session) _off = true;
     } on Object {
       // لا اتصال: يضيع البلاغ ولا يُحفظ.
     }

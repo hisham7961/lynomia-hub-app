@@ -121,8 +121,11 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
 
   /// ما بعد الخمسين الأولى من المخاطر.
   final List<J> _moreRisks = [];
-  int _riskPage = 1;
+  int _riskPage = 1, _riskGen = 0;
   bool _riskBusy = false;
+
+  /// مرشح القائمة المعروضة: ما اختير بعده ولم يصل رده لا يصفها.
+  String _shown = '';
 
   @override
   Future<J> fetchPage(int page) => context.hub.ops.compliance({
@@ -149,7 +152,10 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
       body: LoadView<J>(
         key: _view,
         load: () async {
+          final asked = _state;
           final d = await loadFirst();
+          _shown = asked;
+          _riskGen++;
           _moreRisks.clear();
           _riskPage = 1;
           return d;
@@ -343,7 +349,7 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
       if (items.isEmpty)
         Panel(
           child: Text(
-            _state.isEmpty ? l.dutyNone : l.dutyNoneHere,
+            _shown.isEmpty ? l.dutyNone : l.dutyNoneHere,
             style: context.text.bodyMedium,
           ),
         )
@@ -426,9 +432,10 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
   Future<void> _nextRisks(String company) async {
     if (_riskBusy) return;
     _riskBusy = true;
+    final gen = _riskGen;
     await lynRun(context, () async {
       final next = await context.hub.ops.risks(company, _riskPage + 1);
-      if (!mounted) return;
+      if (!mounted || gen != _riskGen) return;
       setState(() {
         _riskPage++;
         _moreRisks.addAll(next.items);

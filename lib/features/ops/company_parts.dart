@@ -878,12 +878,17 @@ mixin PagedItems<W extends StatefulWidget> on State<W> {
   int _page = 1, _gen = 0;
   bool _busy = false;
 
+  /// اختيار لم يصل رده، والمعروض ما قبله: صفحاته ليست صفحات المعروض.
+  bool _stale = false;
+
   Future<J> fetchPage(int page);
 
   Future<J> loadFirst() async {
     final gen = ++_gen;
+    _stale = true;
     final d = await fetchPage(1);
     if (gen == _gen) {
+      _stale = false;
       _more.clear();
       _page = 1;
     }
@@ -893,7 +898,7 @@ mixin PagedItems<W extends StatefulWidget> on State<W> {
   List<J> itemsOf(J d) => [...d.l('items'), ..._more];
 
   Future<void> _next() async {
-    if (_busy) return;
+    if (_busy || _stale) return;
     _busy = true;
     final gen = _gen;
     await lynRun(context, () async {
@@ -907,7 +912,8 @@ mixin PagedItems<W extends StatefulWidget> on State<W> {
     _busy = false;
   }
 
-  Widget moreButton(J d) => _page < d.i('pages')
+  /// يغيب حتى يصل رد الاختيار الأخير، وإعادة المحاولة في لافتة الشاشة.
+  Widget moreButton(J d) => !_stale && _page < d.i('pages')
       ? TextButton(onPressed: _next, child: Text(context.l.loadMore))
       : const SizedBox.shrink();
 }

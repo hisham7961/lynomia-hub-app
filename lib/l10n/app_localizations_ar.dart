@@ -5513,4 +5513,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recordKeptAll => 'لم يتغير شيء: هذه الحقول لا تُستعاد من النسخة.';
+
+  @override
+  String get approvalMineFailed => 'تعذر تحميل «طلباتي».';
+
+  @override
+  String get listJoin => '، ';
 }

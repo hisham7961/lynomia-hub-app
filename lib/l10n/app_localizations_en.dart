@@ -5517,4 +5517,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recordKeptAll =>
       'Nothing changed: these fields are not restored from the version.';
+
+  @override
+  String get approvalMineFailed => 'Could not load “My requests”.';
+
+  @override
+  String get listJoin => ', ';
 }

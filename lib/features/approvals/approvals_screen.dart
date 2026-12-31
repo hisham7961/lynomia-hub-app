@@ -21,6 +21,7 @@ import 'approval_repository.dart';
 typedef _Queues = ({
   ListPage<ApprovalCard> queue,
   ListPage<ApprovalCard>? mine,
+  bool mineFailed,
 });
 
 class ApprovalsScreen extends StatefulWidget {
@@ -34,19 +35,28 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
   final _more = <ApprovalCard>[];
   int _page = 1;
 
+  /// قائمة تبدلت أو حُدثت: صفحة طُلبت قبلها لا تُلحق بها.
+  int _gen = 0;
+
   /// ما اختاره القارئ، وقبل أن يختار: الطابور، أو طلباته إن خلا الطابور.
   bool? _mine;
 
   Future<_Queues> _load() async {
     final repo = context.hub.approvals;
     final queue = repo.pending();
-    // قائمتي إضافة: غيابها أو فشلها لا يحجب ما ينتظر قراري.
+    // قائمتي إضافة: فشلها لا يحجب ما ينتظر قراري، ويُقال فلا يُظن خلوها.
+    var failed = false;
     final mine = repo.mine().then<ListPage<ApprovalCard>?>(
       (p) => p,
-      onError: (Object e) =>
-          e is ApiException || e is NetworkException ? null : throw e,
+      onError: (Object e) {
+        if (e is! ApiException && e is! NetworkException) throw e;
+        failed = true;
+        return null;
+      },
     )..ignore();
-    final r = (queue: await queue, mine: await mine);
+    final q = await queue, own = await mine;
+    final r = (queue: q, mine: own, mineFailed: failed);
+    _gen++;
     _more.clear();
     _page = 1;
     return r;
@@ -59,7 +69,8 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
       appBar: AppBar(title: BarTitle(l.approvalsTitle)),
       body: LoadView<_Queues>(
         load: _load,
-        emptyWhen: (r) => r.mine == null && r.queue.items.isEmpty,
+        emptyWhen: (r) =>
+            r.mine == null && !r.mineFailed && r.queue.items.isEmpty,
         emptyMessage: l.approvalsEmpty,
         emptyArt: ArtKind.clear,
         builder: (context, r, reload) {
@@ -70,6 +81,12 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
           final cards = [...first.items, ..._more];
           return LynList(
             children: [
+              if (r.mineFailed)
+                NoticeBar(
+                  l.approvalMineFailed,
+                  action: l.actionRetry,
+                  onAction: reload,
+                ),
               if (r.mine case final own?) ...[
                 Segmented<bool>(
                   items: [
@@ -79,6 +96,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
                   value: mine,
                   onChanged: (v) => setState(() {
                     _mine = v;
+                    _gen++;
                     _more.clear();
                     _page = 1;
                   }),
@@ -126,12 +144,12 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
                 const SizedBox(height: Gap.l),
                 OutlinedButton(
                   onPressed: () => lynRun(context, () async {
-                    final next = _page + 1;
+                    final next = _page + 1, gen = _gen;
                     final repo = this.context.hub.approvals;
                     final p = mine
                         ? await repo.mine(page: next)
                         : await repo.pending(page: next);
-                    if (!mounted || p == null) return;
+                    if (!mounted || p == null || gen != _gen) return;
                     setState(() {
                       _page = next;
                       _more.addAll(p.items);

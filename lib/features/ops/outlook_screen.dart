@@ -71,7 +71,14 @@ class _OutlookScreenState extends State<OutlookScreen> {
                 spacing: Gap.s,
                 runSpacing: Gap.s,
                 children: [
-                  CompanyChip(d, onPick: (v) => _set({'company': v})),
+                  CompanyChip(
+                    d,
+                    onPick: (v) => _set({
+                      'company': v,
+                      // مبلغ جُرب بعملة شركة لا يُحسب لغيرها.
+                      for (final k in _levers) k: '',
+                    }),
+                  ),
                   if (d.l('bases').length > 1)
                     LinkChip(
                       labelOf(d.l('bases'), d.str('basis')),
@@ -91,7 +98,11 @@ class _OutlookScreenState extends State<OutlookScreen> {
               if (d.has('cash')) _Cash(d),
               _Do(d),
               if (d.b('forecast_on'))
-                _WhatIf(d, onTry: (levers) => _set(levers)),
+                _WhatIf(
+                  d,
+                  key: ValueKey(company),
+                  onTry: (levers) => _set(levers),
+                ),
               for (final of in ['cash', 'budget'])
                 if (follow.has(of))
                   FollowUp(
@@ -731,7 +742,7 @@ class _Do extends StatelessWidget {
 
 /// «ماذا لو»: مقابض يحسبها الخادم، والنتيجة بجانب الأصل. لا شيء يُكتب.
 class _WhatIf extends StatefulWidget {
-  const _WhatIf(this.d, {required this.onTry});
+  const _WhatIf(this.d, {super.key, required this.onTry});
 
   final J d;
   final ValueChanged<Map<String, String>> onTry;

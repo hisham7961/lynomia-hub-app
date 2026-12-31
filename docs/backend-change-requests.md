@@ -80,6 +80,12 @@
 - `more: true` بلا مؤشر ولا صفحة تالية (أقصاه `limit`)، فيقال إن ما قبلها في الويب.
   المقترح: `cursor`.
 
+## 10. حال الموافقة نص عربي بلا رمز
+
+- `status` في `ApprovalCard` و`ApprovalDetail` و`ApprovalDecision` نص معروض. التطبيق
+  يأخذ الختم من رمز السيرة (`history[].action`)، ولا رمز في القوائم.
+  المقترح: `state: pending|approved|rejected|cancelled`.
+
 ## سُدّت
 
 - **الموظفون الرقميون (v2.650.0):** `screen: workforce`، وقراءة الشروط واعتمادها ورفضها،

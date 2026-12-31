@@ -106,6 +106,29 @@ class ApprovalSheet {
       .map((e) => e.s('by'))
       .firstOrNull;
 
+  /// الحكم النهائي من رمز آخر حسم في السيرة، لا من نص الحال. و`null`: لم
+  /// يُحسم، أو أُعيد فتحه.
+  bool? get verdict {
+    // خادم أقدم بلا سيرة: لا رمز فيه، ونص الحال كل ما يُعرف.
+    if (!j.m.containsKey('history')) {
+      return switch (card.status) {
+        'معتمد' => true,
+        'مرفوض' => false,
+        _ => null,
+      };
+    }
+    if (card.decidedAt == null) return null;
+    for (final e in j.l('history').reversed) {
+      switch (e.str('action')) {
+        case 'approved':
+          return true;
+        case 'rejected':
+          return false;
+      }
+    }
+    return null;
+  }
+
   /// ما قرأه من يحسم: يعود مع قراره فلا يُحسم غيره.
   Map<String, dynamic> get seen => {
     'seen_digest': ?j.s('content_digest'),

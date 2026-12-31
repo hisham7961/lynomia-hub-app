@@ -102,7 +102,7 @@ class AppContainer {
     ask = AskRepository(api);
     inventory = InventoryRepository(api);
     extras = RecordExtrasRepository(api);
-    faults = FaultReporter(api: api);
+    faults = FaultReporter(api: api, userOf: () => account.user?.id);
     push = PushRegistrar(api: api, provider: pushProvider);
     account = AccountState(
       bootstrapRepo: bootstrap,

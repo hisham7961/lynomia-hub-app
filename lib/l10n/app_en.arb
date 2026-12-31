@@ -2138,5 +2138,7 @@
   "readsMore": "These are the latest reads. Older ones are in Hub on the web.",
   "recordKept": "Left as it was",
   "recordKeptHint": "The version was restored, except for these fields.",
-  "recordKeptAll": "Nothing changed: these fields are not restored from the version."
+  "recordKeptAll": "Nothing changed: these fields are not restored from the version.",
+  "approvalMineFailed": "Could not load “My requests”.",
+  "listJoin": ", "
 }

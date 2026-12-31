@@ -1458,6 +1458,9 @@ class _GiveSheetState extends State<_GiveSheet> {
   bool _busy = false;
   Map<String, String> _errors = const {};
 
+  /// رفض بلا خانة هنا: يُقال داخل الورقة، فما تحتها لا يُرى.
+  String? _refused;
+
   @override
   void dispose() {
     _title.dispose();
@@ -1470,6 +1473,7 @@ class _GiveSheetState extends State<_GiveSheet> {
     setState(() {
       _busy = true;
       _errors = const {};
+      _refused = null;
     });
     try {
       J? d;
@@ -1486,16 +1490,23 @@ class _GiveSheetState extends State<_GiveSheet> {
       if (mounted) Navigator.pop(context, d!.o('task').str('id'));
     } on ApiException catch (e) {
       if (!mounted) return;
-      setState(
-        () => _errors = {
+      const here = {'title', 'what', 'due', 'project'};
+      setState(() {
+        _errors = {
           for (final f in e.fieldErrors.entries) f.key: f.value.join('\n'),
-        },
-      );
-      if (e.fieldErrors.isEmpty) {
-        lynToast(context, describeError(context, e), error: true);
-      }
+        };
+        final rest = [
+          for (final f in _errors.entries)
+            if (!here.contains(f.key)) f.value,
+        ];
+        _refused = _errors.isEmpty
+            ? describeError(context, e)
+            : rest.isEmpty
+            ? null
+            : rest.join('\n');
+      });
     } on NetworkException catch (e) {
-      if (mounted) lynToast(context, describeError(context, e), error: true);
+      if (mounted) setState(() => _refused = describeError(context, e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1571,6 +1582,7 @@ class _GiveSheetState extends State<_GiveSheet> {
             ),
           ],
           const SizedBox(height: Gap.l),
+          if (_refused case final why?) NoticeBar(why, tone: Tone.bad),
           ListenableBuilder(
             listenable: _title,
             builder: (_, _) => FilledButton(

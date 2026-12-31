@@ -387,7 +387,17 @@ void main() {
             'can_decide': true,
           },
         })
-        ..on(_yes, (_) => okData({'code': 'approved', 'message': 'اعتُمد'})),
+        ..on(_yes, (_) {
+          t.onData('GET $_show', {
+            'approval': {
+              'id': 'a1',
+              'title': 'مصروف استضافة',
+              'status': 'معتمد',
+              'can_decide': false,
+            },
+          });
+          return okData({'code': 'approved', 'message': 'اعتُمد'});
+        }),
     );
     expect(has('8c1f0a52'), findsNothing);
     expect(find.text('سيرة الطلب'), findsNothing);

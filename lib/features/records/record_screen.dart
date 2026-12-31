@@ -824,7 +824,7 @@ Future<void> showReads(
         final all = d.l('reads');
         String day(String key) => ctx.date(d.at(key)!.toLocal());
         String names(J x, String key) =>
-            [for (final e in x.l(key)) e.str('label')].join('، ');
+            [for (final e in x.l(key)) e.str('label')].join(l.listJoin);
         return LynList(
           children: [
             Text(l.readsTitle, style: ctx.text.titleLarge),

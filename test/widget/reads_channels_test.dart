@@ -162,7 +162,19 @@ void main() {
     }
 
     testWidgets('النوع المذكور وحده يُرسل، بلا مساس بالكتم', (tester) async {
-      final h = await open(tester, 'prefs2');
+      final d = fxData('prefs2');
+      for (final c in d['notify']['channels'] as List) {
+        if ((c as Map)['key'] == 'mail') c['closed'] = null;
+      }
+      final h = await openAt(
+        tester,
+        '/notifications',
+        wire: (t) => t
+          ..onData('GET prefs', d)
+          ..on('PUT prefs', (_) => fx('prefs2_saved')),
+      );
+      await tester.tap(find.byTooltip('ما الذي يصلك').first);
+      await tester.pumpAndSettle();
       final dm = find.ancestor(
         of: find.text('الرسائل المباشرة'),
         matching: find.byType(Column),
@@ -411,5 +423,33 @@ void main() {
         await squeeze(tester);
       });
     }
+  });
+
+  testWidgets('ورقة القنوات على 320 بخط مكبر، باللغتين', (tester) async {
+    await openAt(
+      tester,
+      '/notifications',
+      wire: (t) => t.on('GET prefs', (_) => fx('prefs2')),
+    );
+    await tester.tap(find.byTooltip('ما الذي يصلك').first);
+    await tester.pumpAndSettle();
+    await squeeze(tester);
+    await squeeze(tester, locale: 'en');
+  });
+
+  testWidgets('ورقة من قرأ السجل على 320 بخط مكبر، باللغتين', (tester) async {
+    await openAt(
+      tester,
+      '/r/hr/e1',
+      wire: (t) {
+        _staff(t);
+        t.on('GET hr/e1/reads', (_) => fx('reads'));
+      },
+    );
+    await _menu(tester);
+    await tester.tap(find.text('من قرأ السجل'));
+    await tester.pumpAndSettle();
+    await squeeze(tester);
+    await squeeze(tester, locale: 'en');
   });
 }

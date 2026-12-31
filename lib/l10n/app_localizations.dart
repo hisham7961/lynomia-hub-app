@@ -9271,6 +9271,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم يتغير شيء: هذه الحقول لا تُستعاد من النسخة.'**
   String get recordKeptAll;
+
+  /// No description provided for @approvalMineFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحميل «طلباتي».'**
+  String get approvalMineFailed;
+
+  /// No description provided for @listJoin.
+  ///
+  /// In ar, this message translates to:
+  /// **'، '**
+  String get listJoin;
 }
 
 class _AppLocalizationsDelegate

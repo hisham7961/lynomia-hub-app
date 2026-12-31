@@ -39,6 +39,19 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
   /// وافق القارئ على خطوته وانتقل الدور: الطلب لم يُعتمد بعد.
   bool _stepTaken = false;
 
+  /// سبب كُتب ولم يصل: يعود إلى خانته في المحاولة التالية.
+  final _kept = <String, String>{};
+
+  /// الورقة كما هي الآن عند الخادم تغلب ما سُجل هنا قبلها: قد يكون غيره أعاد
+  /// فتح الطلب. وقرار سُجل بعد خروج السؤال يبقى.
+  Future<ApprovalSheet> _load() async {
+    final had = _decided;
+    final a = await context.hub.approvals.show(widget.id);
+    if (_decided == had) _decided = null;
+    if (a.canDecide) _stepTaken = false;
+    return a;
+  }
+
   /// خطوة على الطلب: مرة واحدة، والورقة تُقرأ من جديد حين يقول الخادم إن الحال
   /// غير ما كان معروضاً.
   Future<ApprovalDecision?> _run(Future<ApprovalDecision> Function() op) async {
@@ -96,6 +109,10 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
       _stepTaken = r.stepOnly;
       _decided = r.stepOnly ? null : true;
     });
+    // ما كُتب وما لم يُكتب بجملة الخادم: «معتمد» وحدها لا تقوله.
+    if (!r.stepOnly && r.message.isNotEmpty) {
+      lynToast(context, serverText(context, r.message));
+    }
     await _view.currentState?.reload();
   }
 
@@ -106,15 +123,18 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
       title: l.actionReject,
       label: l.approvalRejectReason,
       action: l.actionReject,
+      initial: _kept['reject'],
       maxLines: 4,
       required: false,
     );
     if (note == null || !mounted) return;
+    _kept['reject'] = note;
     final repo = context.hub.approvals;
     final r = await _run(
       () => repo.decide(widget.id, approve: false, note: note, seen: a.seen),
     );
     if (r == null || !mounted) return;
+    _kept.remove('reject');
     setState(() => _decided = false);
     await _view.currentState?.reload();
   }
@@ -126,11 +146,13 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
       title: l.approvalWithdraw,
       label: l.approvalWithdrawNote,
       action: l.approvalWithdraw,
+      initial: _kept['withdraw'],
       maxLines: 3,
       maxLength: 500,
       required: false,
     );
     if (note == null || !mounted) return;
+    _kept['withdraw'] = note;
     final repo = context.hub.approvals;
     if (await _run(
               () => repo.withdraw(widget.id, note.isEmpty ? null : note),
@@ -139,6 +161,7 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
         !mounted) {
       return;
     }
+    _kept.remove('withdraw');
     lynToast(context, l.approvalWithdrawn);
     await _view.currentState?.reload();
   }
@@ -150,13 +173,16 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
       title: title,
       label: l.approvalTakeBackWhy,
       action: title,
+      initial: _kept['back'],
       maxLines: 3,
     );
     if (why == null || !mounted) return;
+    _kept['back'] = why;
     final repo = context.hub.approvals;
     if (await _run(() => repo.takeBack(widget.id, why)) == null || !mounted) {
       return;
     }
+    _kept.remove('back');
     setState(() {
       _decided = null;
       _stepTaken = false;
@@ -170,7 +196,7 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
     appBar: AppBar(title: BarTitle(context.l.approvalsTitle)),
     body: LoadView<ApprovalSheet>(
       key: _view,
-      load: () => context.hub.approvals.show(widget.id),
+      load: _load,
       builder: (context, a, _) => LynList(
         children: [
           if (_mine(a))
@@ -388,8 +414,8 @@ class _Request extends StatelessWidget {
   List<Widget> _stamp(BuildContext context) {
     final l = context.l;
     final j = sheet.j, closed = sheet.j.o('closed');
-    final no = decided == false || sheet.card.status == 'مرفوض';
-    final ok = decided ?? sheet.card.status == 'معتمد';
+    final verdict = decided ?? sheet.verdict;
+    final no = verdict == false, ok = verdict == true;
     final shut = decided == null && j.has('closed');
     if (!no && !ok && !shut) return const [];
     final at = decided != null

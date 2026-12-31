@@ -636,3 +636,14 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
     ),
   ],
 );
+
+/// قالب مسار الشاشة الظاهرة (`/m/:module/:id`)، ولو دُفعت فوق غيرها.
+String? screenTemplate(GoRouter router) {
+  final all = router.routerDelegate.currentConfiguration;
+  if (all.isEmpty) return null;
+  final top = all.last;
+  final path = top is ImperativeRouteMatch
+      ? top.matches.fullPath
+      : all.fullPath;
+  return path.isEmpty ? null : path;
+}

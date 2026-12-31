@@ -51,6 +51,7 @@ class _LynomiaAppState extends State<LynomiaApp> {
     // أرقام التواريخ كأرقام المبالغ والأعداد — خانة واحدة في الشاشة كلها.
     DateFormat.useNativeDigitsByDefaultFor('ar', false);
     final c = widget.container;
+    c.faults.screenOf = () => screenTemplate(_router);
     c.launch.start();
     // الإقلاع والاستئناف: صحة مقيدة، شارة حية، مزامنة القابل للتخبئة (§45 §60).
     c.resume.attach();

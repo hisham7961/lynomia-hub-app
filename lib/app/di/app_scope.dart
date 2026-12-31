@@ -24,6 +24,7 @@ import '../../core/storage/prefs_store.dart';
 import '../../core/storage/secure_store.dart';
 import '../../core/sync/sync_engine.dart';
 import '../../core/telemetry/app_info.dart';
+import '../../core/telemetry/fault_reporter.dart';
 import '../../features/approvals/approval_repository.dart';
 import '../../features/comments/comment_repository.dart';
 import '../../features/files/file_repository.dart';
@@ -101,6 +102,7 @@ class AppContainer {
     ask = AskRepository(api);
     inventory = InventoryRepository(api);
     extras = RecordExtrasRepository(api);
+    faults = FaultReporter(api: api);
     push = PushRegistrar(api: api, provider: pushProvider);
     account = AccountState(
       bootstrapRepo: bootstrap,
@@ -291,6 +293,7 @@ class AppContainer {
   late final AskRepository ask;
   late final InventoryRepository inventory;
   late final RecordExtrasRepository extras;
+  late final FaultReporter faults;
   late final PushRegistrar push;
   late final AccountState account;
   late final SyncEngine sync;

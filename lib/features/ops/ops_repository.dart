@@ -325,7 +325,7 @@ class OpsRepository extends FeatureApi {
       read('ops/customers/list', q, [
         ..._customerList,
         // وحدها قائمة من توقف تقول إيقاع الشراء والصمت.
-        if (q['kind'] == 'lapsed') ...[
+        if (q['list'] == 'lapsed') ...[
           'items.*.silent',
           'items.*.every',
           'items.*.last',

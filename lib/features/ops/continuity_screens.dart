@@ -108,6 +108,7 @@ class _ContinuityScreenState extends State<ContinuityScreen> {
                 ]),
               FollowUp(
                 d.o('followup'),
+                about: company,
                 create: (input) => context.hub.ops.dutiesFollowUp(
                   'continuity',
                   {'company': company, ...input},

@@ -146,6 +146,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
               ..._lapsed(context, d.o('lapsed'), company, names, list),
               FollowUp(
                 d.o('followup'),
+                about: company,
                 create: (input) => context.hub.ops.customersFollowUp({
                   'company': company,
                   ...input,

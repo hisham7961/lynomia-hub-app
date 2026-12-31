@@ -230,7 +230,8 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
   Widget _decision(BuildContext context, ApprovalSheet a) {
     final l = context.l;
     final settled = _decided != null || a.j.has('closed');
-    final approve = !settled && a.canDecide;
+    // خطوته كُتبت، ولو تعذرت القراءة بعدها وبقي المعروض ما قبلها.
+    final approve = !settled && !_stepTaken && a.canDecide;
     final reject = !settled && a.canReject;
     final back = a.j.b('can_take_back');
     final stepBack = back && a.card.decidedAt == null;

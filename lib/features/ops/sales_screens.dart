@@ -106,6 +106,7 @@ class _SalesScreenState extends State<SalesScreen> {
               ],
               FollowUp(
                 d.o('followup'),
+                about: f.str('company'),
                 create: (input) {
                   final q = d.o('followup').o('draft');
                   return context.hub.ops.salesFollowUp({

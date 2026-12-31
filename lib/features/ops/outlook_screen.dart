@@ -107,6 +107,7 @@ class _OutlookScreenState extends State<OutlookScreen> {
                 if (follow.has(of))
                   FollowUp(
                     follow.o(of),
+                    about: '$company/$of',
                     create: (input) => context.hub.ops.outlookFollowUp({
                       'of': of,
                       'company': company,
@@ -755,23 +756,33 @@ class _WhatIfState extends State<_WhatIf> {
   late final Map<String, TextEditingController> _in = {
     for (final k in _levers.take(4)) k: TextEditingController(text: _was(k)),
   };
-  late bool _once = widget.d.o('levers').b('once');
+  late bool _once = _had.b('once');
+
+  /// آخر ما حسب به الخادم. ورد مقبض مردود يأتي بأصفار لم يحسب بها شيئاً.
+  late J _had = widget.d.o('levers');
+
+  /// ما في الخانات حين أُرسلت، أو حين بُنيت.
+  late Map<String, String> _sent = {for (final k in _in.keys) k: _was(k)};
+  late bool _sentOnce = _once;
 
   /// قيمة المقبض كما حسب بها الخادم، والصفر خانة خالية.
-  String _was(String k) {
-    final x = widget.d.o('levers');
-    return x.n(k) == 0 ? '' : x.str(k);
-  }
+  String _was(String k) => _had.n(k) == 0 ? '' : _had.str(k);
 
   /// الخانات تتبع ما حسب به الخادم حين يتغير، وما كُتب ولم يُرسل يبقى.
   @override
   void didUpdateWidget(_WhatIf old) {
     super.didUpdateWidget(old);
-    final was = old.d.o('levers'), now = widget.d.o('levers');
+    if (widget.d.has('lever_error')) return;
+    final was = _had, now = _had = widget.d.o('levers');
     for (final e in _in.entries) {
-      if (was.n(e.key) != now.n(e.key)) e.value.text = _was(e.key);
+      if (was.n(e.key) == now.n(e.key)) continue;
+      if (e.value.text.trim() == _sent[e.key]) {
+        _sent[e.key] = e.value.text = _was(e.key);
+      }
     }
-    if (was.b('once') != now.b('once')) _once = now.b('once');
+    if (was.b('once') != now.b('once') && _once == _sentOnce) {
+      _sentOnce = _once = now.b('once');
+    }
   }
 
   @override
@@ -784,10 +795,9 @@ class _WhatIfState extends State<_WhatIf> {
 
   void _send() {
     FocusScope.of(context).unfocus();
-    widget.onTry({
-      for (final e in _in.entries) e.key: e.value.text.trim(),
-      'once': _once ? '1' : '',
-    });
+    _sent = {for (final e in _in.entries) e.key: e.value.text.trim()};
+    _sentOnce = _once;
+    widget.onTry({..._sent, 'once': _once ? '1' : ''});
   }
 
   void _fill(J x) {

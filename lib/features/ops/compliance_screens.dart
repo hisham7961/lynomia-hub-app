@@ -298,6 +298,7 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
       ],
       FollowUp(
         d.o('followup'),
+        about: company,
         create: (input) => context.hub.ops.dutiesFollowUp('compliance', {
           'company': company,
           ...input,

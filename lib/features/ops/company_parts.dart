@@ -631,6 +631,7 @@ class FollowUp extends StatefulWidget {
   const FollowUp(
     this.f, {
     super.key,
+    required this.about,
     required this.create,
     required this.reject,
     required this.reload,
@@ -641,6 +642,9 @@ class FollowUp extends StatefulWidget {
   });
 
   final J f;
+
+  /// ما تخصه هذه المتابعة (الشركة، والموضوع إن تعدد): ما كُتب له لا يُعرض لغيره.
+  final String about;
   final Future<J> Function(Map<String, String?> input) create;
   final Future<J> Function(String reason) reject;
   final Future<void> Function() reload;
@@ -668,47 +672,47 @@ class _FollowUpState extends State<FollowUp> {
     }
   }
 
-  Future<void> _create() => _once(() async {
+  /// [about] لما فُتحت له الورقة: رد شركة أخرى قد يصل وهي مفتوحة.
+  Future<void> _create(FollowUp about) => _once(() async {
     final l = context.l;
     final input = await showModalBottomSheet<Map<String, String?>>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _TaskSheet(widget.f),
+      builder: (_) => _TaskSheet(about.f),
     );
     if (input == null || !mounted) return false;
     J? r;
-    final ok = await lynRun(
-      context,
-      () async => r = await widget.create(input),
-    );
+    final ok = await lynRun(context, () async => r = await about.create(input));
     if (ok && mounted) {
       lynToast(
         context,
         r!.b('created')
             ? l.salesTaskCreated
-            : widget.exists ?? l.figuresTaskExists,
+            : about.exists ?? l.figuresTaskExists,
       );
     }
     return true;
   });
 
-  /// سبب كُتب ولم يصل: يعود إلى خانته.
-  String? _why;
+  /// سبب كُتب ولم يصل: يعود إلى خانة ما كُتب له.
+  final _why = <String, String>{};
 
-  Future<void> _reject() => _once(() async {
+  Future<void> _reject(FollowUp about) => _once(() async {
     final l = context.l;
     final why = await lynPrompt(
       context,
       title: l.salesReject,
       label: l.salesRejectWhy,
       action: l.salesReject,
-      initial: _why,
+      initial: _why[about.about],
       maxLines: 3,
       maxLength: 290,
     );
     if (why == null || !mounted) return false;
-    _why = why;
-    await lynRun(context, () => widget.reject(why), done: widget.rejected);
+    _why[about.about] = why;
+    if (await lynRun(context, () => about.reject(why), done: about.rejected)) {
+      _why.remove(about.about);
+    }
     return true;
   });
 
@@ -745,12 +749,12 @@ class _FollowUpState extends State<FollowUp> {
           ),
           const SizedBox(height: Gap.l),
           FilledButton(
-            onPressed: _busy ? null : _create,
+            onPressed: _busy ? null : () => _create(widget),
             child: Text(proposed ? l.salesReview : l.salesCreateTask),
           ),
           if (proposed)
             TextButton(
-              onPressed: _busy ? null : _reject,
+              onPressed: _busy ? null : () => _reject(widget),
               child: Text(l.salesReject),
             ),
         ],
@@ -877,20 +881,23 @@ class Picks {
   Map<String, String> _asked, shown;
   bool _failed = false;
 
+  /// رقم الطلب: الاختيار نفسه قد يُطلب مرتين، والمعروض رد آخرهما.
+  int _gen = 0;
+
   void set(Map<String, String> change) {
     _asked = {..._failed ? shown : _asked, ...change};
     _failed = false;
   }
 
   Future<J> load(Future<J> Function(Map<String, String> q) op) async {
-    final q = _asked;
+    final q = _asked, gen = ++_gen;
     _failed = false;
     try {
       final d = await op(q);
-      if (identical(q, _asked)) shown = q;
+      if (gen == _gen) shown = q;
       return d;
     } on Object {
-      if (identical(q, _asked)) _failed = true;
+      if (gen == _gen) _failed = true;
       rethrow;
     }
   }

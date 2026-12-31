@@ -214,38 +214,51 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   /// رفض الحفظ يُقال في الورقة، فما تحتها لا يُرى.
   String? _prefsError;
+  bool _prefsOpen = false;
   Future<void> _saving = Future.value();
 
+  /// ما لم يعد رده بعد من الحفظ.
+  int _unsaved = 0;
+
   void _setPrefs(VoidCallback change) {
-    if (!mounted) return;
+    if (!mounted) return change();
     setState(change);
     _prefsShown.value++;
   }
 
-  /// حفظ بعد حفظ: اللمسة الثانية تنتظر الأولى وتُبنى على ما حُفظ.
+  /// حفظ بعد حفظ: اللمسة الثانية تنتظر الأولى وتُبنى على ما حُفظ. ورفض الأولى
+  /// يبقى مقولاً وإن قُبلت الثانية.
   Future<void> _save(
     Future<ServerPrefs> Function(PrefsRepository repo, ServerPrefs now) op,
   ) {
-    final run = _saving.then((_) => _saveNow(op));
+    if (_unsaved++ == 0) _setPrefs(() => _prefsError = null);
+    final repo = context.hub.serverPrefs;
+    final run = _saving
+        .then((_) => _saveNow(repo, op))
+        .whenComplete(() => _unsaved--);
     // عطل في حفظ لا يوقف ما بعده.
     _saving = run.catchError((Object _) {});
     return run;
   }
 
+  /// ومن خرج من الشاشة بعد لمسته يُحفظ ما لمسه.
   Future<void> _saveNow(
+    PrefsRepository repo,
     Future<ServerPrefs> Function(PrefsRepository repo, ServerPrefs now) op,
   ) async {
-    if (!mounted) return;
-    final repo = context.hub.serverPrefs;
-    _setPrefs(() => _prefsError = null);
     try {
-      late ServerPrefs saved;
-      await runWithStepUp(context, () async => saved = await op(repo, _prefs!));
+      final now = _prefs!;
+      final saved = mounted
+          ? await runWithStepUp(context, () => op(repo, now))
+          : await op(repo, now);
       _setPrefs(() => _prefs = saved);
-      await _loadPrefs();
+      if (mounted) await _loadPrefs();
     } on Object catch (e) {
       if (e is! ApiException && e is! NetworkException) rethrow;
-      if (mounted) _setPrefs(() => _prefsError = describeError(context, e));
+      if (!mounted) return;
+      final why = describeError(context, e);
+      if (!_prefsOpen) return lynToast(context, why, error: true);
+      _setPrefs(() => _prefsError = why);
     }
   }
 
@@ -259,7 +272,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return p.saved(mute: mute);
   });
 
-  void _showPrefs() => showModalBottomSheet<void>(
+  void _showPrefs() {
+    _prefsOpen = true;
+    _prefsSheet().whenComplete(() {
+      _prefsOpen = false;
+      _prefsError = null;
+    });
+  }
+
+  Future<void> _prefsSheet() => showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     builder: (ctx) => ListenableBuilder(
@@ -304,7 +325,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         ),
       ),
     ),
-  ).whenComplete(() => _prefsError = null);
+  );
 
   /// أين يصل كل نوع غير الجرس. وما لا يُطفأ يُقال، وقناة لا تعمل بسببها.
   List<Widget> _channels(BuildContext ctx) {

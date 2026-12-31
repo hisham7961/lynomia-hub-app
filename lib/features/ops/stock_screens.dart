@@ -162,6 +162,7 @@ class _StockScreenState extends State<StockScreen> with PagedItems {
               ],
               FollowUp(
                 d.o('followup'),
+                about: company,
                 create: (input) => context.hub.ops.stockFollowUp({
                   'company': company,
                   ...input,

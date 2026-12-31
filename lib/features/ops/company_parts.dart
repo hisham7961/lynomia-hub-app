@@ -933,7 +933,7 @@ mixin ActsOnce<W extends StatefulWidget> on State<W> {
     if (busy) return;
     setState(() => busy = true);
     try {
-      if (await op()) await reread();
+      if (await op() && mounted) await reread();
     } finally {
       if (mounted) setState(() => busy = false);
     }

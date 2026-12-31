@@ -194,6 +194,7 @@ class LoadView<T> extends StatefulWidget {
     super.key,
     required this.load,
     this.single = false,
+    this.onDropped,
     required this.builder,
     this.onShown,
     this.emptyWhen,
@@ -210,6 +211,9 @@ class LoadView<T> extends StatefulWidget {
 
   /// حين يصير الرد هو المعروض، لا حين يصل: رد تجاوزه غيره لا يغير شيئاً.
   final void Function(T value)? onShown;
+
+  /// سُحب ما كان معروضاً ([single]) أو حُسم ولم يُقرأ بعده.
+  final VoidCallback? onDropped;
 
   /// يبني قائمة قابلة للتمرير (غالباً [LynList]) — السحب للتحديث حولها.
   final Widget Function(BuildContext, T, Future<void> Function() reload)
@@ -274,7 +278,10 @@ class LoadViewState<T> extends State<LoadView<T>> {
       if (gen != _gen) return await _last;
       setState(() {
         _error = e;
-        if (_acted || (widget.single && isWithdrawn(e))) _has = false;
+        if (_acted || (widget.single && isWithdrawn(e))) {
+          _has = false;
+          widget.onDropped?.call();
+        }
       });
     }
   }

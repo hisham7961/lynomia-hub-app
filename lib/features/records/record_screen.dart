@@ -11,6 +11,7 @@ import '../../core/api/json.dart';
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
+import '../../core/ui/writing.dart';
 import '../../core/ui/step_up_flow.dart';
 import '../../design/icons.dart';
 import '../../design/shapes.dart';
@@ -61,7 +62,11 @@ class _RecordScreenState extends State<RecordScreen> {
     _load();
   }
 
+  /// رقم القراءة: متأخرة سبقتها أخرى لا تعيد سجلاً سُحب ولا تُنسي ما قُرئ.
+  int _gen = 0;
+
   Future<void> _load() async {
+    final gen = ++_gen;
     setState(() => _error = null);
     final c = context.hub;
     try {
@@ -73,7 +78,7 @@ class _RecordScreenState extends State<RecordScreen> {
       } on ApiException {
         // لا إجراءات (صلاحية/حالة) — تبويب الإجراءات يغيب بصدق.
       }
-      if (!mounted) return;
+      if (!mounted || gen != _gen) return;
       setState(() {
         _schema = snapshot.modules[widget.module];
         _record = record;
@@ -81,7 +86,7 @@ class _RecordScreenState extends State<RecordScreen> {
         _actions = actions;
       });
     } on Object catch (e) {
-      if (!mounted) return;
+      if (!mounted || gen != _gen) return;
       // فشل التحديث لا يمحو سجلاً معروضاً — يُقال ويبقى.
       if (_record != null && !isWithdrawn(e)) {
         lynToast(context, describeError(context, e), error: true);
@@ -113,7 +118,7 @@ class _RecordScreenState extends State<RecordScreen> {
       return;
     }
     if (done == context.l.recordDeleted) {
-      context.pop();
+      closePage(context);
     } else {
       await _load();
     }

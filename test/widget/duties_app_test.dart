@@ -879,6 +879,28 @@ void main() {
       expect(find.text('نجح جزئيّاً'), findsOneWidget);
     });
 
+    testWidgets('رد الخادم على حقل يصل التركيز إليه بعد الحفظ', (tester) async {
+      await _drill(
+        tester,
+        onSave: (_) => apiError(
+          'VALIDATION_FAILED',
+          422,
+          message: 'اكتب ما وجدتم.',
+          details: {
+            'found': ['اكتب ما وجدتم.'],
+          },
+        ),
+      );
+      await tapOn(tester, find.text('تمرين كامل'));
+      await tapOn(tester, find.text('نجح'));
+      await _submit(tester);
+      final at = FocusManager.instance.primaryFocus?.context;
+      expect(
+        at?.findAncestorWidgetOfExactType<TextField>()?.focusNode?.hasFocus,
+        isTrue,
+      );
+    });
+
     testWidgets('على الطاولة لا زمن، وما لم ينجح يُكتب، ومهمته تُفتح', (
       tester,
     ) async {

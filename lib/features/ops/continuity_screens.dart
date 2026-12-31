@@ -463,7 +463,11 @@ class _ExerciseFormState extends State<ExerciseForm> {
   void _wrong(Map<String, String> errors) {
     setState(() => _errors = errors);
     lynToast(context, errors.values.first, error: true);
-    if (errors.keys.first == 'found') _foundAt.requestFocus();
+    if (errors.keys.first != 'found') return;
+    // رد الخادم يصل والحقول مقفلة: يُركَّز بعد أن تُفتح.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _foundAt.requestFocus();
+    });
   }
 
   Future<void> _save(J d) async {
@@ -488,21 +492,22 @@ class _ExerciseFormState extends State<ExerciseForm> {
       _errors = const {};
     });
     J? r;
+    final body = {
+      'day': isoDay(_day),
+      'kind': _kind,
+      'outcome': _outcome,
+      'took_minutes': _took,
+      'found': found.isEmpty ? null : found,
+      if (task) ...{
+        'open_task': true,
+        'assignee_id': _who.isEmpty ? null : _who,
+        'task_due': isoDay(_due),
+      },
+    };
     try {
       await runWithStepUp(
         context,
-        () async => r = await context.hub.ops.recordExercise(widget.plan, {
-          'day': isoDay(_day),
-          'kind': _kind,
-          'outcome': _outcome,
-          'took_minutes': _took,
-          'found': found.isEmpty ? null : found,
-          if (task) ...{
-            'open_task': true,
-            'assignee_id': _who.isEmpty ? null : _who,
-            'task_due': isoDay(_due),
-          },
-        }),
+        () async => r = await context.hub.ops.recordExercise(widget.plan, body),
       );
       if (!mounted) return;
       final opened = r?.s('task_id');

@@ -59,15 +59,14 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
     super.didUpdateWidget(old);
     if (identical(old.of, widget.of)) return;
     // لا زر حي على ما قبل التعديل حتى يُقرأ ما بعده.
-    if (busy) {
-      _load();
-    } else {
-      once(() async {
-        await _load();
-        return false;
-      });
-    }
+    _reading = true;
+    _load();
   }
+
+  /// السجل تغيّر ولم يُقرأ هنا بعد. وليس [busy]: ما فُتح من ورقة يمضي في سبيله.
+  bool _reading = false;
+
+  bool get _locked => busy || _reading;
 
   /// رقم القراءة: متأخرة سبقتها أخرى لا تعيد زراً حُسم طلبه.
   int _gen = 0;
@@ -113,6 +112,10 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
         _d = null;
         _error = e;
       });
+    } finally {
+      if (mounted && gen == _gen && _reading) {
+        setState(() => _reading = false);
+      }
     }
   }
 
@@ -133,14 +136,16 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
   @override
   Widget build(BuildContext context) {
     final d = _d;
-    if (widget.behind ?? _error case final e?) {
+    // من لا قسم له هنا لا يُقال له إن ملفه تعذّر.
+    final behind = d == null && _error == null ? null : widget.behind;
+    if (behind ?? _error case final e?) {
       return Padding(
         padding: const EdgeInsets.only(top: Gap.m),
         child: NoticeBar(
           context.l.lawPanelFailed(describeError(context, e)),
           tone: Tone.warn,
           action: context.l.actionRetry,
-          onAction: widget.behind == null ? _load : widget.onChanged,
+          onAction: behind == null ? _load : widget.onChanged,
         ),
       );
     }
@@ -242,7 +247,7 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
                         ),
                     if (write)
                       TextButton(
-                        onPressed: busy
+                        onPressed: _locked
                             ? null
                             : () => actWhy(
                                 x.str('id'),
@@ -367,21 +372,29 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
                       !w.has('why_not_approve') &&
                       w.has('seen'))
                     FilledButton(
-                      onPressed: busy
+                      onPressed: _locked
                           ? null
                           : () => act(
-                              () => _decide('approve', {'seen': w.str('seen')}),
+                              () => _decide('approve', {
+                                'seen': w.str('seen'),
+                                'asked': w.s('asked'),
+                              }),
                             ),
                       child: Text(cancels ? l.lawApproveCancel : l.lawApprove),
                     ),
                   if (!w.has('why_not_reject'))
                     OutlinedButton(
-                      onPressed: busy
+                      onPressed: _locked
                           ? null
                           : () => actWhy(
                               // سبب لطلب لا يُعرض لطلب بعده.
-                              'reject${w.str('for')}${w.str('seen')}',
-                              (why) => _decide('reject', {'note': why}),
+                              'reject${w.s('asked') ?? '${w.str('for')}${w.str('seen')}'}',
+                              (why) => _decide('reject', {
+                                'note': why,
+                                // الطلب المعروض: ما حُسم وجاء غيره يرده الخادم. وخادم
+                                // لا يقوله لا يُرسل إليه.
+                                'asked': w.s('asked'),
+                              }),
                               title: l.actionReject,
                               label: l.approvalReason,
                               action: l.actionReject,
@@ -394,12 +407,12 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
             ],
             if (may.b('ask'))
               FilledButton(
-                onPressed: busy ? null : () => act(() => _decide('ask')),
+                onPressed: _locked ? null : () => act(() => _decide('ask')),
                 child: Text(l.lawAsk),
               ),
             if (may.b('cancel'))
               TextButton(
-                onPressed: busy
+                onPressed: _locked
                     ? null
                     : () => actWhy(
                         'cancel',
@@ -530,12 +543,12 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
                   _openPaper(context, p.o('document').str('id')),
                 if (may.b('whose') && p.b('may_say_whose'))
                   TextButton(
-                    onPressed: busy ? null : () => _whose(v, p),
+                    onPressed: _locked ? null : () => _whose(v, p),
                     child: Text(l.lawWhose),
                   ),
                 if (may.b('unpay'))
                   TextButton(
-                    onPressed: busy
+                    onPressed: _locked
                         ? null
                         : () => actWhy(
                             p.str('id'),

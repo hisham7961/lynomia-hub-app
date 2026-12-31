@@ -166,7 +166,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
       if (!mounted) return;
       _dirty = false;
       lynToast(context, isEdit ? l.recordSaved : l.recordCreated);
-      context.pop();
+      closePage(context);
     } on ApiException catch (e) {
       if (!mounted) return;
       switch (e.code) {
@@ -201,7 +201,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
                     ),
             ),
           );
-          context.pop();
+          closePage(context);
         default:
           lynToast(context, describeError(context, e), error: true);
       }

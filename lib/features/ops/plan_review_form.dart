@@ -100,15 +100,16 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
       _errors = const {};
       _nextError = null;
     });
+    final note = _note.text.trim();
+    final body = {
+      'why': {for (final k in asks) k: _text(k).text.trim()},
+      'note': note.isEmpty ? null : note,
+      'next_on': _next == null ? null : isoDay(_next!),
+    };
     try {
-      final note = _note.text.trim();
       await runWithStepUp(
         context,
-        () => context.hub.ops.reviewPlan(widget.plan, {
-          'why': {for (final k in asks) k: _text(k).text.trim()},
-          'note': note.isEmpty ? null : note,
-          'next_on': _next == null ? null : isoDay(_next!),
-        }),
+        () => context.hub.ops.reviewPlan(widget.plan, body),
       );
       if (!mounted) return;
       _dirty = false;

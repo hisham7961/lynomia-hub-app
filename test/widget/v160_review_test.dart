@@ -223,6 +223,77 @@ void main() {
     expect(h.transport.sent('POST $actPath'), isEmpty);
   });
 
+  for (final asked in ['req-1', null]) {
+    final told = asked == null ? 'خادم لا يقول الطلب' : 'الطلب المعروض';
+    Map<String, Object?> shown(String? asked, String? why) => {
+      ...waiting,
+      'waits': {
+        ...waiting['waits'] as _Map,
+        'why_not_reject': null,
+        'why': ?why,
+        'asked': ?asked,
+      },
+    };
+
+    testWidgets('$told: يُرسل كما قيل مع الاعتماد والرد', (tester) async {
+      final h = await _open(
+        tester,
+        actScreen,
+        wire: (t) => t
+          ..onData('GET $actPath', shown(asked, null))
+          ..onData('POST $actPath', {'said': 'تم'}),
+      );
+      await tapOn(tester, find.text('اعتمد المحضر'));
+      await tapOn(tester, find.widgetWithText(OutlinedButton, 'رفض'));
+      await tester.enterText(find.byType(TextField).last, 'بلا توقيع');
+      await tester.pumpAndSettle();
+      await tapOn(tester, find.widgetWithText(FilledButton, 'رفض').last);
+      final sent = h.transport.sent('POST $actPath');
+      expect(sent.map((r) => r.jsonBody['do']), ['approve', 'reject']);
+      for (final r in sent) {
+        expect(r.jsonBody.containsKey('asked'), asked != null);
+        expect(r.jsonBody['asked'], asked);
+      }
+    });
+  }
+
+  testWidgets('حُسم الطلب وجاء غيره: يُقال ويُقرأ الجديد', (tester) async {
+    const said = 'حُسم الطلب الذي فتحته، وعليه الآن طلب غيره.';
+    var next = false;
+    final h = await _open(
+      tester,
+      actScreen,
+      wire: (t) => t
+        ..on(
+          'GET $actPath',
+          (_) => okData({
+            ...waiting,
+            'waits': {
+              ...waiting['waits'] as _Map,
+              'why_not_reject': null,
+              'asked': next ? 'req-2' : 'req-1',
+              if (next) 'why': 'كُتب مرتين',
+            },
+          }),
+        )
+        ..on('POST $actPath', (_) {
+          next = true;
+          return _refuse('do', said);
+        }),
+    );
+    await tapOn(tester, find.widgetWithText(OutlinedButton, 'رفض'));
+    await tester.enterText(find.byType(TextField).last, 'بلا توقيع');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'رفض').last);
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(has(said), findsOneWidget);
+    expect(has('كُتب مرتين'), findsWidgets);
+    expect(h.transport.sent('POST $actPath').single.jsonBody['asked'], 'req-1');
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
   testWidgets('المحضر يُقرأ من جديد بعد تعديل سجله', (tester) async {
     final h = await _open(
       tester,

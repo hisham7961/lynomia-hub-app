@@ -103,6 +103,12 @@ class _EvidenceFormState extends State<EvidenceForm> {
     });
     final key = _key ??= const Uuid().v4();
     final note = _note.text.trim();
+    final fields = {
+      if (_issued case final d?) 'issued_at': isoDay(d),
+      if (_until case final d?) 'valid_until': isoDay(d),
+      if (_next case final on? when d.b('can_move_due')) 'next_due': isoDay(on),
+      if (note.isNotEmpty) 'note': note,
+    };
     try {
       final bytes = await file!.data.readAsBytes();
       if (!mounted) return;
@@ -114,13 +120,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
           name: file.name,
           bytes: bytes,
           key: key,
-          fields: {
-            if (_issued case final d?) 'issued_at': isoDay(d),
-            if (_until case final d?) 'valid_until': isoDay(d),
-            if (_next case final on? when d.b('can_move_due'))
-              'next_due': isoDay(on),
-            if (note.isNotEmpty) 'note': note,
-          },
+          fields: fields,
         ),
       );
       if (!mounted) return;
@@ -344,14 +344,15 @@ class _EvidenceLinkFormState extends State<EvidenceLinkForm> {
       _saving = true;
       _errors = const {};
     });
+    final body = {
+      'link': 'm/$_from/${record.id}',
+      if (_seen case final d?) 'seen_on': isoDay(d),
+      if (_until case final d?) 'valid_until': isoDay(d),
+    };
     try {
       await runWithStepUp(
         context,
-        () => context.hub.ops.linkEvidence(widget.module, widget.id, {
-          'link': 'm/$_from/${record.id}',
-          if (_seen case final d?) 'seen_on': isoDay(d),
-          if (_until case final d?) 'valid_until': isoDay(d),
-        }),
+        () => context.hub.ops.linkEvidence(widget.module, widget.id, body),
       );
       if (!mounted) return;
       lynToast(context, l.proofLinked);

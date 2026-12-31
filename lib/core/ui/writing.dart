@@ -43,12 +43,26 @@ class DraftGuard extends StatelessWidget {
   }
 }
 
-/// يُغلق صفحة [context] نفسها ومعها ما فُتح فوقها من ورقة أو سؤال أو صفحة، لا
-/// أعلى ما في الشاشة. وما أغلقه صاحبه من قبل لا يُغلق غيره بدلاً منه.
+/// يُغلق صفحة [context] نفسها ومعها ما فوقها من ورقة أو سؤال، لا أعلى ما في
+/// الشاشة. وما أغلقه صاحبه من قبل لا يُغلق غيره بدلاً منه. وصفحة فُتحت فوقها قد
+/// يُكتب فيها: تبقى، وتُغلق هذه حين يعود منها.
 void closePage(BuildContext context, [Object? result]) {
   final route = ModalRoute.of(context);
   if (route == null || !route.isActive) return;
-  final nav = Navigator.of(context)..popUntil((r) => r == route);
+  Route<Object?>? above;
+  final nav = Navigator.of(context)
+    ..popUntil((r) {
+      if (r == route) return true;
+      if (r is PopupRoute) return false;
+      above = r;
+      return true;
+    });
+  if (above case final page?) {
+    page.popped.then((_) {
+      if (context.mounted) closePage(context, result);
+    });
+    return;
+  }
   nav.pop(result);
 }
 
@@ -129,15 +143,6 @@ class WritingPageState extends State<WritingPage> {
   final _view = GlobalKey<LoadViewState<J>>();
   J? _d;
 
-  @override
-  void didUpdateWidget(WritingPage oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // ما أُرسل لا يُعدَّل وهو في الطريق.
-    if (widget.saving && !oldWidget.saving) {
-      FocusManager.instance.primaryFocus?.unfocus();
-    }
-  }
-
   /// الحال من جديد: ما كُتب يبقى، والحفظ يغيب إن سُحب الحق.
   Future<void> reload() async => _view.currentState?.reload();
 
@@ -158,6 +163,8 @@ class WritingPageState extends State<WritingPage> {
             : null,
         body: LoadView<J>(
           key: _view,
+          single: true,
+          onDropped: () => setState(() => _d = null),
           load: widget.load,
           // ما يُحفظ هو المعروض: رد متأخر سقط لا يُحفظ منه شيء.
           onShown: (d) {
@@ -177,11 +184,15 @@ class WritingPageState extends State<WritingPage> {
                   child: Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: kReadable),
-                      child: AbsorbPointer(
-                        absorbing: widget.saving,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: widget.fields(context, d),
+                      // ما أُرسل لا يُعدَّل وهو في الطريق: لا بلمس ولا بمفاتيح.
+                      child: ExcludeFocus(
+                        excluding: widget.saving,
+                        child: AbsorbPointer(
+                          absorbing: widget.saving,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: widget.fields(context, d),
+                          ),
                         ),
                       ),
                     ),

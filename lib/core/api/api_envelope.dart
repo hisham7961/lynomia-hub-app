@@ -94,6 +94,14 @@ String? screenPath(Object? json) {
   };
   final path = switch (json['name']) {
     'sales' => '/ops/sales',
+    'sales_evidence' => '/ops/sales/evidence',
+    'sources' => '/ops/sources',
+    'changes' => '/ops/changes',
+    'change' => '/ops/changes/one',
+    'law_entity' => switch (params.remove('id')) {
+      final id? => '/ops/law/entities/$id',
+      _ => '/ops/law',
+    },
     'books' => switch (params.remove('view') ?? 'index') {
       'index' => '/ops/books',
       final v && ('aging' || 'lines' || 'receipts') => '/ops/books/$v',
@@ -101,7 +109,10 @@ String? screenPath(Object? json) {
           ('statement/profit' ||
               'statement/balance' ||
               'statement/trial' ||
-              'statement/cashflow') =>
+              'statement/cashflow' ||
+              'statement/recorded_tax' ||
+              'statement/expense_kinds' ||
+              'statement/income_kinds') =>
         '/ops/books/$v',
       _ => null,
     },

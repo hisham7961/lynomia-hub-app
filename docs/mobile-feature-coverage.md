@@ -1,6 +1,6 @@
 # مصفوفة تغطية القدرات (§124)
 
-المصدر: `contracts/mobile-capabilities.json` (٢٤٥ نداءً على ٢٢٥ مساراً · خلفية v2.650.0). الحالة:
+المصدر: `contracts/mobile-capabilities.json` (٢٧٧ نداءً على ٢٥١ مساراً · خلفية v2.652.0). الحالة:
 `IMPLEMENTED` مبنية ومختبرة · `NOT_APPLICABLE` ليست شاشة جوال بطبيعتها ·
 `BLOCKED_EXTERNAL_CONFIG` تنتظر اعتماداً خارجياً فقط · `BACKEND_GAP` فجوة عقد.
 
@@ -55,12 +55,19 @@
 | خطط الاستمرارية (٣) | `ops/continuity[/{id}·/{id}/exercises]` | `OpsRepository.continuity*` | المجالات ← خطط الاستمرارية، والإشعار | ONLINE | `duties_app_test` | IMPLEMENTED (قراءة وتسجيل تمرين ومتابعة؛ الكتابة والاعتماد من الويب) |
 | إلى أين نتجه (٣) | `ops/outlook[/followup·/followup/reject]` | `OpsRepository.outlook*` | المجالات ← إلى أين نتجه، والإشعار، واسأل Hub | ONLINE (التجربة تُقرأ ولا تُكتب) | `outlook_app_test` | IMPLEMENTED (حد النقد والميزانية وحفظ التجربة من الويب) |
 | مركز التقارير (٣) | `ops/reports[/run/{key}·/saved]` | `OpsRepository.report*` | المجالات ← التقارير، والإشعار | ONLINE | `reports_center_test` | IMPLEMENTED (الحفظ والجدولة والتصدير من الويب) |
+| الملف القانوني (١٨) | `ops/law`, `ops/law/entities…`, `ops/law/companies/{id}`, `ops/law/{of}/{id}/fact·log`, `ops/law/cases/{id}[/cost]`, `ops/law/acts/{id}`, `ops/law/letters/{id}`, `ops/law/papers/{of}/{id}` | `LawRepository` | المجالات ← الملف القانوني، وأعلى سجل الشركة والقضية والمحضر والمراسلة والوثيقة، وتبويب المرفقات، والإشعار | ONLINE (لا يُحفظ) + تصعيد | `law_app_test`, `v2652_sweep_test` | IMPLEMENTED |
+| المصادر ومطابقتها (٢) | `ops/sources[/months]` | `OpsRepository.sources/sourceMonths` | المجالات ← المصادر ومطابقتها، والإشعار | ONLINE | `v2652_sweep_test` | IMPLEMENTED |
+| تدقيق الدفاتر (٣) | `ops/books/audit[/{id}·/{id}/decision]` | `OpsRepository.booksAudit/booksFinding/decideFinding` | المجالات ← تدقيق الدفاتر، والإشعار | ONLINE | `law_app_test`, `v2652_sweep_test` | IMPLEMENTED |
+| تصنيف الحسابات (٢) | `ops/books/kinds` | `OpsRepository.booksKinds/giveBooksKind` | المجالات ← تصنيف الحسابات | ONLINE | `v2652_sweep_test` | IMPLEMENTED |
+| ما تغيّر (٤) | `ops/changes[/one·/followup·/followup/reject]` | `OpsRepository.changes*` | المجالات ← ما تغيّر، والإشعار | ONLINE | `v2652_sweep_test` | IMPLEMENTED |
+| إقفال الفترات (٢) | `ops/closing` | `OpsRepository.closing/changeClosing` | المجالات ← إقفال الفترات | ONLINE + تصعيد | `law_app_test`, `v2652_sweep_test` | IMPLEMENTED |
+| أسعار الصرف (١) | `ops/exchange-rates` | `OpsRepository.exchangeRates` | المجالات ← أسعار الصرف | ONLINE | `v2652_sweep_test` | IMPLEMENTED (قراءة؛ الكتابة من الويب) |
 | من قرأ السجل | `{module}/{id}/reads` | `RecordExtrasRepository.reads` | قائمة السجل، حين يقول المخطط `reads` | ONLINE (لا يُحفظ) | `reads_channels_test` | IMPLEMENTED |
 | أعطال التطبيق | `client-errors` | `core/telemetry/FaultReporter` | تلقائي بعد الدخول | ONLINE (لا يُحفظ ولا يُعاد) | `fault_reporter_test` | IMPLEMENTED (لم يُجرَّب على جهاز) |
 | طلبات دعم العميل (٤) | `portal/tickets…` | `PortalRepository` | بيت العميل ← طلبات الدعم | ONLINE | screens | IMPLEMENTED |
 | الحضور الآني | `presence`, `…/typing` | — | — | — | — | NOT_APPLICABLE (أُزيل بقرار موثق؛ يلزمه اتصال حي) |
 
-## في الويب وحده بعد v1.5.0
+## في الويب وحده بعد v1.6.0
 
 لا شاشة لها هنا ولا زر يفتحها. وإشعارها يقول: «هذه الشاشة في Hub على الويب».
 
@@ -78,7 +85,7 @@
 
 ## الحصيلة
 
-- الخلفية v2.650.0: **245 نداءً على 225 مساراً**. اختبار
+- الخلفية v2.652.0: **277 نداءً على 251 مساراً**. اختبار
   `test/contract/` يقابل كل نداء حرفي في `lib/` بمساره في العقد، وكل نداء في
   العقد إما مستعمل وإما في قائمة المتروك عمداً بسببه.
 - **بلا واجهة عمداً:** إدارة الدفع للمالك، الحضور الآني و«يكتب الآن» —

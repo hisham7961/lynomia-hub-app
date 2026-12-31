@@ -529,9 +529,16 @@ class _Figure extends StatelessWidget {
             const SizedBox(height: Gap.m),
             NoticeBar(l.repIncomplete),
           ],
-          for (final g in r.strings('gaps')) ...[
+          // نص، أو كائن نصه في `text` كما في هامش أوامر البيع.
+          for (final g
+              in r.m['gaps'] is List ? r.m['gaps'] as List : const []) ...[
             const SizedBox(height: Gap.s),
-            NoticeBar(serverText(context, g)),
+            NoticeBar(
+              serverText(
+                context,
+                g is Map<String, dynamic> ? J(g).str('text') : '$g',
+              ),
+            ),
           ],
           if (r.l('measures').isNotEmpty) const SizedBox(height: Gap.s),
           for (final m in r.l('measures'))

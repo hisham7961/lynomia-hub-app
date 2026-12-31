@@ -5525,4 +5525,1343 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errIncomplete => 'وصل رد الخادم ناقصاً، فلا يُعرض منه شيء.';
+
+  @override
+  String get srcTitle => 'المصادر ومطابقتها';
+
+  @override
+  String get srcAbout => 'هل اكتمل ما استوردناه، وهل يطابق أودو';
+
+  @override
+  String get srcNone => 'لا مصدر مربوطاً يُعرض حاله.';
+
+  @override
+  String srcSince(String day) {
+    return 'البيانات من $day';
+  }
+
+  @override
+  String get srcNow => 'الآن';
+
+  @override
+  String get srcMonths => 'شهراً شهراً';
+
+  @override
+  String get srcNotCompared => 'لم يُقارن بأودو بعد.';
+
+  @override
+  String srcDiffers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n مقارنة لا تطابق',
+      few: '$n مقارنات لا تطابق',
+      two: 'مقارنتان لا تطابقان',
+      one: 'مقارنة واحدة لا تطابق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String srcMoved(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n تغيّرت أثناء المقارنة',
+      two: 'اثنتان تغيّرتا أثناء المقارنة',
+      one: 'واحدة تغيّرت أثناء المقارنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String srcFailed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n تعذّرت',
+      two: 'اثنتان تعذّرتا',
+      one: 'واحدة تعذّرت',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String srcAgrees(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n تطابق',
+      two: 'اثنتان تطابقان',
+      one: 'واحدة تطابق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String srcAt(String at) {
+    return 'قورن $at';
+  }
+
+  @override
+  String get srcFigure => 'الرقم';
+
+  @override
+  String get srcTheirs => 'في أودو';
+
+  @override
+  String get srcOurs => 'عندنا';
+
+  @override
+  String get srcDiff => 'الفرق';
+
+  @override
+  String get rateTitle => 'أسعار الصرف';
+
+  @override
+  String get rateAbout => 'آخر سعر مسجل لكل عملة ومن نشره';
+
+  @override
+  String rateOn(String day) {
+    return 'سعر $day';
+  }
+
+  @override
+  String get rateNone => 'لا سعر مسجلاً حتى هذا اليوم.';
+
+  @override
+  String get rateWhere => 'الأسعار تُكتب من Hub على الويب.';
+
+  @override
+  String rateSays(String from, String rate, String to) {
+    return '1 $from = $rate $to';
+  }
+
+  @override
+  String get rateNoSource => 'لم يُكتب من نشره';
+
+  @override
+  String get rateInverted => 'محسوب من السعر المعكوس';
+
+  @override
+  String get rateOld =>
+      'مضى عليه أكثر من 31 يوماً، فلا تُحوَّل به المبيعات ولا الدفاتر.';
+
+  @override
+  String get closeTitle => 'إقفال الفترات';
+
+  @override
+  String get closeAbout => 'حتى متى أُقفلت الدفاتر، ومن طلب ومن اعتمد';
+
+  @override
+  String get closeOpen => 'لا فترة مقفلة';
+
+  @override
+  String closeThrough(String day) {
+    return 'الدفاتر مقفلة حتى $day';
+  }
+
+  @override
+  String get closeMeans =>
+      'ما كان تاريخه في فترة مقفلة لا يُكتب ولا يُعدَّل ولا يُحذف.';
+
+  @override
+  String get closeAsk => 'اطلب الإقفال';
+
+  @override
+  String get closeDay => 'آخر يوم يُقفل';
+
+  @override
+  String closeAskThrough(String day) {
+    return 'إقفال الدفاتر حتى $day';
+  }
+
+  @override
+  String get closeNote => 'ملاحظة (اختيارية)';
+
+  @override
+  String get closeAsked => 'أُرسل الطلب، ويعتمده غيرك.';
+
+  @override
+  String get closeWaiting => 'طلب ينتظر القرار';
+
+  @override
+  String get closeEntries => 'القيود في هذه الفترة';
+
+  @override
+  String get closeDocuments => 'المستندات في هذه الفترة';
+
+  @override
+  String closeBlocked(int entries, int documents) {
+    return 'في الفترة مسودات تمنع الإقفال. القيود: $entries، المستندات: $documents.';
+  }
+
+  @override
+  String get closeApprove => 'اعتمد الإقفال';
+
+  @override
+  String closeApproveThrough(String day) {
+    return 'تُقفل الدفاتر حتى $day؟';
+  }
+
+  @override
+  String get closeApproved => 'أُقفلت الفترة.';
+
+  @override
+  String get closeRefuse => 'ارفض الطلب';
+
+  @override
+  String get closeRefused => 'رُفض الطلب.';
+
+  @override
+  String get closeWithdraw => 'اسحب طلبي';
+
+  @override
+  String get closeWithdrawn => 'سُحب الطلب.';
+
+  @override
+  String get closeReopen => 'أعد فتح الفترة';
+
+  @override
+  String closeReopenThrough(String day) {
+    return 'إعادة فتح ما أُقفل حتى $day';
+  }
+
+  @override
+  String get closeReopened => 'أُعيد فتح الفترة.';
+
+  @override
+  String get closeHistory => 'ما سبق';
+
+  @override
+  String get closeBy => 'الطلب';
+
+  @override
+  String get closeDecided => 'القرار';
+
+  @override
+  String get closeOpened => 'إعادة الفتح';
+
+  @override
+  String get kindTitle => 'تصنيف الحسابات';
+
+  @override
+  String get kindAbout => 'نوع كل مصروف وإيراد، وما لم يُصنَّف بعد';
+
+  @override
+  String get kindNoList => 'تصنيف الحسابات غير متاح الآن';
+
+  @override
+  String get kindAllDone => 'كل الحسابات مصنّفة';
+
+  @override
+  String kindWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n حساب ينتظر تصنيفه',
+      many: '$n حساباً ينتظر تصنيفه',
+      few: '$n حسابات تنتظر تصنيفها',
+      two: 'حسابان ينتظران تصنيفهما',
+      one: 'حساب واحد ينتظر تصنيفه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kindPeriod(String from, String to) {
+    return 'المبالغ من $from إلى $to';
+  }
+
+  @override
+  String get kindReadOnly => 'يصنّفها من يحرّر القيود.';
+
+  @override
+  String get kindEmpty => 'لا حساب تحرّك في هذه الفترة.';
+
+  @override
+  String get kindNone => 'بلا تصنيف';
+
+  @override
+  String get kindStated => 'من نوع الحساب في أودو';
+
+  @override
+  String kindMaybe(String kind, String why) {
+    return 'قد يكون: $kind. $why';
+  }
+
+  @override
+  String kindSuggested(String kind) {
+    return '$kind (مقترح)';
+  }
+
+  @override
+  String get kindSave => 'احفظ التصنيف';
+
+  @override
+  String get kindSaved => 'حُفظ التصنيف.';
+
+  @override
+  String get chgTitle => 'ما تغيّر';
+
+  @override
+  String get chgAbout => 'ما تغيّر في الشركة ويستحق نظرة، بأرقامه';
+
+  @override
+  String get chgOne => 'تفصيل الملاحظة';
+
+  @override
+  String get chgNothing => 'نُظر فيه، ولا شيء يستحق الملاحظة.';
+
+  @override
+  String get chgNotJudged => 'لم يُحكم فيه بعد.';
+
+  @override
+  String get chgOwnTask => 'مهمة للمراجعة';
+
+  @override
+  String get chgProposed =>
+      'اقترحها النظام مما لوحظ. لا تُفتح مهمة حتى تعتمدها.';
+
+  @override
+  String get chgRejected => 'رُفض الاقتراح.';
+
+  @override
+  String get chgPlan => 'الخطة والموازنة';
+
+  @override
+  String chgLimit(String amount) {
+    return 'الدفعة كبيرة إذا بلغت $amount. الحد يكتبه المالك من الويب.';
+  }
+
+  @override
+  String chgHidden(String what) {
+    return 'محجوب عنك: $what';
+  }
+
+  @override
+  String chgAgainst(String span) {
+    return 'مقابل: $span';
+  }
+
+  @override
+  String chgSince(String day) {
+    return 'نُبّه إليها $day';
+  }
+
+  @override
+  String chgSeenBy(String who, String day) {
+    return 'يتابعها $who منذ $day';
+  }
+
+  @override
+  String get chgOpen => 'افتح ما خلفها';
+
+  @override
+  String get chgGone => 'زالت هذه الملاحظة: لم تعد تنطبق عليها القاعدة.';
+
+  @override
+  String get chgRule => 'القاعدة';
+
+  @override
+  String get chgBehind => 'البنود خلفها';
+
+  @override
+  String chgPrice(String price) {
+    return 'سعر الوحدة $price';
+  }
+
+  @override
+  String get auditTitle => 'تدقيق الدفاتر';
+
+  @override
+  String get auditAbout => 'ما لا يتفق في السجل المستورد، والقرار فيه';
+
+  @override
+  String get auditPartyHidden => 'الطرف محجوب عنك';
+
+  @override
+  String get auditNoNames => 'أسماء الأطراف محجوبة عنك.';
+
+  @override
+  String auditOnly(String check) {
+    return 'فحص واحد: $check';
+  }
+
+  @override
+  String get auditNone => 'فُحص كل شيء، ولا ملاحظة تنتظر.';
+
+  @override
+  String get auditNoneSome =>
+      'لا ملاحظة تنتظر فيما فُحص. وما لم يُفحص مذكور تحت.';
+
+  @override
+  String get auditNoneHere => 'لا شيء هنا.';
+
+  @override
+  String get auditPending => 'لم ينته الفحص بعد.';
+
+  @override
+  String get auditChecks => 'الفحوص';
+
+  @override
+  String auditHidden(String what) {
+    return 'فحوص محجوبة عنك مع رصيد البنوك: $what';
+  }
+
+  @override
+  String get auditFound => 'فيه ملاحظات';
+
+  @override
+  String get auditClean => 'سليم';
+
+  @override
+  String get auditNotChecked => 'لم يُفحص';
+
+  @override
+  String get auditWaits => 'ينتظر الفحص';
+
+  @override
+  String get auditCheckMore => 'قاعدة الفحص وسنواته';
+
+  @override
+  String get auditUnsure => 'قرينة لا حكم: قد يكون صحيحاً.';
+
+  @override
+  String auditYearFound(int found, int of) {
+    return '$found من $of فيها ملاحظة';
+  }
+
+  @override
+  String auditYearClean(int of) {
+    return '$of فُحصت، ولا ملاحظة';
+  }
+
+  @override
+  String get auditShow => 'اعرض ما ينتظر منه';
+
+  @override
+  String get auditOne => 'الملاحظة';
+
+  @override
+  String get auditReference => 'المرجع';
+
+  @override
+  String get auditDay => 'التاريخ';
+
+  @override
+  String get auditParty => 'الطرف';
+
+  @override
+  String auditGone(String day) {
+    return 'زالت في $day: لم تعد في السجل.';
+  }
+
+  @override
+  String get auditDecision => 'القرار';
+
+  @override
+  String get auditUndecided => 'لم يُقل فيها شيء بعد';
+
+  @override
+  String get auditAccept => 'اقبله كما هو';
+
+  @override
+  String get auditAgain => 'أعدها إلى الانتظار';
+
+  @override
+  String get auditSaved => 'حُفظ القرار.';
+
+  @override
+  String get auditNoLonger =>
+      'تغيّر السجل بعد هذا القرار، فعادت الملاحظة إلى الانتظار.';
+
+  @override
+  String get auditDo => 'ما يُعمل';
+
+  @override
+  String get auditRule => 'كيف وُجدت';
+
+  @override
+  String get auditLines => 'سطور الحساب';
+
+  @override
+  String auditDocument(String name) {
+    return 'المستند $name';
+  }
+
+  @override
+  String get auditWithheld => 'بعض المستند محجوب عنك.';
+
+  @override
+  String get auditItems => 'البنود';
+
+  @override
+  String auditQuantity(String n) {
+    return 'الكمية $n';
+  }
+
+  @override
+  String get auditEntry => 'القيد';
+
+  @override
+  String get auditAccount => 'الحساب';
+
+  @override
+  String get auditDebit => 'مدين';
+
+  @override
+  String get auditCredit => 'دائن';
+
+  @override
+  String get lawTitle => 'الملف القانوني';
+
+  @override
+  String get lawAboutAll =>
+      'الكيانات ومن يملكها، ومواعيد القضايا والتراخيص والمراسلات';
+
+  @override
+  String lawWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n اقتراح ربط ينتظر من يتحقق منه.',
+      few: '$n اقتراحات ربط تنتظر من يتحقق منها.',
+      two: 'اقتراحا ربط ينتظران من يتحقق منهما.',
+      one: 'اقتراح ربط واحد ينتظر من يتحقق منه.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawNear => 'ما يقترب';
+
+  @override
+  String get lawNearNone => 'لا موعد قريب.';
+
+  @override
+  String get lawNearHidden => 'المواعيد محجوبة عنك.';
+
+  @override
+  String lawNearWithout(String what) {
+    return 'لا تدخل هنا مواعيد ما لا تقرؤه: $what';
+  }
+
+  @override
+  String get lawDatesOnly =>
+      'تظهر لك المواعيد وحدها. ملفات الكيانات محجوبة عنك.';
+
+  @override
+  String lawOn(String day) {
+    return 'الموعد $day';
+  }
+
+  @override
+  String lawWas(String day) {
+    return 'كان الموعد $day';
+  }
+
+  @override
+  String get lawEntities => 'الكيانات';
+
+  @override
+  String get lawEntitiesNone => 'لا كيان مكتوباً بعد.';
+
+  @override
+  String lawCompanyState(String company, String state) {
+    return '$company: $state';
+  }
+
+  @override
+  String get lawCompanyHidden => 'شركة محجوبة عنك';
+
+  @override
+  String get lawStart => 'ابدأ ملف كيان';
+
+  @override
+  String get lawWithout => 'شركات لا كيان لها بعد';
+
+  @override
+  String get lawEntity => 'الكيان';
+
+  @override
+  String get lawAsNow => 'كما هو اليوم';
+
+  @override
+  String lawAsWas(String day) {
+    return 'كما كان في $day';
+  }
+
+  @override
+  String get lawPastNote =>
+      'قراءة ليوم مضى. المواعيد والقضايا والربط حال اليوم، فلا تظهر.';
+
+  @override
+  String get lawToNow => 'ارجع إلى اليوم';
+
+  @override
+  String get lawLater => 'يبدأ لاحقاً';
+
+  @override
+  String lawFrom(String day) {
+    return 'من $day';
+  }
+
+  @override
+  String lawUntil(String day) {
+    return 'حتى $day';
+  }
+
+  @override
+  String lawSource(String title) {
+    return 'المصدر: $title';
+  }
+
+  @override
+  String get lawSourceHidden => 'لها مصدر محجوب عنك';
+
+  @override
+  String get lawUnsourced => 'بلا مصدر مكتوب';
+
+  @override
+  String get lawOpenSource => 'افتح المصدر';
+
+  @override
+  String get lawIdentity => 'الهوية';
+
+  @override
+  String get lawDifferences => 'اختلاف مع صفحة الشركة';
+
+  @override
+  String get lawDifferencesNote => 'صحّح أيهما كُتب خطأً.';
+
+  @override
+  String get lawHere => 'في الملف';
+
+  @override
+  String get lawThere => 'في صفحة الشركة';
+
+  @override
+  String get lawNotWritten => 'غير مكتوب';
+
+  @override
+  String get lawAdd => 'أضف إلى الملف';
+
+  @override
+  String get lawFact => 'حقيقة في الملف';
+
+  @override
+  String get lawGaps => 'ما ينقص الملف';
+
+  @override
+  String get lawWriteIt => 'اكتبه';
+
+  @override
+  String get lawHasNone => 'ليس له';
+
+  @override
+  String get lawNotes => 'ملاحظات';
+
+  @override
+  String get lawAccess => 'من يفتح الملف';
+
+  @override
+  String get lawLog => 'سجل الملف';
+
+  @override
+  String get lawLogNone => 'لم يُكتب شيء بعد.';
+
+  @override
+  String get lawDiscard => 'احذف المسودة';
+
+  @override
+  String lawDiscardBody(String name) {
+    return 'تُحذف مسودة «$name» ولا تعود.';
+  }
+
+  @override
+  String lawProposal(String company) {
+    return 'ربط ينتظر التحقق: $company';
+  }
+
+  @override
+  String lawProposedBy(String who) {
+    return 'اقترحه $who';
+  }
+
+  @override
+  String get lawUnknownEntity => 'لا يُعرف من كتب هوية الكيان كما هي الآن.';
+
+  @override
+  String get lawUnknownCompany => 'لا يُعرف من كتب هوية الشركة كما هي الآن.';
+
+  @override
+  String get lawVerifyLink => 'تحققت، هما واحد';
+
+  @override
+  String get lawRefuseLink => 'ليسا واحداً';
+
+  @override
+  String get lawOwners => 'الملكية';
+
+  @override
+  String get lawPrivate => 'الملكية وما هو خاص محجوب عنك.';
+
+  @override
+  String get lawShares => 'الحصص';
+
+  @override
+  String lawSharesLeft(String left) {
+    return 'لم يُكتب مالك $left';
+  }
+
+  @override
+  String get lawOpenFile => 'افتح ملفه';
+
+  @override
+  String lawClosed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'و$n مغلقة',
+      two: 'واثنتان مغلقتان',
+      one: 'وواحدة مغلقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawNone => 'لا شيء.';
+
+  @override
+  String get lawCompanies => 'الشركات المرتبطة';
+
+  @override
+  String get lawCompaniesNone => 'لم تُربط به شركة بعد.';
+
+  @override
+  String lawCompaniesHidden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'و$n شركة محجوبة عنك',
+      few: 'و$n شركات محجوبة عنك',
+      two: 'وشركتان محجوبتان عنك',
+      one: 'وشركة محجوبة عنك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawLink => 'اقترح ربط شركة';
+
+  @override
+  String get lawLinkBasis => 'على ماذا بُني (اختياري)';
+
+  @override
+  String get lawLinkAsk => 'اقترح';
+
+  @override
+  String get lawUnlink => 'أنهِ الربط';
+
+  @override
+  String get lawRegistrations => 'التراخيص والتسجيلات';
+
+  @override
+  String get lawCases => 'القضايا';
+
+  @override
+  String get lawLetters => 'المراسلات';
+
+  @override
+  String get lawActs => 'المحاضر';
+
+  @override
+  String get lawCompany => 'ملف الشركة';
+
+  @override
+  String get lawCompanyWaiting => 'اقتُرح ربطها بكيان، ولم يُتحقق منه بعد.';
+
+  @override
+  String get lawCompanyNone => 'لا كيان قانونياً مكتوباً لها.';
+
+  @override
+  String get lawFactsNone => 'لم يُكتب شيء في ملفها بعد.';
+
+  @override
+  String lawUnknown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n شيئاً لا نعرفه عنه',
+      few: '$n أشياء لا نعرفها عنه',
+      two: 'شيئان لا نعرفهما عنه',
+      one: 'شيء واحد لا نعرفه عنه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawLate => 'فيه موعد فات';
+
+  @override
+  String lawVerifiedBy(String who) {
+    return 'تحقق منها $who';
+  }
+
+  @override
+  String lawClosedBy(String who) {
+    return 'أنهاها $who';
+  }
+
+  @override
+  String get lawGive => 'امنح الوصول';
+
+  @override
+  String get lawGiveNobody => 'لا أحد يُمنح الوصول الآن.';
+
+  @override
+  String get lawGiveTo => 'لمن';
+
+  @override
+  String get lawGiveWhy => 'لماذا يحتاجه';
+
+  @override
+  String get lawGiveWhyMin => 'عشرة أحرف على الأقل';
+
+  @override
+  String get lawGiveUntil => 'ينتهي في';
+
+  @override
+  String get lawGiveUntilHint => 'بلا يوم يبقى حتى يُسحب.';
+
+  @override
+  String get lawGiveReads => 'يقرأ الملف. واختر ما فوق القراءة:';
+
+  @override
+  String get lawGrants => 'من مُنح الوصول';
+
+  @override
+  String get lawGrantsNone => 'لم يُمنح لأحد.';
+
+  @override
+  String get lawThrough => 'من يفتحه بدوره';
+
+  @override
+  String get lawThroughNote =>
+      'لا يُسحب من هنا: يفتحونه لأن أدوارهم تقرأ ملفات هذه الشركات.';
+
+  @override
+  String get lawTake => 'اسحب الوصول';
+
+  @override
+  String lawTakeFrom(String who) {
+    return 'سحب الوصول من $who';
+  }
+
+  @override
+  String get lawGrantOn => 'قائم';
+
+  @override
+  String get lawGrantLater => 'يبدأ لاحقاً';
+
+  @override
+  String get lawGrantEnded => 'انتهى';
+
+  @override
+  String get lawGrantTaken => 'سُحب';
+
+  @override
+  String get lawReads => 'يقرأ';
+
+  @override
+  String lawGivenBy(String who) {
+    return 'منحه $who';
+  }
+
+  @override
+  String lawTakenBy(String who) {
+    return 'سحبه $who';
+  }
+
+  @override
+  String lawForCompany(String company) {
+    return 'يُقترح ربطه بـ$company، ويتحقق منه غيرك.';
+  }
+
+  @override
+  String get lawHow => 'ما الذي حدث';
+
+  @override
+  String get lawHowChanged => 'تغيّر';
+
+  @override
+  String get lawHowWrong => 'كان خطأً';
+
+  @override
+  String get lawHowFrom => 'تغيّر من يوم';
+
+  @override
+  String get lawHowWhy => 'ما الخطأ الذي تصححه';
+
+  @override
+  String get lawChoose => 'اختر';
+
+  @override
+  String lawRequired(String field) {
+    return '$field (لازم)';
+  }
+
+  @override
+  String get lawFromDay => 'من يوم';
+
+  @override
+  String get lawFromHint =>
+      'إن لم تعرف متى بدأت فاكتب أول يوم تعرف أنها صحيحة فيه.';
+
+  @override
+  String get lawFromChange => 'تنتهي الحالية في الليلة التي قبله.';
+
+  @override
+  String get lawToDay => 'حتى يوم';
+
+  @override
+  String get lawToHint => 'بلا يوم: ما زالت قائمة.';
+
+  @override
+  String get lawLastDay => 'آخر يوم لها';
+
+  @override
+  String get lawSourceField => 'المصدر';
+
+  @override
+  String get lawSourceNote => 'موضعها في المصدر، أو من أين عُرفت';
+
+  @override
+  String get lawWantsPaper => 'هذه تُكتب بورقتها.';
+
+  @override
+  String lawWroteBy(String who) {
+    return 'كتبه $who';
+  }
+
+  @override
+  String get lawTwinTitle => 'مثله مكتوب';
+
+  @override
+  String get lawTwinGo => 'اكتبه على أي حال';
+
+  @override
+  String get lawPaid => 'مدفوع';
+
+  @override
+  String get lawOwed => 'لم يُدفع';
+
+  @override
+  String lawPart(String left) {
+    return 'دُفع بعضه، وبقي $left';
+  }
+
+  @override
+  String get lawWord => 'مكتوب بلا مستند';
+
+  @override
+  String get lawUnseen => 'مستنده محجوب عنك';
+
+  @override
+  String get lawVoid => 'لا يُحسب';
+
+  @override
+  String get lawStateUnknown => 'حاله غير معروفة';
+
+  @override
+  String lawPaperNo(String no) {
+    return 'المستند $no';
+  }
+
+  @override
+  String get lawOpenPaper => 'افتح المستند';
+
+  @override
+  String get lawAbout => 'عن القضية';
+
+  @override
+  String get lawContested => 'ما اعتُرض به عليها';
+
+  @override
+  String get lawAboutUnknown =>
+      'لم يُكتب على أي قضية هذا الاعتراض أو الاستئناف.';
+
+  @override
+  String get lawCosts => 'الكلفة';
+
+  @override
+  String get lawCostsHidden => 'مبالغ القضية محجوبة عنك.';
+
+  @override
+  String get lawCostsNone => 'لا كلفة مكتوبة بعد.';
+
+  @override
+  String lawPaidIn(String currency) {
+    return 'المدفوع بـ$currency';
+  }
+
+  @override
+  String lawOwedNote(String amount) {
+    return 'لم يُدفع: $amount';
+  }
+
+  @override
+  String lawCostsUnseen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n سطور مستنداتها محجوبة عنك، ولم تدخل المجموع.',
+      two: 'سطران مستنداهما محجوبان عنك، ولم يدخلا المجموع.',
+      one: 'سطر واحد مستنده محجوب عنك، ولم يدخل المجموع.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lawCostsVoid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n سطور لا تُحسب.',
+      two: 'سطران لا يُحسبان.',
+      one: 'سطر واحد لا يُحسب.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawCostAdd => 'أضف كلفة';
+
+  @override
+  String get lawCostRemove => 'أخرجها من الكلفة';
+
+  @override
+  String get lawCostPaper => 'وصل مستندها';
+
+  @override
+  String get lawCostKind => 'نوع الكلفة';
+
+  @override
+  String get lawCostDenied => 'يكتب كلفة القضية من يعدّلها.';
+
+  @override
+  String get lawNoPapers => 'لا مستند مالياً يُختار الآن.';
+
+  @override
+  String get lawByPaper => 'من مستند';
+
+  @override
+  String get lawByWord => 'بلا مستند';
+
+  @override
+  String get lawPaper => 'المستند المالي';
+
+  @override
+  String get lawAmount => 'المبلغ';
+
+  @override
+  String lawAmountIn(String currency) {
+    return 'المبلغ بـ$currency';
+  }
+
+  @override
+  String get lawCurrency => 'العملة';
+
+  @override
+  String get lawPaidOn => 'يوم الدفع';
+
+  @override
+  String get lawActHead => 'اعتماد المحضر';
+
+  @override
+  String get lawActHidden => 'حال المحضر محجوبة عنك.';
+
+  @override
+  String get lawActDraft => 'مسودة لم تُعتمد';
+
+  @override
+  String get lawActApproved => 'معتمد';
+
+  @override
+  String get lawActCancelled => 'ملغى';
+
+  @override
+  String get lawActRefused => 'رُدّ الطلب الأخير';
+
+  @override
+  String get lawActBlind =>
+      'حُجب عنك بعض المحضر، فلا تعتمده ولا يُقال ما ينقصه.';
+
+  @override
+  String get lawActLacks => 'ينقصه';
+
+  @override
+  String get lawActPaper => 'ورقة المحضر';
+
+  @override
+  String lawApprovedBy(String who) {
+    return 'اعتمده $who';
+  }
+
+  @override
+  String lawCancelledBy(String who) {
+    return 'ألغاه $who';
+  }
+
+  @override
+  String lawRefusedBy(String who) {
+    return 'ردّ الطلب $who';
+  }
+
+  @override
+  String get lawWaitsApprove => 'طُلب اعتماده';
+
+  @override
+  String get lawWaitsCancel => 'طُلب إلغاؤه';
+
+  @override
+  String lawAskedBy(String who) {
+    return 'طلبه $who';
+  }
+
+  @override
+  String get lawWaitsStale =>
+      'تغيّر المحضر بعد الطلب، فلا يُحسم. يُطلب من جديد.';
+
+  @override
+  String get lawApprove => 'اعتمد المحضر';
+
+  @override
+  String get lawApproveCancel => 'اعتمد الإلغاء';
+
+  @override
+  String get lawAsk => 'اطلب الاعتماد';
+
+  @override
+  String get lawAskCancel => 'اطلب الإلغاء';
+
+  @override
+  String get lawRests => 'لا يُلغى ما دام عليه';
+
+  @override
+  String lawActWrites(String what) {
+    return 'اكتب في ملف الكيان: $what';
+  }
+
+  @override
+  String get lawDividend => 'توزيع الأرباح';
+
+  @override
+  String get lawDividendHidden => 'أرباح المحضر محجوبة عنك.';
+
+  @override
+  String get lawDivTotal => 'ما وُزّع';
+
+  @override
+  String get lawDivLeft => 'الباقي';
+
+  @override
+  String get lawDivOver => 'زاد عن النصيب';
+
+  @override
+  String get lawDivDue => 'النصيب';
+
+  @override
+  String get lawDivLoose => 'دُفع ولا يُعرف لمن';
+
+  @override
+  String get lawDivLooseNote => 'لا تُكتب دفعة بعده حتى يُقال لمن هو.';
+
+  @override
+  String lawDivUnseen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دفعات مستنداتها محجوبة عنك، فلا يُعرف كم بقي.',
+      two: 'دفعتان مستنداهما محجوبان عنك، فلا يُعرف كم بقي.',
+      one: 'دفعة واحدة مستندها محجوب عنك، فلا يُعرف كم بقي.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawPayments => 'الدفعات';
+
+  @override
+  String get lawPay => 'اكتب دفعة';
+
+  @override
+  String get lawPayDenied => 'لا تُكتب دفعة على هذا المحضر الآن.';
+
+  @override
+  String get lawPayTo => 'المالك';
+
+  @override
+  String get lawPayRef => 'رقم التحويل أو الشيك (لازم)';
+
+  @override
+  String lawPayRefIs(String ref) {
+    return 'رقم التحويل $ref';
+  }
+
+  @override
+  String get lawPayUnknown => 'صاحبها غير معروف';
+
+  @override
+  String get lawPayLoose => 'لا يُعرف لمن هي من ملّاك يوم القرار.';
+
+  @override
+  String get lawPayNotOwner => 'ليست لأحد من ملّاك يوم القرار.';
+
+  @override
+  String get lawPayByName =>
+      'تتبعه باسمه فقط: تغيّرت حصته بعدها ولا رقم هوية يثبتها.';
+
+  @override
+  String lawSaidBy(String who) {
+    return 'قال لمن هي $who';
+  }
+
+  @override
+  String get lawSaidSome => 'قيل لمن هي';
+
+  @override
+  String lawLeft(String amount) {
+    return 'بقي $amount';
+  }
+
+  @override
+  String get lawUnpay => 'أزل الدفعة';
+
+  @override
+  String get lawWhose => 'لمن هذه الدفعة';
+
+  @override
+  String get lawWhoseNone => 'ليست لأحد منهم';
+
+  @override
+  String get lawWhoseWhy => 'كيف عُرف لمن هي';
+
+  @override
+  String get lawReply => 'الرد';
+
+  @override
+  String get lawLetterHidden => 'حال المراسلة محجوبة عنك.';
+
+  @override
+  String lawReplyLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'تأخر $n يوماً',
+      few: 'تأخر $n أيام',
+      two: 'تأخر يومين',
+      one: 'تأخر يوماً',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawMoreReplies => 'ردود أخرى';
+
+  @override
+  String get lawDrafts => 'ردود لم تُرسل';
+
+  @override
+  String get lawLetterAbout => 'ردّ على';
+
+  @override
+  String get lawReplyWaits => 'تنتظر رداً يُسجَّل أنه أُرسل.';
+
+  @override
+  String get lawReplyWrite => 'اكتب الرد';
+
+  @override
+  String get lawPrivilege => 'السرية المهنية';
+
+  @override
+  String get lawPrivileged => 'سرية مهنياً';
+
+  @override
+  String get lawPrivilegeOff => 'ليست سرية مهنياً';
+
+  @override
+  String get lawPrivilegedMeans => 'لا يعرف بها إلا حامل إذنها.';
+
+  @override
+  String get lawWithDocument =>
+      'سريتها من الوثيقة التي هي ملفها، فتُرفع عن الوثيقة.';
+
+  @override
+  String get lawMark => 'ضع السرية المهنية';
+
+  @override
+  String get lawMarkWhy => 'عمَّ هذه الورقة، ومع أي محامٍ';
+
+  @override
+  String get lawMarkNote => 'بعدها لا يراها إلا حامل إذنها.';
+
+  @override
+  String get lawMarkCase => 'عن أي قضية';
+
+  @override
+  String get lawMarkNoCase => 'ليست عن قضية';
+
+  @override
+  String get lawLift => 'ارفع السرية';
+
+  @override
+  String get lawLiftNote => 'بعدها يراها كل من يرى سجلها.';
+
+  @override
+  String get lawSame => 'الملف نفسه في مكان آخر';
+
+  @override
+  String get lawSameNote => 'وهناك بلا سرية: يفتحه من يصله.';
+
+  @override
+  String lawSameUnseen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'و$n أماكن محجوبة عنك',
+      two: 'ومكانان محجوبان عنك',
+      one: 'ومكان آخر محجوب عنك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lawPanelFailed(String why) {
+    return 'تعذر تحديث الملف القانوني. $why';
+  }
+
+  @override
+  String get pickSearch => 'ابحث';
+
+  @override
+  String get pickNone => 'لا نتيجة.';
+
+  @override
+  String get errStepUpDeclined => 'لم تؤكَّد هويتك، فلم يُنفَّذ شيء.';
+
+  @override
+  String get lawDiffers => 'مختلف';
+
+  @override
+  String get lawGiveFromHint => 'بلا يوم: يبدأ اليوم.';
+
+  @override
+  String lawSomeOf(int n, int total) {
+    return 'يظهر $n من $total';
+  }
+
+  @override
+  String get closeNothingLeft => 'أُقفل حتى أمس، فلا يوم يُقفل الآن.';
 }

@@ -23,6 +23,7 @@ import '../modules/faces.g.dart';
 import '../modules/module_repository.dart';
 import '../modules/module_schema.dart';
 import '../modules/record_view.dart';
+import '../law/law_panels.dart';
 import '../ops/compliance_screens.dart' show JudgedPanel;
 import '../ops/workforce_screens.dart';
 import 'field_display.dart';
@@ -541,6 +542,8 @@ class _FieldsTabState extends State<_FieldsTab>
         ),
       if (JudgedPanel.modules.contains(v.module))
         JudgedPanel(v.module, v.rec.id),
+      if (LawPanel.modules.contains(v.module))
+        LawPanel(v.module, v.rec.id, of: v.rec, onChanged: widget.onChanged),
       if (at >= 0 && stages.length > 1) ...[
         SectionHead(l.recordStage),
         Panel(

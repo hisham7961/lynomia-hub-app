@@ -30,6 +30,9 @@ String describeError(BuildContext context, Object error) {
     ApiErrorCode.sessionRevoked => l.sessionRevoked,
     ApiErrorCode.serviceUnavailable => l.serverUnavailable,
     ApiErrorCode.incompleteReply => l.errIncomplete,
+    // عاد عن تأكيد هويته. وما تستوفيه سياسة على الويب له جملة الخادم.
+    ApiErrorCode.stepUpRequired when error.policy == null =>
+      l.errStepUpDeclined,
     ApiErrorCode.businessRuleViolation ||
     ApiErrorCode.conflict ||
     ApiErrorCode.versionConflict ||
@@ -228,6 +231,14 @@ class LoadViewState<T> extends State<LoadView<T>> {
     reload();
   }
 
+  /// المعروض سبقه فعل: قراءة تفشل بعده تُسقطه، فلا يُقرَّر على ما قد حُسم.
+  bool _acted = false;
+
+  Future<void> reloadActed() {
+    _acted = true;
+    return reload();
+  }
+
   Future<void> reload() async {
     final gen = ++_gen;
     if (_error != null) setState(() => _error = null);
@@ -238,10 +249,16 @@ class LoadViewState<T> extends State<LoadView<T>> {
         widget.onShown?.call(v);
         _value = v;
         _has = true;
+        _acted = false;
         _at = DateTime.now();
       });
     } on Object catch (e) {
-      if (mounted && gen == _gen) setState(() => _error = e);
+      if (mounted && gen == _gen) {
+        setState(() {
+          _error = e;
+          if (_acted) _has = false;
+        });
+      }
     }
   }
 

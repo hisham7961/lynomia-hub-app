@@ -225,7 +225,7 @@ void main() {
       'POST files/attach',
       'DELETE ask/threads',
       'GET files/*/stream',
-      // شاشات في الويب بعد v1.5.0: قائمتها في docs/mobile-feature-coverage.md،
+      // شاشات في الويب بعد v1.6.0: قائمتها في docs/mobile-feature-coverage.md،
       // وإشعارها يقول إنها في الويب.
       'GET ops/brief',
       'POST ops/brief',

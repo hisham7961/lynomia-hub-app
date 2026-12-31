@@ -24,9 +24,8 @@ class Saved {
 
 final _id = RegExp(r'[0-9a-f]{8}-[0-9a-f-]{27}');
 
-/// ردود خادم v2.639.0 كما ردها في حزمة اختباراته هو.
-final List<Saved> old2639 = [
-  for (final l in File('test/fixtures/v2639.jsonl').readAsLinesSync())
+List<Saved> _saved(String file) => [
+  for (final l in File('test/fixtures/$file.jsonl').readAsLinesSync())
     if (jsonDecode(l) case final Map<String, dynamic> r)
       Saved(
         r['p'] as String,
@@ -35,6 +34,12 @@ final List<Saved> old2639 = [
         r['b'] as Map<String, dynamic>,
       ),
 ];
+
+/// ردود خادم v2.639.0 كما ردها في حزمة اختباراته هو.
+final old2639 = _saved('v2639');
+
+/// وردود v2.652.0 لما جدّ فيه: الملف القانوني والشاشات المالية.
+final new2652 = _saved('v2652');
 
 /// الشاشة التي تقرأ [path]، أو لا شيء حين لا شاشة له وحده.
 String? screenOf(String path, String query) {
@@ -46,6 +51,9 @@ String? screenOf(String path, String query) {
     ['inventory', 'sessions', final id] => '/inventory/$id',
     ['ops', 'compliance', 'risks'] => null,
     ['ops', 'overview'] => '/domains',
+    ['ops', 'law', 'entities', 'new'] => '/ops/law/new',
+    ['ops', 'law', final m && ('acts' || 'cases' || 'letters'), final id] =>
+      '/r/$m/$id',
     ['ops', ...] => '/$path$q',
     ['notifications'] || ['prefs'] => '/notifications',
     ['auth', 'sessions'] => '/account/sessions',
@@ -79,6 +87,21 @@ http.Response _reply(int status, Object body) => http.Response.bytes(
   headers: {'content-type': 'application/json; charset=utf-8'},
 );
 
+/// خادم يرد على كل قراءة بما حُفظ لمسارها، أو لمسار مثله.
+ScriptHandler answersOf(List<Saved> server) => (r) {
+  if (r.method != 'GET') return apiError('RESOURCE_NOT_FOUND', 404);
+  final path = r.apiPath, shape = path.replaceAll(_id, '*');
+  Saved? near;
+  for (final s in server) {
+    if (s.status != 200) continue;
+    if (s.path == path) return _reply(200, s.body);
+    if (s.path.replaceAll(_id, '*') == shape) near ??= s;
+  }
+  return near == null
+      ? apiError('RESOURCE_NOT_FOUND', 404, message: 'وحدة غير معروفة')
+      : _reply(200, near.body);
+};
+
 /// شاشة مفتوحة على [main] و[server] لما عداه، يُعاد فتحها بكل جسم.
 class Sweep {
   Sweep._(this._tester, this._h, this._path, this.screen);
@@ -93,20 +116,6 @@ class Sweep {
     Saved main,
     List<Saved> server,
   ) async {
-    http.Response other(RecordedRequest r) {
-      if (r.method != 'GET') return apiError('RESOURCE_NOT_FOUND', 404);
-      final path = r.apiPath, shape = path.replaceAll(_id, '*');
-      Saved? near;
-      for (final s in server) {
-        if (s.status != 200) continue;
-        if (s.path == path) return _reply(200, s.body);
-        if (s.path.replaceAll(_id, '*') == shape) near ??= s;
-      }
-      return near == null
-          ? apiError('RESOURCE_NOT_FOUND', 404, message: 'وحدة غير معروفة')
-          : _reply(200, near.body);
-    }
-
     final h = await openAt(
       tester,
       '/account/diagnostics',
@@ -115,7 +124,7 @@ class Sweep {
           t.routes.remove('GET $k');
         }
         t
-          ..fallback = other
+          ..fallback = answersOf(server)
           ..on('GET ${main.path}', (_) => _reply(main.status, main.body));
       },
     );

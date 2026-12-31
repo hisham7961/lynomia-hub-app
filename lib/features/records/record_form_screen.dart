@@ -20,12 +20,20 @@ import '../modules/module_schema.dart';
 import 'field_editors.dart';
 
 class RecordFormScreen extends StatefulWidget {
-  const RecordFormScreen({super.key, required this.module, this.recordId});
+  const RecordFormScreen({
+    super.key,
+    required this.module,
+    this.recordId,
+    this.initial = const {},
+  });
 
   final String module;
 
   /// null = إنشاء.
   final String? recordId;
+
+  /// قيم يبدأ بها سجل جديد. ومن لا يكتب حقلاً لا يُملأ له.
+  final Map<String, dynamic> initial;
 
   @override
   State<RecordFormScreen> createState() => _RecordFormScreenState();
@@ -73,6 +81,12 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
         if (existing != null && schema != null) {
           for (final f in schema.fields) {
             _values[f.key] = existing[f.key];
+          }
+        } else if (schema != null) {
+          for (final f in schema.fields) {
+            if (!f.readonly && widget.initial[f.key] != null) {
+              _values[f.key] = widget.initial[f.key];
+            }
           }
         }
         _loading = false;

@@ -88,7 +88,9 @@ class WritingPage extends StatefulWidget {
     super.key,
     required this.title,
     required this.load,
+    this.onShown,
     required this.allowed,
+    this.ready,
     required this.denied,
     required this.fields,
     required this.action,
@@ -99,7 +101,13 @@ class WritingPage extends StatefulWidget {
 
   final String title, denied, action;
   final Future<J> Function() load;
+
+  /// قبل رسم ما وصل: قيم الحقول تبدأ منه.
+  final ValueChanged<J>? onShown;
   final bool Function(J d) allowed;
+
+  /// ما يُحفظ الآن: بغيره تبقى الحقول ويغيب الحفظ، والسبب بينها.
+  final bool Function(J d)? ready;
   final List<Widget> Function(BuildContext context, J d) fields;
   final bool dirty, saving;
   final ValueChanged<J> onSave;
@@ -115,12 +123,6 @@ class WritingPageState extends State<WritingPage> {
   /// الحال من جديد: ما كُتب يبقى، والحفظ يغيب إن سُحب الحق.
   Future<void> reload() async => _view.currentState?.reload();
 
-  Future<J> _load() async {
-    final d = await widget.load();
-    if (mounted) setState(() => _d = d);
-    return d;
-  }
-
   @override
   Widget build(BuildContext context) {
     final d = _d;
@@ -128,7 +130,8 @@ class WritingPageState extends State<WritingPage> {
       dirty: widget.dirty,
       child: Scaffold(
         appBar: AppBar(title: BarTitle(widget.title)),
-        bottomNavigationBar: d != null && widget.allowed(d)
+        bottomNavigationBar:
+            d != null && widget.allowed(d) && (widget.ready?.call(d) ?? true)
             ? SaveBar(
                 widget.action,
                 saving: widget.saving,
@@ -137,7 +140,12 @@ class WritingPageState extends State<WritingPage> {
             : null,
         body: LoadView<J>(
           key: _view,
-          load: _load,
+          load: widget.load,
+          // ما يُحفظ هو المعروض: رد متأخر سقط لا يُحفظ منه شيء.
+          onShown: (d) {
+            widget.onShown?.call(d);
+            setState(() => _d = d);
+          },
           builder: (context, d, _) => widget.allowed(d)
               // حقولها كلها حية ولو خرجت من الشاشة: التركيز يصل إلى حقل فيه خطأ.
               ? SingleChildScrollView(

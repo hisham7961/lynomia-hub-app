@@ -24,7 +24,13 @@ import '../../features/messages/messages_screens.dart';
 import '../../features/modules/module_list_screen.dart';
 import '../../features/my_work/my_work_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
+import '../../features/law/law_forms.dart';
+import '../../features/law/law_panels.dart';
+import '../../features/law/law_screens.dart';
+import '../../features/ops/books_audit_screens.dart';
 import '../../features/ops/books_screens.dart';
+import '../../features/ops/changes_screens.dart';
+import '../../features/ops/finance_screens.dart';
 import '../../features/ops/compliance_screens.dart';
 import '../../features/ops/continuity_screens.dart';
 import '../../features/ops/customers_screens.dart';
@@ -309,8 +315,14 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
       routes: [
         GoRoute(
           path: 'new',
-          builder: (context, state) =>
-              RecordFormScreen(module: state.pathParameters['module']!),
+          builder: (context, state) => RecordFormScreen(
+            module: state.pathParameters['module']!,
+            // قيم يبدأ بها نموذج جديد، كما أرسلها الخادم.
+            initial: switch (state.extra) {
+              final Map<String, dynamic> m => m,
+              _ => const {},
+            },
+          ),
         ),
         // الرابط العميق القانوني `/m/{module}/{id}[/{action}]`.
         GoRoute(path: ':id', redirect: _canonical),
@@ -405,6 +417,23 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           ),
         ),
         GoRoute(
+          path: 'kinds',
+          builder: (context, state) =>
+              BooksKindsScreen(initial: state.uri.queryParameters),
+        ),
+        GoRoute(
+          path: 'audit',
+          builder: (context, state) =>
+              BooksAuditScreen(initial: state.uri.queryParameters),
+          routes: [
+            GoRoute(
+              path: ':id',
+              builder: (context, state) =>
+                  BooksFindingScreen(id: state.pathParameters['id']!),
+            ),
+          ],
+        ),
+        GoRoute(
           path: 'aging',
           builder: (context, state) =>
               BooksAgingScreen(initial: state.uri.queryParameters),
@@ -418,6 +447,102 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           path: 'receipts',
           builder: (context, state) =>
               BooksReceiptsScreen(query: state.uri.queryParameters),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/sources',
+      builder: (context, state) =>
+          SourcesScreen(initial: state.uri.queryParameters),
+      routes: [
+        GoRoute(
+          path: 'months',
+          builder: (context, state) =>
+              SourceMonthsScreen(query: state.uri.queryParameters),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/changes',
+      builder: (context, state) =>
+          ChangesScreen(initial: state.uri.queryParameters),
+      routes: [
+        GoRoute(
+          path: 'one',
+          builder: (context, state) =>
+              ChangeScreen(query: state.uri.queryParameters),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/closing',
+      builder: (context, state) =>
+          ClosingScreen(initial: state.uri.queryParameters),
+    ),
+    GoRoute(
+      path: '/ops/exchange-rates',
+      builder: (context, state) => const ExchangeRatesScreen(),
+    ),
+    GoRoute(
+      path: '/ops/law',
+      builder: (context, state) => const LawScreen(),
+      routes: [
+        GoRoute(
+          path: 'new',
+          builder: (context, state) =>
+              EntityForm(company: state.uri.queryParameters['company']),
+        ),
+        GoRoute(
+          path: 'cases/:id/cost',
+          builder: (context, state) => CaseCostForm(
+            id: state.pathParameters['id']!,
+            replaces: state.uri.queryParameters['replaces'],
+          ),
+        ),
+        GoRoute(
+          path: 'acts/:id/pay',
+          builder: (context, state) => DividendPayForm(
+            id: state.pathParameters['id']!,
+            owner: state.uri.queryParameters['owner'],
+          ),
+        ),
+        GoRoute(
+          path: 'papers/:of/:id',
+          builder: (context, state) => LawPaperScreen(
+            of: state.pathParameters['of']!,
+            id: state.pathParameters['id']!,
+          ),
+        ),
+        GoRoute(
+          path: 'companies/:id',
+          builder: (context, state) =>
+              LawCompanyScreen(id: state.pathParameters['id']!),
+          routes: _lawFile('companies'),
+        ),
+        GoRoute(
+          path: 'entities/:id',
+          builder: (context, state) => LawEntityScreen(
+            id: state.pathParameters['id']!,
+            on: state.uri.queryParameters['on'],
+          ),
+          routes: [
+            GoRoute(
+              path: 'edit',
+              builder: (context, state) =>
+                  EntityForm(id: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: 'access',
+              builder: (context, state) =>
+                  LawAccessScreen(id: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: 'give',
+              builder: (context, state) =>
+                  GrantForm(id: state.pathParameters['id']!),
+            ),
+            ..._lawFile('entities'),
+          ],
         ),
       ],
     ),
@@ -647,3 +772,20 @@ String? screenTemplate(GoRouter router) {
       : all.fullPath;
   return path.isEmpty ? null : path;
 }
+
+/// ما للكيان والشركة معاً: السجل، ونموذج الحقيقة.
+List<RouteBase> _lawFile(String of) => [
+  GoRoute(
+    path: 'log',
+    builder: (context, state) =>
+        LawLogScreen(of: of, id: state.pathParameters['id']!),
+  ),
+  GoRoute(
+    path: 'fact',
+    builder: (context, state) => FactForm(
+      of: of,
+      id: state.pathParameters['id']!,
+      query: state.uri.queryParameters,
+    ),
+  ),
+];

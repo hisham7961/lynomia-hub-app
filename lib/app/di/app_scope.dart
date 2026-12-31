@@ -40,6 +40,7 @@ import '../../features/modules/sync_scheduler.dart';
 import '../../features/notifications/notification_repository.dart';
 import '../../features/portal/portal_repository.dart';
 import '../../features/profile/prefs_repository.dart';
+import '../../features/law/law_repository.dart';
 import '../../features/ops/ops_repository.dart';
 import '../../features/workday/work_repository.dart';
 import '../../features/channels/channel_repository.dart';
@@ -97,6 +98,7 @@ class AppContainer {
     trackingSession = TrackingSession(repo: tracking, location: location);
     serverPrefs = PrefsRepository(api);
     ops = OpsRepository(api);
+    law = LawRepository(api);
     work = WorkRepository(api);
     channels = ChannelRepository(api);
     ask = AskRepository(api);
@@ -288,6 +290,7 @@ class AppContainer {
   late final TrackingSession trackingSession;
   late final PrefsRepository serverPrefs;
   late final OpsRepository ops;
+  late final LawRepository law;
   late final WorkRepository work;
   late final ChannelRepository channels;
   late final AskRepository ask;

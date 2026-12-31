@@ -3,14 +3,17 @@
 /// والقائمة من `GET attachments` — وكل ملف يحمل ما يملكه المستخدم عليه.
 library;
 
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../core/api/json.dart';
+import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/icons.dart';
@@ -43,6 +46,34 @@ class AttachmentsPanel extends StatefulWidget {
 class _AttachmentsPanelState extends State<AttachmentsPanel> {
   final _view = GlobalKey<LoadViewState<List<J>>>();
   _UploadJob? _job;
+
+  /// يضع السرية المهنية أو يرفعها. لا شيء في القائمة يقوله، فيُسأل الخادم عن أول
+  /// ملف مرة: ومن لا يملك إذنها لا يظهر له بابها.
+  bool _privilege = false;
+  bool _asked = false;
+
+  Future<List<J>> _load() async {
+    final c = context.hub;
+    final files = await c.files.forRecord(widget.module, widget.recordId);
+    if (files.isNotEmpty && !_asked) {
+      _asked = true;
+      unawaited(
+        c.law
+            .paper('attachment', files.first.str('id'))
+            .then<void>(
+              (_) => mounted ? setState(() => _privilege = true) : null,
+              onError: (Object e) {
+                // عطل لا جواب: يُسأل ثانية مع القراءة التالية.
+                _asked =
+                    e is ApiException &&
+                    (e.code == ApiErrorCode.forbidden ||
+                        e.code == ApiErrorCode.resourceNotFound);
+              },
+            ),
+      );
+    }
+    return files;
+  }
 
   Future<void> _pickAndUpload(FileOrigin from) async {
     final PickedFile? file;
@@ -144,15 +175,15 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
       Expanded(
         child: LoadView<List<J>>(
           key: _view,
-          load: () =>
-              context.hub.files.forRecord(widget.module, widget.recordId),
+          load: _load,
           emptyWhen: (f) => f.isEmpty,
           emptyMessage: context.l.filesEmpty,
           builder: (context, files, reload) => LynList(
             children: [
               AutoGrid(
                 children: [
-                  for (final f in files) _FileCard(f, onChanged: reload),
+                  for (final f in files)
+                    _FileCard(f, privilege: _privilege, onChanged: reload),
                 ],
               ),
             ],
@@ -234,9 +265,10 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
 
 /// ملف: امتداده وجهه، وحال فحصه ظاهر — والمصاب لا يُفتح.
 class _FileCard extends StatelessWidget {
-  const _FileCard(this.f, {required this.onChanged});
+  const _FileCard(this.f, {required this.privilege, required this.onChanged});
 
   final J f;
+  final bool privilege;
   final Future<void> Function() onChanged;
 
   static String _size(int b) => b >= 1048576
@@ -304,6 +336,15 @@ class _FileCard extends StatelessWidget {
               ],
             ),
           ),
+          if (privilege)
+            IconButton(
+              tooltip: l.lawPrivilege,
+              icon: const Icon(LynIcons.lock, size: 18),
+              onPressed: () async {
+                await context.push('/ops/law/papers/attachment/${f.str('id')}');
+                await onChanged();
+              },
+            ),
           if (can.b('delete'))
             IconButton(
               tooltip: l.filesDelete,

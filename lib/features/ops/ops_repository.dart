@@ -261,6 +261,95 @@ const _outlook = [
   'reach.year_end.tries',
 ];
 
+const _sources = ['parts', 'parts.*.on', 'parts.*.check', 'parts.*.gaps'];
+const _sourceMonths = [
+  'rows',
+  'rows.*.state',
+  'rows.*.source',
+  'rows.*.mirror',
+  'rows.*.diff',
+  'money',
+  'now',
+  'off',
+];
+const _rates = [
+  'day',
+  'rates',
+  'rates.*.rate',
+  'rates.*.day',
+  'rates.*.old',
+  'rates.*.source',
+  'rates.*.inverted',
+];
+const _closing = [
+  'closed_through',
+  'waiting',
+  'can',
+  'history',
+  'waiting.id',
+  'waiting.through',
+  'waiting.covers.entries',
+  'waiting.covers.documents',
+  'waiting.blockers.entries',
+  'waiting.blockers.documents',
+];
+const _kinds = [
+  'items',
+  'kinds',
+  'side',
+  'may',
+  'waiting',
+  'currency',
+  'items.*.kind',
+  'items.*.by',
+  'items.*.amount',
+  'items.*.seen',
+];
+const _finding = [
+  'id',
+  'state',
+  'seen',
+  'amount',
+  'party_hidden',
+  'decision',
+  'has_task',
+];
+final _audit = [
+  'items',
+  'state',
+  'counts',
+  'counts.waiting',
+  'counts.said',
+  'counts.gone',
+  'count',
+  'pages',
+  'names',
+  'checks',
+  'checks.*.status',
+  'checks.*.waiting',
+  'hidden',
+  for (final k in _finding) 'items.*.$k',
+];
+final _auditOne = [
+  'finding',
+  'document',
+  'document.items',
+  'document.entry',
+  'document.withheld',
+  'may_decide',
+  for (final k in _finding) 'finding.$k',
+];
+const _changes = [
+  'groups',
+  'hidden',
+  'count',
+  'groups.*.items',
+  'groups.*.items.*.state',
+  'groups.*.items.*.changes',
+  'groups.*.items.*.changes.*.facts',
+];
+const _change = ['item', 'change', 'behind', 'behind.items', 'behind.count'];
+
 class OpsRepository extends FeatureApi {
   OpsRepository(super.api);
 
@@ -305,6 +394,49 @@ class OpsRepository extends FeatureApi {
       read('ops/books/lines', q, _lines);
   Future<J> booksReceipts(Map<String, String?> q) =>
       read('ops/books/receipts', q, _receipts);
+
+  /// تصنيف حسابات المصروف والإيراد. و`seen` ما كان عليه حين قُرئ.
+  Future<J> booksKinds(Map<String, String?> q) =>
+      read('ops/books/kinds', q, _kinds);
+  Future<J> giveBooksKind(Map<String, String?> body) =>
+      write('POST', 'ops/books/kinds', body);
+
+  /// تدقيق الدفاتر: ما وجدته الفحوص، وقرار إنسان في كل ملاحظة.
+  Future<J> booksAudit(Map<String, String?> q) =>
+      read('ops/books/audit', q, _audit);
+  Future<J> booksFinding(String id) =>
+      read('ops/books/audit/$id', const {}, _auditOne);
+  Future<J> decideFinding(String id, Map<String, String?> body) =>
+      write('POST', 'ops/books/audit/$id/decision', body);
+
+  /// هل اكتمل ما استوردناه، وهل يطابق مصدره.
+  Future<J> sources(String company) =>
+      read('ops/sources', {'company': company}, _sources);
+  Future<J> sourceMonths(Map<String, String?> q) =>
+      read('ops/sources/months', q, _sourceMonths);
+
+  Future<J> exchangeRates(String day) =>
+      read('ops/exchange-rates', {'day': day}, _rates);
+
+  /// إقفال الفترات: `do` طلب أو قرار، و`id` ما قُرئ منه.
+  Future<J> closing(String company) =>
+      read('ops/closing', {'company': company}, _closing);
+  Future<J> changeClosing(Map<String, String?> body) =>
+      write('POST', 'ops/closing', body);
+
+  /// ما تغيّر في الشركة ويستحق نظرة، وما خلف كل ملاحظة.
+  Future<J> changes(String company) =>
+      read('ops/changes', {'company': company}, _changes);
+  Future<J> change(Map<String, String?> q) =>
+      read('ops/changes/one', q, _change);
+  Future<J> changesFollowUp(Map<String, String?> body) =>
+      write('POST', 'ops/changes/followup', body);
+  Future<J> rejectChangesFollowUp(String company, String what, String reason) =>
+      write('POST', 'ops/changes/followup/reject', {
+        'company': company,
+        'what': what,
+        'reason': reason,
+      });
 
   /// ما سينفد ومتى.
   Future<J> stock(Map<String, String?> q) => read('ops/stock', q, _stock);

@@ -74,6 +74,20 @@ class _DomainsScreenState extends State<DomainsScreen> {
         (LynIcons.trendingDown, l.salesTitle, l.salesAbout, '/ops/sales'),
       if (can('books'))
         (LynIcons.notebookPen, l.booksTitle, l.booksAbout, '/ops/books'),
+      if (can('books_audit'))
+        (LynIcons.scanLine, l.auditTitle, l.auditAbout, '/ops/books/audit'),
+      if (can('books_kinds'))
+        (LynIcons.listChecks, l.kindTitle, l.kindAbout, '/ops/books/kinds'),
+      if (can('closing'))
+        (LynIcons.lock, l.closeTitle, l.closeAbout, '/ops/closing'),
+      if (can('exchange_rates'))
+        (LynIcons.arrowUpDown, l.rateTitle, l.rateAbout, '/ops/exchange-rates'),
+      if (can('changes'))
+        (LynIcons.activity, l.chgTitle, l.chgAbout, '/ops/changes'),
+      if (can('sources'))
+        (LynIcons.database, l.srcTitle, l.srcAbout, '/ops/sources'),
+      if (can('law'))
+        (LynIcons.building2, l.lawTitle, l.lawAboutAll, '/ops/law'),
       if (can('stock'))
         (LynIcons.boxes, l.stockTitle, l.stockAbout, '/ops/stock'),
       if (can('customers'))
@@ -307,6 +321,11 @@ class DestinationTile extends StatelessWidget {
     'companycustomers.index': '/ops/customers',
     'strategy.index': '/ops/plans',
     'compliance.board': '/ops/compliance',
+    'law.index': '/ops/law',
+    'sources.quality': '/ops/sources',
+    'companychanges.index': '/ops/changes',
+    'closing.index': '/ops/closing',
+    'currency.rates': '/ops/exchange-rates',
     'audit.index': '/ops/activity',
     'team.index': '/ops/team',
     'approvals.index': '/approvals',

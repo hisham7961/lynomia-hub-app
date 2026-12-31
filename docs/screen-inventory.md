@@ -34,6 +34,17 @@
 | `/ops/books/statement/:kind` | القائمة سطراً سطراً | `ops/books/statement/{kind}` | كذلك | يتطلب اتصالاً | السطر ⇒ `lines` |
 | `/ops/books/aging` | الذمم وأعمارها، ثم مستنداتها | `ops/books/aging` | كذلك | يتطلب اتصالاً | الطرف ⇒ مستنداته |
 | `/ops/books/lines`, `/ops/books/receipts` | القيود والدفعات خلف الرقم | `ops/books/lines`, `receipts` | كذلك | يتطلب اتصالاً | — |
+| `/ops/books/audit`, `/ops/books/audit/:id` | ملاحظات التدقيق، والقرار فيها | `ops/books/audit…` | `access.books_audit` | يتطلب اتصالاً | الملاحظة ⇒ مستندها |
+| `/ops/books/kinds` | تصنيف حسابات المصروف والإيراد | `ops/books/kinds` | `access.books_kinds` | يتطلب اتصالاً | — |
+| `/ops/sources`, `/ops/sources/months` | هل اكتمل الاستيراد وهل يطابق أودو | `ops/sources…` | `access.sources` | يتطلب اتصالاً | المصدر ⇒ شهوره |
+| `/ops/changes`, `/ops/changes/one` | ما تغيّر ويستحق نظرة | `ops/changes…` | `access.changes` | يتطلب اتصالاً | الملاحظة ⇒ بنودها |
+| `/ops/closing` | إقفال الفترات | `ops/closing` | `access.closing` | يتطلب اتصالاً | — |
+| `/ops/exchange-rates` | أسعار الصرف المسجلة | `ops/exchange-rates` | `access.exchange_rates` | يتطلب اتصالاً | — |
+| `/ops/law` | المواعيد القريبة والكيانات | `ops/law` | `access.law` | يتطلب اتصالاً | الموعد ⇒ سجله، والكيان ⇒ ملفه |
+| `/ops/law/entities/:id` وما تحته | ملف الكيان، وكتابته، ومن يفتحه، وسجله | `ops/law/entities/{id}…` | `may` في الرد | يتطلب اتصالاً | الحقيقة ⇒ نموذجها ومصدرها |
+| `/ops/law/companies/:id` وما تحته | ملف الشركة وكيانها | `ops/law/companies/{id}…` | كذلك | يتطلب اتصالاً | الكيان ⇒ ملفه |
+| `/ops/law/cases/:id/cost`, `/ops/law/acts/:id/pay` | كلفة القضية، ودفعة الأرباح | `ops/law/cases/{id}/cost`, `ops/law/acts/{id}` | كذلك | يتطلب اتصالاً | — |
+| `/ops/law/papers/:of/:id` | السرية المهنية للورقة | `ops/law/papers/{of}/{id}` | إذن الخادم | يتطلب اتصالاً | الملف نفسه في مكان آخر |
 | `/ops/stock`, `/ops/stock/item` | ماذا سينفد ومتى، ثم حساب الصنف | `ops/stock*` | `access.stock` | يتطلب اتصالاً | المهمة ⇒ `/r/tasks/*` |
 | `/ops/customers`, `/ops/customers/list` | من توقف، والشرائح، والاشتراكات، وسبب القائمة المجهولة | `ops/customers*` | `access.customers`، والقوائم لمن يرى الأسماء | يتطلب اتصالاً | العميل ⇒ أوامره في `ops/sales/evidence` |
 | `/ops/workforce`, `/ops/workforce/:id` | الموظفون الرقميون: ما ينتظر إنساناً، والإيقاف ورفعه، وشروط كل منهم وعمله | `ops/workforce*` | `access.workforce`، و`can` لكل موظف وإيقاف | يتطلب اتصالاً | المهمة ⇒ `/ops/workforce/tasks/*` |

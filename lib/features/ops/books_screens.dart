@@ -798,6 +798,9 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
   /// القائمة المعروضة، لا ما طُلب للتو.
   String get _kind => _picks.shown['kind']!;
 
+  /// اسمها كما أرسله الخادم: قائمة أضافها بعد هذا الإصدار تُفتح باسمها.
+  String? _label;
+
   Future<void> _reload() async => _view.currentState?.reload();
 
   /// ميزانية يوم: يُنقل آخر الفترة، ويبقى أولها ما لم يتجاوزه.
@@ -836,6 +839,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
       appBar: AppBar(
         title: BarTitle(
           kinds.where((k) => k.$1 == _kind).firstOrNull?.$2 ??
+              _label ??
               l.booksStatements,
         ),
       ),
@@ -847,7 +851,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
             {...q}..remove('kind'),
           ),
         ),
-        onShown: (_) => setState(() {}),
+        onShown: (d) => setState(() => _label = d.o('statement').s('label')),
         builder: (context, d, _) {
           final s = d.o('statement'), f = d.o('filters');
           final kind = s.str('kind'); // ما وصل، لا ما طُلب للتو
@@ -857,9 +861,10 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
           return LynList(
             children: [
               FilterChips<String>(
-                items: d.m['cash_visible'] == false
-                    ? kinds.take(1).toList()
-                    : kinds,
+                items: [
+                  ...d.m['cash_visible'] == false ? kinds.take(1) : kinds,
+                  if (!kinds.any((k) => k.$1 == kind)) (kind, s.str('label')),
+                ],
                 value: _kind,
                 onChanged: (v) {
                   _picks.set({'kind': v});

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/json.dart';
+import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/icons.dart';
@@ -141,6 +142,7 @@ String labelOf(List<J> options, String key) =>
         .firstOrNull ??
     '';
 
+/// اختيار من قائمة. والطويلة (الدول، المصادر) لها بحث.
 Future<String?> pickOption(
   BuildContext context,
   String title,
@@ -148,27 +150,66 @@ Future<String?> pickOption(
 ) => showModalBottomSheet<String>(
   context: context,
   isScrollControlled: true,
-  builder: (ctx) => SafeArea(
-    child: ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(ctx).height * .7,
-      ),
-      child: ListView(
-        shrinkWrap: true,
-        padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.l),
-        children: [
-          Text(title, style: ctx.text.titleLarge),
-          const SizedBox(height: Gap.m),
-          for (final o in options)
-            LynRow(
-              title: o.str('label'),
-              onTap: () => Navigator.pop(ctx, o.str('key')),
-            ),
-        ],
-      ),
-    ),
-  ),
+  builder: (_) => _OptionSheet(title, options),
 );
+
+class _OptionSheet extends StatefulWidget {
+  const _OptionSheet(this.title, this.options);
+
+  final String title;
+  final List<J> options;
+
+  @override
+  State<_OptionSheet> createState() => _OptionSheetState();
+}
+
+class _OptionSheetState extends State<_OptionSheet> {
+  String _q = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _q.trim().toLowerCase();
+    final found = [
+      for (final o in widget.options)
+        if (o.str('label').toLowerCase().contains(q)) o,
+    ];
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * .7,
+          ),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.l),
+            children: [
+              Text(widget.title, style: context.text.titleLarge),
+              const SizedBox(height: Gap.m),
+              if (widget.options.length > 12)
+                TextField(
+                  onChanged: (v) => setState(() => _q = v),
+                  decoration: InputDecoration(
+                    hintText: context.l.pickSearch,
+                    prefixIcon: const Icon(LynIcons.search),
+                  ),
+                ),
+              for (final o in found)
+                LynRow(
+                  title: o.str('label'),
+                  titleLines: 3,
+                  onTap: () => Navigator.pop(context, o.str('key')),
+                ),
+              if (found.isEmpty) Said(context.l.pickNone),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// فترة يحددها القارئ، بمفاتيح الرابط، أو null إن عاد بلا اختيار.
 Future<Map<String, String>?> pickRange(
@@ -659,27 +700,16 @@ class FollowUp extends StatefulWidget {
   State<FollowUp> createState() => _FollowUpState();
 }
 
-class _FollowUpState extends State<FollowUp> {
-  bool _busy = false;
-
-  Future<void> _once(Future<bool> Function() op) async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    try {
-      if (await op()) await widget.reload();
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
+class _FollowUpState extends State<FollowUp> with ActsOnce {
+  @override
+  Future<void> reread() => widget.reload();
 
   /// [about] لما فُتحت له الورقة: رد شركة أخرى قد يصل وهي مفتوحة.
-  Future<void> _create(FollowUp about) => _once(() async {
+  Future<void> _create(FollowUp about) => once(() async {
     final l = context.l;
-    final input = await showModalBottomSheet<Map<String, String?>>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => _TaskSheet(about.f),
-    );
+    final input = await askTask(context, about.f.o('draft'), [
+      for (final u in about.f.l('assignees')) (u.str('id'), u.str('name')),
+    ]);
     if (input == null || !mounted) return false;
     J? r;
     final ok = await lynRun(context, () async => r = await about.create(input));
@@ -697,7 +727,7 @@ class _FollowUpState extends State<FollowUp> {
   /// سبب كُتب ولم يصل: يعود إلى خانة ما كُتب له.
   final _why = <String, String>{};
 
-  Future<void> _reject(FollowUp about) => _once(() async {
+  Future<void> _reject(FollowUp about) => once(() async {
     final l = context.l;
     final why = await lynPrompt(
       context,
@@ -749,12 +779,12 @@ class _FollowUpState extends State<FollowUp> {
           ),
           const SizedBox(height: Gap.l),
           FilledButton(
-            onPressed: _busy ? null : () => _create(widget),
+            onPressed: busy ? null : () => _create(widget),
             child: Text(proposed ? l.salesReview : l.salesCreateTask),
           ),
           if (proposed)
             TextButton(
-              onPressed: _busy ? null : () => _reject(widget),
+              onPressed: busy ? null : () => _reject(widget),
               child: Text(l.salesReject),
             ),
         ],
@@ -775,17 +805,30 @@ class _FollowUpState extends State<FollowUp> {
   }
 }
 
-class _TaskSheet extends StatefulWidget {
-  const _TaskSheet(this.f);
+/// مهمة يكتبها إنسان من [draft] (`title` · `due` · `body`): عنوانها ومن لها
+/// وموعدها، أو null إن عاد.
+Future<Map<String, String?>?> askTask(
+  BuildContext context,
+  J draft,
+  List<(String, String)> people,
+) => showModalBottomSheet<Map<String, String?>>(
+  context: context,
+  isScrollControlled: true,
+  builder: (_) => _TaskSheet(draft, people),
+);
 
-  final J f;
+class _TaskSheet extends StatefulWidget {
+  const _TaskSheet(this.draft, this.people);
+
+  final J draft;
+  final List<(String, String)> people;
 
   @override
   State<_TaskSheet> createState() => _TaskSheetState();
 }
 
 class _TaskSheetState extends State<_TaskSheet> {
-  late final J _d = widget.f.o('draft');
+  late final J _d = widget.draft;
   late final _title = TextEditingController(text: _d.str('title'));
   late DateTime _due = DateTime.tryParse(_d.str('due')) ?? DateTime.now();
   String _who = '';
@@ -834,11 +877,8 @@ class _TaskSheetState extends State<_TaskSheet> {
             decoration: InputDecoration(labelText: l.salesTaskWho),
             items: [
               DropdownMenuItem(value: '', child: Text(l.salesTaskNobody)),
-              for (final u in widget.f.l('assignees'))
-                DropdownMenuItem(
-                  value: u.str('id'),
-                  child: Text(u.str('name')),
-                ),
+              for (final (id, name) in widget.people)
+                DropdownMenuItem(value: id, child: Text(name)),
             ],
             onChanged: (v) => _who = v ?? '',
           ),
@@ -871,6 +911,123 @@ class _TaskSheetState extends State<_TaskSheet> {
       ),
     );
   }
+}
+
+/// فعل واحد حتى يعود رده، ثم يُقرأ الحال من جديد. و[once] تعيد القراءة متى
+/// أُرسل شيء، قُبل أو رُدّ: المردود قد يكون لأن غيره سبق إليه.
+mixin ActsOnce<W extends StatefulWidget> on State<W> {
+  bool busy = false;
+
+  Future<void> reread();
+
+  Future<void> once(Future<bool> Function() op) async {
+    if (busy) return;
+    setState(() => busy = true);
+    try {
+      if (await op()) await reread();
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  /// فعل بلا حقول: يُرسل ويُقال ما جرى.
+  Future<void> act(Future<Object?> Function() op, {String? done}) =>
+      once(() async {
+        await tell(op, done: done);
+        return true;
+      });
+
+  /// يُقال [done]، أو ما قاله الخادم نفسه (`said`): جملته أدق مما يُكتب هنا.
+  Future<bool> tell(Future<Object?> Function() op, {String? done}) async {
+    Object? r;
+    if (!await lynRun(context, () async => r = await op(), done: done)) {
+      return false;
+    }
+    if (r case {'said': final String said} when done == null && mounted) {
+      lynToast(context, serverText(context, said));
+    }
+    return true;
+  }
+
+  /// ما كُتب ولم يصل يعود إلى خانته.
+  final Map<String, String> _written = {};
+
+  /// فعل بسبب مكتوب. و[key] ما يخصه السبب: سبب سطر لا يظهر لسطر غيره.
+  Future<void> actWhy(
+    String key,
+    Future<Object?> Function(String why) op, {
+    required String title,
+    required String label,
+    required String action,
+    String? helper,
+    String? done,
+    int maxLength = 500,
+    int minLength = 5,
+    bool required = true,
+  }) => once(() async {
+    final why = await lynPrompt(
+      context,
+      title: title,
+      label: label,
+      action: action,
+      helper: helper,
+      initial: _written[key],
+      maxLines: 3,
+      maxLength: maxLength,
+      minLength: minLength,
+      required: required,
+    );
+    if (why == null || !mounted) return false;
+    _written[key] = why;
+    if (await tell(() => op(why), done: done)) _written.remove(key);
+    return true;
+  });
+}
+
+/// ما رُدّ من كل حقل بنصه، أو فارغ حين لا يكون الرفض من الحقول.
+Map<String, String> refusedOf(BuildContext context, ApiException e) => {
+  if (e.code == ApiErrorCode.validationFailed)
+    for (final f in e.fieldErrors.entries)
+      if (f.value.isNotEmpty) f.key: serverText(context, f.value.first),
+};
+
+/// قيمة بنوعها كما قاله الخادم. والغائبة مجهولة، لا صفر.
+String factText(BuildContext context, J f) {
+  final v = f.s('value');
+  if (v == null) return context.l.stockUnknown;
+  return switch (f.str('type')) {
+    'money' => listed(context, ['${money(v)} ${f.str('currency')}'.trim()]),
+    'percent' => ltr('$v%'),
+    'number' => money(v),
+    'day' => dayText(context, v),
+    _ => serverText(context, v),
+  };
+}
+
+/// نص تحت عنوانه داخل لوح: قاعدة، أو سبب، أو ما يُعمل.
+class Said extends StatelessWidget {
+  const Said(this.text, {super.key, this.head, this.small = false});
+
+  final String text;
+  final String? head;
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) => text.isEmpty
+      ? const SizedBox.shrink()
+      : Padding(
+          padding: const EdgeInsets.only(top: Gap.s),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (head != null) Text(head!, style: context.text.bodySmall),
+              Text(
+                serverText(context, text),
+                style: small ? context.text.bodySmall : context.text.bodyMedium,
+              ),
+            ],
+          ),
+        );
 }
 
 /// اختيارات الشاشة: ما طُلب، وما بُني عليه المعروض. فاختيار رُدّ أو انقطع لا

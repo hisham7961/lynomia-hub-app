@@ -9295,6 +9295,2148 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'وصل رد الخادم ناقصاً، فلا يُعرض منه شيء.'**
   String get errIncomplete;
+
+  /// No description provided for @srcTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر ومطابقتها'**
+  String get srcTitle;
+
+  /// No description provided for @srcAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل اكتمل ما استوردناه، وهل يطابق أودو'**
+  String get srcAbout;
+
+  /// No description provided for @srcNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مصدر مربوطاً يُعرض حاله.'**
+  String get srcNone;
+
+  /// No description provided for @srcSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات من {day}'**
+  String srcSince(String day);
+
+  /// No description provided for @srcNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآن'**
+  String get srcNow;
+
+  /// No description provided for @srcMonths.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهراً شهراً'**
+  String get srcMonths;
+
+  /// No description provided for @srcNotCompared.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُقارن بأودو بعد.'**
+  String get srcNotCompared;
+
+  /// No description provided for @srcDiffers.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{مقارنة واحدة لا تطابق} =2{مقارنتان لا تطابقان} few{{n} مقارنات لا تطابق} other{{n} مقارنة لا تطابق}}'**
+  String srcDiffers(int n);
+
+  /// No description provided for @srcMoved.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{واحدة تغيّرت أثناء المقارنة} =2{اثنتان تغيّرتا أثناء المقارنة} other{{n} تغيّرت أثناء المقارنة}}'**
+  String srcMoved(int n);
+
+  /// No description provided for @srcFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{واحدة تعذّرت} =2{اثنتان تعذّرتا} other{{n} تعذّرت}}'**
+  String srcFailed(int n);
+
+  /// No description provided for @srcAgrees.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{واحدة تطابق} =2{اثنتان تطابقان} other{{n} تطابق}}'**
+  String srcAgrees(int n);
+
+  /// No description provided for @srcAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'قورن {at}'**
+  String srcAt(String at);
+
+  /// No description provided for @srcFigure.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم'**
+  String get srcFigure;
+
+  /// No description provided for @srcTheirs.
+  ///
+  /// In ar, this message translates to:
+  /// **'في أودو'**
+  String get srcTheirs;
+
+  /// No description provided for @srcOurs.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندنا'**
+  String get srcOurs;
+
+  /// No description provided for @srcDiff.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرق'**
+  String get srcDiff;
+
+  /// No description provided for @rateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسعار الصرف'**
+  String get rateTitle;
+
+  /// No description provided for @rateAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر سعر مسجل لكل عملة ومن نشره'**
+  String get rateAbout;
+
+  /// No description provided for @rateOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر {day}'**
+  String rateOn(String day);
+
+  /// No description provided for @rateNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا سعر مسجلاً حتى هذا اليوم.'**
+  String get rateNone;
+
+  /// No description provided for @rateWhere.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسعار تُكتب من Hub على الويب.'**
+  String get rateWhere;
+
+  /// No description provided for @rateSays.
+  ///
+  /// In ar, this message translates to:
+  /// **'1 {from} = {rate} {to}'**
+  String rateSays(String from, String rate, String to);
+
+  /// No description provided for @rateNoSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب من نشره'**
+  String get rateNoSource;
+
+  /// No description provided for @rateInverted.
+  ///
+  /// In ar, this message translates to:
+  /// **'محسوب من السعر المعكوس'**
+  String get rateInverted;
+
+  /// No description provided for @rateOld.
+  ///
+  /// In ar, this message translates to:
+  /// **'مضى عليه أكثر من 31 يوماً، فلا تُحوَّل به المبيعات ولا الدفاتر.'**
+  String get rateOld;
+
+  /// No description provided for @closeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقفال الفترات'**
+  String get closeTitle;
+
+  /// No description provided for @closeAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى متى أُقفلت الدفاتر، ومن طلب ومن اعتمد'**
+  String get closeAbout;
+
+  /// No description provided for @closeOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا فترة مقفلة'**
+  String get closeOpen;
+
+  /// No description provided for @closeThrough.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفاتر مقفلة حتى {day}'**
+  String closeThrough(String day);
+
+  /// No description provided for @closeMeans.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما كان تاريخه في فترة مقفلة لا يُكتب ولا يُعدَّل ولا يُحذف.'**
+  String get closeMeans;
+
+  /// No description provided for @closeAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب الإقفال'**
+  String get closeAsk;
+
+  /// No description provided for @closeDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر يوم يُقفل'**
+  String get closeDay;
+
+  /// No description provided for @closeAskThrough.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقفال الدفاتر حتى {day}'**
+  String closeAskThrough(String day);
+
+  /// No description provided for @closeNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة (اختيارية)'**
+  String get closeNote;
+
+  /// No description provided for @closeAsked.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسل الطلب، ويعتمده غيرك.'**
+  String get closeAsked;
+
+  /// No description provided for @closeWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب ينتظر القرار'**
+  String get closeWaiting;
+
+  /// No description provided for @closeEntries.
+  ///
+  /// In ar, this message translates to:
+  /// **'القيود في هذه الفترة'**
+  String get closeEntries;
+
+  /// No description provided for @closeDocuments.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات في هذه الفترة'**
+  String get closeDocuments;
+
+  /// No description provided for @closeBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الفترة مسودات تمنع الإقفال. القيود: {entries}، المستندات: {documents}.'**
+  String closeBlocked(int entries, int documents);
+
+  /// No description provided for @closeApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتمد الإقفال'**
+  String get closeApprove;
+
+  /// No description provided for @closeApproveThrough.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُقفل الدفاتر حتى {day}؟'**
+  String closeApproveThrough(String day);
+
+  /// No description provided for @closeApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُقفلت الفترة.'**
+  String get closeApproved;
+
+  /// No description provided for @closeRefuse.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفض الطلب'**
+  String get closeRefuse;
+
+  /// No description provided for @closeRefused.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفض الطلب.'**
+  String get closeRefused;
+
+  /// No description provided for @closeWithdraw.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسحب طلبي'**
+  String get closeWithdraw;
+
+  /// No description provided for @closeWithdrawn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُحب الطلب.'**
+  String get closeWithdrawn;
+
+  /// No description provided for @closeReopen.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد فتح الفترة'**
+  String get closeReopen;
+
+  /// No description provided for @closeReopenThrough.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة فتح ما أُقفل حتى {day}'**
+  String closeReopenThrough(String day);
+
+  /// No description provided for @closeReopened.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُعيد فتح الفترة.'**
+  String get closeReopened;
+
+  /// No description provided for @closeHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما سبق'**
+  String get closeHistory;
+
+  /// No description provided for @closeBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلب'**
+  String get closeBy;
+
+  /// No description provided for @closeDecided.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرار'**
+  String get closeDecided;
+
+  /// No description provided for @closeOpened.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الفتح'**
+  String get closeOpened;
+
+  /// No description provided for @kindTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصنيف الحسابات'**
+  String get kindTitle;
+
+  /// No description provided for @kindAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع كل مصروف وإيراد، وما لم يُصنَّف بعد'**
+  String get kindAbout;
+
+  /// No description provided for @kindNoList.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصنيف الحسابات غير متاح الآن'**
+  String get kindNoList;
+
+  /// No description provided for @kindAllDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الحسابات مصنّفة'**
+  String get kindAllDone;
+
+  /// No description provided for @kindWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{حساب واحد ينتظر تصنيفه} =2{حسابان ينتظران تصنيفهما} few{{n} حسابات تنتظر تصنيفها} many{{n} حساباً ينتظر تصنيفه} other{{n} حساب ينتظر تصنيفه}}'**
+  String kindWaiting(int n);
+
+  /// No description provided for @kindPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبالغ من {from} إلى {to}'**
+  String kindPeriod(String from, String to);
+
+  /// No description provided for @kindReadOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصنّفها من يحرّر القيود.'**
+  String get kindReadOnly;
+
+  /// No description provided for @kindEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا حساب تحرّك في هذه الفترة.'**
+  String get kindEmpty;
+
+  /// No description provided for @kindNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا تصنيف'**
+  String get kindNone;
+
+  /// No description provided for @kindStated.
+  ///
+  /// In ar, this message translates to:
+  /// **'من نوع الحساب في أودو'**
+  String get kindStated;
+
+  /// No description provided for @kindMaybe.
+  ///
+  /// In ar, this message translates to:
+  /// **'قد يكون: {kind}. {why}'**
+  String kindMaybe(String kind, String why);
+
+  /// No description provided for @kindSuggested.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind} (مقترح)'**
+  String kindSuggested(String kind);
+
+  /// No description provided for @kindSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ التصنيف'**
+  String get kindSave;
+
+  /// No description provided for @kindSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ التصنيف.'**
+  String get kindSaved;
+
+  /// No description provided for @chgTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تغيّر'**
+  String get chgTitle;
+
+  /// No description provided for @chgAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تغيّر في الشركة ويستحق نظرة، بأرقامه'**
+  String get chgAbout;
+
+  /// No description provided for @chgOne.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفصيل الملاحظة'**
+  String get chgOne;
+
+  /// No description provided for @chgNothing.
+  ///
+  /// In ar, this message translates to:
+  /// **'نُظر فيه، ولا شيء يستحق الملاحظة.'**
+  String get chgNothing;
+
+  /// No description provided for @chgNotJudged.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحكم فيه بعد.'**
+  String get chgNotJudged;
+
+  /// No description provided for @chgOwnTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة للمراجعة'**
+  String get chgOwnTask;
+
+  /// No description provided for @chgProposed.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترحها النظام مما لوحظ. لا تُفتح مهمة حتى تعتمدها.'**
+  String get chgProposed;
+
+  /// No description provided for @chgRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفض الاقتراح.'**
+  String get chgRejected;
+
+  /// No description provided for @chgPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطة والموازنة'**
+  String get chgPlan;
+
+  /// No description provided for @chgLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفعة كبيرة إذا بلغت {amount}. الحد يكتبه المالك من الويب.'**
+  String chgLimit(String amount);
+
+  /// No description provided for @chgHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'محجوب عنك: {what}'**
+  String chgHidden(String what);
+
+  /// No description provided for @chgAgainst.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقابل: {span}'**
+  String chgAgainst(String span);
+
+  /// No description provided for @chgSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'نُبّه إليها {day}'**
+  String chgSince(String day);
+
+  /// No description provided for @chgSeenBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتابعها {who} منذ {day}'**
+  String chgSeenBy(String who, String day);
+
+  /// No description provided for @chgOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح ما خلفها'**
+  String get chgOpen;
+
+  /// No description provided for @chgGone.
+  ///
+  /// In ar, this message translates to:
+  /// **'زالت هذه الملاحظة: لم تعد تنطبق عليها القاعدة.'**
+  String get chgGone;
+
+  /// No description provided for @chgRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'القاعدة'**
+  String get chgRule;
+
+  /// No description provided for @chgBehind.
+  ///
+  /// In ar, this message translates to:
+  /// **'البنود خلفها'**
+  String get chgBehind;
+
+  /// No description provided for @chgPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر الوحدة {price}'**
+  String chgPrice(String price);
+
+  /// No description provided for @auditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدقيق الدفاتر'**
+  String get auditTitle;
+
+  /// No description provided for @auditAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما لا يتفق في السجل المستورد، والقرار فيه'**
+  String get auditAbout;
+
+  /// No description provided for @auditPartyHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطرف محجوب عنك'**
+  String get auditPartyHidden;
+
+  /// No description provided for @auditNoNames.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسماء الأطراف محجوبة عنك.'**
+  String get auditNoNames;
+
+  /// No description provided for @auditOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'فحص واحد: {check}'**
+  String auditOnly(String check);
+
+  /// No description provided for @auditNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'فُحص كل شيء، ولا ملاحظة تنتظر.'**
+  String get auditNone;
+
+  /// No description provided for @auditNoneSome.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ملاحظة تنتظر فيما فُحص. وما لم يُفحص مذكور تحت.'**
+  String get auditNoneSome;
+
+  /// No description provided for @auditNoneHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء هنا.'**
+  String get auditNoneHere;
+
+  /// No description provided for @auditPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم ينته الفحص بعد.'**
+  String get auditPending;
+
+  /// No description provided for @auditChecks.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفحوص'**
+  String get auditChecks;
+
+  /// No description provided for @auditHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'فحوص محجوبة عنك مع رصيد البنوك: {what}'**
+  String auditHidden(String what);
+
+  /// No description provided for @auditFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه ملاحظات'**
+  String get auditFound;
+
+  /// No description provided for @auditClean.
+  ///
+  /// In ar, this message translates to:
+  /// **'سليم'**
+  String get auditClean;
+
+  /// No description provided for @auditNotChecked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُفحص'**
+  String get auditNotChecked;
+
+  /// No description provided for @auditWaits.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر الفحص'**
+  String get auditWaits;
+
+  /// No description provided for @auditCheckMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'قاعدة الفحص وسنواته'**
+  String get auditCheckMore;
+
+  /// No description provided for @auditUnsure.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرينة لا حكم: قد يكون صحيحاً.'**
+  String get auditUnsure;
+
+  /// No description provided for @auditYearFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'{found} من {of} فيها ملاحظة'**
+  String auditYearFound(int found, int of);
+
+  /// No description provided for @auditYearClean.
+  ///
+  /// In ar, this message translates to:
+  /// **'{of} فُحصت، ولا ملاحظة'**
+  String auditYearClean(int of);
+
+  /// No description provided for @auditShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض ما ينتظر منه'**
+  String get auditShow;
+
+  /// No description provided for @auditOne.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظة'**
+  String get auditOne;
+
+  /// No description provided for @auditReference.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرجع'**
+  String get auditReference;
+
+  /// No description provided for @auditDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get auditDay;
+
+  /// No description provided for @auditParty.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطرف'**
+  String get auditParty;
+
+  /// No description provided for @auditGone.
+  ///
+  /// In ar, this message translates to:
+  /// **'زالت في {day}: لم تعد في السجل.'**
+  String auditGone(String day);
+
+  /// No description provided for @auditDecision.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرار'**
+  String get auditDecision;
+
+  /// No description provided for @auditUndecided.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُقل فيها شيء بعد'**
+  String get auditUndecided;
+
+  /// No description provided for @auditAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقبله كما هو'**
+  String get auditAccept;
+
+  /// No description provided for @auditAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعدها إلى الانتظار'**
+  String get auditAgain;
+
+  /// No description provided for @auditSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ القرار.'**
+  String get auditSaved;
+
+  /// No description provided for @auditNoLonger.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّر السجل بعد هذا القرار، فعادت الملاحظة إلى الانتظار.'**
+  String get auditNoLonger;
+
+  /// No description provided for @auditDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يُعمل'**
+  String get auditDo;
+
+  /// No description provided for @auditRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف وُجدت'**
+  String get auditRule;
+
+  /// No description provided for @auditLines.
+  ///
+  /// In ar, this message translates to:
+  /// **'سطور الحساب'**
+  String get auditLines;
+
+  /// No description provided for @auditDocument.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستند {name}'**
+  String auditDocument(String name);
+
+  /// No description provided for @auditWithheld.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعض المستند محجوب عنك.'**
+  String get auditWithheld;
+
+  /// No description provided for @auditItems.
+  ///
+  /// In ar, this message translates to:
+  /// **'البنود'**
+  String get auditItems;
+
+  /// No description provided for @auditQuantity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية {n}'**
+  String auditQuantity(String n);
+
+  /// No description provided for @auditEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'القيد'**
+  String get auditEntry;
+
+  /// No description provided for @auditAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get auditAccount;
+
+  /// No description provided for @auditDebit.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدين'**
+  String get auditDebit;
+
+  /// No description provided for @auditCredit.
+  ///
+  /// In ar, this message translates to:
+  /// **'دائن'**
+  String get auditCredit;
+
+  /// No description provided for @lawTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف القانوني'**
+  String get lawTitle;
+
+  /// No description provided for @lawAboutAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكيانات ومن يملكها، ومواعيد القضايا والتراخيص والمراسلات'**
+  String get lawAboutAll;
+
+  /// No description provided for @lawWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{اقتراح ربط واحد ينتظر من يتحقق منه.} =2{اقتراحا ربط ينتظران من يتحقق منهما.} few{{n} اقتراحات ربط تنتظر من يتحقق منها.} other{{n} اقتراح ربط ينتظر من يتحقق منه.}}'**
+  String lawWaiting(int n);
+
+  /// No description provided for @lawNear.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يقترب'**
+  String get lawNear;
+
+  /// No description provided for @lawNearNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا موعد قريب.'**
+  String get lawNearNone;
+
+  /// No description provided for @lawNearHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد محجوبة عنك.'**
+  String get lawNearHidden;
+
+  /// No description provided for @lawNearWithout.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تدخل هنا مواعيد ما لا تقرؤه: {what}'**
+  String lawNearWithout(String what);
+
+  /// No description provided for @lawDatesOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر لك المواعيد وحدها. ملفات الكيانات محجوبة عنك.'**
+  String get lawDatesOnly;
+
+  /// No description provided for @lawOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد {day}'**
+  String lawOn(String day);
+
+  /// No description provided for @lawWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان الموعد {day}'**
+  String lawWas(String day);
+
+  /// No description provided for @lawEntities.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكيانات'**
+  String get lawEntities;
+
+  /// No description provided for @lawEntitiesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا كيان مكتوباً بعد.'**
+  String get lawEntitiesNone;
+
+  /// No description provided for @lawCompanyState.
+  ///
+  /// In ar, this message translates to:
+  /// **'{company}: {state}'**
+  String lawCompanyState(String company, String state);
+
+  /// No description provided for @lawCompanyHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'شركة محجوبة عنك'**
+  String get lawCompanyHidden;
+
+  /// No description provided for @lawStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ ملف كيان'**
+  String get lawStart;
+
+  /// No description provided for @lawWithout.
+  ///
+  /// In ar, this message translates to:
+  /// **'شركات لا كيان لها بعد'**
+  String get lawWithout;
+
+  /// No description provided for @lawEntity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكيان'**
+  String get lawEntity;
+
+  /// No description provided for @lawAsNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'كما هو اليوم'**
+  String get lawAsNow;
+
+  /// No description provided for @lawAsWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'كما كان في {day}'**
+  String lawAsWas(String day);
+
+  /// No description provided for @lawPastNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة ليوم مضى. المواعيد والقضايا والربط حال اليوم، فلا تظهر.'**
+  String get lawPastNote;
+
+  /// No description provided for @lawToNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارجع إلى اليوم'**
+  String get lawToNow;
+
+  /// No description provided for @lawLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدأ لاحقاً'**
+  String get lawLater;
+
+  /// No description provided for @lawFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {day}'**
+  String lawFrom(String day);
+
+  /// No description provided for @lawUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى {day}'**
+  String lawUntil(String day);
+
+  /// No description provided for @lawSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: {title}'**
+  String lawSource(String title);
+
+  /// No description provided for @lawSourceHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'لها مصدر محجوب عنك'**
+  String get lawSourceHidden;
+
+  /// No description provided for @lawUnsourced.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مصدر مكتوب'**
+  String get lawUnsourced;
+
+  /// No description provided for @lawOpenSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح المصدر'**
+  String get lawOpenSource;
+
+  /// No description provided for @lawIdentity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهوية'**
+  String get lawIdentity;
+
+  /// No description provided for @lawDifferences.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختلاف مع صفحة الشركة'**
+  String get lawDifferences;
+
+  /// No description provided for @lawDifferencesNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحّح أيهما كُتب خطأً.'**
+  String get lawDifferencesNote;
+
+  /// No description provided for @lawHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الملف'**
+  String get lawHere;
+
+  /// No description provided for @lawThere.
+  ///
+  /// In ar, this message translates to:
+  /// **'في صفحة الشركة'**
+  String get lawThere;
+
+  /// No description provided for @lawNotWritten.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مكتوب'**
+  String get lawNotWritten;
+
+  /// No description provided for @lawAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف إلى الملف'**
+  String get lawAdd;
+
+  /// No description provided for @lawFact.
+  ///
+  /// In ar, this message translates to:
+  /// **'حقيقة في الملف'**
+  String get lawFact;
+
+  /// No description provided for @lawGaps.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما ينقص الملف'**
+  String get lawGaps;
+
+  /// No description provided for @lawWriteIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبه'**
+  String get lawWriteIt;
+
+  /// No description provided for @lawHasNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس له'**
+  String get lawHasNone;
+
+  /// No description provided for @lawNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات'**
+  String get lawNotes;
+
+  /// No description provided for @lawAccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'من يفتح الملف'**
+  String get lawAccess;
+
+  /// No description provided for @lawLog.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الملف'**
+  String get lawLog;
+
+  /// No description provided for @lawLogNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب شيء بعد.'**
+  String get lawLogNone;
+
+  /// No description provided for @lawDiscard.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف المسودة'**
+  String get lawDiscard;
+
+  /// No description provided for @lawDiscardBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحذف مسودة «{name}» ولا تعود.'**
+  String lawDiscardBody(String name);
+
+  /// No description provided for @lawProposal.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط ينتظر التحقق: {company}'**
+  String lawProposal(String company);
+
+  /// No description provided for @lawProposedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترحه {who}'**
+  String lawProposedBy(String who);
+
+  /// No description provided for @lawUnknownEntity.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُعرف من كتب هوية الكيان كما هي الآن.'**
+  String get lawUnknownEntity;
+
+  /// No description provided for @lawUnknownCompany.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُعرف من كتب هوية الشركة كما هي الآن.'**
+  String get lawUnknownCompany;
+
+  /// No description provided for @lawVerifyLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحققت، هما واحد'**
+  String get lawVerifyLink;
+
+  /// No description provided for @lawRefuseLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليسا واحداً'**
+  String get lawRefuseLink;
+
+  /// No description provided for @lawOwners.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملكية'**
+  String get lawOwners;
+
+  /// No description provided for @lawPrivate.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملكية وما هو خاص محجوب عنك.'**
+  String get lawPrivate;
+
+  /// No description provided for @lawShares.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحصص'**
+  String get lawShares;
+
+  /// No description provided for @lawSharesLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب مالك {left}'**
+  String lawSharesLeft(String left);
+
+  /// No description provided for @lawOpenFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح ملفه'**
+  String get lawOpenFile;
+
+  /// No description provided for @lawClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{وواحدة مغلقة} =2{واثنتان مغلقتان} other{و{n} مغلقة}}'**
+  String lawClosed(int n);
+
+  /// No description provided for @lawNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء.'**
+  String get lawNone;
+
+  /// No description provided for @lawCompanies.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشركات المرتبطة'**
+  String get lawCompanies;
+
+  /// No description provided for @lawCompaniesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُربط به شركة بعد.'**
+  String get lawCompaniesNone;
+
+  /// No description provided for @lawCompaniesHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{وشركة محجوبة عنك} =2{وشركتان محجوبتان عنك} few{و{n} شركات محجوبة عنك} other{و{n} شركة محجوبة عنك}}'**
+  String lawCompaniesHidden(int n);
+
+  /// No description provided for @lawLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترح ربط شركة'**
+  String get lawLink;
+
+  /// No description provided for @lawLinkBasis.
+  ///
+  /// In ar, this message translates to:
+  /// **'على ماذا بُني (اختياري)'**
+  String get lawLinkBasis;
+
+  /// No description provided for @lawLinkAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترح'**
+  String get lawLinkAsk;
+
+  /// No description provided for @lawUnlink.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنهِ الربط'**
+  String get lawUnlink;
+
+  /// No description provided for @lawRegistrations.
+  ///
+  /// In ar, this message translates to:
+  /// **'التراخيص والتسجيلات'**
+  String get lawRegistrations;
+
+  /// No description provided for @lawCases.
+  ///
+  /// In ar, this message translates to:
+  /// **'القضايا'**
+  String get lawCases;
+
+  /// No description provided for @lawLetters.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراسلات'**
+  String get lawLetters;
+
+  /// No description provided for @lawActs.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحاضر'**
+  String get lawActs;
+
+  /// No description provided for @lawCompany.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف الشركة'**
+  String get lawCompany;
+
+  /// No description provided for @lawCompanyWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتُرح ربطها بكيان، ولم يُتحقق منه بعد.'**
+  String get lawCompanyWaiting;
+
+  /// No description provided for @lawCompanyNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا كيان قانونياً مكتوباً لها.'**
+  String get lawCompanyNone;
+
+  /// No description provided for @lawFactsNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب شيء في ملفها بعد.'**
+  String get lawFactsNone;
+
+  /// No description provided for @lawUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{شيء واحد لا نعرفه عنه} =2{شيئان لا نعرفهما عنه} few{{n} أشياء لا نعرفها عنه} other{{n} شيئاً لا نعرفه عنه}}'**
+  String lawUnknown(int n);
+
+  /// No description provided for @lawLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه موعد فات'**
+  String get lawLate;
+
+  /// No description provided for @lawVerifiedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق منها {who}'**
+  String lawVerifiedBy(String who);
+
+  /// No description provided for @lawClosedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنهاها {who}'**
+  String lawClosedBy(String who);
+
+  /// No description provided for @lawGive.
+  ///
+  /// In ar, this message translates to:
+  /// **'امنح الوصول'**
+  String get lawGive;
+
+  /// No description provided for @lawGiveNobody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أحد يُمنح الوصول الآن.'**
+  String get lawGiveNobody;
+
+  /// No description provided for @lawGiveTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'لمن'**
+  String get lawGiveTo;
+
+  /// No description provided for @lawGiveWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا يحتاجه'**
+  String get lawGiveWhy;
+
+  /// No description provided for @lawGiveWhyMin.
+  ///
+  /// In ar, this message translates to:
+  /// **'عشرة أحرف على الأقل'**
+  String get lawGiveWhyMin;
+
+  /// No description provided for @lawGiveUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتهي في'**
+  String get lawGiveUntil;
+
+  /// No description provided for @lawGiveUntilHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا يوم يبقى حتى يُسحب.'**
+  String get lawGiveUntilHint;
+
+  /// No description provided for @lawGiveReads.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ الملف. واختر ما فوق القراءة:'**
+  String get lawGiveReads;
+
+  /// No description provided for @lawGrants.
+  ///
+  /// In ar, this message translates to:
+  /// **'من مُنح الوصول'**
+  String get lawGrants;
+
+  /// No description provided for @lawGrantsNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُمنح لأحد.'**
+  String get lawGrantsNone;
+
+  /// No description provided for @lawThrough.
+  ///
+  /// In ar, this message translates to:
+  /// **'من يفتحه بدوره'**
+  String get lawThrough;
+
+  /// No description provided for @lawThroughNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُسحب من هنا: يفتحونه لأن أدوارهم تقرأ ملفات هذه الشركات.'**
+  String get lawThroughNote;
+
+  /// No description provided for @lawTake.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسحب الوصول'**
+  String get lawTake;
+
+  /// No description provided for @lawTakeFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب الوصول من {who}'**
+  String lawTakeFrom(String who);
+
+  /// No description provided for @lawGrantOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائم'**
+  String get lawGrantOn;
+
+  /// No description provided for @lawGrantLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدأ لاحقاً'**
+  String get lawGrantLater;
+
+  /// No description provided for @lawGrantEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى'**
+  String get lawGrantEnded;
+
+  /// No description provided for @lawGrantTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُحب'**
+  String get lawGrantTaken;
+
+  /// No description provided for @lawReads.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ'**
+  String get lawReads;
+
+  /// No description provided for @lawGivenBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'منحه {who}'**
+  String lawGivenBy(String who);
+
+  /// No description provided for @lawTakenBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحبه {who}'**
+  String lawTakenBy(String who);
+
+  /// No description provided for @lawForCompany.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُقترح ربطه بـ{company}، ويتحقق منه غيرك.'**
+  String lawForCompany(String company);
+
+  /// No description provided for @lawHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي حدث'**
+  String get lawHow;
+
+  /// No description provided for @lawHowChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّر'**
+  String get lawHowChanged;
+
+  /// No description provided for @lawHowWrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان خطأً'**
+  String get lawHowWrong;
+
+  /// No description provided for @lawHowFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّر من يوم'**
+  String get lawHowFrom;
+
+  /// No description provided for @lawHowWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الخطأ الذي تصححه'**
+  String get lawHowWhy;
+
+  /// No description provided for @lawChoose.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر'**
+  String get lawChoose;
+
+  /// No description provided for @lawRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'{field} (لازم)'**
+  String lawRequired(String field);
+
+  /// No description provided for @lawFromDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'من يوم'**
+  String get lawFromDay;
+
+  /// No description provided for @lawFromHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إن لم تعرف متى بدأت فاكتب أول يوم تعرف أنها صحيحة فيه.'**
+  String get lawFromHint;
+
+  /// No description provided for @lawFromChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي الحالية في الليلة التي قبله.'**
+  String get lawFromChange;
+
+  /// No description provided for @lawToDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى يوم'**
+  String get lawToDay;
+
+  /// No description provided for @lawToHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا يوم: ما زالت قائمة.'**
+  String get lawToHint;
+
+  /// No description provided for @lawLastDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر يوم لها'**
+  String get lawLastDay;
+
+  /// No description provided for @lawSourceField.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر'**
+  String get lawSourceField;
+
+  /// No description provided for @lawSourceNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'موضعها في المصدر، أو من أين عُرفت'**
+  String get lawSourceNote;
+
+  /// No description provided for @lawWantsPaper.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه تُكتب بورقتها.'**
+  String get lawWantsPaper;
+
+  /// No description provided for @lawWroteBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتبه {who}'**
+  String lawWroteBy(String who);
+
+  /// No description provided for @lawTwinTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثله مكتوب'**
+  String get lawTwinTitle;
+
+  /// No description provided for @lawTwinGo.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبه على أي حال'**
+  String get lawTwinGo;
+
+  /// No description provided for @lawPaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدفوع'**
+  String get lawPaid;
+
+  /// No description provided for @lawOwed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُدفع'**
+  String get lawOwed;
+
+  /// No description provided for @lawPart.
+  ///
+  /// In ar, this message translates to:
+  /// **'دُفع بعضه، وبقي {left}'**
+  String lawPart(String left);
+
+  /// No description provided for @lawWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتوب بلا مستند'**
+  String get lawWord;
+
+  /// No description provided for @lawUnseen.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستنده محجوب عنك'**
+  String get lawUnseen;
+
+  /// No description provided for @lawVoid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُحسب'**
+  String get lawVoid;
+
+  /// No description provided for @lawStateUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاله غير معروفة'**
+  String get lawStateUnknown;
+
+  /// No description provided for @lawPaperNo.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستند {no}'**
+  String lawPaperNo(String no);
+
+  /// No description provided for @lawOpenPaper.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح المستند'**
+  String get lawOpenPaper;
+
+  /// No description provided for @lawAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن القضية'**
+  String get lawAbout;
+
+  /// No description provided for @lawContested.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما اعتُرض به عليها'**
+  String get lawContested;
+
+  /// No description provided for @lawAboutUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب على أي قضية هذا الاعتراض أو الاستئناف.'**
+  String get lawAboutUnknown;
+
+  /// No description provided for @lawCosts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلفة'**
+  String get lawCosts;
+
+  /// No description provided for @lawCostsHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبالغ القضية محجوبة عنك.'**
+  String get lawCostsHidden;
+
+  /// No description provided for @lawCostsNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا كلفة مكتوبة بعد.'**
+  String get lawCostsNone;
+
+  /// No description provided for @lawPaidIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدفوع بـ{currency}'**
+  String lawPaidIn(String currency);
+
+  /// No description provided for @lawOwedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُدفع: {amount}'**
+  String lawOwedNote(String amount);
+
+  /// No description provided for @lawCostsUnseen.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{سطر واحد مستنده محجوب عنك، ولم يدخل المجموع.} =2{سطران مستنداهما محجوبان عنك، ولم يدخلا المجموع.} other{{n} سطور مستنداتها محجوبة عنك، ولم تدخل المجموع.}}'**
+  String lawCostsUnseen(int n);
+
+  /// No description provided for @lawCostsVoid.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{سطر واحد لا يُحسب.} =2{سطران لا يُحسبان.} other{{n} سطور لا تُحسب.}}'**
+  String lawCostsVoid(int n);
+
+  /// No description provided for @lawCostAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف كلفة'**
+  String get lawCostAdd;
+
+  /// No description provided for @lawCostRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرجها من الكلفة'**
+  String get lawCostRemove;
+
+  /// No description provided for @lawCostPaper.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل مستندها'**
+  String get lawCostPaper;
+
+  /// No description provided for @lawCostKind.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الكلفة'**
+  String get lawCostKind;
+
+  /// No description provided for @lawCostDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'يكتب كلفة القضية من يعدّلها.'**
+  String get lawCostDenied;
+
+  /// No description provided for @lawNoPapers.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مستند مالياً يُختار الآن.'**
+  String get lawNoPapers;
+
+  /// No description provided for @lawByPaper.
+  ///
+  /// In ar, this message translates to:
+  /// **'من مستند'**
+  String get lawByPaper;
+
+  /// No description provided for @lawByWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مستند'**
+  String get lawByWord;
+
+  /// No description provided for @lawPaper.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستند المالي'**
+  String get lawPaper;
+
+  /// No description provided for @lawAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ'**
+  String get lawAmount;
+
+  /// No description provided for @lawAmountIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ بـ{currency}'**
+  String lawAmountIn(String currency);
+
+  /// No description provided for @lawCurrency.
+  ///
+  /// In ar, this message translates to:
+  /// **'العملة'**
+  String get lawCurrency;
+
+  /// No description provided for @lawPaidOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم الدفع'**
+  String get lawPaidOn;
+
+  /// No description provided for @lawActHead.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد المحضر'**
+  String get lawActHead;
+
+  /// No description provided for @lawActHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'حال المحضر محجوبة عنك.'**
+  String get lawActHidden;
+
+  /// No description provided for @lawActDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة لم تُعتمد'**
+  String get lawActDraft;
+
+  /// No description provided for @lawActApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمد'**
+  String get lawActApproved;
+
+  /// No description provided for @lawActCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى'**
+  String get lawActCancelled;
+
+  /// No description provided for @lawActRefused.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُدّ الطلب الأخير'**
+  String get lawActRefused;
+
+  /// No description provided for @lawActBlind.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُجب عنك بعض المحضر، فلا تعتمده ولا يُقال ما ينقصه.'**
+  String get lawActBlind;
+
+  /// No description provided for @lawActLacks.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينقصه'**
+  String get lawActLacks;
+
+  /// No description provided for @lawActPaper.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورقة المحضر'**
+  String get lawActPaper;
+
+  /// No description provided for @lawApprovedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتمده {who}'**
+  String lawApprovedBy(String who);
+
+  /// No description provided for @lawCancelledBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألغاه {who}'**
+  String lawCancelledBy(String who);
+
+  /// No description provided for @lawRefusedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'ردّ الطلب {who}'**
+  String lawRefusedBy(String who);
+
+  /// No description provided for @lawWaitsApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'طُلب اعتماده'**
+  String get lawWaitsApprove;
+
+  /// No description provided for @lawWaitsCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'طُلب إلغاؤه'**
+  String get lawWaitsCancel;
+
+  /// No description provided for @lawAskedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبه {who}'**
+  String lawAskedBy(String who);
+
+  /// No description provided for @lawWaitsStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّر المحضر بعد الطلب، فلا يُحسم. يُطلب من جديد.'**
+  String get lawWaitsStale;
+
+  /// No description provided for @lawApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتمد المحضر'**
+  String get lawApprove;
+
+  /// No description provided for @lawApproveCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتمد الإلغاء'**
+  String get lawApproveCancel;
+
+  /// No description provided for @lawAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب الاعتماد'**
+  String get lawAsk;
+
+  /// No description provided for @lawAskCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب الإلغاء'**
+  String get lawAskCancel;
+
+  /// No description provided for @lawRests.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُلغى ما دام عليه'**
+  String get lawRests;
+
+  /// No description provided for @lawActWrites.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب في ملف الكيان: {what}'**
+  String lawActWrites(String what);
+
+  /// No description provided for @lawDividend.
+  ///
+  /// In ar, this message translates to:
+  /// **'توزيع الأرباح'**
+  String get lawDividend;
+
+  /// No description provided for @lawDividendHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرباح المحضر محجوبة عنك.'**
+  String get lawDividendHidden;
+
+  /// No description provided for @lawDivTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما وُزّع'**
+  String get lawDivTotal;
+
+  /// No description provided for @lawDivLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'الباقي'**
+  String get lawDivLeft;
+
+  /// No description provided for @lawDivOver.
+  ///
+  /// In ar, this message translates to:
+  /// **'زاد عن النصيب'**
+  String get lawDivOver;
+
+  /// No description provided for @lawDivDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'النصيب'**
+  String get lawDivDue;
+
+  /// No description provided for @lawDivLoose.
+  ///
+  /// In ar, this message translates to:
+  /// **'دُفع ولا يُعرف لمن'**
+  String get lawDivLoose;
+
+  /// No description provided for @lawDivLooseNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تُكتب دفعة بعده حتى يُقال لمن هو.'**
+  String get lawDivLooseNote;
+
+  /// No description provided for @lawDivUnseen.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{دفعة واحدة مستندها محجوب عنك، فلا يُعرف كم بقي.} =2{دفعتان مستنداهما محجوبان عنك، فلا يُعرف كم بقي.} other{{n} دفعات مستنداتها محجوبة عنك، فلا يُعرف كم بقي.}}'**
+  String lawDivUnseen(int n);
+
+  /// No description provided for @lawPayments.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفعات'**
+  String get lawPayments;
+
+  /// No description provided for @lawPay.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب دفعة'**
+  String get lawPay;
+
+  /// No description provided for @lawPayDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تُكتب دفعة على هذا المحضر الآن.'**
+  String get lawPayDenied;
+
+  /// No description provided for @lawPayTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'المالك'**
+  String get lawPayTo;
+
+  /// No description provided for @lawPayRef.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم التحويل أو الشيك (لازم)'**
+  String get lawPayRef;
+
+  /// No description provided for @lawPayRefIs.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم التحويل {ref}'**
+  String lawPayRefIs(String ref);
+
+  /// No description provided for @lawPayUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'صاحبها غير معروف'**
+  String get lawPayUnknown;
+
+  /// No description provided for @lawPayLoose.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُعرف لمن هي من ملّاك يوم القرار.'**
+  String get lawPayLoose;
+
+  /// No description provided for @lawPayNotOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست لأحد من ملّاك يوم القرار.'**
+  String get lawPayNotOwner;
+
+  /// No description provided for @lawPayByName.
+  ///
+  /// In ar, this message translates to:
+  /// **'تتبعه باسمه فقط: تغيّرت حصته بعدها ولا رقم هوية يثبتها.'**
+  String get lawPayByName;
+
+  /// No description provided for @lawSaidBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'قال لمن هي {who}'**
+  String lawSaidBy(String who);
+
+  /// No description provided for @lawSaidSome.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيل لمن هي'**
+  String get lawSaidSome;
+
+  /// No description provided for @lawLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقي {amount}'**
+  String lawLeft(String amount);
+
+  /// No description provided for @lawUnpay.
+  ///
+  /// In ar, this message translates to:
+  /// **'أزل الدفعة'**
+  String get lawUnpay;
+
+  /// No description provided for @lawWhose.
+  ///
+  /// In ar, this message translates to:
+  /// **'لمن هذه الدفعة'**
+  String get lawWhose;
+
+  /// No description provided for @lawWhoseNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست لأحد منهم'**
+  String get lawWhoseNone;
+
+  /// No description provided for @lawWhoseWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف عُرف لمن هي'**
+  String get lawWhoseWhy;
+
+  /// No description provided for @lawReply.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرد'**
+  String get lawReply;
+
+  /// No description provided for @lawLetterHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'حال المراسلة محجوبة عنك.'**
+  String get lawLetterHidden;
+
+  /// No description provided for @lawReplyLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{تأخر يوماً} =2{تأخر يومين} few{تأخر {n} أيام} other{تأخر {n} يوماً}}'**
+  String lawReplyLate(int n);
+
+  /// No description provided for @lawMoreReplies.
+  ///
+  /// In ar, this message translates to:
+  /// **'ردود أخرى'**
+  String get lawMoreReplies;
+
+  /// No description provided for @lawDrafts.
+  ///
+  /// In ar, this message translates to:
+  /// **'ردود لم تُرسل'**
+  String get lawDrafts;
+
+  /// No description provided for @lawLetterAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ردّ على'**
+  String get lawLetterAbout;
+
+  /// No description provided for @lawReplyWaits.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتظر رداً يُسجَّل أنه أُرسل.'**
+  String get lawReplyWaits;
+
+  /// No description provided for @lawReplyWrite.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الرد'**
+  String get lawReplyWrite;
+
+  /// No description provided for @lawPrivilege.
+  ///
+  /// In ar, this message translates to:
+  /// **'السرية المهنية'**
+  String get lawPrivilege;
+
+  /// No description provided for @lawPrivileged.
+  ///
+  /// In ar, this message translates to:
+  /// **'سرية مهنياً'**
+  String get lawPrivileged;
+
+  /// No description provided for @lawPrivilegeOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست سرية مهنياً'**
+  String get lawPrivilegeOff;
+
+  /// No description provided for @lawPrivilegedMeans.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يعرف بها إلا حامل إذنها.'**
+  String get lawPrivilegedMeans;
+
+  /// No description provided for @lawWithDocument.
+  ///
+  /// In ar, this message translates to:
+  /// **'سريتها من الوثيقة التي هي ملفها، فتُرفع عن الوثيقة.'**
+  String get lawWithDocument;
+
+  /// No description provided for @lawMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضع السرية المهنية'**
+  String get lawMark;
+
+  /// No description provided for @lawMarkWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمَّ هذه الورقة، ومع أي محامٍ'**
+  String get lawMarkWhy;
+
+  /// No description provided for @lawMarkNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعدها لا يراها إلا حامل إذنها.'**
+  String get lawMarkNote;
+
+  /// No description provided for @lawMarkCase.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن أي قضية'**
+  String get lawMarkCase;
+
+  /// No description provided for @lawMarkNoCase.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست عن قضية'**
+  String get lawMarkNoCase;
+
+  /// No description provided for @lawLift.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفع السرية'**
+  String get lawLift;
+
+  /// No description provided for @lawLiftNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعدها يراها كل من يرى سجلها.'**
+  String get lawLiftNote;
+
+  /// No description provided for @lawSame.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف نفسه في مكان آخر'**
+  String get lawSame;
+
+  /// No description provided for @lawSameNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'وهناك بلا سرية: يفتحه من يصله.'**
+  String get lawSameNote;
+
+  /// No description provided for @lawSameUnseen.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{ومكان آخر محجوب عنك} =2{ومكانان محجوبان عنك} other{و{n} أماكن محجوبة عنك}}'**
+  String lawSameUnseen(int n);
+
+  /// No description provided for @lawPanelFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحديث الملف القانوني. {why}'**
+  String lawPanelFailed(String why);
+
+  /// No description provided for @pickSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث'**
+  String get pickSearch;
+
+  /// No description provided for @pickNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتيجة.'**
+  String get pickNone;
+
+  /// No description provided for @errStepUpDeclined.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تؤكَّد هويتك، فلم يُنفَّذ شيء.'**
+  String get errStepUpDeclined;
+
+  /// No description provided for @lawDiffers.
+  ///
+  /// In ar, this message translates to:
+  /// **'مختلف'**
+  String get lawDiffers;
+
+  /// No description provided for @lawGiveFromHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا يوم: يبدأ اليوم.'**
+  String get lawGiveFromHint;
+
+  /// No description provided for @lawSomeOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر {n} من {total}'**
+  String lawSomeOf(int n, int total);
+
+  /// No description provided for @closeNothingLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُقفل حتى أمس، فلا يوم يُقفل الآن.'**
+  String get closeNothingLeft;
 }
 
 class _AppLocalizationsDelegate

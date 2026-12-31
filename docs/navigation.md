@@ -19,7 +19,9 @@
   /channels(/:id) /saved /ask
   /ops/{flows,integrations,security,kpis,team,activity}
   /ops/sales(/evidence)
-  /ops/books(/statement/:kind | /aging | /lines | /receipts)
+  /ops/books(/statement/:kind | /aging | /lines | /receipts | /kinds | /audit(/:id))
+  /ops/sources(/months)، /ops/changes(/one)، /ops/closing، /ops/exchange-rates
+  /ops/law(/new | /entities/:id(/edit | /access | /give | /fact | /log) | /companies/:id(/fact | /log) | /cases/:id/cost | /acts/:id/pay | /papers/:of/:id)
   /ops/stock(/item)  /ops/customers(/list)
   /ops/workforce(/:id | /tasks/:task)
   /ops/plans(/:id(/review | /reviews/:review))

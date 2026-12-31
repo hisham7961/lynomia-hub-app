@@ -5530,4 +5530,1318 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errIncomplete =>
       'The server reply arrived incomplete, so nothing from it is shown.';
+
+  @override
+  String get srcTitle => 'Sources and matching';
+
+  @override
+  String get srcAbout => 'Whether the import is complete and matches Odoo';
+
+  @override
+  String get srcNone => 'No linked source to report on.';
+
+  @override
+  String srcSince(String day) {
+    return 'Data from $day';
+  }
+
+  @override
+  String get srcNow => 'Now';
+
+  @override
+  String get srcMonths => 'Month by month';
+
+  @override
+  String get srcNotCompared => 'Not compared with Odoo yet.';
+
+  @override
+  String srcDiffers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n comparisons do not match',
+      one: '1 comparison does not match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String srcMoved(int n) {
+    return '$n changed while comparing';
+  }
+
+  @override
+  String srcFailed(int n) {
+    return '$n could not be compared';
+  }
+
+  @override
+  String srcAgrees(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n match',
+      one: '1 matches',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String srcAt(String at) {
+    return 'Compared $at';
+  }
+
+  @override
+  String get srcFigure => 'Figure';
+
+  @override
+  String get srcTheirs => 'In Odoo';
+
+  @override
+  String get srcOurs => 'Here';
+
+  @override
+  String get srcDiff => 'Difference';
+
+  @override
+  String get rateTitle => 'Exchange rates';
+
+  @override
+  String get rateAbout =>
+      'The last recorded rate for each currency and who published it';
+
+  @override
+  String rateOn(String day) {
+    return 'Rate of $day';
+  }
+
+  @override
+  String get rateNone => 'No rate recorded up to this day.';
+
+  @override
+  String get rateWhere => 'Rates are entered in Hub on the web.';
+
+  @override
+  String rateSays(String from, String rate, String to) {
+    return '1 $from = $rate $to';
+  }
+
+  @override
+  String get rateNoSource => 'Publisher not recorded';
+
+  @override
+  String get rateInverted => 'Worked out from the reverse rate';
+
+  @override
+  String get rateOld =>
+      'More than 31 days old, so sales and books are not converted with it.';
+
+  @override
+  String get closeTitle => 'Closing periods';
+
+  @override
+  String get closeAbout =>
+      'How far the books are closed, who asked and who approved';
+
+  @override
+  String get closeOpen => 'No period is closed';
+
+  @override
+  String closeThrough(String day) {
+    return 'The books are closed through $day';
+  }
+
+  @override
+  String get closeMeans =>
+      'Nothing dated in a closed period can be added, changed or deleted.';
+
+  @override
+  String get closeAsk => 'Ask to close';
+
+  @override
+  String get closeDay => 'Last day to close';
+
+  @override
+  String closeAskThrough(String day) {
+    return 'Close the books through $day';
+  }
+
+  @override
+  String get closeNote => 'Note (optional)';
+
+  @override
+  String get closeAsked => 'Request sent. Someone else approves it.';
+
+  @override
+  String get closeWaiting => 'A request awaiting a decision';
+
+  @override
+  String get closeEntries => 'Entries in this period';
+
+  @override
+  String get closeDocuments => 'Documents in this period';
+
+  @override
+  String closeBlocked(int entries, int documents) {
+    return 'Drafts in the period prevent closing. Entries: $entries, documents: $documents.';
+  }
+
+  @override
+  String get closeApprove => 'Approve closing';
+
+  @override
+  String closeApproveThrough(String day) {
+    return 'Close the books through $day?';
+  }
+
+  @override
+  String get closeApproved => 'Period closed.';
+
+  @override
+  String get closeRefuse => 'Refuse the request';
+
+  @override
+  String get closeRefused => 'Request refused.';
+
+  @override
+  String get closeWithdraw => 'Withdraw my request';
+
+  @override
+  String get closeWithdrawn => 'Request withdrawn.';
+
+  @override
+  String get closeReopen => 'Reopen the period';
+
+  @override
+  String closeReopenThrough(String day) {
+    return 'Reopen what was closed through $day';
+  }
+
+  @override
+  String get closeReopened => 'Period reopened.';
+
+  @override
+  String get closeHistory => 'Earlier';
+
+  @override
+  String get closeBy => 'Requested';
+
+  @override
+  String get closeDecided => 'Decided';
+
+  @override
+  String get closeOpened => 'Reopened';
+
+  @override
+  String get kindTitle => 'Account kinds';
+
+  @override
+  String get kindAbout =>
+      'The kind of each expense and income account, and what is not classified yet';
+
+  @override
+  String get kindNoList => 'Account kinds are not available now';
+
+  @override
+  String get kindAllDone => 'Every account is classified';
+
+  @override
+  String kindWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n accounts await a kind',
+      one: '1 account awaits a kind',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kindPeriod(String from, String to) {
+    return 'Amounts from $from to $to';
+  }
+
+  @override
+  String get kindReadOnly => 'Those who edit entries classify them.';
+
+  @override
+  String get kindEmpty => 'No account moved in this period.';
+
+  @override
+  String get kindNone => 'Not classified';
+
+  @override
+  String get kindStated => 'From the account type in Odoo';
+
+  @override
+  String kindMaybe(String kind, String why) {
+    return 'Possibly: $kind. $why';
+  }
+
+  @override
+  String kindSuggested(String kind) {
+    return '$kind (suggested)';
+  }
+
+  @override
+  String get kindSave => 'Save the kind';
+
+  @override
+  String get kindSaved => 'Kind saved.';
+
+  @override
+  String get chgTitle => 'What changed';
+
+  @override
+  String get chgAbout =>
+      'Changes in the company worth a look, with their figures';
+
+  @override
+  String get chgOne => 'The note in detail';
+
+  @override
+  String get chgNothing => 'Checked, nothing worth noting.';
+
+  @override
+  String get chgNotJudged => 'Not judged yet.';
+
+  @override
+  String get chgOwnTask => 'A review task';
+
+  @override
+  String get chgProposed =>
+      'Suggested from what was noted. No task is opened until you approve it.';
+
+  @override
+  String get chgRejected => 'Suggestion rejected.';
+
+  @override
+  String get chgPlan => 'Plan and budget';
+
+  @override
+  String chgLimit(String amount) {
+    return 'A payment is large from $amount. The owner sets the limit on the web.';
+  }
+
+  @override
+  String chgHidden(String what) {
+    return 'Hidden from you: $what';
+  }
+
+  @override
+  String chgAgainst(String span) {
+    return 'Against: $span';
+  }
+
+  @override
+  String chgSince(String day) {
+    return 'Flagged $day';
+  }
+
+  @override
+  String chgSeenBy(String who, String day) {
+    return '$who has followed it since $day';
+  }
+
+  @override
+  String get chgOpen => 'Open what is behind it';
+
+  @override
+  String get chgGone => 'This note is gone: the rule no longer applies.';
+
+  @override
+  String get chgRule => 'The rule';
+
+  @override
+  String get chgBehind => 'The lines behind it';
+
+  @override
+  String chgPrice(String price) {
+    return 'Unit price $price';
+  }
+
+  @override
+  String get auditTitle => 'Books audit';
+
+  @override
+  String get auditAbout =>
+      'What does not agree in the imported record, and the decision on it';
+
+  @override
+  String get auditPartyHidden => 'The party is hidden from you';
+
+  @override
+  String get auditNoNames => 'Party names are hidden from you.';
+
+  @override
+  String auditOnly(String check) {
+    return 'One check: $check';
+  }
+
+  @override
+  String get auditNone => 'Everything was checked, and nothing waits.';
+
+  @override
+  String get auditNoneSome =>
+      'Nothing waits in what was checked. What was not checked is listed below.';
+
+  @override
+  String get auditNoneHere => 'Nothing here.';
+
+  @override
+  String get auditPending => 'The checks have not finished yet.';
+
+  @override
+  String get auditChecks => 'The checks';
+
+  @override
+  String auditHidden(String what) {
+    return 'Checks hidden from you with the bank balance: $what';
+  }
+
+  @override
+  String get auditFound => 'Has findings';
+
+  @override
+  String get auditClean => 'Clean';
+
+  @override
+  String get auditNotChecked => 'Not checked';
+
+  @override
+  String get auditWaits => 'Awaiting the check';
+
+  @override
+  String get auditCheckMore => 'The rule and its years';
+
+  @override
+  String get auditUnsure => 'A sign, not a verdict: it may be correct.';
+
+  @override
+  String auditYearFound(int found, int of) {
+    return '$found of $of have a finding';
+  }
+
+  @override
+  String auditYearClean(int of) {
+    return '$of checked, no finding';
+  }
+
+  @override
+  String get auditShow => 'Show what waits from it';
+
+  @override
+  String get auditOne => 'The finding';
+
+  @override
+  String get auditReference => 'Reference';
+
+  @override
+  String get auditDay => 'Date';
+
+  @override
+  String get auditParty => 'Party';
+
+  @override
+  String auditGone(String day) {
+    return 'Gone on $day: no longer in the record.';
+  }
+
+  @override
+  String get auditDecision => 'The decision';
+
+  @override
+  String get auditUndecided => 'Nothing has been said about it yet';
+
+  @override
+  String get auditAccept => 'Accept it as it is';
+
+  @override
+  String get auditAgain => 'Put it back to waiting';
+
+  @override
+  String get auditSaved => 'Decision saved.';
+
+  @override
+  String get auditNoLonger =>
+      'The record changed after this decision, so the finding waits again.';
+
+  @override
+  String get auditDo => 'What to do';
+
+  @override
+  String get auditRule => 'How it was found';
+
+  @override
+  String get auditLines => 'The account lines';
+
+  @override
+  String auditDocument(String name) {
+    return 'Document $name';
+  }
+
+  @override
+  String get auditWithheld => 'Part of the document is hidden from you.';
+
+  @override
+  String get auditItems => 'Lines';
+
+  @override
+  String auditQuantity(String n) {
+    return 'Quantity $n';
+  }
+
+  @override
+  String get auditEntry => 'The entry';
+
+  @override
+  String get auditAccount => 'Account';
+
+  @override
+  String get auditDebit => 'Debit';
+
+  @override
+  String get auditCredit => 'Credit';
+
+  @override
+  String get lawTitle => 'Legal file';
+
+  @override
+  String get lawAboutAll =>
+      'Entities and who owns them, and dates of cases, licences and letters';
+
+  @override
+  String lawWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n proposed links await verification.',
+      one: '1 proposed link awaits verification.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawNear => 'What is coming up';
+
+  @override
+  String get lawNearNone => 'Nothing is due soon.';
+
+  @override
+  String get lawNearHidden => 'Dates are hidden from you.';
+
+  @override
+  String lawNearWithout(String what) {
+    return 'Dates you cannot read are not included: $what';
+  }
+
+  @override
+  String get lawDatesOnly =>
+      'You see the dates only. Entity files are hidden from you.';
+
+  @override
+  String lawOn(String day) {
+    return 'Due $day';
+  }
+
+  @override
+  String lawWas(String day) {
+    return 'Was due $day';
+  }
+
+  @override
+  String get lawEntities => 'Entities';
+
+  @override
+  String get lawEntitiesNone => 'No entity written yet.';
+
+  @override
+  String lawCompanyState(String company, String state) {
+    return '$company: $state';
+  }
+
+  @override
+  String get lawCompanyHidden => 'A company hidden from you';
+
+  @override
+  String get lawStart => 'Start an entity file';
+
+  @override
+  String get lawWithout => 'Companies without an entity yet';
+
+  @override
+  String get lawEntity => 'Entity';
+
+  @override
+  String get lawAsNow => 'As it is today';
+
+  @override
+  String lawAsWas(String day) {
+    return 'As it was on $day';
+  }
+
+  @override
+  String get lawPastNote =>
+      'Reading a past day. Dates, cases and links are today\'s state, so they are not shown.';
+
+  @override
+  String get lawToNow => 'Back to today';
+
+  @override
+  String get lawLater => 'Starts later';
+
+  @override
+  String lawFrom(String day) {
+    return 'From $day';
+  }
+
+  @override
+  String lawUntil(String day) {
+    return 'Until $day';
+  }
+
+  @override
+  String lawSource(String title) {
+    return 'Source: $title';
+  }
+
+  @override
+  String get lawSourceHidden => 'Its source is hidden from you';
+
+  @override
+  String get lawUnsourced => 'No source written';
+
+  @override
+  String get lawOpenSource => 'Open the source';
+
+  @override
+  String get lawIdentity => 'Identity';
+
+  @override
+  String get lawDifferences => 'Differs from the company page';
+
+  @override
+  String get lawDifferencesNote => 'Correct whichever was written wrong.';
+
+  @override
+  String get lawHere => 'In the file';
+
+  @override
+  String get lawThere => 'On the company page';
+
+  @override
+  String get lawNotWritten => 'Not written';
+
+  @override
+  String get lawAdd => 'Add to the file';
+
+  @override
+  String get lawFact => 'A fact in the file';
+
+  @override
+  String get lawGaps => 'What the file lacks';
+
+  @override
+  String get lawWriteIt => 'Write it';
+
+  @override
+  String get lawHasNone => 'It has none';
+
+  @override
+  String get lawNotes => 'Notes';
+
+  @override
+  String get lawAccess => 'Who opens the file';
+
+  @override
+  String get lawLog => 'File log';
+
+  @override
+  String get lawLogNone => 'Nothing written yet.';
+
+  @override
+  String get lawDiscard => 'Delete the draft';
+
+  @override
+  String lawDiscardBody(String name) {
+    return 'The draft “$name” is deleted for good.';
+  }
+
+  @override
+  String lawProposal(String company) {
+    return 'Link awaiting verification: $company';
+  }
+
+  @override
+  String lawProposedBy(String who) {
+    return 'Proposed by $who';
+  }
+
+  @override
+  String get lawUnknownEntity =>
+      'It is not known who wrote the entity\'s identity as it is now.';
+
+  @override
+  String get lawUnknownCompany =>
+      'It is not known who wrote the company\'s identity as it is now.';
+
+  @override
+  String get lawVerifyLink => 'Verified, they are the same';
+
+  @override
+  String get lawRefuseLink => 'They are not the same';
+
+  @override
+  String get lawOwners => 'Ownership';
+
+  @override
+  String get lawPrivate => 'Ownership and private facts are hidden from you.';
+
+  @override
+  String get lawShares => 'Shares';
+
+  @override
+  String lawSharesLeft(String left) {
+    return 'No owner written for $left';
+  }
+
+  @override
+  String get lawOpenFile => 'Open its file';
+
+  @override
+  String lawClosed(int n) {
+    return '$n closed';
+  }
+
+  @override
+  String get lawNone => 'None.';
+
+  @override
+  String get lawCompanies => 'Linked companies';
+
+  @override
+  String get lawCompaniesNone => 'No company is linked yet.';
+
+  @override
+  String lawCompaniesHidden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more companies are hidden from you',
+      one: '1 more company is hidden from you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawLink => 'Propose linking a company';
+
+  @override
+  String get lawLinkBasis => 'What it is based on (optional)';
+
+  @override
+  String get lawLinkAsk => 'Propose';
+
+  @override
+  String get lawUnlink => 'End the link';
+
+  @override
+  String get lawRegistrations => 'Licences and registrations';
+
+  @override
+  String get lawCases => 'Cases';
+
+  @override
+  String get lawLetters => 'Letters';
+
+  @override
+  String get lawActs => 'Minutes';
+
+  @override
+  String get lawCompany => 'Company file';
+
+  @override
+  String get lawCompanyWaiting =>
+      'A link to an entity is proposed and not verified yet.';
+
+  @override
+  String get lawCompanyNone => 'No legal entity is written for it.';
+
+  @override
+  String get lawFactsNone => 'Nothing written in its file yet.';
+
+  @override
+  String lawUnknown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n things we do not know about it',
+      one: '1 thing we do not know about it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawLate => 'A date has passed';
+
+  @override
+  String lawVerifiedBy(String who) {
+    return 'Verified by $who';
+  }
+
+  @override
+  String lawClosedBy(String who) {
+    return 'Ended by $who';
+  }
+
+  @override
+  String get lawGive => 'Give access';
+
+  @override
+  String get lawGiveNobody => 'Nobody can be given access now.';
+
+  @override
+  String get lawGiveTo => 'To whom';
+
+  @override
+  String get lawGiveWhy => 'Why it is needed';
+
+  @override
+  String get lawGiveWhyMin => 'At least ten characters';
+
+  @override
+  String get lawGiveUntil => 'Ends on';
+
+  @override
+  String get lawGiveUntilHint => 'Without a day it stays until withdrawn.';
+
+  @override
+  String get lawGiveReads => 'Reads the file. Choose what more:';
+
+  @override
+  String get lawGrants => 'Given access';
+
+  @override
+  String get lawGrantsNone => 'Nobody was given access.';
+
+  @override
+  String get lawThrough => 'Opens it by role';
+
+  @override
+  String get lawThroughNote =>
+      'Not withdrawn here: their roles read these companies\' files.';
+
+  @override
+  String get lawTake => 'Withdraw access';
+
+  @override
+  String lawTakeFrom(String who) {
+    return 'Withdraw access from $who';
+  }
+
+  @override
+  String get lawGrantOn => 'Standing';
+
+  @override
+  String get lawGrantLater => 'Starts later';
+
+  @override
+  String get lawGrantEnded => 'Ended';
+
+  @override
+  String get lawGrantTaken => 'Withdrawn';
+
+  @override
+  String get lawReads => 'Reads';
+
+  @override
+  String lawGivenBy(String who) {
+    return 'Given by $who';
+  }
+
+  @override
+  String lawTakenBy(String who) {
+    return 'Withdrawn by $who';
+  }
+
+  @override
+  String lawForCompany(String company) {
+    return 'It will be proposed for $company, and someone else verifies it.';
+  }
+
+  @override
+  String get lawHow => 'What happened';
+
+  @override
+  String get lawHowChanged => 'It changed';
+
+  @override
+  String get lawHowWrong => 'It was wrong';
+
+  @override
+  String get lawHowFrom => 'Changed from';
+
+  @override
+  String get lawHowWhy => 'What you are correcting';
+
+  @override
+  String get lawChoose => 'Choose';
+
+  @override
+  String lawRequired(String field) {
+    return '$field (required)';
+  }
+
+  @override
+  String get lawFromDay => 'From';
+
+  @override
+  String get lawFromHint =>
+      'If you do not know when it began, write the first day you know it was true.';
+
+  @override
+  String get lawFromChange => 'The current one ends the night before.';
+
+  @override
+  String get lawToDay => 'Until';
+
+  @override
+  String get lawToHint => 'Without a day: still standing.';
+
+  @override
+  String get lawLastDay => 'Its last day';
+
+  @override
+  String get lawSourceField => 'Source';
+
+  @override
+  String get lawSourceNote => 'Where in the source, or how it is known';
+
+  @override
+  String get lawWantsPaper => 'This one is written from its paper.';
+
+  @override
+  String lawWroteBy(String who) {
+    return 'Written by $who';
+  }
+
+  @override
+  String get lawTwinTitle => 'One like it is written';
+
+  @override
+  String get lawTwinGo => 'Write it anyway';
+
+  @override
+  String get lawPaid => 'Paid';
+
+  @override
+  String get lawOwed => 'Not paid';
+
+  @override
+  String lawPart(String left) {
+    return 'Partly paid, $left left';
+  }
+
+  @override
+  String get lawWord => 'Written without a document';
+
+  @override
+  String get lawUnseen => 'Its document is hidden from you';
+
+  @override
+  String get lawVoid => 'Not counted';
+
+  @override
+  String get lawStateUnknown => 'State unknown';
+
+  @override
+  String lawPaperNo(String no) {
+    return 'Document $no';
+  }
+
+  @override
+  String get lawOpenPaper => 'Open the document';
+
+  @override
+  String get lawAbout => 'About the case';
+
+  @override
+  String get lawContested => 'Contested by';
+
+  @override
+  String get lawAboutUnknown =>
+      'It is not written which case this objection or appeal is on.';
+
+  @override
+  String get lawCosts => 'Costs';
+
+  @override
+  String get lawCostsHidden => 'The case amounts are hidden from you.';
+
+  @override
+  String get lawCostsNone => 'No cost written yet.';
+
+  @override
+  String lawPaidIn(String currency) {
+    return 'Paid in $currency';
+  }
+
+  @override
+  String lawOwedNote(String amount) {
+    return 'Not paid: $amount';
+  }
+
+  @override
+  String lawCostsUnseen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lines have hidden documents and are not in the total.',
+      one: '1 line has a hidden document and is not in the total.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lawCostsVoid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lines are not counted.',
+      one: '1 line is not counted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawCostAdd => 'Add a cost';
+
+  @override
+  String get lawCostRemove => 'Remove from costs';
+
+  @override
+  String get lawCostPaper => 'Its document arrived';
+
+  @override
+  String get lawCostKind => 'Cost kind';
+
+  @override
+  String get lawCostDenied => 'Those who edit the case write its costs.';
+
+  @override
+  String get lawNoPapers => 'No financial document to choose now.';
+
+  @override
+  String get lawByPaper => 'From a document';
+
+  @override
+  String get lawByWord => 'Without a document';
+
+  @override
+  String get lawPaper => 'Financial document';
+
+  @override
+  String get lawAmount => 'Amount';
+
+  @override
+  String lawAmountIn(String currency) {
+    return 'Amount in $currency';
+  }
+
+  @override
+  String get lawCurrency => 'Currency';
+
+  @override
+  String get lawPaidOn => 'Paid on';
+
+  @override
+  String get lawActHead => 'Approval of the minutes';
+
+  @override
+  String get lawActHidden => 'The state of these minutes is hidden from you.';
+
+  @override
+  String get lawActDraft => 'A draft, not approved';
+
+  @override
+  String get lawActApproved => 'Approved';
+
+  @override
+  String get lawActCancelled => 'Cancelled';
+
+  @override
+  String get lawActRefused => 'The last request was refused';
+
+  @override
+  String get lawActBlind =>
+      'Part of the minutes is hidden from you, so you cannot approve them and what they lack is not listed.';
+
+  @override
+  String get lawActLacks => 'It lacks';
+
+  @override
+  String get lawActPaper => 'The signed paper';
+
+  @override
+  String lawApprovedBy(String who) {
+    return 'Approved by $who';
+  }
+
+  @override
+  String lawCancelledBy(String who) {
+    return 'Cancelled by $who';
+  }
+
+  @override
+  String lawRefusedBy(String who) {
+    return '$who refused the request';
+  }
+
+  @override
+  String get lawWaitsApprove => 'Approval was requested';
+
+  @override
+  String get lawWaitsCancel => 'Cancellation was requested';
+
+  @override
+  String lawAskedBy(String who) {
+    return 'Requested by $who';
+  }
+
+  @override
+  String get lawWaitsStale =>
+      'The minutes changed after the request, so it cannot be decided. Request again.';
+
+  @override
+  String get lawApprove => 'Approve the minutes';
+
+  @override
+  String get lawApproveCancel => 'Approve the cancellation';
+
+  @override
+  String get lawAsk => 'Request approval';
+
+  @override
+  String get lawAskCancel => 'Request cancellation';
+
+  @override
+  String get lawRests => 'It cannot be cancelled while these rest on it';
+
+  @override
+  String lawActWrites(String what) {
+    return 'Write in the entity file: $what';
+  }
+
+  @override
+  String get lawDividend => 'Dividends';
+
+  @override
+  String get lawDividendHidden => 'The dividends are hidden from you.';
+
+  @override
+  String get lawDivTotal => 'Distributed';
+
+  @override
+  String get lawDivLeft => 'Left';
+
+  @override
+  String get lawDivOver => 'Over the share';
+
+  @override
+  String get lawDivDue => 'Share due';
+
+  @override
+  String get lawDivLoose => 'Paid, recipient unknown';
+
+  @override
+  String get lawDivLooseNote =>
+      'No payment can be written until its owner is stated.';
+
+  @override
+  String lawDivUnseen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n payments have hidden documents, so what is left is not known.',
+      one: '1 payment has a hidden document, so what is left is not known.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawPayments => 'Payments';
+
+  @override
+  String get lawPay => 'Write a payment';
+
+  @override
+  String get lawPayDenied => 'No payment can be written on these minutes now.';
+
+  @override
+  String get lawPayTo => 'Owner';
+
+  @override
+  String get lawPayRef => 'Transfer or cheque number (required)';
+
+  @override
+  String lawPayRefIs(String ref) {
+    return 'Transfer $ref';
+  }
+
+  @override
+  String get lawPayUnknown => 'Recipient unknown';
+
+  @override
+  String get lawPayLoose =>
+      'Not known which owner on the decision day it is for.';
+
+  @override
+  String get lawPayNotOwner =>
+      'It is for none of the owners on the decision day.';
+
+  @override
+  String get lawPayByName =>
+      'Follows the owner by name only: the share changed later and no identity number proves it.';
+
+  @override
+  String lawSaidBy(String who) {
+    return '$who said whose it is';
+  }
+
+  @override
+  String get lawSaidSome => 'It was said whose it is';
+
+  @override
+  String lawLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get lawUnpay => 'Remove the payment';
+
+  @override
+  String get lawWhose => 'Whose payment is this';
+
+  @override
+  String get lawWhoseNone => 'None of them';
+
+  @override
+  String get lawWhoseWhy => 'How it is known';
+
+  @override
+  String get lawReply => 'The reply';
+
+  @override
+  String get lawLetterHidden => 'The state of this letter is hidden from you.';
+
+  @override
+  String lawReplyLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lawMoreReplies => 'Other replies';
+
+  @override
+  String get lawDrafts => 'Replies not sent';
+
+  @override
+  String get lawLetterAbout => 'In reply to';
+
+  @override
+  String get lawReplyWaits => 'It awaits a reply recorded as sent.';
+
+  @override
+  String get lawReplyWrite => 'Write the reply';
+
+  @override
+  String get lawPrivilege => 'Legal privilege';
+
+  @override
+  String get lawPrivileged => 'Privileged';
+
+  @override
+  String get lawPrivilegeOff => 'Not privileged';
+
+  @override
+  String get lawPrivilegedMeans => 'Only those with its permission know of it.';
+
+  @override
+  String get lawWithDocument =>
+      'Its privilege comes from its document, and is lifted there.';
+
+  @override
+  String get lawMark => 'Mark as privileged';
+
+  @override
+  String get lawMarkWhy => 'What it is about, and with which lawyer';
+
+  @override
+  String get lawMarkNote => 'After this only those with its permission see it.';
+
+  @override
+  String get lawMarkCase => 'About which case';
+
+  @override
+  String get lawMarkNoCase => 'Not about a case';
+
+  @override
+  String get lawLift => 'Lift the privilege';
+
+  @override
+  String get lawLiftNote => 'After this everyone who sees its record sees it.';
+
+  @override
+  String get lawSame => 'The same file elsewhere';
+
+  @override
+  String get lawSameNote =>
+      'Not privileged there: whoever reaches it opens it.';
+
+  @override
+  String lawSameUnseen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more places are hidden from you',
+      one: '1 more place is hidden from you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lawPanelFailed(String why) {
+    return 'Could not refresh the legal file. $why';
+  }
+
+  @override
+  String get pickSearch => 'Search';
+
+  @override
+  String get pickNone => 'No result.';
+
+  @override
+  String get errStepUpDeclined =>
+      'Your identity was not confirmed, so nothing was done.';
+
+  @override
+  String get lawDiffers => 'Different';
+
+  @override
+  String get lawGiveFromHint => 'Without a day: it starts today.';
+
+  @override
+  String lawSomeOf(int n, int total) {
+    return 'Showing $n of $total';
+  }
+
+  @override
+  String get closeNothingLeft =>
+      'Closed through yesterday, so there is no day to close now.';
 }

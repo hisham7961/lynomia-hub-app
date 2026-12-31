@@ -3,10 +3,12 @@
 /// كل رقم نص خادمي بدقته، والأشرطة وحدها هندسة.
 library;
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/json.dart';
+import '../../core/config/currencies.dart';
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
@@ -14,10 +16,47 @@ import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../../l10n/app_localizations.dart';
 import '../modules/record_view.dart' show groupNum;
 
 /// رقم أو تاريخ يبقى من اليسار وسط نص عربي.
 String ltr(String s) => '\u2066$s\u2069';
+
+/// مبلغ مختصر لبطاقة أو محور: دون العشرة آلاف كما هو، وفوقها بالألف والمليون
+/// والمليار، و«نحو» إن أُسقط شيء. القاعدة وحالاتها واحدة مع الويب. وفي الجداول
+/// والنماذج والتفصيل يبقى الرقم كاملاً ([money]).
+///
+/// بلا [decimals] تؤخذ منازل العملة، وما لا تُعرف عملته بمنازله كما وصل.
+String shortMoney(AppLocalizations l, String raw, {int? decimals, String? of}) {
+  final value = Decimal.tryParse(raw);
+  if (value == null) return raw;
+  final places =
+      decimals ??
+      currencyPlaces(of) ??
+      // لا `scale`: أصفار آخر الكسر تسقط منه.
+      (raw.contains('.') ? raw.length - raw.indexOf('.') - 1 : 0);
+  final exact = value.round(scale: places);
+  final below = exact < Decimal.zero;
+  final size = exact.abs();
+  String signed(String n) => ltr('${below ? '\u2212' : ''}$n');
+  if (size < Decimal.fromInt(10000)) {
+    return signed(groupNum(size.toStringAsFixed(places)));
+  }
+  final thousand = Decimal.fromInt(1000);
+  var unit = 1, step = thousand;
+  Decimal cut() => size.shift(-3 * unit).round(scale: 2);
+  while (unit < 3 && cut() >= thousand) {
+    unit++;
+    step *= thousand;
+  }
+  final n = signed(groupNum(cut().toString(), trim: true));
+  final said = switch (unit) {
+    1 => l.shortThousand(n),
+    2 => l.shortMillion(n),
+    _ => l.shortBillion(n),
+  };
+  return cut() * step == size ? said : l.shortAbout(said);
+}
 
 String money(String raw, {bool sign = false}) => ltr(
   '${sign && !raw.startsWith('-') && raw.contains(RegExp('[1-9]')) ? '+' : ''}'
@@ -357,6 +396,53 @@ class BigFigure extends StatelessWidget {
     alignment: AlignmentDirectional.centerStart,
     child: Text(text, style: style ?? context.text.displaySmall),
   );
+}
+
+/// مبلغ بطاقة: مختصر، وقارئ الشاشة يسمعه كاملاً. وبلمسه يظهر كاملاً، إلا بطاقة
+/// يفتح لمسها تفصيله ([opens]) فهو فيه كامل.
+class MoneyFigure extends StatefulWidget {
+  const MoneyFigure(
+    this.raw,
+    this.currency, {
+    super.key,
+    this.style,
+    this.decimals,
+    this.opens = false,
+  });
+
+  final String raw, currency;
+  final TextStyle? style;
+  final int? decimals;
+  final bool opens;
+
+  @override
+  State<MoneyFigure> createState() => _MoneyFigureState();
+}
+
+class _MoneyFigureState extends State<MoneyFigure> {
+  bool _whole = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = widget;
+    final whole = '${money(w.raw)} ${w.currency}'.trim();
+    final short =
+        '${shortMoney(context.l, w.raw, decimals: w.decimals, of: w.currency)}'
+                ' ${w.currency}'
+            .trim();
+    final figure = Semantics(
+      label: whole,
+      excludeSemantics: true,
+      child: BigFigure(_whole ? whole : short, style: w.style),
+    );
+    return w.opens || whole == short
+        ? figure
+        : GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() => _whole = !_whole),
+            child: figure,
+          );
+  }
 }
 
 /// شريط من بدء السطر بنسبة [part] من عرضه.

@@ -26,6 +26,7 @@ class SessionTokenStore {
       'installation_id': t.installationId,
       'access_expires_at': t.accessExpiresAt?.toIso8601String(),
       'refresh_expires_at': t.refreshExpiresAt?.toIso8601String(),
+      'refresh_attempt': ?t.refreshAttempt,
     }),
   );
 

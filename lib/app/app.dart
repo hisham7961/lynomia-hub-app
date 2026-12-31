@@ -42,6 +42,7 @@ class _LynomiaAppState extends State<LynomiaApp> {
   StreamSubscription<PushBanner>? _bannerSub;
   StreamSubscription<Uri>? _linkSub;
   StreamSubscription<SessionEndReason>? _sessionSub;
+  final _messages = GlobalKey<ScaffoldMessengerState>();
   Locale _locale = const Locale('ar');
   ThemeMode _themeMode = ThemeMode.system;
   static final _light = lynTheme(Brightness.light);
@@ -68,6 +69,8 @@ class _LynomiaAppState extends State<LynomiaApp> {
     if (widget.listenAppLinks) _wireDeepLinks();
     // انتهاء/إبطال الجلسة أثناء الاستخدام ⇒ عودة للدخول (§38 §90).
     _sessionSub = c.session.endEvents.listen((reason) {
+      // رسالة عائمة قد تسمي ملفاً أو سجلاً: لا تبقى لمن يدخل بعده.
+      _messages.currentState?.clearSnackBars();
       if (reason != SessionEndReason.loggedOut) unawaited(c.onSessionLost());
     });
   }
@@ -183,6 +186,7 @@ class _LynomiaAppState extends State<LynomiaApp> {
     child: _AppSettings(
       state: this,
       child: MaterialApp.router(
+        scaffoldMessengerKey: _messages,
         title: 'Lynomia Hub',
         routeInformationProvider: _router.routeInformationProvider,
         routeInformationParser: _router.routeInformationParser,

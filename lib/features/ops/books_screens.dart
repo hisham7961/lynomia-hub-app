@@ -327,7 +327,7 @@ class _Profit extends StatelessWidget {
             style: context.text.titleMedium,
           ),
           const SizedBox(height: Gap.xs),
-          BigFigure('${money(a.str('net'))} $currency'),
+          MoneyFigure(a.str('net'), currency, opens: true),
           _Gaps(p.l('gaps').where(_closes)),
           const SizedBox(height: Gap.xs),
           _Delta(a, currency, reason: p.s('comparison_reason')),
@@ -548,9 +548,11 @@ class _Debt extends StatelessWidget {
               style: context.text.bodyMedium,
             )
           else ...[
-            BigFigure(
-              '${money(a.str('total'))} $currency',
+            MoneyFigure(
+              a.str('total'),
+              currency,
               style: context.text.headlineSmall,
+              opens: true,
             ),
             if (a.n('overdue') > 0) _Overdue(a),
             const SizedBox(height: Gap.m),
@@ -675,9 +677,11 @@ class _Cash extends StatelessWidget {
             style: context.text.bodySmall,
           ),
           const SizedBox(height: Gap.s),
-          BigFigure(
-            '${money(a.str('total'))} $currency',
+          MoneyFigure(
+            a.str('total'),
+            currency,
             style: context.text.headlineSmall,
+            opens: true,
           ),
           if (weeks.length > 1) ...[
             const SizedBox(height: Gap.m),
@@ -756,9 +760,11 @@ class _Collected extends StatelessWidget {
             style: context.text.bodySmall,
           ),
           const SizedBox(height: Gap.s),
-          BigFigure(
-            '${money(a.str('current'))} $currency',
+          MoneyFigure(
+            a.str('current'),
+            currency,
             style: context.text.headlineSmall,
+            opens: true,
           ),
           const SizedBox(height: Gap.xs),
           _Delta(a, currency, reason: a.s('comparison_reason')),

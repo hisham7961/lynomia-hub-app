@@ -11509,6 +11509,486 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الاتجاه: من {first} إلى {last}'**
   String kpiTrendSay(String first, String last);
+
+  /// No description provided for @shortAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحو {amount}'**
+  String shortAbout(String amount);
+
+  /// No description provided for @shortThousand.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} ألف'**
+  String shortThousand(String n);
+
+  /// No description provided for @shortMillion.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} مليون'**
+  String shortMillion(String n);
+
+  /// No description provided for @shortBillion.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} مليار'**
+  String shortBillion(String n);
+
+  /// No description provided for @salesDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل يوم في آخر ثلاثة عشر أسبوعاً'**
+  String get salesDays;
+
+  /// No description provided for @salesDayNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفر'**
+  String get salesDayNone;
+
+  /// No description provided for @salesDayMost.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكبر يوم {amount}'**
+  String salesDayMost(String amount);
+
+  /// No description provided for @salesDayLeast.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدنى يوم {amount}'**
+  String salesDayLeast(String amount);
+
+  /// No description provided for @salesDayDocs.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستندات هذا اليوم'**
+  String get salesDayDocs;
+
+  /// No description provided for @salesDaysTable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام في جدول'**
+  String get salesDaysTable;
+
+  /// No description provided for @salesDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get salesDay;
+
+  /// No description provided for @salesDayAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ ({currency})'**
+  String salesDayAmount(String currency);
+
+  /// No description provided for @cosTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقارنة الشركات'**
+  String get cosTitle;
+
+  /// No description provided for @cosAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبيعات كل شركة وأسابيعها بمقياس واحد'**
+  String get cosAbout;
+
+  /// No description provided for @cosEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شركة لها أرقام مبيعات.'**
+  String get cosEmpty;
+
+  /// No description provided for @cosPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'{period}، مقابل {before}.'**
+  String cosPeriod(String period, String before);
+
+  /// No description provided for @cosMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{شركة أخرى لا تظهر هنا} =2{شركتان أخريان لا تظهران هنا} few{{count} شركات أخرى لا تظهر هنا} other{{count} شركة أخرى لا تظهر هنا}}'**
+  String cosMore(int count);
+
+  /// No description provided for @cosSilent.
+  ///
+  /// In ar, this message translates to:
+  /// **'شركات بلا أرقام'**
+  String get cosSilent;
+
+  /// No description provided for @cosWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان {amount}'**
+  String cosWas(String amount);
+
+  /// No description provided for @cosNoBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قبله غير معلوم'**
+  String get cosNoBefore;
+
+  /// No description provided for @cosWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي غيّره'**
+  String get cosWhy;
+
+  /// No description provided for @cosWeeks.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{أسبوع واحد} =2{أسبوعان} few{{count} أسابيع} other{{count} أسبوعاً}}، {currency}'**
+  String cosWeeks(int count, String currency);
+
+  /// No description provided for @cosScale.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقياس واحد للشركات كلها: من {low} إلى {high}. المس أسبوعاً لترى أرقامه.'**
+  String cosScale(String low, String high);
+
+  /// No description provided for @cosWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع'**
+  String get cosWeek;
+
+  /// No description provided for @cosWeeksTable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسابيع في جدول'**
+  String get cosWeeksTable;
+
+  /// No description provided for @decTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفات القرار'**
+  String get decTitle;
+
+  /// No description provided for @decAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخيارات ودليلها، وما كان متوقعاً وما حدث'**
+  String get decAbout;
+
+  /// No description provided for @decOne.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف القرار'**
+  String get decOne;
+
+  /// No description provided for @decEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ملف قرار تملك قراءته.'**
+  String get decEmpty;
+
+  /// No description provided for @decDueCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{قرار حان يوم مراجعته} =2{قراران حان يوم مراجعتهما} few{{count} قرارات حان يوم مراجعتها} other{{count} قراراً حان يوم مراجعتها}}'**
+  String decDueCount(int count);
+
+  /// No description provided for @decReviewOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة {day}'**
+  String decReviewOn(String day);
+
+  /// No description provided for @decNoReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوم مراجعة'**
+  String get decNoReview;
+
+  /// No description provided for @decDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'حانت مراجعته'**
+  String get decDue;
+
+  /// No description provided for @decHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما كُتب في هذا القرار محجوب عنك: الأسباب والمقياس والأقوال.'**
+  String get decHidden;
+
+  /// No description provided for @decHiddenWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'محجوب عنك'**
+  String get decHiddenWord;
+
+  /// No description provided for @decOptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخيارات'**
+  String get decOptions;
+
+  /// No description provided for @decMiddle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العلامة في منتصف كل شريط هي ترك الأمور كما هي. والرصيد يحسبه Hub من المعايير المكتوبة.'**
+  String get decMiddle;
+
+  /// No description provided for @decExpected.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوقع والنتيجة'**
+  String get decExpected;
+
+  /// No description provided for @decEvidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدليل'**
+  String get decEvidence;
+
+  /// No description provided for @decWithheld.
+  ///
+  /// In ar, this message translates to:
+  /// **'هناك دليل لا يمكنك الاطلاع عليه.'**
+  String get decWithheld;
+
+  /// No description provided for @decNoProof.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسند إلى هذا القرار دليل.'**
+  String get decNoProof;
+
+  /// No description provided for @decTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنفيذ'**
+  String get decTasks;
+
+  /// No description provided for @decTasksHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تملك عرض المهام.'**
+  String get decTasksHidden;
+
+  /// No description provided for @decNoTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مهمة مرتبطة بهذا القرار.'**
+  String get decNoTasks;
+
+  /// No description provided for @decBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجولات السابقة'**
+  String get decBefore;
+
+  /// No description provided for @decOnWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد القرار وتسجيل نتيجته في Hub على الويب.'**
+  String get decOnWeb;
+
+  /// No description provided for @decSureHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثقة عالية'**
+  String get decSureHigh;
+
+  /// No description provided for @decSureMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثقة متوسطة'**
+  String get decSureMedium;
+
+  /// No description provided for @decSureLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثقة منخفضة'**
+  String get decSureLow;
+
+  /// No description provided for @decRound.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجولة {n}'**
+  String decRound(int n);
+
+  /// No description provided for @decLacks.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل الاعتماد'**
+  String get decLacks;
+
+  /// No description provided for @decWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا اختير «{name}»'**
+  String decWhy(String name);
+
+  /// No description provided for @decNoWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب السبب.'**
+  String get decNoWhy;
+
+  /// No description provided for @decChosen.
+  ///
+  /// In ar, this message translates to:
+  /// **'المختار'**
+  String get decChosen;
+
+  /// No description provided for @decAhead.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتقدم'**
+  String get decAhead;
+
+  /// No description provided for @decScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرصيد {score} من 100'**
+  String decScore(String score);
+
+  /// No description provided for @decBetween.
+  ///
+  /// In ar, this message translates to:
+  /// **'بين {low} و{high} متى عُرف الباقي'**
+  String decBetween(String low, String high);
+
+  /// No description provided for @decKnown.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا رصيد بعد: المعروف عنه {pct}٪'**
+  String decKnown(String pct);
+
+  /// No description provided for @decBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممنوع: {why}'**
+  String decBlocked(String why);
+
+  /// No description provided for @decGain.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يدرّه'**
+  String get decGain;
+
+  /// No description provided for @decWorst.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الحالة السيئة'**
+  String get decWorst;
+
+  /// No description provided for @decCashNeed.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقد اللازم'**
+  String get decCashNeed;
+
+  /// No description provided for @decRisk.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطر'**
+  String get decRisk;
+
+  /// No description provided for @decMarks.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعايير'**
+  String get decMarks;
+
+  /// No description provided for @decMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name}، وزنه {weight}٪'**
+  String decMark(String name, String weight);
+
+  /// No description provided for @decBlocks.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمنع الخيار'**
+  String get decBlocks;
+
+  /// No description provided for @decNoMeasure.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب بمَ تُقاس النتيجة.'**
+  String get decNoMeasure;
+
+  /// No description provided for @decHigher.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأعلى أفضل'**
+  String get decHigher;
+
+  /// No description provided for @decLower.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقل أفضل'**
+  String get decLower;
+
+  /// No description provided for @decTolerance.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهامش {pct}٪'**
+  String decTolerance(String pct);
+
+  /// No description provided for @decWasBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل القرار'**
+  String get decWasBefore;
+
+  /// No description provided for @decWeExpected.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوقع'**
+  String get decWeExpected;
+
+  /// No description provided for @decHappened.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما حدث'**
+  String get decHappened;
+
+  /// No description provided for @decNotRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسجَّل'**
+  String get decNotRecorded;
+
+  /// No description provided for @decOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفارق عن المتوقع {pct}'**
+  String decOff(String pct);
+
+  /// No description provided for @decNotCause.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحرّك الرقم بعد القرار لا يثبت أن القرار هو الذي حرّكه.'**
+  String get decNotCause;
+
+  /// No description provided for @decSeen.
+  ///
+  /// In ar, this message translates to:
+  /// **'شوهد {day}'**
+  String decSeen(String day);
+
+  /// No description provided for @decOpenRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح السجل'**
+  String get decOpenRecord;
+
+  /// No description provided for @decAgreedOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتُمدت {day}'**
+  String decAgreedOn(String day);
+
+  /// No description provided for @decProofOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن «{name}»'**
+  String decProofOf(String name);
 }
 
 class _AppLocalizationsDelegate

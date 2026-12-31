@@ -350,6 +350,41 @@ const _changes = [
 ];
 const _change = ['item', 'change', 'behind', 'behind.items', 'behind.count'];
 
+const _companies = [
+  'items',
+  'sets',
+  'weeks',
+  'silent',
+  'more',
+  'items.*.figures',
+  'items.*.figures.*.current',
+  'items.*.figures.*.previous',
+  'sets.*.items',
+  'sets.*.items.*.values',
+];
+const _decisions = ['items', 'count', 'due', 'pages', 'items.*.due'];
+const _decision = [
+  'state',
+  'round',
+  'words_hidden',
+  'lacks',
+  'cash_available',
+  'chosen',
+  'options',
+  'expected',
+  'evidence',
+  'evidence_withheld',
+  'tasks',
+  'before',
+  'options.*.score',
+  'options.*.blockers',
+  'options.*.marks',
+  'options.*.marks.*.value',
+  'expected.before',
+  'expected.expected',
+  'expected.actual',
+];
+
 class OpsRepository extends FeatureApi {
   OpsRepository(super.api);
 
@@ -374,6 +409,15 @@ class OpsRepository extends FeatureApi {
   Future<J> sales(Map<String, String?> q) => read('ops/sales', q);
   Future<J> salesEvidence(Map<String, String?> q) =>
       read('ops/sales/evidence', q, _evidence);
+
+  /// الشركات جنباً إلى جنب — لصاحب الحساب. لا تُجمع شركة على أخرى.
+  Future<J> companies() => read('ops/companies', const {}, _companies);
+
+  /// ملفات القرار: الخيارات ودليلها وما كان متوقعاً وما حدث. للقراءة.
+  Future<J> decisions(Map<String, String?> q) =>
+      read('ops/decisions', q, _decisions);
+  Future<J> decision(String id) =>
+      read('ops/decisions/$id', const {}, _decision);
 
   /// مهمة واحدة بقرار إنسان؛ الإعادة تعيد المهمة نفسها.
   Future<J> salesFollowUp(Map<String, String?> body) =>

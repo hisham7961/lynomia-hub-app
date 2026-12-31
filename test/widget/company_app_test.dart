@@ -251,8 +251,9 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('صيدلية الواحة'), findsOneWidget);
-      // الرصيد، وعمود أسبوعه الأخير.
-      expect(_has(ltr('57,889.000')), findsNWidgets(2));
+      // الرصيد مختصر على بطاقته، وعمود أسبوعه الأخير كامل.
+      expect(_has('نحو ${ltr('57.89')} ألف'), findsOneWidget);
+      expect(_has(ltr('57,889.000')), findsOneWidget);
       expect(_has('بلا مقارنة'), findsOneWidget); // تحصيل بلا فترة مقابلة
 
       // رصيد الحساب من أول قيد، فلا تاريخ بدء يُخترع له.
@@ -298,7 +299,8 @@ void main() {
         },
       );
       expect(find.text('خسارة في الدفاتر'), findsOneWidget);
-      expect(_has(ltr('-1,500.500')), findsNWidgets(2));
+      expect(_has(ltr('−1,500.500')), findsOneWidget);
+      expect(_has(ltr('-1,500.500')), findsOneWidget);
       expect(
         find.text('بلا مقارنة: أول يوم مستورد ${ltr('2026-11-18')}'),
         findsOneWidget,

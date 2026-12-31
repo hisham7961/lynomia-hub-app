@@ -6911,4 +6911,323 @@ class AppLocalizationsAr extends AppLocalizations {
   String kpiTrendSay(String first, String last) {
     return 'الاتجاه: من $first إلى $last';
   }
+
+  @override
+  String shortAbout(String amount) {
+    return 'نحو $amount';
+  }
+
+  @override
+  String shortThousand(String n) {
+    return '$n ألف';
+  }
+
+  @override
+  String shortMillion(String n) {
+    return '$n مليون';
+  }
+
+  @override
+  String shortBillion(String n) {
+    return '$n مليار';
+  }
+
+  @override
+  String get salesDays => 'كل يوم في آخر ثلاثة عشر أسبوعاً';
+
+  @override
+  String get salesDayNone => 'صفر';
+
+  @override
+  String salesDayMost(String amount) {
+    return 'أكبر يوم $amount';
+  }
+
+  @override
+  String salesDayLeast(String amount) {
+    return 'أدنى يوم $amount';
+  }
+
+  @override
+  String get salesDayDocs => 'مستندات هذا اليوم';
+
+  @override
+  String get salesDaysTable => 'الأيام في جدول';
+
+  @override
+  String get salesDay => 'اليوم';
+
+  @override
+  String salesDayAmount(String currency) {
+    return 'المبلغ ($currency)';
+  }
+
+  @override
+  String get cosTitle => 'مقارنة الشركات';
+
+  @override
+  String get cosAbout => 'مبيعات كل شركة وأسابيعها بمقياس واحد';
+
+  @override
+  String get cosEmpty => 'لا شركة لها أرقام مبيعات.';
+
+  @override
+  String cosPeriod(String period, String before) {
+    return '$period، مقابل $before.';
+  }
+
+  @override
+  String cosMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شركة أخرى لا تظهر هنا',
+      few: '$count شركات أخرى لا تظهر هنا',
+      two: 'شركتان أخريان لا تظهران هنا',
+      one: 'شركة أخرى لا تظهر هنا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cosSilent => 'شركات بلا أرقام';
+
+  @override
+  String cosWas(String amount) {
+    return 'كان $amount';
+  }
+
+  @override
+  String get cosNoBefore => 'ما قبله غير معلوم';
+
+  @override
+  String get cosWhy => 'ما الذي غيّره';
+
+  @override
+  String cosWeeks(int count, String currency) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أسبوعاً',
+      few: '$count أسابيع',
+      two: 'أسبوعان',
+      one: 'أسبوع واحد',
+    );
+    return '$_temp0، $currency';
+  }
+
+  @override
+  String cosScale(String low, String high) {
+    return 'المقياس واحد للشركات كلها: من $low إلى $high. المس أسبوعاً لترى أرقامه.';
+  }
+
+  @override
+  String get cosWeek => 'الأسبوع';
+
+  @override
+  String get cosWeeksTable => 'الأسابيع في جدول';
+
+  @override
+  String get decTitle => 'ملفات القرار';
+
+  @override
+  String get decAbout => 'الخيارات ودليلها، وما كان متوقعاً وما حدث';
+
+  @override
+  String get decOne => 'ملف القرار';
+
+  @override
+  String get decEmpty => 'لا ملف قرار تملك قراءته.';
+
+  @override
+  String decDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قراراً حان يوم مراجعتها',
+      few: '$count قرارات حان يوم مراجعتها',
+      two: 'قراران حان يوم مراجعتهما',
+      one: 'قرار حان يوم مراجعته',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String decReviewOn(String day) {
+    return 'المراجعة $day';
+  }
+
+  @override
+  String get decNoReview => 'لا يوم مراجعة';
+
+  @override
+  String get decDue => 'حانت مراجعته';
+
+  @override
+  String get decHidden =>
+      'ما كُتب في هذا القرار محجوب عنك: الأسباب والمقياس والأقوال.';
+
+  @override
+  String get decHiddenWord => 'محجوب عنك';
+
+  @override
+  String get decOptions => 'الخيارات';
+
+  @override
+  String get decMiddle =>
+      'العلامة في منتصف كل شريط هي ترك الأمور كما هي. والرصيد يحسبه Hub من المعايير المكتوبة.';
+
+  @override
+  String get decExpected => 'المتوقع والنتيجة';
+
+  @override
+  String get decEvidence => 'الدليل';
+
+  @override
+  String get decWithheld => 'هناك دليل لا يمكنك الاطلاع عليه.';
+
+  @override
+  String get decNoProof => 'لم يُسند إلى هذا القرار دليل.';
+
+  @override
+  String get decTasks => 'التنفيذ';
+
+  @override
+  String get decTasksHidden => 'لا تملك عرض المهام.';
+
+  @override
+  String get decNoTasks => 'لا مهمة مرتبطة بهذا القرار.';
+
+  @override
+  String get decBefore => 'الجولات السابقة';
+
+  @override
+  String get decOnWeb => 'اعتماد القرار وتسجيل نتيجته في Hub على الويب.';
+
+  @override
+  String get decSureHigh => 'الثقة عالية';
+
+  @override
+  String get decSureMedium => 'الثقة متوسطة';
+
+  @override
+  String get decSureLow => 'الثقة منخفضة';
+
+  @override
+  String decRound(int n) {
+    return 'الجولة $n';
+  }
+
+  @override
+  String get decLacks => 'قبل الاعتماد';
+
+  @override
+  String decWhy(String name) {
+    return 'لماذا اختير «$name»';
+  }
+
+  @override
+  String get decNoWhy => 'لم يُكتب السبب.';
+
+  @override
+  String get decChosen => 'المختار';
+
+  @override
+  String get decAhead => 'المتقدم';
+
+  @override
+  String decScore(String score) {
+    return 'الرصيد $score من 100';
+  }
+
+  @override
+  String decBetween(String low, String high) {
+    return 'بين $low و$high متى عُرف الباقي';
+  }
+
+  @override
+  String decKnown(String pct) {
+    return 'بلا رصيد بعد: المعروف عنه $pct٪';
+  }
+
+  @override
+  String decBlocked(String why) {
+    return 'ممنوع: $why';
+  }
+
+  @override
+  String get decGain => 'ما يدرّه';
+
+  @override
+  String get decWorst => 'في الحالة السيئة';
+
+  @override
+  String get decCashNeed => 'النقد اللازم';
+
+  @override
+  String get decRisk => 'الخطر';
+
+  @override
+  String get decMarks => 'المعايير';
+
+  @override
+  String decMark(String name, String weight) {
+    return '$name، وزنه $weight٪';
+  }
+
+  @override
+  String get decBlocks => 'يمنع الخيار';
+
+  @override
+  String get decNoMeasure => 'لم يُكتب بمَ تُقاس النتيجة.';
+
+  @override
+  String get decHigher => 'الأعلى أفضل';
+
+  @override
+  String get decLower => 'الأقل أفضل';
+
+  @override
+  String decTolerance(String pct) {
+    return 'الهامش $pct٪';
+  }
+
+  @override
+  String get decWasBefore => 'قبل القرار';
+
+  @override
+  String get decWeExpected => 'المتوقع';
+
+  @override
+  String get decHappened => 'ما حدث';
+
+  @override
+  String get decNotRecorded => 'لم يُسجَّل';
+
+  @override
+  String decOff(String pct) {
+    return 'الفارق عن المتوقع $pct';
+  }
+
+  @override
+  String get decNotCause =>
+      'تحرّك الرقم بعد القرار لا يثبت أن القرار هو الذي حرّكه.';
+
+  @override
+  String decSeen(String day) {
+    return 'شوهد $day';
+  }
+
+  @override
+  String get decOpenRecord => 'افتح السجل';
+
+  @override
+  String decAgreedOn(String day) {
+    return 'اعتُمدت $day';
+  }
+
+  @override
+  String decProofOf(String name) {
+    return 'عن «$name»';
+  }
 }

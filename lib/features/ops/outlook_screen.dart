@@ -208,13 +208,13 @@ class _Reach extends StatelessWidget {
               if (y.has('expected')) ...[
                 const SizedBox(height: Gap.l),
                 Text(l.outYearEnd, style: context.text.bodySmall),
-                BigFigure('${money(y.str('expected'))} $cur'),
+                MoneyFigure(y.str('expected'), cur),
                 Text(_range(l, y), style: context.text.bodyMedium),
                 if (forecasted) _Note(f.str('basis')),
               ] else if (y.has('actual')) ...[
                 const SizedBox(height: Gap.l),
                 Text(l.outYearEnded, style: context.text.bodySmall),
-                BigFigure('${money(y.str('actual'))} $cur'),
+                MoneyFigure(y.str('actual'), cur),
               ] else if (r.has('year_reason'))
                 _Note(r.str('year_reason')),
               if (r.has('forecast') && !forecasted)
@@ -287,7 +287,7 @@ class _Reach extends StatelessWidget {
                 ahead: l.outAhead,
                 range: l.outRangeKey,
                 line: l.outBudget,
-                format: money,
+                format: (v) => shortMoney(l, v, of: cur),
               ),
               for (final n in r.strings('notes').toSet()) _Note(n),
               const SizedBox(height: Gap.s),
@@ -453,7 +453,7 @@ class _Cash extends StatelessWidget {
                 l.outLowest(dayText(context, line.o('lowest').str('day'))),
                 style: context.text.bodySmall,
               ),
-              BigFigure('${money(line.o('lowest').str('amount'))} $cur'),
+              MoneyFigure(line.o('lowest').str('amount'), cur),
               const SizedBox(height: Gap.s),
               FigureRow(
                 l.outOpening(dayText(context, day)),
@@ -516,7 +516,7 @@ class _Cash extends StatelessWidget {
                 ahead: forecast ? l.outAhead : l.outRecorded,
                 range: forecast ? l.outCashRange : l.outCashRangeRecorded,
                 line: l.outFloor,
-                format: money,
+                format: (v) => shortMoney(l, v, of: cur),
               ),
               for (final n in [...c.strings('gaps'), ...c.strings('notes')])
                 _Note(n),

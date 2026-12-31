@@ -189,6 +189,18 @@ void main() {
       r"\b(?:read|getData|getPage|sendData|sendOnce|write|send|ApiRequest)\(\s*"
       r"(?:'(GET|POST|PUT|PATCH|DELETE)',\s*)?'([^'?]*/[^'?]*)'",
     );
+    // روجع عقده على الخادم ولم يُنشر: بابه خلف قدرة يعلنها الخادم في
+    // `ops/overview.access`. تُحذف من هنا حين تُحدَّث اللقطة.
+    const ahead = {
+      'GET ops/companies',
+      'GET ops/decisions',
+      'GET ops/decisions/*',
+    };
+    expect(
+      known.intersection(ahead),
+      isEmpty,
+      reason: 'نُشر العقد: احذفها من ahead',
+    );
     var seen = 0;
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
@@ -201,7 +213,7 @@ void main() {
         );
         if (path.contains(r'${')) continue; // تعبير متداخل: له اختباره
         seen++;
-        expect(known, contains(key), reason: f.path);
+        expect({...known, ...ahead}, contains(key), reason: f.path);
       }
     }
     expect(seen, greaterThan(90), reason: 'النمط يجب أن يلتقط النداءات فعلاً');

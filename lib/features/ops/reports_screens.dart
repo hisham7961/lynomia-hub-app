@@ -516,14 +516,14 @@ class _Figure extends StatelessWidget {
           Text(h.str('label'), style: context.text.titleMedium),
           Text(serverText(context, when), style: context.text.bodySmall),
           const SizedBox(height: Gap.xs),
-          BigFigure(
-            !h.has('value')
-                ? l.repUnknown
-                : [
-                    _cell(context, h.s('value'), kind),
-                    if (kind == 'money') cur,
-                  ].join(' '),
-          ),
+          if (h.has('value') && kind == 'money')
+            MoneyFigure(h.str('value'), cur)
+          else
+            BigFigure(
+              !h.has('value')
+                  ? l.repUnknown
+                  : _cell(context, h.s('value'), kind),
+            ),
           if (change != null) Text(change, style: context.text.bodyMedium),
           if (!r.b('complete')) ...[
             const SizedBox(height: Gap.m),

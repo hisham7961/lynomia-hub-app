@@ -346,6 +346,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
             hint: l.messagesHint,
             onSend: (body) => lynRun(context, () async {
               final msg = await context.hub.dm.send(widget.otherUserId, body);
+              // رد محفوظ بعد تغير الحساب معرف بلا نص: يُقرأ الخيط بدل فقاعة فارغة.
+              if (msg.body == null) return _load();
               if (mounted) setState(() => _messages = [...?_messages, msg]);
             }),
           ),

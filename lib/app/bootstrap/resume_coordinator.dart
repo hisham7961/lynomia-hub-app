@@ -4,6 +4,7 @@
 ///  • `GET health` (عامة) ⇒ صيانة/إغلاق/تحديث حاجب أثناء الاستعمال.
 ///  • `GET notifications/unread-count` ⇒ الشارة الحية.
 ///  • مزامنة الخلفية للوحدات `CACHEABLE_*` وحدها (للحساب الداخلي).
+///  • أعطال أغلقت التطبيق قبل هذه الفتحة، من سجل النظام.
 ///
 /// كل خطوة صامتة الفشل: الانقطاع يظهر في شريط الاتصال والشاشات الحية، لا هنا.
 library;
@@ -13,6 +14,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../core/errors/api_exception.dart';
+import '../../core/telemetry/native_crashes.dart';
 import '../../features/launch/app_config_repository.dart';
 import '../../features/modules/sync_scheduler.dart';
 import '../../features/notifications/notification_repository.dart';
@@ -26,6 +28,7 @@ class ResumeCoordinator {
     required this.appConfigRepo,
     required this.notifications,
     required this.syncScheduler,
+    this.crashes,
     DateTime Function()? now,
     this.healthInterval = const Duration(seconds: 60),
     this.badgeInterval = const Duration(seconds: 15),
@@ -36,6 +39,7 @@ class ResumeCoordinator {
   final AppConfigRepository appConfigRepo;
   final NotificationRepository notifications;
   final SyncScheduler syncScheduler;
+  final NativeCrashReporter? crashes;
   final DateTime Function() _now;
 
   /// أدنى فاصل بين فحصَي صحة (الخادم يحدّ `health` بـ60/دقيقة).
@@ -73,6 +77,7 @@ class ResumeCoordinator {
     _lastHealth = _now();
     await refreshBadge(force: true);
     await _backgroundSync();
+    await crashes?.run();
   }
 
   /// عودة للمقدّمة: صحة (مقيّدة) ثم شارة ثم مزامنة — كلٌّ بمهلته.

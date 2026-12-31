@@ -10,6 +10,7 @@ import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/icons.dart';
 import '../../design/shapes.dart';
+import '../../design/small_charts.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import 'company_parts.dart';
@@ -89,6 +90,14 @@ class _SalesScreenState extends State<SalesScreen> {
               ),
               const SizedBox(height: Gap.m),
               _Change(a, d.str('currency_label'), onDocs: () => _docs(f)),
+              // خادم أقدم لا يرسل الأيام: لا قسم لها.
+              if (d.l('days').isNotEmpty)
+                _Days(
+                  d,
+                  key: ObjectKey(d.m),
+                  onDocs: (open) =>
+                      context.push(pathOf('/ops/sales/evidence', open)),
+                ),
               if (a.str('state') == 'ok') ...[
                 SectionHead(l.salesWhy),
                 if (by.length > 1) ...[
@@ -239,6 +248,122 @@ class _Change extends StatelessWidget {
             side(l.salesBefore, a.o('comparison'), 'previous', c.ink3),
         ],
       ),
+    );
+  }
+}
+
+/// ثلاثة عشر أسبوعاً يوماً بيوم: قدر كل يوم لونه، ولمسه يقول رقمه ويفتح
+/// مستنداته. واليوم الذي لا يُعرف ليس صفراً.
+class _Days extends StatefulWidget {
+  const _Days(this.d, {super.key, required this.onDocs});
+
+  final J d;
+  final ValueChanged<Map<String, String>> onDocs;
+
+  @override
+  State<_Days> createState() => _DaysState();
+}
+
+class _DaysState extends State<_Days> {
+  late final _days = [
+    for (final x in widget.d.l('days'))
+      if (DateTime.tryParse(x.str('day')) case final at?) (at, x),
+  ];
+  late int _at = _days.length - 1;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_days.isEmpty) return const SizedBox.shrink();
+    final l = context.l;
+    final cur = widget.d.str('currency_label');
+    String amount(J x) => x.has('value')
+        ? '${money(x.str('value'))} $cur'.trim()
+        : l.stockUnknown;
+    String say(int i) => '${context.day(_days[i].$1)}: ${amount(_days[i].$2)}';
+    final values = [
+      for (final (_, x) in _days) double.tryParse(x.str('value')),
+    ];
+    // أكبر يوم بنصه، للمفتاح.
+    J? most, least;
+    for (final (_, x) in _days) {
+      if (!x.has('value')) continue;
+      if (x.n('value') > (most?.n('value') ?? 0)) most = x;
+      if (x.n('value') < (least?.n('value') ?? 0)) least = x;
+    }
+    final scale = [
+      most?.n('value') ?? 0,
+      -(least?.n('value') ?? 0),
+    ].reduce((x, y) => x > y ? x : y);
+    String short(J x) =>
+        '${shortMoney(l, x.str('value'), of: cur)} $cur'.trim();
+    final gaps = values.contains(null);
+    final picked = _days[_at].$2;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHead(l.salesDays),
+        Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ExcludeSemantics(
+                child: Text(say(_at), style: context.text.titleSmall),
+              ),
+              const SizedBox(height: Gap.m),
+              DayGrid(
+                days: [for (final (at, _) in _days) at],
+                values: values,
+                at: _at,
+                onPick: (i) => setState(() => _at = i),
+                label: l.salesDays,
+                say: say,
+              ),
+              const SizedBox(height: Gap.m),
+              Wrap(
+                spacing: Gap.m,
+                runSpacing: Gap.xs,
+                children: [
+                  if (values.contains(0)) DayKey(l.salesDayNone, 0),
+                  if (most case final x?)
+                    DayKey(l.salesDayMost(short(x)), x.n('value') / scale),
+                  if (least case final x?)
+                    DayKey(l.salesDayLeast(short(x)), x.n('value') / scale),
+                  if (gaps) DayKey(l.stockUnknown, null),
+                ],
+              ),
+              if (gaps && widget.d.has('days_gap')) ...[
+                const SizedBox(height: Gap.s),
+                Text(
+                  serverText(context, widget.d.str('days_gap')),
+                  style: context.text.bodySmall,
+                ),
+              ],
+              if (picked.has('open'))
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton(
+                    onPressed: () => widget.onDocs(paramsOf(picked, 'open')),
+                    child: Text(l.salesDayDocs),
+                  ),
+                ),
+              Fold(
+                label: l.salesDaysTable,
+                header: Text(l.salesDaysTable, style: context.text.titleSmall),
+                child: FigureTable(
+                  [l.salesDay, l.salesDayAmount(cur)],
+                  [
+                    for (final (at, x) in _days.reversed)
+                      [
+                        context.day(at),
+                        x.has('value') ? money(x.str('value')) : l.stockUnknown,
+                      ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

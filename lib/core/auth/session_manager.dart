@@ -10,6 +10,8 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
@@ -22,7 +24,10 @@ enum SessionEndReason { loggedOut, expired, revoked, restricted }
 
 /// منفذ نداء التحديث الفعلي — يحقنه التوصيل (AuthRepository عبر ApiClient بلا
 /// اعتراض مصادقة) لكسر الدور بين المدير والعميل.
-typedef RefreshExecutor = Future<SessionTokens> Function(String refreshToken);
+typedef RefreshExecutor = Future<SessionTokens> Function(
+  String refreshToken,
+  String attempt,
+);
 
 class SessionManager extends ChangeNotifier {
   SessionManager({required SessionTokenStore tokenStore, RedactingLogger? log})
@@ -139,13 +144,15 @@ class SessionManager extends ChangeNotifier {
   }
 
   Future<void> _doRefresh() async {
-    final t = _tokens, epoch = _epoch;
+    var t = _tokens;
+    final epoch = _epoch;
     final exec = refreshExecutor;
     if (t == null || exec == null) {
       throw StateError('لا جلسة أو لا منفذ تحديث');
     }
+    if (t.refreshAttempt == null) t = await _begin(t, epoch);
     try {
-      final fresh = await exec(t.refreshToken);
+      final fresh = await exec(t.refreshToken, t.refreshAttempt!);
       await _replace(fresh, epoch); // §37: استبدال ذري — القديم مات
       _log.info('تدوير جلسة ناجح');
     } on ApiException catch (e) {
@@ -167,6 +174,26 @@ class SessionManager extends ChangeNotifier {
       rethrow;
     }
   }
+
+  /// سر المحاولة على القرص قبل خروجها: تطبيق أُغلق وردها في الطريق يعيدها به.
+  /// وإن تعذرت كتابته بقي في الذاكرة، ولا يمنع ذلك التدوير.
+  Future<SessionTokens> _begin(SessionTokens t, int epoch) => _stored(() async {
+    if (_epoch != epoch) throw ApiException.sessionGone();
+    final dice = Random.secure();
+    final next = t.trying(
+      base64Url
+          .encode([for (var i = 0; i < 32; i++) dice.nextInt(256)])
+          .replaceAll('=', ''),
+    );
+    _tokens = next;
+    try {
+      await _store.replace(next);
+    } on Object {
+      _log.warn('تعذر حفظ محاولة التدوير');
+    }
+    if (_epoch != epoch) throw ApiException.sessionGone();
+    return next;
+  });
 
   /// إنهاء الجلسة محلياً (بعد logout خادمي أو حكم إبطال) وبث السبب.
   Future<void> end(SessionEndReason reason) async {

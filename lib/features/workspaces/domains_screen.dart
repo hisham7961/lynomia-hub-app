@@ -130,6 +130,10 @@ class _DomainsScreenState extends State<DomainsScreen> with _Access {
         ),
       if (can('sales'))
         (LynIcons.trendingDown, l.salesTitle, l.salesAbout, '/ops/sales'),
+      if (can('companies'))
+        (LynIcons.building2, l.cosTitle, l.cosAbout, '/ops/companies'),
+      if (can('decisions'))
+        (LynIcons.stamp, l.decTitle, l.decAbout, '/ops/decisions'),
       if (can('books'))
         (LynIcons.notebookPen, l.booksTitle, l.booksAbout, '/ops/books'),
       if (can('books_audit'))

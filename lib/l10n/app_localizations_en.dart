@@ -6891,4 +6891,319 @@ class AppLocalizationsEn extends AppLocalizations {
   String kpiTrendSay(String first, String last) {
     return 'Trend: from $first to $last';
   }
+
+  @override
+  String shortAbout(String amount) {
+    return 'about $amount';
+  }
+
+  @override
+  String shortThousand(String n) {
+    return '$n thousand';
+  }
+
+  @override
+  String shortMillion(String n) {
+    return '$n million';
+  }
+
+  @override
+  String shortBillion(String n) {
+    return '$n billion';
+  }
+
+  @override
+  String get salesDays => 'Each day of the last thirteen weeks';
+
+  @override
+  String get salesDayNone => 'Zero';
+
+  @override
+  String salesDayMost(String amount) {
+    return 'Largest day $amount';
+  }
+
+  @override
+  String salesDayLeast(String amount) {
+    return 'Lowest day $amount';
+  }
+
+  @override
+  String get salesDayDocs => 'Documents of this day';
+
+  @override
+  String get salesDaysTable => 'Days as a table';
+
+  @override
+  String get salesDay => 'Day';
+
+  @override
+  String salesDayAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String get cosTitle => 'Companies compared';
+
+  @override
+  String get cosAbout => 'Each company\'s sales and weeks on one scale';
+
+  @override
+  String get cosEmpty => 'No company has sales figures.';
+
+  @override
+  String cosPeriod(String period, String before) {
+    return '$period, against $before.';
+  }
+
+  @override
+  String cosMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more companies are not shown here',
+      one: '1 more company is not shown here',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cosSilent => 'Companies with no figures';
+
+  @override
+  String cosWas(String amount) {
+    return 'Was $amount';
+  }
+
+  @override
+  String get cosNoBefore => 'The earlier figure is unknown';
+
+  @override
+  String get cosWhy => 'What changed it';
+
+  @override
+  String cosWeeks(int count, String currency) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+    );
+    return '$_temp0, $currency';
+  }
+
+  @override
+  String cosScale(String low, String high) {
+    return 'One scale for all companies: $low to $high. Touch a week to see its figures.';
+  }
+
+  @override
+  String get cosWeek => 'Week';
+
+  @override
+  String get cosWeeksTable => 'Weeks as a table';
+
+  @override
+  String get decTitle => 'Decision files';
+
+  @override
+  String get decAbout =>
+      'Options and evidence, what was expected and what happened';
+
+  @override
+  String get decOne => 'Decision file';
+
+  @override
+  String get decEmpty => 'There is no decision file you can read.';
+
+  @override
+  String decDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count decisions are due for review',
+      one: '1 decision is due for review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String decReviewOn(String day) {
+    return 'Review on $day';
+  }
+
+  @override
+  String get decNoReview => 'No review day';
+
+  @override
+  String get decDue => 'Due for review';
+
+  @override
+  String get decHidden =>
+      'What was written in this decision is hidden from you: reasons, measure and statements.';
+
+  @override
+  String get decHiddenWord => 'Hidden from you';
+
+  @override
+  String get decOptions => 'Options';
+
+  @override
+  String get decMiddle =>
+      'The mark in the middle of each bar is leaving things as they are. Hub works out the score from the written criteria.';
+
+  @override
+  String get decExpected => 'Expected and actual';
+
+  @override
+  String get decEvidence => 'Evidence';
+
+  @override
+  String get decWithheld => 'There is evidence you cannot see.';
+
+  @override
+  String get decNoProof => 'No evidence is attached to this decision.';
+
+  @override
+  String get decTasks => 'Follow-through';
+
+  @override
+  String get decTasksHidden => 'You cannot see tasks.';
+
+  @override
+  String get decNoTasks => 'No task is linked to this decision.';
+
+  @override
+  String get decBefore => 'Earlier rounds';
+
+  @override
+  String get decOnWeb =>
+      'Approve the decision and record its outcome in Hub on the web.';
+
+  @override
+  String get decSureHigh => 'High confidence';
+
+  @override
+  String get decSureMedium => 'Medium confidence';
+
+  @override
+  String get decSureLow => 'Low confidence';
+
+  @override
+  String decRound(int n) {
+    return 'Round $n';
+  }
+
+  @override
+  String get decLacks => 'Before approval';
+
+  @override
+  String decWhy(String name) {
+    return 'Why “$name” was chosen';
+  }
+
+  @override
+  String get decNoWhy => 'No reason was written.';
+
+  @override
+  String get decChosen => 'Chosen';
+
+  @override
+  String get decAhead => 'In the lead';
+
+  @override
+  String decScore(String score) {
+    return 'Score $score out of 100';
+  }
+
+  @override
+  String decBetween(String low, String high) {
+    return 'Between $low and $high once the rest is known';
+  }
+
+  @override
+  String decKnown(String pct) {
+    return 'No score yet: $pct% of it is known';
+  }
+
+  @override
+  String decBlocked(String why) {
+    return 'Blocked: $why';
+  }
+
+  @override
+  String get decGain => 'Expected gain';
+
+  @override
+  String get decWorst => 'In the bad case';
+
+  @override
+  String get decCashNeed => 'Cash needed';
+
+  @override
+  String get decRisk => 'Risk';
+
+  @override
+  String get decMarks => 'Criteria';
+
+  @override
+  String decMark(String name, String weight) {
+    return '$name, weight $weight%';
+  }
+
+  @override
+  String get decBlocks => 'Blocks the option';
+
+  @override
+  String get decNoMeasure => 'How the outcome is measured was not written.';
+
+  @override
+  String get decHigher => 'Higher is better';
+
+  @override
+  String get decLower => 'Lower is better';
+
+  @override
+  String decTolerance(String pct) {
+    return 'Margin $pct%';
+  }
+
+  @override
+  String get decWasBefore => 'Before the decision';
+
+  @override
+  String get decWeExpected => 'Expected';
+
+  @override
+  String get decHappened => 'What happened';
+
+  @override
+  String get decNotRecorded => 'Not recorded';
+
+  @override
+  String decOff(String pct) {
+    return '$pct from what was expected';
+  }
+
+  @override
+  String get decNotCause =>
+      'A change after the decision does not prove the decision caused it.';
+
+  @override
+  String decSeen(String day) {
+    return 'Seen $day';
+  }
+
+  @override
+  String get decOpenRecord => 'Open the record';
+
+  @override
+  String decAgreedOn(String day) {
+    return 'Approved $day';
+  }
+
+  @override
+  String decProofOf(String name) {
+    return 'About “$name”';
+  }
 }

@@ -90,6 +90,10 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
     if (file != null && mounted) await _upload(file);
   }
 
+  /// مهلة الخادم بين سؤالين عن طلب قيد المعالجة، وأكثر ما يُسأل.
+  static const _askAgain = Duration(seconds: 5);
+  static const _mostAsks = 12;
+
   /// [again] رفعة وصلت أجزاؤها كلها وضاع رد إتمامها: يُعاد الإتمام وحده، فلا
   /// ملفان.
   Future<void> _upload(PickedFile file, {_UploadJob? again}) async {
@@ -126,14 +130,27 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
       }
       asked = c.session.sessionId;
       // الإتمام idempotent — المفتاح ثابت لهذه الرفعة (§58).
-      await c.files.completeUpload(
-        job.sent!.token,
-        module: widget.module,
-        recordId: widget.recordId,
-        filename: name,
-        parts: job.sent!.parts,
-        idempotencyKey: job.completeKey,
-      );
+      for (var asks = 0; ; asks++) {
+        try {
+          await c.files.completeUpload(
+            job.sent!.token,
+            module: widget.module,
+            recordId: widget.recordId,
+            filename: name,
+            parts: job.sent!.parts,
+            idempotencyKey: job.completeKey,
+          );
+          break;
+        } on ApiException catch (e) {
+          // الإتمام الأول ما زال يُفحص: يُنتظر ويُسأل بالمفتاح نفسه، لا فشل.
+          if (e.code != ApiErrorCode.idempotencyInProgress ||
+              asks >= _mostAsks) {
+            rethrow;
+          }
+          await Future<void>.delayed(_askAgain);
+          if (!mounted || job.cancelled || c.session.epoch != epoch) return;
+        }
+      }
       if (!mounted) return;
       setState(() => _job = null);
       await _view.currentState?.reload();
@@ -165,7 +182,9 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
         context,
         job.sent == null && e is NetworkException
             ? l.errNetwork
-            : before && !refused
+            : (before && !refused) ||
+                  e is ApiException &&
+                      e.code == ApiErrorCode.idempotencyInProgress
             ? l.errMaybeSaved
             : describeError(context, e),
         error: true,

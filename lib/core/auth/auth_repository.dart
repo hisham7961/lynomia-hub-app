@@ -214,12 +214,12 @@ class AuthRepository {
   );
 
   /// `POST auth/refresh` — يستدعيه [SessionManager] حصراً (تسلسل §36).
-  Future<SessionTokens> refreshCall(String refreshToken) async {
+  Future<SessionTokens> refreshCall(String refreshToken, String attempt) async {
     final data = await api.sendData(
       'POST',
       'auth/refresh',
       auth: AuthMode.none,
-      body: {'refresh_token': refreshToken},
+      body: {'refresh_token': refreshToken, 'attempt': attempt},
     );
     return SessionTokens.fromJson(data);
   }

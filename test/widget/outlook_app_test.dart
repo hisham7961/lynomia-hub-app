@@ -22,6 +22,9 @@ void main() {
   testWidgets('المتوقع معه مداه وأساسه، والموازنة وما حصل', (tester) async {
     await _open(tester, 'outlook');
     expect(has('قد نصل وقد لا نصل'), findsOneWidget);
+    // على البطاقة مختصر، والكامل بلمسه ولقارئ الشاشة.
+    expect(find.bySemanticsLabel(RegExp('13,316.479')), findsOneWidget);
+    await tapOn(tester, has('نحو \u206613.32\u2069 ألف'));
     expect(has('13,316.479'), findsWidgets);
     expect(has('12,869.123'), findsOneWidget);
     expect(has('متوقَّعٌ بطريقة'), findsOneWidget);
@@ -29,7 +32,7 @@ void main() {
     expect(has('8,775.000'), findsOneWidget);
     // النقد: الجواب وأدنى نقطة والحد والرسمان بجدوليهما.
     expect(has('ينزل النقدُ عن الحدّ في الأسبوع 1'), findsOneWidget);
-    expect(has('14,968.479'), findsWidgets);
+    expect(find.bySemanticsLabel(RegExp('14,968.479')), findsWidgets);
     expect(find.byType(RangeChart), findsNWidgets(2));
     await tapOn(tester, find.text('الأرقام شهراً بشهر'));
     expect(has('1,305.000'), findsOneWidget);
@@ -102,7 +105,8 @@ void main() {
     expect(q, {'sales': '-10', 'delay': '30', 'expense': '50.5'});
     expect(has('لو: كميّةُ ما يُباع'), findsOneWidget);
     // الأصل والتجربة متجاوران، ولكل منهما مداه.
-    expect(has('13,316.479'), findsNWidgets(2));
+    expect(has('13,316.479'), findsOneWidget);
+    expect(has('نحو \u206613.32\u2069 ألف'), findsOneWidget);
     expect(has('12,862.331'), findsOneWidget);
     expect(has('12,459.711'), findsOneWidget);
     expect(has('13,759.277'), findsOneWidget);

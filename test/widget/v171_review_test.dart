@@ -322,6 +322,61 @@ void main() {
     });
   }
 
+  testWidgets('W9 الإتمام الأول ما زال يُفحص (409): يُنتظر بالمفتاح نفسه', (
+    tester,
+  ) async {
+    var n = 0;
+    final keys = <String?>{};
+    final h = await files(
+      tester,
+      wire: (t) => t.on('POST $up/u1/complete', (r) {
+        keys.add(r.headers['Idempotency-Key']);
+        return switch (++n) {
+          1 => throw http.ClientException('انقطع'),
+          < 5 => apiError('IDEMPOTENCY_IN_PROGRESS', 409),
+          _ => okData({'files': <dynamic>[]}),
+        };
+      }),
+    );
+    await tester.tap(find.text('المستندات'));
+    await beat(tester, 100);
+    if (n < 5) {
+      await tester.tap(find.text('إعادة المحاولة').last);
+      await beat(tester, 100);
+    }
+    expect(keys, hasLength(1));
+    expect(n, 5);
+    expect(h.transport.sent('POST $up'), hasLength(1));
+    expect(find.text('إعادة المحاولة'), findsNothing);
+  });
+
+  testWidgets('W10 رسالة تسمي ملفاً لا تبقى بعد خروج صاحبها', (tester) async {
+    final h = await files(
+      tester,
+      wire: (t) => t.on(
+        'POST $up/u1/complete',
+        (_) => apiError(
+          'VALIDATION_FAILED',
+          422,
+          message: 'رُفض عقد.pdf',
+          details: {
+            'file': ['مصاب'],
+          },
+        ),
+      ),
+    );
+    await tester.tap(find.text('المستندات'));
+    await beat(tester, 5);
+    expect(find.text('رُفض عقد.pdf'), findsOneWidget);
+    unawaited(h.container.signOut());
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 60)),
+    );
+    await beat(tester, 4);
+    expect(h.container.session.hasSession, isFalse);
+    expect(find.text('رُفض عقد.pdf'), findsNothing);
+  });
+
   testWidgets('W7 قطعة ضاع ردها: انقطاع لا «قد حُفظ»', (tester) async {
     await files(
       tester,

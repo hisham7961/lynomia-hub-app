@@ -27,6 +27,7 @@ import '../../core/storage/secure_store.dart';
 import '../../core/sync/sync_engine.dart';
 import '../../core/telemetry/app_info.dart';
 import '../../core/telemetry/fault_reporter.dart';
+import '../../core/telemetry/native_crashes.dart';
 import '../../features/approvals/approval_repository.dart';
 import '../../features/comments/comment_repository.dart';
 import '../../features/files/file_repository.dart';
@@ -78,6 +79,7 @@ class AppContainer {
     this.delivered = const NoDeliveredNotifications(),
     this.location = const GeolocatorLocationSource(),
     this.fileSource = const DeviceFileSource(),
+    NativeCrashSource crashSource = const NoNativeCrashes(),
   }) {
     auth = AuthRepository(api: api, installation: installation);
     // كسر الدور: التدوير ينفذه AuthRepository عبر العميل نفسه بلا اعتراض مصادقة.
@@ -108,6 +110,12 @@ class AppContainer {
     inventory = InventoryRepository(api);
     extras = RecordExtrasRepository(api);
     faults = FaultReporter(api: api, userOf: () => account.user?.id);
+    crashes = NativeCrashReporter(
+      api: api,
+      source: crashSource,
+      prefs: prefs,
+      installation: installation,
+    );
     push = PushRegistrar(api: api, provider: pushProvider);
     account = AccountState(
       bootstrapRepo: bootstrap,
@@ -141,6 +149,7 @@ class AppContainer {
       appConfigRepo: appConfig,
       notifications: notifications,
       syncScheduler: syncScheduler,
+      crashes: crashes,
     );
     inbox = NavigationInbox(launch: launch);
     pushCoordinator = PushCoordinator(
@@ -195,6 +204,7 @@ class AppContainer {
       // FCM حين تكتمل خيارات Firebase في --dart-define، وإلا NOT_CONFIGURED.
       pushProvider: await bootPushProvider(log),
       delivered: const PlatformDeliveredNotifications(),
+      crashSource: const PlatformNativeCrashSource(),
     );
     try {
       api.appInfo = await AppInfo.load();
@@ -216,6 +226,7 @@ class AppContainer {
     DeliveredNotifications? delivered,
     LocationSource? location,
     FileSource? fileSource,
+    NativeCrashSource? crashSource,
   }) {
     final log = RedactingLogger();
     final prefs = PrefsStore(rootDir);
@@ -253,6 +264,7 @@ class AppContainer {
       delivered: delivered ?? const NoDeliveredNotifications(),
       location: location ?? const GeolocatorLocationSource(),
       fileSource: fileSource ?? const DeviceFileSource(),
+      crashSource: crashSource ?? const NoNativeCrashes(),
     );
   }
 
@@ -306,6 +318,9 @@ class AppContainer {
   late final InventoryRepository inventory;
   late final RecordExtrasRepository extras;
   late final FaultReporter faults;
+
+  /// أعطال أغلقت التطبيق من قبل، من سجل النظام.
+  late final NativeCrashReporter crashes;
   late final PushRegistrar push;
   late final AccountState account;
   late final SyncEngine sync;

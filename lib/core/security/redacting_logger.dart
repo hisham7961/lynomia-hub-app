@@ -22,7 +22,7 @@ class RedactingLogger {
   ];
 
   static final RegExp _sensitiveKey = RegExp(
-    r'^(password|access_token|refresh_token|token|credential|code|secret|authorization|idempotency-key|x-api-key)$',
+    r'^(password|access_token|refresh_token|attempt|refresh_attempt|token|credential|code|secret|authorization|idempotency-key|x-api-key)$',
     caseSensitive: false,
   );
 

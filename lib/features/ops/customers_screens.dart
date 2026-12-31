@@ -425,8 +425,9 @@ class _Subs extends StatelessWidget {
           Text(a.str('name'), style: context.text.titleMedium),
           const SizedBox(height: Gap.xs),
           if (a.has('monthly'))
-            BigFigure(
-              '${money(a.str('monthly'))} ${a.str('currency_label')}',
+            MoneyFigure(
+              a.str('monthly'),
+              a.str('currency_label'),
               style: context.text.headlineSmall,
             )
           else

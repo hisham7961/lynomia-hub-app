@@ -30,7 +30,9 @@ import '../../features/law/law_screens.dart';
 import '../../features/ops/books_audit_screens.dart';
 import '../../features/ops/books_screens.dart';
 import '../../features/ops/changes_screens.dart';
+import '../../features/ops/decisions_screens.dart';
 import '../../features/ops/finance_screens.dart';
+import '../../features/ops/companies_screen.dart';
 import '../../features/ops/compliance_screens.dart';
 import '../../features/ops/continuity_screens.dart';
 import '../../features/ops/customers_screens.dart';
@@ -653,6 +655,21 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
                   ExerciseForm(plan: state.pathParameters['id']!),
             ),
           ],
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/companies',
+      builder: (context, state) => const CompaniesScreen(),
+    ),
+    GoRoute(
+      path: '/ops/decisions',
+      builder: (context, state) => const DecisionsScreen(),
+      routes: [
+        GoRoute(
+          path: ':id',
+          builder: (context, state) =>
+              DecisionScreen(id: state.pathParameters['id']!),
         ),
       ],
     ),

@@ -258,6 +258,9 @@ class ApiClient {
       } on NetworkException catch (e) {
         // من التدوير لا من الطلب: ما يُقال عن مصيره ما عُرف عنه هو.
         throw NetworkException(e.message, cause: e, maybeDone: lost);
+      } on ApiException catch (e) {
+        // ورفض التدوير كذلك: لا يقول شيئاً عن كتابة ضاع ردها قبله.
+        throw lost ? e.afterLost() : e;
       } on TimeoutException catch (e) {
         over = true;
         if (orphan()) throw ApiException.sessionGone();

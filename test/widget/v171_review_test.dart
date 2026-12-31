@@ -232,32 +232,44 @@ void main() {
     expect(h.transport.sent('POST $up/u1/complete'), isEmpty);
   });
 
-  testWidgets('W6 ضاع رد الإتمام ودُوّر الرمز: «ناقصة» لا ترفعه ثانية', (
-    tester,
-  ) async {
-    var lost = true;
-    final h = await files(
+  // الإتمام نُفذ وضاع رده، وإعادته التلقائية وجدت الرمز منتهياً فدُوّر.
+  for (final (name, refused) in [('دُوّر', false), ('خُنق تدويره', true)]) {
+    testWidgets('W6 ضاع رد الإتمام و$name الرمز: لا يُرفع ثانية', (
       tester,
-      wire: (t) => t.on('POST $up/u1/complete', (_) {
-        if (lost) throw http.ClientException('انقطع');
-        return apiError('VALIDATION_FAILED', 422);
-      }),
-    );
-    await tester.tap(find.text('المستندات'));
-    await beat(tester, 10);
-    lost = false;
-    await h.container.session.adopt(
-      SessionTokens.fromJson(sessionPayload(access: 'n', sessionId: 's-2')),
-    );
-    final read = h.transport.sent('GET attachments').length;
-    await tester.tap(find.text('إعادة المحاولة').last);
-    await beat(tester, 10);
-    expect(find.textContaining('ما أرسلته حُفظ'), findsOneWidget);
-    expect(h.transport.sent('GET attachments').length, greaterThan(read));
-    await tester.tap(find.text('إعادة المحاولة').last);
-    await beat(tester, 10);
-    expect(h.transport.sent('POST $up'), hasLength(1));
-  });
+    ) async {
+      var n = 0, throttled = refused;
+      final h = await files(
+        tester,
+        wire: (t) => t
+          ..on('POST auth/refresh', (_) {
+            if (throttled) return apiError('RATE_LIMITED', 429);
+            return okData(
+              sessionPayload(access: 'n', refresh: 'r2', sessionId: 's-2'),
+            );
+          })
+          ..on('POST $up/u1/complete', (r) {
+            if (++n == 1) throw http.ClientException('انقطع');
+            return r.headers['Authorization'] == 'Bearer n'
+                ? apiError('VALIDATION_FAILED', 422) // أُرفقت وذهبت أجزاؤها
+                : apiError('UNAUTHENTICATED', 401);
+          }),
+      );
+      await tester.tap(find.text('المستندات'));
+      await beat(tester, 15);
+      expect(h.transport.sent('POST auth/refresh'), hasLength(1));
+      expect(find.textContaining('ما أرسلته حُفظ'), findsOneWidget);
+      throttled = false;
+      for (var i = 0; i < 3; i++) {
+        final read = h.transport.sent('GET attachments').length;
+        await tester.tap(find.text('إعادة المحاولة').last);
+        await beat(tester, 15);
+        expect(find.textContaining('ما أرسلته حُفظ'), findsOneWidget);
+        expect(h.transport.sent('GET attachments').length, greaterThan(read));
+      }
+      expect(h.container.session.sessionId, 's-2');
+      expect(h.transport.sent('POST $up'), hasLength(1));
+    });
+  }
 
   testWidgets('W7 قطعة ضاع ردها: انقطاع لا «قد حُفظ»', (tester) async {
     await files(

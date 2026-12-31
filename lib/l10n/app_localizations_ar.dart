@@ -6890,7 +6890,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errMaybeSaved =>
-      'تعذر الاتصال، وقد يكون ما أرسلته حُفظ. أعد إرساله كما هو، أو تحقق منه قبل أن تعدّله.';
+      'تعذر الاتصال، وقد يكون ما أرسلته حُفظ. تحقق منه أولاً، ولا تعد إرساله إلا إن لم تجده.';
 
   @override
   String get recordVersionMaybeMine =>
@@ -6899,4 +6899,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get logoutAllFailed =>
       'لم يؤكد الخادم خروج أجهزتك، وما زلت داخلاً هنا. أعد المحاولة، أو اخرج من هذا الجهاز وحده.';
+
+  @override
+  String get logoutAllTrackingStopped => 'وتوقف تتبع موقعك.';
 }

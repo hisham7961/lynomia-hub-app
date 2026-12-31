@@ -36,6 +36,7 @@ class Hub extends http.BaseClient {
   final List<String> executed = [];
   final List<String> log = [];
   int rotations = 0, _n = 0;
+  bool busy = false; // خنق التدوير
 
   /// فرق ساعة الجهاز: ما يُكتب في `access_expires_at` لا يراه الجهاز منتهياً.
   Duration told = const Duration(minutes: 15);
@@ -59,6 +60,7 @@ class Hub extends http.BaseClient {
   http.Response _answer(http.BaseRequest r, String body) {
     final key = '${r.method} ${r.url.path.split('/mobile/v1/').last}';
     if (key == 'POST auth/refresh') {
+      if (busy) return apiError('RATE_LIMITED', 429);
       final t = (jsonDecode(body) as Map)['refresh_token'] as String;
       if (spent.contains(t) || !refreshOf.containsKey(t)) {
         for (final row in access.values) {
@@ -323,6 +325,37 @@ void main() {
       throttled = false;
       await press();
       expect(hub.executed, hasLength(1), reason: 'دُفع مرتين');
+    });
+
+    test('B5 ضاع الرد ورُفض التدوير بعده: الضغطة التالية بمفتاحها', () async {
+      final (c, hub) = make();
+      await login(c, hub);
+      final keys = <String?>[];
+      var stage = 0;
+      hub
+        ..gate = (r) {
+          keys.add(r.headers['Idempotency-Key']);
+          return stage == 1 ? apiError('UNAUTHENTICATED', 401) : null;
+        }
+        ..before = (r) {
+          if (r.url.path.endsWith('/refresh')) hub.busy = stage == 1;
+          return null;
+        }
+        ..after = (r) {
+          if (stage != 0) return null;
+          stage = 1;
+          cut();
+        };
+      Future<Object?> press() => c.api
+          .sendOnce('POST', 'fin/1/pay', body: {'amount': '10'})
+          .then<Object?>((v) => v, onError: (Object e) => e);
+      final first = await press();
+      expect(first, isA<ApiException>());
+      expect((first! as ApiException).maybeDone, isTrue);
+      stage = 2;
+      await press();
+      expect(keys.toSet(), hasLength(1));
+      expect(hub.executed, hasLength(1));
     });
 
     test(

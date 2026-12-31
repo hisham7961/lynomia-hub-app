@@ -11477,7 +11477,7 @@ abstract class AppLocalizations {
   /// No description provided for @errMaybeSaved.
   ///
   /// In ar, this message translates to:
-  /// **'تعذر الاتصال، وقد يكون ما أرسلته حُفظ. أعد إرساله كما هو، أو تحقق منه قبل أن تعدّله.'**
+  /// **'تعذر الاتصال، وقد يكون ما أرسلته حُفظ. تحقق منه أولاً، ولا تعد إرساله إلا إن لم تجده.'**
   String get errMaybeSaved;
 
   /// No description provided for @recordVersionMaybeMine.
@@ -11491,6 +11491,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم يؤكد الخادم خروج أجهزتك، وما زلت داخلاً هنا. أعد المحاولة، أو اخرج من هذا الجهاز وحده.'**
   String get logoutAllFailed;
+
+  /// No description provided for @logoutAllTrackingStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'وتوقف تتبع موقعك.'**
+  String get logoutAllTrackingStopped;
 }
 
 class _AppLocalizationsDelegate

@@ -6870,7 +6870,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errMaybeSaved =>
-      'Connection failed, and what you sent may have been saved. Send it again unchanged, or check it before you edit it.';
+      'Connection failed, and what you sent may have been saved. Check for it first, and send it again only if it is not there.';
 
   @override
   String get recordVersionMaybeMine =>
@@ -6879,4 +6879,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get logoutAllFailed =>
       'The server did not confirm signing out your devices, and you are still signed in here. Try again, or sign out of this device only.';
+
+  @override
+  String get logoutAllTrackingStopped => 'Location tracking has stopped.';
 }

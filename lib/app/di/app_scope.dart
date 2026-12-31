@@ -340,7 +340,14 @@ class AppContainer {
   Future<void> signOut({bool everywhere = false}) async {
     final epoch = session.epoch;
     if (everywhere) {
-      await trackingSession.settle(); // بعد الخروج لا تُقبل نقاطه
+      // التتبع يُنهى قبله: بعده لا يقبل الخادم نقاطاً ولا إنهاء. وما تعذر
+      // إنهاؤه يبقى بنقاطه إن بقي صاحبه داخلاً.
+      try {
+        await trackingSession.end().timeout(const Duration(seconds: 5));
+      } on Object {
+        // لا يحجب الخروج.
+      }
+      if (session.epoch != epoch) return;
       try {
         await auth.logoutAll(); // ويُسقط رموز الدفع معها
       } on Object {

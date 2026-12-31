@@ -28,6 +28,7 @@ void main() {
   late ScriptedHttpClient t;
   late InMemorySecureStore store;
   late _Shown shown;
+  late FakeLocationSource here;
   late AppContainer c;
 
   setUp(() async {
@@ -36,6 +37,7 @@ void main() {
     t = ScriptedHttpClient();
     store = InMemorySecureStore();
     shown = _Shown();
+    here = FakeLocationSource();
     c = AppContainer.custom(
       env: const AppEnv(
         kind: AppEnvKind.dev,
@@ -45,6 +47,7 @@ void main() {
       secureStore: store,
       rootDir: dir,
       delivered: shown,
+      location: here,
     );
     await c.session.adopt(SessionTokens.fromJson(sessionPayload()));
   });
@@ -79,6 +82,41 @@ void main() {
     t.on('POST auth/logout-all', (_) => apiError('SESSION_REVOKED', 401));
     await c.signOut(everywhere: true);
     expect(c.session.hasSession, isFalse);
+  });
+
+  test('الشامل: التتبع يُنهى على الخادم قبله بنقاطه', () async {
+    t
+      ..onData('POST tracking/start', {'session': 'k'})
+      ..onData('POST tracking/k/points', {'saved': 1})
+      ..onData('POST tracking/k/end', {})
+      ..onData('POST auth/logout-all', {'revoked': 1});
+    await c.trackingSession.start();
+    here.move(1);
+    await Future<void>.delayed(Duration.zero);
+    await c.signOut(everywhere: true);
+    expect(t.requests.map((r) => r.key), [
+      'POST tracking/start',
+      'POST tracking/k/points',
+      'POST tracking/k/end',
+      'POST auth/logout-all',
+    ]);
+    expect(c.trackingSession.active, isFalse);
+    expect(here.listening, isFalse);
+  });
+
+  test('الشامل بلا شبكة: ما لم يُنهَ من التتبع باقٍ ليُعاد إنهاؤه', () async {
+    t.onData('POST tracking/start', {'session': 'k'});
+    await c.trackingSession.start();
+    here.move(1);
+    await Future<void>.delayed(Duration.zero);
+    t.fallback = (r) => throw http.ClientException('انقطع');
+    await expectLater(
+      c.signOut(everywhere: true),
+      throwsA(isA<NetworkException>()),
+    );
+    expect(c.trackingSession.active, isTrue);
+    expect(c.trackingSession.pending, 1);
+    expect(here.listening, isFalse);
   });
 
   test('خرج بلا شبكة: ما عُرض من إشعاراته يُمحى', () async {

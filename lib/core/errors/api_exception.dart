@@ -72,6 +72,17 @@ class ApiException implements Exception {
     message: 'انتهت جلسة الطلب',
   );
 
+  /// الرد نفسه بعد محاولة ضاع ردها.
+  ApiException afterLost() => ApiException(
+    code: code,
+    httpStatus: httpStatus,
+    message: message,
+    details: details,
+    requestId: requestId,
+    rawCode: rawCode,
+    maybeDone: true,
+  );
+
   final ApiErrorCode code;
   final int httpStatus;
 

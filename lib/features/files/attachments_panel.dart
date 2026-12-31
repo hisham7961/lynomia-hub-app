@@ -139,23 +139,19 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
     } on Object catch (e) {
       if (!mounted) return;
       // لم يُطلب إتمامها بعد: قطعة ضاع ردها لا تضع على السجل شيئاً.
-      final open = job.sent != null && !(e is ApiException && e.settled);
-      // رمز دُوّر بعد ضياع الرد: «ناقصة» تُقال أيضاً عن رفعة أُرفقت.
-      final unsure = job.lostIn != null && job.lostIn != c.session.sessionId;
-      if (open) {
-        job.lostIn ??= c.session.sessionId;
-      } else if (!unsure) {
-        job.sent = null;
-      }
+      // وإتمام ضاع رده مرة لا يُنسى: «ناقصة» تُقال أيضاً عن رفعة أُرفقت، فلا
+      // تُرفع ثانية من هنا. يراها في القائمة، أو يلغيها ويختار الملف من جديد.
+      final before = job.lost;
+      job.lost =
+          before || job.sent != null && !(e is ApiException && e.settled);
+      if (!job.lost) job.sent = null;
       setState(() => job.failed = true);
-      if (open || unsure) {
-        unawaited(_view.currentState?.reload()); // لعله على السجل
-      }
+      if (job.lost) unawaited(_view.currentState?.reload());
       lynToast(
         context,
         job.sent == null && e is NetworkException
             ? l.errNetwork
-            : unsure
+            : before
             ? l.errMaybeSaved
             : describeError(context, e),
         error: true,
@@ -419,8 +415,8 @@ class _UploadJob {
   /// وصلت الأجزاء كلها، ولم يبق إلا الإتمام.
   ({String token, int parts})? sent;
 
-  /// جلسة ضاع فيها رد إتمامها.
-  String? lostIn;
+  /// ضاع رد إتمامها مرة: قد تكون على السجل.
+  bool lost = false;
   double progress = 0;
   bool cancelled = false;
   bool failed = false;

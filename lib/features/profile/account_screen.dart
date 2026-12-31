@@ -102,11 +102,20 @@ class _AccountScreenState extends State<AccountScreen> {
       return;
     }
     setState(() => _leaving = true);
+    final tracked = context.hub.trackingSession.active;
     try {
       await context.hub.signOut(everywhere: everywhere);
     } on Object {
       // لا يُرمى إلا من الخروج الشامل: لم يؤكده الخادم، وصاحبه ما زال داخلاً.
-      if (mounted) lynToast(context, l.logoutAllFailed, error: true);
+      if (mounted) {
+        lynToast(
+          context,
+          tracked
+              ? '${l.logoutAllFailed}\n${l.logoutAllTrackingStopped}'
+              : l.logoutAllFailed,
+          error: true,
+        );
+      }
     } finally {
       if (mounted) setState(() => _leaving = false);
     }

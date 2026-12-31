@@ -337,17 +337,15 @@ class AppContainer {
   ///
   /// و[everywhere] بيد الخادم وحده: إن لم يؤكده رُمي خطؤه وبقي صاحبه داخلاً،
   /// فلا يُظن أن أجهزته الأخرى خرجت، وبيده أن يعيد.
-  Future<void> signOut({bool everywhere = false}) async {
+  ///
+  /// يعيد `true` إن سقطت بالخروج نقاط تتبع لم يؤكد الخادم وصولها.
+  Future<bool> signOut({bool everywhere = false}) async {
     final epoch = session.epoch;
+    // التتبع يُنهى أولاً: بعد الخروج لا يقبل الخادم نقاطاً ولا إنهاء. وما تعذر
+    // إنهاؤه يبقى بنقاطه إن بقي صاحبه داخلاً.
+    await trackingSession.finish();
+    if (session.epoch != epoch) return false;
     if (everywhere) {
-      // التتبع يُنهى قبله: بعده لا يقبل الخادم نقاطاً ولا إنهاء. وما تعذر
-      // إنهاؤه يبقى بنقاطه إن بقي صاحبه داخلاً.
-      try {
-        await trackingSession.end().timeout(const Duration(seconds: 5));
-      } on Object {
-        // لا يحجب الخروج.
-      }
-      if (session.epoch != epoch) return;
       try {
         await auth.logoutAll(); // ويُسقط رموز الدفع معها
       } on Object {
@@ -355,12 +353,8 @@ class AppContainer {
       }
     } else {
       // أُبطلت أثناء خروجه ودخل غيره: لا يُنهى ما ليس له، هنا ولا على الخادم.
-      for (final farewell in [
-        trackingSession.abandon,
-        push.unregisterQuietly,
-        auth.logout,
-      ]) {
-        if (session.epoch != epoch) return;
+      for (final farewell in [push.unregisterQuietly, auth.logout]) {
+        if (session.epoch != epoch) return false;
         try {
           await farewell().timeout(const Duration(seconds: 5));
         } on Object {
@@ -368,12 +362,14 @@ class AppContainer {
         }
       }
     }
-    if (session.epoch != epoch) return;
+    if (session.epoch != epoch) return false;
+    final unsent = trackingSession.pending > 0;
     try {
       await session.end(SessionEndReason.loggedOut);
     } finally {
       await onSessionLost();
     }
+    return unsent;
   }
 }
 

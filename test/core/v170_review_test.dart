@@ -269,8 +269,9 @@ void main() {
         unawaited(trk.start());
         async.flushMicrotasks();
         expect(trk.active, isTrue);
-        unawaited(trk.abandon()); // ما يفعله signOut أولاً
+        unawaited(trk.finish()); // ما يفعله signOut أولاً
         async.elapse(const Duration(seconds: 6));
+        trk.forget(); // وآخراً
         unawaited(h.c.session.end(SessionEndReason.loggedOut));
         async.flushMicrotasks();
         unawaited(h.login('B'));
@@ -402,7 +403,7 @@ void main() {
       h.t.onData('POST auth/logout', {});
       await h.c.cache.write('x', {'a': 1});
       await IOOverrides.runZoned(
-        () => h.c.signOut().catchError((Object _) {}),
+        () => h.c.signOut().then<void>((_) {}, onError: (_) {}),
         createDirectory: (p) => _Stuck(p),
       );
       expect(h.c.session.hasSession, isFalse);

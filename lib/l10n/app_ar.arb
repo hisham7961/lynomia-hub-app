@@ -3183,5 +3183,8 @@
   "errMaybeSaved": "تعذر الاتصال، وقد يكون ما أرسلته حُفظ. تحقق منه أولاً، ولا تعد إرساله إلا إن لم تجده.",
   "recordVersionMaybeMine": "انقطع الاتصال أثناء حفظ سابق، فقد يكون تعديلك حُفظ، أو عدّل السجل غيرك. حمّل نسخة الخادم وتحقق منها قبل أن تحفظ ثانية.",
   "logoutAllFailed": "لم يؤكد الخادم خروج أجهزتك، وما زلت داخلاً هنا. أعد المحاولة، أو اخرج من هذا الجهاز وحده.",
-  "logoutAllTrackingStopped": "وتوقف تتبع موقعك."
+  "logoutAllTrackingStopped": "وتوقف تتبع موقعك.",
+  "logoutTrackingUnsent": "خرجت، ولم يؤكد الخادم وصول آخر نقاط تتبعك، ولن تُرسل.",
+  "kpiTrendSay": "الاتجاه: من {first} إلى {last}",
+  "@kpiTrendSay": {"placeholders": {"first": {"type": "String"}, "last": {"type": "String"}}}
 }

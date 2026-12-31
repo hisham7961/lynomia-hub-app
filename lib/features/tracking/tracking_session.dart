@@ -205,17 +205,14 @@ class TrackingSession extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// الخروج من الحساب: محاولة إنهاء واحدة قصيرة، ثم لا أثر.
-  Future<void> abandon() async {
-    final id = _id;
-    if (active) {
-      try {
-        await end().timeout(const Duration(seconds: 5));
-      } on Object {
-        // الخادم يغلق جلسة اليوم — ولا يبقى على الجهاز شيء.
-      }
+  /// الخروج من الحساب: محاولة إنهاء واحدة قصيرة. وما لم يصل يبقى ليُقال، ثم
+  /// يمحوه [forget].
+  Future<void> finish() async {
+    try {
+      await end().timeout(const Duration(seconds: 5));
+    } on Object {
+      // الخادم يغلق جلسة اليوم.
     }
-    if (_id == id) forget();
   }
 
   void forget() {

@@ -271,6 +271,57 @@ void main() {
     });
   }
 
+  for (final (name, turned, details, ends) in [
+    ('والجلسة جلسته', false, <String, dynamic>{}, true),
+    (
+      'ودُوّر الرمز، والملف مصاب',
+      true,
+      {
+        'file': ['رُفض الملف: مصاب'],
+      },
+      true,
+    ),
+    ('ودُوّر الرمز، بلا سبب في الملف', true, <String, dynamic>{}, false),
+  ]) {
+    testWidgets('W8 ضاع رد الإتمام ثم رُفض، $name: يُنهى=$ends', (
+      tester,
+    ) async {
+      var lost = true;
+      final h = await files(
+        tester,
+        wire: (t) => t
+          ..on(
+            'POST auth/refresh',
+            (_) => okData(sessionPayload(access: 'n', sessionId: 's-2')),
+          )
+          ..on('POST $up/u1/complete', (_) {
+            if (lost) throw http.ClientException('انقطع');
+            return apiError(
+              'VALIDATION_FAILED',
+              422,
+              message: 'رُفض الملف',
+              details: details,
+            );
+          })
+          ..onData('POST $up/u2/complete', {'files': <dynamic>[]}),
+      );
+      await tester.tap(find.text('المستندات'));
+      await beat(tester, 15);
+      lost = false;
+      if (turned) await h.container.session.refreshNow();
+      await tester.tap(find.text('إعادة المحاولة').last);
+      await beat(tester, 15);
+      expect(find.text('رُفض الملف'), ends ? findsOneWidget : findsNothing);
+      expect(
+        find.textContaining('ما أرسلته حُفظ'),
+        ends ? findsNothing : findsOneWidget,
+      );
+      await tester.tap(find.text('إعادة المحاولة').last);
+      await beat(tester, 15);
+      expect(h.transport.sent('POST $up'), hasLength(ends ? 2 : 1));
+    });
+  }
+
   testWidgets('W7 قطعة ضاع ردها: انقطاع لا «قد حُفظ»', (tester) async {
     await files(
       tester,

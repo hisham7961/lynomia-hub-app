@@ -98,6 +98,7 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
     final name = file.name;
     final job = again ?? _UploadJob(name: name);
     setState(() => _job = job..failed = false);
+    String? asked;
 
     try {
       if (job.sent == null) {
@@ -123,6 +124,7 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
         if (job.cancelled || c.session.epoch != epoch) return;
         job.sent = (token: session.token, parts: index);
       }
+      asked = c.session.sessionId;
       // الإتمام idempotent — المفتاح ثابت لهذه الرفعة (§58).
       await c.files.completeUpload(
         job.sent!.token,
@@ -139,19 +141,31 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
     } on Object catch (e) {
       if (!mounted) return;
       // لم يُطلب إتمامها بعد: قطعة ضاع ردها لا تضع على السجل شيئاً.
-      // وإتمام ضاع رده مرة لا يُنسى: «ناقصة» تُقال أيضاً عن رفعة أُرفقت، فلا
-      // تُرفع ثانية من هنا. يراها في القائمة، أو يلغيها ويختار الملف من جديد.
-      final before = job.lost;
-      job.lost =
-          before || job.sent != null && !(e is ApiException && e.settled);
-      if (!job.lost) job.sent = null;
+      // وإتمام ضاع رده لا يُنسى: «ناقصة» تُقال أيضاً عن رفعة أُرفقت ثم دُوّر
+      // الرمز، فلا تُرفع ثانية من هنا. ورفض الملف نفسه (مصاب مثلاً)، أو الرفض
+      // والجلسة جلسته، يحسم: لم تُرفق.
+      final before = job.lostIn != null;
+      final refused =
+          e is ApiException &&
+          e.settled &&
+          (!before ||
+              e.code == ApiErrorCode.validationFailed &&
+                  (e.fieldErrors.containsKey('file') ||
+                      job.lostIn == c.session.sessionId));
+      if (job.sent == null || refused) {
+        job
+          ..sent = null
+          ..lostIn = null;
+      } else {
+        job.lostIn ??= asked ?? '';
+      }
       setState(() => job.failed = true);
-      if (job.lost) unawaited(_view.currentState?.reload());
+      if (job.lostIn != null) unawaited(_view.currentState?.reload());
       lynToast(
         context,
         job.sent == null && e is NetworkException
             ? l.errNetwork
-            : before
+            : before && !refused
             ? l.errMaybeSaved
             : describeError(context, e),
         error: true,
@@ -415,8 +429,8 @@ class _UploadJob {
   /// وصلت الأجزاء كلها، ولم يبق إلا الإتمام.
   ({String token, int parts})? sent;
 
-  /// ضاع رد إتمامها مرة: قد تكون على السجل.
-  bool lost = false;
+  /// ضاع رد إتمامها في هذه الجلسة: قد تكون على السجل.
+  String? lostIn;
   double progress = 0;
   bool cancelled = false;
   bool failed = false;

@@ -3,7 +3,7 @@ description: "Lynomia Hub — تطبيقُ الجوال الأصيل لمنصّ�
 publish_to: 'none'
 
 # النسخةُ تُدار عبر VERSION/README/CHANGELOG (راجع CLAUDE.md) — تطابقُها هنا إلزاميّ.
-version: 1.7.3+23
+version: 1.7.4+24
 
 environment:
   sdk: ^3.13.2

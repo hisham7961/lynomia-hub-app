@@ -354,8 +354,8 @@ void main() {
               'target': 12000,
               'target_shown': '12,000 د.ك',
               'trend': [
-                {'value': 1},
-                {'value': 2},
+                {'value': 1200, 'at': '2026-10-01T09:00:00Z'},
+                {'value': 1250.5},
               ],
             },
             {
@@ -371,7 +371,10 @@ void main() {
       expect(find.text('12,500 د.ك'), findsOneWidget);
       expect(find.text('الهدف 12,000 د.ك'), findsOneWidget);
       expect(find.text('بلا قراءة'), findsOneWidget);
-      expect(find.byType(SparkLine), findsOneWidget);
+      expect(
+        tester.widget<SparkLine>(find.byType(SparkLine)).say,
+        allOf(startsWith('الاتجاه: من 1,200، '), endsWith(' إلى 1,250.5')),
+      );
     });
   });
 

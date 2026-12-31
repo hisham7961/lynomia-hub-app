@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
@@ -280,7 +281,12 @@ class _KpiDial extends StatelessWidget {
       'on' => 'ok',
       final h => h,
     });
-    final trend = [for (final p in k.l('trend')) p.n('value')];
+    final points = k.l('trend');
+    final trend = [for (final p in points) p.n('value')];
+    String point(J p) => [
+      NumberFormat.decimalPattern('en').format(p.n('value')),
+      if (p.at('at') case final at?) context.date(at),
+    ].join('، ');
     return Panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -316,6 +322,7 @@ class _KpiDial extends StatelessWidget {
             const SizedBox(height: Gap.s),
             SparkLine(
               trend,
+              say: l.kpiTrendSay(point(points.first), point(points.last)),
               tone: tone,
               target: k.has('target') ? k.n('target') : null,
             ),

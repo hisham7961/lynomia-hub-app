@@ -6882,4 +6882,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutAllTrackingStopped => 'Location tracking has stopped.';
+
+  @override
+  String get logoutTrackingUnsent =>
+      'You are signed out. The server did not confirm your last tracking points, and they will not be sent.';
+
+  @override
+  String kpiTrendSay(String first, String last) {
+    return 'Trend: from $first to $last';
+  }
 }

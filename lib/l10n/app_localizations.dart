@@ -11497,6 +11497,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'وتوقف تتبع موقعك.'**
   String get logoutAllTrackingStopped;
+
+  /// No description provided for @logoutTrackingUnsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'خرجت، ولم يؤكد الخادم وصول آخر نقاط تتبعك، ولن تُرسل.'**
+  String get logoutTrackingUnsent;
+
+  /// No description provided for @kpiTrendSay.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاه: من {first} إلى {last}'**
+  String kpiTrendSay(String first, String last);
 }
 
 class _AppLocalizationsDelegate

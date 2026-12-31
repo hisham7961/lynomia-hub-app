@@ -243,7 +243,11 @@ class SparkLine extends StatelessWidget {
     this.target,
     this.tone = Tone.brand,
     this.height = 44,
+    required this.say,
   });
+
+  /// ما يقوله لمن لا يراه.
+  final String say;
 
   final List<double> values;
   final double? target;
@@ -251,7 +255,9 @@ class SparkLine extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
+  Widget build(BuildContext context) => Semantics(
+    label: say,
+    image: true,
     child: TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: Motion.of(context, Motion.slow),

@@ -448,7 +448,11 @@ void main() {
           ? Future<void>.delayed(const Duration(seconds: 6))
           : null;
       Object? said;
-      unawaited(c.signOut(everywhere: true).catchError((Object e) => said = e));
+      unawaited(
+        c
+            .signOut(everywhere: true)
+            .then<void>((_) {}, onError: (Object e) => said = e),
+      );
       async.elapse(const Duration(seconds: 40));
       expect(
         hub.executed.any((e) => e.startsWith('POST auth/logout-all')) ||

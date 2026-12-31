@@ -6902,4 +6902,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logoutAllTrackingStopped => 'وتوقف تتبع موقعك.';
+
+  @override
+  String get logoutTrackingUnsent =>
+      'خرجت، ولم يؤكد الخادم وصول آخر نقاط تتبعك، ولن تُرسل.';
+
+  @override
+  String kpiTrendSay(String first, String last) {
+    return 'الاتجاه: من $first إلى $last';
+  }
 }

@@ -4444,4 +4444,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifFollow => 'أتابعه';
+
+  @override
+  String get approvalAmountHidden => 'المبلغ لا يظهر لك';
+
+  @override
+  String get approvalMasked => 'حقول في هذا الطلب لا تظهر لك';
 }

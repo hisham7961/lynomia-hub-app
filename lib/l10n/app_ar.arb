@@ -2375,5 +2375,7 @@
   "@notifFollowedBy": {"placeholders": {"who": {"type": "String"}, "when": {"type": "String"}}},
   "notifFollowerGone": "حساب لم يعد موجوداً",
   "notifFollowHint": "لم يتابعه أحد بعد. إن تابعته لم يصعد إلى من فوقك.",
-  "notifFollow": "أتابعه"
+  "notifFollow": "أتابعه",
+  "approvalAmountHidden": "المبلغ لا يظهر لك",
+  "approvalMasked": "حقول في هذا الطلب لا تظهر لك"
 }

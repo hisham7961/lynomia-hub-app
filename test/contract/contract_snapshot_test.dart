@@ -75,7 +75,7 @@ void main() {
   });
 
   test('CRUD العام والإجراءات والمزامنة موجودة (§123)', () {
-    expect(endpointsOf('crud'), hasLength(7));
+    expect(endpointsOf('crud'), hasLength(8));
     expect(
       endpointsOf('actions'),
       containsAll([
@@ -87,10 +87,10 @@ void main() {
   });
 
   test('التعاون: إشعارات/تعليقات/DM/اعتمادات/بحث/بيت', () {
-    expect(endpointsOf('notifications'), hasLength(5));
+    expect(endpointsOf('notifications'), hasLength(6));
     expect(endpointsOf('comments'), hasLength(9));
     expect(endpointsOf('dm'), hasLength(10));
-    expect(endpointsOf('approvals'), hasLength(4));
+    expect(endpointsOf('approvals'), hasLength(6));
     expect(endpointsOf('search'), contains('GET /api/mobile/v1/search'));
     expect(endpointsOf('home'), contains('GET /api/mobile/v1/home'));
   });
@@ -224,6 +224,53 @@ void main() {
       'POST files/attach',
       'DELETE ask/threads',
       'GET files/*/stream',
+      // شاشات في الويب بعد v1.5.0: قائمتها في docs/mobile-feature-coverage.md،
+      // وإشعارها يقول إنها في الويب.
+      'GET ops/brief',
+      'POST ops/brief',
+      'GET ops/connect',
+      'GET ops/connect/accounts/*',
+      'GET ops/connect/catalogue',
+      'GET ops/connect/sources/*',
+      'GET ops/source-review/cases',
+      'GET ops/source-review/cases/*',
+      'GET ops/source-review/questions',
+      'GET ops/source-review/record',
+      'GET ops/store-sales',
+      'GET ops/strategy/market',
+      'POST ops/strategy/market/items/*/prices',
+      'GET ops/strategy/market/pages',
+      'POST ops/strategy/market/pages/*/read',
+      'GET ops/strategy/market/rivals/*',
+      'GET ops/strategy/markets',
+      'GET ops/strategy/markets/*',
+      'POST ops/strategy/markets/*/decision',
+      'GET ops/strategy/presence',
+      'GET ops/strategy/processes',
+      'GET ops/strategy/processes/*',
+      'GET ops/strategy/value',
+      'GET ops/strategy/value/*',
+      'POST ops/strategy/value/*/attest',
+      // بنود v1.5.0 التي لم تُبن بعد: يخرج كل سطر مع بنده.
+      'POST client-errors',
+      'GET ops/compliance/risks',
+      'POST ops/compliance/*/*/evidence/link',
+      'POST ops/compliance/*/*/evidence/*/withdraw',
+      'GET ops/outlook',
+      'POST ops/outlook/followup',
+      'POST ops/outlook/followup/reject',
+      'GET ops/plans/*/difference',
+      'GET ops/plans/*/versions/*',
+      'GET ops/reports',
+      'GET ops/reports/run/*',
+      'GET ops/reports/saved',
+      'POST ops/workforce/*/tasks',
+      'POST ops/workforce/*/terms/*',
+      'POST ops/workforce/tasks/*/take',
+      'POST ops/workforce/runs/*/again',
+      'POST ops/workforce/runs/*/followup',
+      'POST ops/workforce/runs/*/followup/reject',
+      'GET */*/reads',
     };
     final source = [
       for (final f in Directory('lib').listSync(recursive: true))

@@ -4445,4 +4445,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifFollow => 'I’m on it';
+
+  @override
+  String get approvalAmountHidden => 'The amount is not shown to you';
+
+  @override
+  String get approvalMasked =>
+      'Some fields of this request are not shown to you';
 }

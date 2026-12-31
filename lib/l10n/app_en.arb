@@ -1848,5 +1848,7 @@
   "notifFollowedBy": "{who} is on it, {when}.",
   "notifFollowerGone": "an account that no longer exists",
   "notifFollowHint": "No one is on this yet. If you take it, it will not escalate above you.",
-  "notifFollow": "I’m on it"
+  "notifFollow": "I’m on it",
+  "approvalAmountHidden": "The amount is not shown to you",
+  "approvalMasked": "Some fields of this request are not shown to you"
 }

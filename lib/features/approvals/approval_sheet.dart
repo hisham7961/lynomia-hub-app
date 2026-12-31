@@ -167,7 +167,7 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(context.l.approvalsTitle)),
+    appBar: AppBar(title: BarTitle(context.l.approvalsTitle)),
     body: LoadView<ApprovalSheet>(
       key: _view,
       load: () => context.hub.approvals.show(widget.id),
@@ -299,6 +299,15 @@ class _Request extends StatelessWidget {
           if (money != null) ...[
             const SizedBox(height: Gap.xl),
             Text(money, style: context.text.displaySmall),
+          ],
+          if (a.masked.isNotEmpty) ...[
+            const SizedBox(height: Gap.m),
+            IconLine(
+              LynIcons.lock,
+              a.masked.contains('amount')
+                  ? l.approvalAmountHidden
+                  : l.approvalMasked,
+            ),
           ],
           if (who != null || at != null) ...[
             const SizedBox(height: Gap.xl),

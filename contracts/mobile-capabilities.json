@@ -29,9 +29,15 @@
         ],
         "mfa": {
             "methods": [
-                "totp"
+                "totp",
+                "recovery"
             ],
-            "note": "webauthn غيرُ مُعلَنٍ حتى يُبنى دورانُه للجوال (لا قدرةٌ مُختلَقة · F10)",
+            "reasons": {
+                "code_required": "صحّت كلمةُ المرور ويُطلب الرمز",
+                "code_invalid": "الرمزُ خاطئٌ والتحدّي باقٍ",
+                "challenge_expired": "انتهى التحدّي أو استُعمل: يُعاد تسجيلُ الدخول"
+            },
+            "note": "recovery رمزُ استردادٍ يُرسل في الخانة نفسها `code`، ويُعلن في details.methods لمن بقي له رمز. وwebauthn غيرُ مُعلَنٍ حتى يُبنى دورانُه للجوال (لا قدرةٌ مُختلَقة · F10)",
             "code": "MFA_REQUIRED"
         },
         "step_up": {
@@ -399,9 +405,21 @@
                     "path": "/api/mobile/v1/approvals/{id}/reject",
                     "name": "mobile.approvals.reject",
                     "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/approvals/{id}/take-back",
+                    "name": "mobile.approvals.takeback",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/approvals/{id}/withdraw",
+                    "name": "mobile.approvals.withdraw",
+                    "auth": "mobile.session"
                 }
             ],
-            "count": 4
+            "count": 6
         },
         "ask": {
             "endpoints": [
@@ -800,12 +818,18 @@
                 },
                 {
                     "method": "GET",
+                    "path": "/api/mobile/v1/{module}/{id}/reads",
+                    "name": "mobile.reads.index",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
                     "path": "/api/mobile/v1/{module}/{id}/versions",
                     "name": "mobile.versions.index",
                     "auth": "mobile.session"
                 }
             ],
-            "count": 7
+            "count": 8
         },
         "custody": {
             "endpoints": [
@@ -992,13 +1016,19 @@
         "health": {
             "endpoints": [
                 {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/client-errors",
+                    "name": "mobile.client_errors",
+                    "auth": "mobile.session"
+                },
+                {
                     "method": "GET",
                     "path": "/api/mobile/v1/health",
                     "name": "mobile.health",
                     "auth": "public"
                 }
             ],
-            "count": 1
+            "count": 2
         },
         "home": {
             "endpoints": [
@@ -1119,6 +1149,12 @@
                 },
                 {
                     "method": "POST",
+                    "path": "/api/mobile/v1/notifications/{id}/acknowledge",
+                    "name": "mobile.notifications.acknowledge",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
                     "path": "/api/mobile/v1/notifications/{id}/read",
                     "name": "mobile.notifications.read",
                     "auth": "mobile.session"
@@ -1130,7 +1166,7 @@
                     "auth": "mobile.session"
                 }
             ],
-            "count": 5
+            "count": 6
         },
         "operations": {
             "endpoints": [
@@ -1172,8 +1208,26 @@
                 },
                 {
                     "method": "GET",
+                    "path": "/api/mobile/v1/ops/brief",
+                    "name": "mobile.ops.brief",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/brief",
+                    "name": "mobile.ops.brief.refresh",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
                     "path": "/api/mobile/v1/ops/compliance",
                     "name": "mobile.ops.compliance",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/compliance/risks",
+                    "name": "mobile.ops.compliance.risks",
                     "auth": "mobile.session"
                 },
                 {
@@ -1186,6 +1240,42 @@
                     "method": "POST",
                     "path": "/api/mobile/v1/ops/compliance/{module}/{id}/evidence",
                     "name": "mobile.ops.compliance.evidence",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/compliance/{module}/{id}/evidence/link",
+                    "name": "mobile.ops.compliance.evidence_link",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/compliance/{module}/{id}/evidence/{evidence}/withdraw",
+                    "name": "mobile.ops.compliance.evidence_withdraw",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/connect",
+                    "name": "mobile.ops.connect",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/connect/accounts/{id}",
+                    "name": "mobile.ops.connect.account",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/connect/catalogue",
+                    "name": "mobile.ops.connect.catalogue",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/connect/sources/{id}",
+                    "name": "mobile.ops.connect.source",
                     "auth": "mobile.session"
                 },
                 {
@@ -1268,6 +1358,24 @@
                 },
                 {
                     "method": "GET",
+                    "path": "/api/mobile/v1/ops/outlook",
+                    "name": "mobile.ops.outlook",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/outlook/followup",
+                    "name": "mobile.ops.outlook.followup",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/outlook/followup/reject",
+                    "name": "mobile.ops.outlook.followup_reject",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
                     "path": "/api/mobile/v1/ops/overview",
                     "name": "mobile.ops.overview",
                     "auth": "mobile.session"
@@ -1285,6 +1393,12 @@
                     "auth": "mobile.session"
                 },
                 {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/plans/{id}/difference",
+                    "name": "mobile.ops.plans.difference",
+                    "auth": "mobile.session"
+                },
+                {
                     "method": "POST",
                     "path": "/api/mobile/v1/ops/plans/{id}/reviews",
                     "name": "mobile.ops.plans.take",
@@ -1294,6 +1408,30 @@
                     "method": "GET",
                     "path": "/api/mobile/v1/ops/plans/{id}/reviews/{rid}",
                     "name": "mobile.ops.plans.review",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/plans/{id}/versions/{number}",
+                    "name": "mobile.ops.plans.version",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/reports",
+                    "name": "mobile.ops.reports",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/reports/run/{key}",
+                    "name": "mobile.ops.reports.run",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/reports/saved",
+                    "name": "mobile.ops.reports.saved",
                     "auth": "mobile.session"
                 },
                 {
@@ -1340,6 +1478,30 @@
                 },
                 {
                     "method": "GET",
+                    "path": "/api/mobile/v1/ops/source-review/cases",
+                    "name": "mobile.ops.source_review.cases",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/source-review/cases/{id}",
+                    "name": "mobile.ops.source_review.case",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/source-review/questions",
+                    "name": "mobile.ops.source_review.questions",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/source-review/record",
+                    "name": "mobile.ops.source_review.record",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
                     "path": "/api/mobile/v1/ops/stock",
                     "name": "mobile.ops.stock",
                     "auth": "mobile.session"
@@ -1360,6 +1522,96 @@
                     "method": "GET",
                     "path": "/api/mobile/v1/ops/stock/item",
                     "name": "mobile.ops.stock.item",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/store-sales",
+                    "name": "mobile.ops.store_sales",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/market",
+                    "name": "mobile.ops.strategy.market",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/strategy/market/items/{id}/prices",
+                    "name": "mobile.ops.strategy.price",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/market/pages",
+                    "name": "mobile.ops.strategy.pages",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/strategy/market/pages/{id}/read",
+                    "name": "mobile.ops.strategy.page_read",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/market/rivals/{id}",
+                    "name": "mobile.ops.strategy.rival",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/markets",
+                    "name": "mobile.ops.strategy.markets",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/markets/{id}",
+                    "name": "mobile.ops.strategy.entry",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/strategy/markets/{id}/decision",
+                    "name": "mobile.ops.strategy.decide",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/presence",
+                    "name": "mobile.ops.strategy.presence",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/processes",
+                    "name": "mobile.ops.strategy.processes",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/processes/{module}",
+                    "name": "mobile.ops.strategy.process",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/value",
+                    "name": "mobile.ops.strategy.value",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "GET",
+                    "path": "/api/mobile/v1/ops/strategy/value/{id}",
+                    "name": "mobile.ops.strategy.improvement",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/strategy/value/{id}/attest",
+                    "name": "mobile.ops.strategy.attest",
                     "auth": "mobile.session"
                 },
                 {
@@ -1394,6 +1646,24 @@
                 },
                 {
                     "method": "POST",
+                    "path": "/api/mobile/v1/ops/workforce/runs/{run}/again",
+                    "name": "mobile.ops.workforce.again",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/workforce/runs/{run}/followup",
+                    "name": "mobile.ops.workforce.followup",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/workforce/runs/{run}/followup/reject",
+                    "name": "mobile.ops.workforce.followup_reject",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
                     "path": "/api/mobile/v1/ops/workforce/runs/{run}/return",
                     "name": "mobile.ops.workforce.return",
                     "auth": "mobile.session"
@@ -1405,9 +1675,27 @@
                     "auth": "mobile.session"
                 },
                 {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/workforce/tasks/{task}/take",
+                    "name": "mobile.ops.workforce.take",
+                    "auth": "mobile.session"
+                },
+                {
                     "method": "GET",
                     "path": "/api/mobile/v1/ops/workforce/{deployment}",
                     "name": "mobile.ops.workforce.show",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/workforce/{deployment}/tasks",
+                    "name": "mobile.ops.workforce.give",
+                    "auth": "mobile.session"
+                },
+                {
+                    "method": "POST",
+                    "path": "/api/mobile/v1/ops/workforce/{deployment}/terms/{terms_id}",
+                    "name": "mobile.ops.workforce.terms",
                     "auth": "mobile.session"
                 },
                 {
@@ -1423,7 +1711,7 @@
                     "auth": "mobile.session"
                 }
             ],
-            "count": 48
+            "count": 90
         },
         "portal": {
             "endpoints": [

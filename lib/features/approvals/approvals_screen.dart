@@ -45,7 +45,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
       (p) => p,
       onError: (Object e) =>
           e is ApiException || e is NetworkException ? null : throw e,
-    );
+    )..ignore();
     final r = (queue: await queue, mine: await mine);
     _more.clear();
     _page = 1;
@@ -56,7 +56,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.approvalsTitle)),
+      appBar: AppBar(title: BarTitle(l.approvalsTitle)),
       body: LoadView<_Queues>(
         load: _load,
         emptyWhen: (r) => r.mine == null && r.queue.items.isEmpty,
@@ -178,8 +178,12 @@ class _Card extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: context.text.titleMedium,
           ),
-          if (a.waitingOn != null || ends != null) ...[
+          if (a.waitingOn != null ||
+              ends != null ||
+              a.masked.contains('amount')) ...[
             const SizedBox(height: Gap.s),
+            if (a.masked.contains('amount'))
+              IconLine(LynIcons.lock, l.approvalAmountHidden),
             if (a.waitingOn != null)
               IconLine(
                 LynIcons.circleDot,

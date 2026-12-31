@@ -7531,6 +7531,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أتابعه'**
   String get notifFollow;
+
+  /// No description provided for @approvalAmountHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ لا يظهر لك'**
+  String get approvalAmountHidden;
+
+  /// No description provided for @approvalMasked.
+  ///
+  /// In ar, this message translates to:
+  /// **'حقول في هذا الطلب لا تظهر لك'**
+  String get approvalMasked;
 }
 
 class _AppLocalizationsDelegate

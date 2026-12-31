@@ -1,11 +1,11 @@
 {
   "backend_repository": "hisham7961/lynomia-hub",
-  "backend_ref": "claude/premier-merge",
-  "backend_commit_sha": "90704af00680e591cd3ad9ae55ca6c82ad4640ee",
-  "backend_version": "2.639.0",
+  "backend_ref": "claude/peaceful-pasteur-s4n3ne",
+  "backend_commit_sha": "266d74ff243a428ea8b753888d7e6f805cce34c2",
+  "backend_version": "2.650.0",
   "mobile_api_version": "1",
   "schema_version": "c4b44955649c",
-  "snapshot_taken_at": "2026-12-30T15:11:06Z",
+  "snapshot_taken_at": "2026-12-31T14:38:17Z",
   "snapshot_sources": {
     "mobile_capabilities": "docs/mobile-readiness/mobile-capabilities.json @ backend_commit_sha",
     "mobile_openapi": "GET /api/mobile/v1/openapi.json (مولَّدة حيّاً — راجع contracts/README.md لحالة اللقطة)"

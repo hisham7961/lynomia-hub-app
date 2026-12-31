@@ -335,6 +335,28 @@ void main() {
     });
   });
 
+  testWidgets('مبلغ محجوب يُقال في القائمة والورقة: ليس طلباً بلا مبلغ', (
+    tester,
+  ) async {
+    final a = {
+      ..._sheet('approval_plain'),
+      'amount': null,
+      'masked': ['amount', 'currency'],
+    };
+    await openOps(
+      tester,
+      '/approvals',
+      const {},
+      wire: (t) => t
+        ..on('GET $_list', (_) => okList([a]))
+        ..onData('GET approvals/${a['id']}', {'approval': a}),
+    );
+    expect(find.text('المبلغ لا يظهر لك'), findsOneWidget);
+    await tapOn(tester, find.text(a['title'] as String));
+    expect(find.byType(ApprovalDetailScreen), findsOneWidget);
+    expect(find.text('المبلغ لا يظهر لك'), findsWidgets);
+  });
+
   testWidgets('سيرة الطلب: من فعل ماذا، والمحاولة المردودة بسببها', (
     tester,
   ) async {

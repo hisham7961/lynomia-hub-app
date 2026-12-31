@@ -24,6 +24,7 @@ class ApprovalCard {
     this.waitingOn,
     this.canDecide = false,
     this.decidedAt,
+    this.masked = const {},
   });
 
   factory ApprovalCard.fromJson(Map<String, dynamic> j) => ApprovalCard(
@@ -43,6 +44,7 @@ class ApprovalCard {
     waitingOn: j['waiting_on']?.toString(),
     canDecide: j['can_decide'] == true,
     decidedAt: j['decided_at']?.toString(),
+    masked: {...J(j).strings('masked')},
   );
 
   final String id;
@@ -69,6 +71,9 @@ class ApprovalCard {
   final String? waitingOn;
   final bool canDecide;
   final String? decidedAt;
+
+  /// ما حُجب عن القارئ بأسماء حقوله: `amount` خالياً هنا ليس «لا مبلغ».
+  final Set<String> masked;
 }
 
 /// تفصيل الطلب: بطاقته، وما يُحسم به القرار. وكل مفتاح زاد بعد أول إصدار

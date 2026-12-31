@@ -1,0 +1,171 @@
+{
+    "data": {
+        "id": "d10a3b08-a718-4182-b95c-c68635e30664",
+        "name": "خطة النمو",
+        "company_id": "9f8b20d0-a0f6-4441-ac2a-f50cf8f4fc00",
+        "company": "شركة ألف",
+        "state": "in_force",
+        "state_label": "نافذة",
+        "ended_why": null,
+        "version": 2,
+        "version_state": "in_force",
+        "from": "2026-01-01",
+        "to": "2026-12-31",
+        "gone_pct": 50,
+        "sentence": "تأخر 1 من 2، ولا نعرف حالَ 1.",
+        "counts": [
+            {
+                "key": "behind",
+                "label": "متأخر",
+                "count": 1
+            },
+            {
+                "key": "unknown",
+                "label": "لا نعرف",
+                "count": 1
+            }
+        ],
+        "as_of": "2026-07-02",
+        "aim": "أن نكون المورد الأول لصيدليات المنطقة",
+        "owner": "قارئ",
+        "lines": [
+            {
+                "kind_label": "هدف",
+                "state_label": "متأخر",
+                "late": true,
+                "parts": [
+                    {
+                        "id": "5bc31848-3c89-46fa-b580-784751076497",
+                        "name": "عدد العملاء",
+                        "value": "20",
+                        "start": "0",
+                        "target": "100",
+                        "unit": null,
+                        "weight": "1",
+                        "pct": 20,
+                        "counted": true,
+                        "by_hand": true,
+                        "as_of": "2026-07-02",
+                        "why": null
+                    }
+                ],
+                "pct": 20,
+                "expected": 50,
+                "state": "behind",
+                "why": null,
+                "due": "2026-12-31",
+                "from": "2026-01-01",
+                "target": "100",
+                "unit": "%",
+                "source": "by_hand",
+                "as_of": "2026-07-02",
+                "notes": [],
+                "module": "okrs",
+                "record_id": "9b177719-94b7-4eca-9756-d7ed44d7122b",
+                "kind": "goal",
+                "key": "19e9facb-c768-461b-8071-8a0024d0b023",
+                "name": "الوصول إلى مئة عميل",
+                "record_name": null,
+                "record_status": null,
+                "value": null,
+                "period": null,
+                "person": null,
+                "said": null
+            },
+            {
+                "kind_label": "مبادرة",
+                "state_label": "لا نعرف",
+                "late": false,
+                "parts": [],
+                "state": "unknown",
+                "why": "بلا مشروعٍ يقيس تقدمها",
+                "from": "2026-02-01",
+                "due": "2026-12-15",
+                "kind": "initiative",
+                "key": "5e4d8fa3-9e31-4b9a-b587-2e018504b312",
+                "name": "فتح فرع الجهراء",
+                "module": null,
+                "record_id": null,
+                "record_name": null,
+                "record_status": null,
+                "value": null,
+                "target": null,
+                "unit": null,
+                "pct": null,
+                "expected": null,
+                "as_of": null,
+                "period": null,
+                "source": null,
+                "notes": [],
+                "person": "قارئ",
+                "said": null
+            }
+        ],
+        "analysis": [
+            {
+                "key": "fdee552d-fc74-447d-b9e7-d4f422307654",
+                "kind": "swot",
+                "place": "strength",
+                "place_label": "قوة",
+                "text": "فريق توصيل خاص",
+                "standing": "بلا دليل",
+                "proven": false
+            }
+        ],
+        "review": {
+            "may": false,
+            "asks": [],
+            "due_on": null,
+            "late": false
+        },
+        "reviews": [
+            {
+                "id": "2c152810-c236-455e-ad57-7d036e05cd34",
+                "day": "2026-07-02",
+                "sentence": "تأخر 1 من 2، ولا نعرف حالَ 1."
+            }
+        ],
+        "versions": [
+            {
+                "version": 3,
+                "state": "cancelled",
+                "state_label": "أُلغيت",
+                "from": "2026-01-01",
+                "to": "2026-12-31",
+                "base_version": 2,
+                "because": "تجربة",
+                "decided_on": null,
+                "cancelled_why": "بُدئت خطأً",
+                "can_open": true,
+                "has_difference": false
+            },
+            {
+                "version": 2,
+                "state": "in_force",
+                "state_label": "نافذة",
+                "from": "2026-01-01",
+                "to": "2026-12-31",
+                "base_version": 1,
+                "because": "تأخر ترخيصُ الفرع",
+                "decided_on": "2026-07-02",
+                "cancelled_why": null,
+                "can_open": true,
+                "has_difference": true
+            },
+            {
+                "version": 1,
+                "state": "replaced",
+                "state_label": "حلّت محلها نسخة أحدث",
+                "from": "2026-01-01",
+                "to": "2026-12-31",
+                "base_version": null,
+                "because": null,
+                "decided_on": "2026-07-02",
+                "cancelled_why": null,
+                "can_open": true,
+                "has_difference": false
+            }
+        ]
+    },
+    "request_id": "a67228b4-6c1a-4abd-b648-011478de703e"
+}

@@ -14,7 +14,7 @@ import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../messages/chat_kit.dart';
-import '../modules/record_view.dart' show groupNum;
+import '../modules/record_view.dart' show cash;
 import 'portal_models.dart';
 
 /// بمنازل المبلغ كما بثّها الخادم (الدينار ثلاث) — لا تُسقط أصفاره.
@@ -23,7 +23,7 @@ String portalMoney(PortalInvoice i, Decimal? amount) {
   final dot = (i.total ?? '').indexOf('.');
   final scale = dot < 0 ? 0 : i.total!.length - dot - 1;
   final n = amount.scale > scale ? '$amount' : amount.toStringAsFixed(scale);
-  return '${groupNum(n)} ${i.currency ?? ''}'.trim();
+  return '${cash(n, i.currency)} ${i.currency ?? ''}'.trim();
 }
 
 /// المتبقي بحساب عشري دقيق مما بثّه الخادم — أو `null` حين لا إجمالي.

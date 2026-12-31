@@ -1,0 +1,70 @@
+{
+    "data": {
+        "summary": {
+            "total": 2,
+            "on": 0,
+            "warn": 0,
+            "off": 1,
+            "dead": 0,
+            "nodata": 0,
+            "notarget": 1
+        },
+        "items": [
+            {
+                "id": "f036547e-16e3-41ea-a895-21ddfb5add79",
+                "name": "مشاريع جارية",
+                "value": 1,
+                "shown": "1 مشروع",
+                "target": 10,
+                "target_shown": "10 مشروع",
+                "good": "up",
+                "health": "off",
+                "health_label": "خارج الهدف",
+                "explain": "عدد سجلات المشاريع",
+                "owner": null,
+                "variance_pct": -90,
+                "trend": [],
+                "rule": {
+                    "version": 2,
+                    "since": "2026-07-02T09:00:00+03:00",
+                    "sources": [
+                        {
+                            "module": "projects",
+                            "label": "المشاريع",
+                            "reads": "عدد سجلات المشاريع",
+                            "visible": true
+                        }
+                    ]
+                }
+            },
+            {
+                "id": "16d83fc9-1572-4a56-b64f-b19b9d9541af",
+                "name": "المستحقّ",
+                "value": 0,
+                "shown": "0.000 د.ك",
+                "target": null,
+                "target_shown": "—",
+                "good": "up",
+                "health": "notarget",
+                "health_label": "بلا هدف",
+                "explain": "مجموع «الإجمالي» في المحاسبة والفواتير بحالة «مرسلة»",
+                "owner": null,
+                "variance_pct": null,
+                "trend": [],
+                "rule": {
+                    "version": 1,
+                    "since": null,
+                    "sources": [
+                        {
+                            "module": "fin",
+                            "label": "المحاسبة والفواتير",
+                            "reads": "مجموع «الإجمالي» في المحاسبة والفواتير بحالة «مرسلة»",
+                            "visible": true
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "request_id": "b4895559-9e69-4a10-b930-b22cbcf4aa4e"
+}

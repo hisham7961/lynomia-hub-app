@@ -196,7 +196,9 @@ class _RecordExtrasState extends State<RecordExtras> {
         children: [
           if (left != null) ...[
             HueText(
-              l.payRemaining('${groupNum(left)} ${can.str('currency')}'),
+              l.payRemaining(
+                '${cash(left, can.str('currency'))} ${can.str('currency')}',
+              ),
               context.text.titleLarge,
             ),
             const SizedBox(height: Gap.l),

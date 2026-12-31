@@ -8839,6 +8839,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رُفضت المتابعة'**
   String get wfFollowNoDone;
+
+  /// No description provided for @kpiRuleFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتغير قاعدته منذ بُني المؤشر'**
+  String get kpiRuleFirst;
+
+  /// No description provided for @kpiRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'القاعدة رقم {n}، منذ {day}'**
+  String kpiRule(int n, String day);
+
+  /// No description provided for @kpiSourceShut.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: {name}، ولا يفتح لحسابك'**
+  String kpiSourceShut(String name);
+
+  /// No description provided for @planEndedWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبب: {why}'**
+  String planEndedWhy(String why);
+
+  /// No description provided for @planDecisionGone.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف القرار الذي سُجل لهذه المراجعة.'**
+  String get planDecisionGone;
+
+  /// No description provided for @planDecisionHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'لهذه المراجعة قرار لا يظهر لحسابك.'**
+  String get planDecisionHidden;
+
+  /// No description provided for @planDecisionNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسجل قرار لهذه المراجعة.'**
+  String get planDecisionNone;
+
+  /// No description provided for @planVersions.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الخطة'**
+  String get planVersions;
+
+  /// No description provided for @planVersionDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما فيها يُقرأ في هذه الصفحة حتى تُعتمد.'**
+  String get planVersionDraft;
+
+  /// No description provided for @planBecause.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأن: {why}'**
+  String planBecause(String why);
+
+  /// No description provided for @planCancelledWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُلغيت: {why}'**
+  String planCancelledWhy(String why);
+
+  /// No description provided for @planDecidedOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتُمدت {day}'**
+  String planDecidedOn(String day);
+
+  /// No description provided for @planChangedFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي تغير عن النسخة {n}'**
+  String planChangedFrom(int n);
+
+  /// No description provided for @planTradeOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما نتركه لأجلها'**
+  String get planTradeOff;
+
+  /// No description provided for @planDifference.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي تغير'**
+  String get planDifference;
+
+  /// No description provided for @planBetween.
+  ///
+  /// In ar, this message translates to:
+  /// **'من النسخة {a} إلى النسخة {b}'**
+  String planBetween(int a, int b);
+
+  /// No description provided for @planWhyChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا تغيرت'**
+  String get planWhyChanged;
+
+  /// No description provided for @planEased.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما صار أسهل'**
+  String get planEased;
+
+  /// No description provided for @planEveryChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل ما تغير'**
+  String get planEveryChange;
+
+  /// No description provided for @planSame.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا فرق بين النسختين فيما تراه.'**
+  String get planSame;
+
+  /// No description provided for @planWasValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان: {v}'**
+  String planWasValue(String v);
+
+  /// No description provided for @planNowValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'صار: {v}'**
+  String planNowValue(String v);
 }
 
 class _AppLocalizationsDelegate

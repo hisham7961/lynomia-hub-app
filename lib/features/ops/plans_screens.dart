@@ -138,8 +138,9 @@ class _PlansScreenState extends State<PlansScreen> {
                       subtitle: listed(context, [
                         if (many) p.str('company'),
                         _span(context, p),
+                        serverText(context, p.str('ended_why')),
                       ]),
-                      subtitleLines: 2,
+                      subtitleLines: 4,
                       trailing: StatusPill(
                         p.str('state_label'),
                         tone: _planTone(p.str('state')),
@@ -343,7 +344,14 @@ class PlanScreen extends StatelessWidget {
               _Head(d),
               const SizedBox(height: Gap.l),
               if (d.str('state') == 'ended')
-                NoticeBar(l.planEnded, tone: Tone.neutral)
+                NoticeBar(
+                  [
+                    l.planEnded,
+                    if (d.s('ended_why') case final why?)
+                      l.planEndedWhy(serverText(context, why)),
+                  ].join('\n'),
+                  tone: Tone.neutral,
+                )
               else if (!live)
                 NoticeBar(
                   d.str('version_state') == 'waiting'
@@ -377,6 +385,7 @@ class PlanScreen extends StatelessWidget {
                 if (!review.b('late') || !review.b('may')) due,
                 _Reviews(d),
               ],
+              if (d.l('versions').isNotEmpty) _Versions(d),
               _Built(d.l('analysis')),
               const SizedBox(height: Gap.xl),
               Text(l.planWeb, style: context.text.bodySmall),
@@ -515,6 +524,10 @@ class _Reviews extends StatelessWidget {
                 icon: LynIcons.history,
                 hue: Hue.teal,
                 title: dayText(context, r.str('day')),
+                subtitle: r.has('sentence')
+                    ? serverText(context, r.str('sentence'))
+                    : null,
+                subtitleLines: 4,
                 onTap: () => context.push(
                   '/ops/plans/${d.str('id')}/reviews/${r.str('id')}',
                 ),
@@ -905,7 +918,16 @@ class PlanReviewScreen extends StatelessWidget {
                   ),
                 ])
               else
-                Text(l.planNoDecision, style: context.text.bodyMedium),
+                Text(
+                  d.b('decision_gone')
+                      ? l.planDecisionGone
+                      : d.b('decision_hidden')
+                      ? l.planDecisionHidden
+                      : d.m.containsKey('decision_hidden')
+                      ? l.planDecisionNone
+                      : l.planNoDecision,
+                  style: context.text.bodyMedium,
+                ),
               ..._lines(context, d.l('lines'), d.str('day')),
               if (d.s('next_on') case final on?) ...[
                 const SizedBox(height: Gap.xl),
@@ -914,6 +936,296 @@ class PlanReviewScreen extends StatelessWidget {
                   style: context.text.bodyMedium,
                 ),
               ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+Tone _versionTone(String state) => switch (state) {
+  'in_force' => Tone.ok,
+  'waiting' => Tone.warn,
+  _ => Tone.neutral,
+};
+
+/// لماذا كُتبت النسخة، ومتى اعتُمدت، أو لماذا أُلغيت.
+String _versionAbout(BuildContext context, J v) => [
+  if (v.s('because') case final why?)
+    context.l.planBecause(serverText(context, why)),
+  if (v.s('cancelled_why') case final why?)
+    context.l.planCancelledWhy(serverText(context, why)),
+  if (v.s('decided_on') case final on?)
+    context.l.planDecidedOn(dayText(context, on)),
+].join('\n');
+
+/// نسخ الخطة، الأحدث أولاً: ما كان نافذاً ومتى، ولماذا تغير، وما الذي تغير.
+class _Versions extends StatelessWidget {
+  const _Versions(this.d);
+
+  final J d;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final all = d.l('versions');
+    final at = '/ops/plans/${d.str('id')}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHead(l.planVersions, count: all.length),
+        Panel.rows([
+          for (final v in all)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                InkWell(
+                  onTap: v.b('can_open')
+                      ? () => context.push('$at/versions/${v.i('version')}')
+                      : null,
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        NameWithState(
+                          l.planVersion(v.i('version')),
+                          v.str('state_label'),
+                          tone: _versionTone(v.str('state')),
+                        ),
+                        if (v.str('state') == 'draft')
+                          Text(
+                            l.planVersionDraft,
+                            style: context.text.bodySmall,
+                          ),
+                        if (_versionAbout(context, v) case final about
+                            when about.isNotEmpty)
+                          Text(about, style: context.text.bodySmall),
+                      ],
+                    ),
+                  ),
+                ),
+                if (v.b('has_difference'))
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      14,
+                      0,
+                      14,
+                      Gap.m,
+                    ),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: LinkChip(
+                        l.planChangedFrom(v.i('base_version')),
+                        onTap: () => context.push(
+                          pathOf('$at/difference', {'to': '${v.i('version')}'}),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+        ]),
+      ],
+    );
+  }
+}
+
+/// نسخة كما كُتبت: أجزاؤها بأسماء حقولها، وما لا يراه القارئ كما أرسله الخادم.
+class PlanVersionScreen extends StatelessWidget {
+  const PlanVersionScreen({
+    super.key,
+    required this.plan,
+    required this.number,
+  });
+
+  final String plan, number;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Scaffold(
+      appBar: AppBar(title: BarTitle(l.planVersion(int.tryParse(number) ?? 0))),
+      body: LoadView<J>(
+        load: () => context.hub.ops.planVersion(plan, number),
+        builder: (context, d, _) => LynList(
+          children: [
+            Text(
+              serverText(context, d.str('name')),
+              style: context.text.headlineSmall,
+            ),
+            Text(
+              listed(context, [
+                _span(context, d),
+                if (d.s('owner') case final who?) l.planOwner(who),
+              ]),
+              style: context.text.bodyMedium,
+            ),
+            const SizedBox(height: Gap.s),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: StatusPill(
+                d.str('state_label'),
+                tone: _versionTone(d.str('state')),
+              ),
+            ),
+            if (_versionAbout(context, d) case final about
+                when about.isNotEmpty) ...[
+              const SizedBox(height: Gap.s),
+              Text(about, style: context.text.bodyMedium),
+            ],
+            for (final (title, text) in [
+              (l.planAim, d.s('aim')),
+              (l.planTradeOff, d.s('trade_off')),
+            ])
+              if (text != null) ...[
+                const SizedBox(height: Gap.m),
+                Panel(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(title, style: context.text.bodySmall),
+                      Text(
+                        serverText(context, text),
+                        style: context.text.titleSmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            for (final p in d.l('parts')) ...[
+              SectionHead(p.str('title'), count: p.l('items').length),
+              Panel.rows([
+                for (final x in p.l('items'))
+                  Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          serverText(context, x.str('name')),
+                          style: context.text.titleSmall,
+                        ),
+                        for (final f in x.l('fields'))
+                          Text(
+                            '${f.str('label')}: '
+                            '${serverText(context, f.str('text').trim())}',
+                            style: context.text.bodyMedium,
+                          ),
+                      ],
+                    ),
+                  ),
+              ]),
+            ],
+            _Built(d.l('analysis')),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// ما تغير بين نسختين: ما صار أسهل أولاً، ثم كل سطر بما كان وما صار.
+class PlanDifferenceScreen extends StatelessWidget {
+  const PlanDifferenceScreen({super.key, required this.plan, this.to});
+
+  final String plan;
+  final String? to;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Scaffold(
+      appBar: AppBar(title: BarTitle(l.planDifference)),
+      body: LoadView<J>(
+        load: () => context.hub.ops.planDifference(plan, to),
+        builder: (context, d, _) {
+          final rows = d.l('rows');
+          final eased = d.strings('eased');
+          return LynList(
+            children: [
+              Text(
+                serverText(context, d.str('name')),
+                style: context.text.headlineSmall,
+              ),
+              Text(
+                l.planBetween(d.o('from').i('version'), d.o('to').i('version')),
+                style: context.text.bodyMedium,
+              ),
+              for (final (title, text) in [
+                (l.planWhyChanged, d.s('because')),
+                (l.planTradeOff, d.s('trade_off')),
+              ])
+                if (text != null) ...[
+                  const SizedBox(height: Gap.m),
+                  Panel(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(title, style: context.text.bodySmall),
+                        Text(
+                          serverText(context, text),
+                          style: context.text.titleSmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              if (eased.isNotEmpty) ...[
+                SectionHead(l.planEased),
+                NoticeBar(
+                  [for (final e in eased) serverText(context, e)].join('\n'),
+                ),
+              ],
+              SectionHead(l.planEveryChange, count: rows.length),
+              if (rows.isEmpty)
+                Panel(child: Text(l.planSame, style: context.text.bodyMedium))
+              else
+                Panel.rows([
+                  for (final x in rows)
+                    Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          NameWithState(
+                            serverText(context, x.str('name')),
+                            x.str('how_label'),
+                            tone: switch (x.str('how')) {
+                              'added' => Tone.info,
+                              'removed' => Tone.warn,
+                              _ => Tone.neutral,
+                            },
+                          ),
+                          Text(x.str('part'), style: context.text.bodySmall),
+                          for (final f in x.l('fields')) ...[
+                            const SizedBox(height: Gap.s),
+                            Text(
+                              f.str('label'),
+                              style: context.text.labelMedium,
+                            ),
+                            if (f.has('from'))
+                              Text(
+                                l.planWasValue(
+                                  serverText(context, f.str('from')),
+                                ),
+                                style: context.text.bodyMedium,
+                              ),
+                            if (f.has('to'))
+                              Text(
+                                l.planNowValue(
+                                  serverText(context, f.str('to')),
+                                ),
+                                style: context.text.bodyMedium!.copyWith(
+                                  color: context.lyn.ink,
+                                ),
+                              ),
+                          ],
+                        ],
+                      ),
+                    ),
+                ]),
             ],
           );
         },

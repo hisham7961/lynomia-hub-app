@@ -15,7 +15,7 @@ import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../messages/chat_kit.dart';
-import '../modules/record_view.dart' show groupNum;
+import '../modules/record_view.dart' show cash;
 import '../ops/sales_screens.dart' show ltr;
 
 class AskScreen extends StatefulWidget {
@@ -289,7 +289,7 @@ class _Figures extends StatelessWidget {
                   children: [
                     Text(
                       m.has('value')
-                          ? '${m.str('label')}: ${ltr('${groupNum(m.str('value'))}${m.str('unit') == 'percent' ? '%' : ''}')} ${m.str('currency')}'
+                          ? '${m.str('label')}: ${ltr('${cash(m.str('value'), m.s('currency'))}${m.str('unit') == 'percent' ? '%' : ''}')} ${m.str('currency')}'
                           : '${m.str('label')}: ${l.stockUnknown}',
                       style: context.text.titleSmall,
                     ),

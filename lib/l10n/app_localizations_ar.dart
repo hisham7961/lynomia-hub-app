@@ -5243,4 +5243,90 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wfFollowNoDone => 'رُفضت المتابعة';
+
+  @override
+  String get kpiRuleFirst => 'لم تتغير قاعدته منذ بُني المؤشر';
+
+  @override
+  String kpiRule(int n, String day) {
+    return 'القاعدة رقم $n، منذ $day';
+  }
+
+  @override
+  String kpiSourceShut(String name) {
+    return 'المصدر: $name، ولا يفتح لحسابك';
+  }
+
+  @override
+  String planEndedWhy(String why) {
+    return 'السبب: $why';
+  }
+
+  @override
+  String get planDecisionGone => 'حُذف القرار الذي سُجل لهذه المراجعة.';
+
+  @override
+  String get planDecisionHidden => 'لهذه المراجعة قرار لا يظهر لحسابك.';
+
+  @override
+  String get planDecisionNone => 'لم يُسجل قرار لهذه المراجعة.';
+
+  @override
+  String get planVersions => 'نسخ الخطة';
+
+  @override
+  String get planVersionDraft => 'ما فيها يُقرأ في هذه الصفحة حتى تُعتمد.';
+
+  @override
+  String planBecause(String why) {
+    return 'لأن: $why';
+  }
+
+  @override
+  String planCancelledWhy(String why) {
+    return 'أُلغيت: $why';
+  }
+
+  @override
+  String planDecidedOn(String day) {
+    return 'اعتُمدت $day';
+  }
+
+  @override
+  String planChangedFrom(int n) {
+    return 'ما الذي تغير عن النسخة $n';
+  }
+
+  @override
+  String get planTradeOff => 'ما نتركه لأجلها';
+
+  @override
+  String get planDifference => 'ما الذي تغير';
+
+  @override
+  String planBetween(int a, int b) {
+    return 'من النسخة $a إلى النسخة $b';
+  }
+
+  @override
+  String get planWhyChanged => 'لماذا تغيرت';
+
+  @override
+  String get planEased => 'ما صار أسهل';
+
+  @override
+  String get planEveryChange => 'كل ما تغير';
+
+  @override
+  String get planSame => 'لا فرق بين النسختين فيما تراه.';
+
+  @override
+  String planWasValue(String v) {
+    return 'كان: $v';
+  }
+
+  @override
+  String planNowValue(String v) {
+    return 'صار: $v';
+  }
 }

@@ -539,6 +539,20 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
                   PlanReviewForm(plan: state.pathParameters['id']!),
             ),
             GoRoute(
+              path: 'versions/:number',
+              builder: (context, state) => PlanVersionScreen(
+                plan: state.pathParameters['id']!,
+                number: state.pathParameters['number']!,
+              ),
+            ),
+            GoRoute(
+              path: 'difference',
+              builder: (context, state) => PlanDifferenceScreen(
+                plan: state.pathParameters['id']!,
+                to: state.uri.queryParameters['to'],
+              ),
+            ),
+            GoRoute(
               path: 'reviews/:review',
               builder: (context, state) => PlanReviewScreen(
                 plan: state.pathParameters['id']!,

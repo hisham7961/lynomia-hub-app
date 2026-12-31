@@ -16,6 +16,7 @@ import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/viz.dart';
 import '../../design/widgets.dart';
+import 'company_parts.dart' show serverText;
 
 // ───────────────────────── النشاط
 
@@ -301,7 +302,7 @@ class _KpiDial extends StatelessWidget {
                 k.s('shown') ?? l.kpiNoData,
                 style: context.text.headlineMedium,
               ),
-              if (k.s('target_shown') != null)
+              if (k.has('target') && k.s('target_shown') != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 5),
                   child: Text(
@@ -319,7 +320,9 @@ class _KpiDial extends StatelessWidget {
               target: k.has('target') ? k.n('target') : null,
             ),
           ],
-          if (k.s('explain') != null)
+          if (k.has('rule'))
+            _KpiRule(k)
+          else if (k.s('explain') != null)
             Padding(
               padding: const EdgeInsets.only(top: Gap.s),
               child: Text(k.str('explain'), style: context.text.bodySmall),
@@ -328,6 +331,58 @@ class _KpiDial extends StatelessWidget {
             Text(l.kpiOwner(k.str('owner')), style: context.text.labelSmall),
         ],
       ),
+    );
+  }
+}
+
+/// من أين جاء الرقم: قاعدته بكلماتها، ونسختها ومنذ متى، ومصدرها لمن يفتحه.
+class _KpiRule extends StatelessWidget {
+  const _KpiRule(this.k);
+
+  final J k;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final rule = k.o('rule');
+    final since = rule.at('since');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: Gap.s),
+        for (final s in rule.l('sources'))
+          Text(
+            serverText(context, s.str('reads')),
+            style: context.text.bodySmall,
+          ),
+        if (rule.l('sources').isEmpty && k.s('explain') != null)
+          Text(
+            serverText(context, k.str('explain')),
+            style: context.text.bodySmall,
+          ),
+        Text(
+          since == null
+              ? l.kpiRuleFirst
+              : l.kpiRule(rule.i('version'), context.date(since)),
+          style: context.text.labelSmall,
+        ),
+        for (final s in rule.l('sources'))
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.xs),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: s.b('visible') && s.has('module')
+                  ? LinkChip(
+                      s.str('label'),
+                      onTap: () => context.push('/m/${s.str('module')}'),
+                    )
+                  : Text(
+                      l.kpiSourceShut(s.str('label')),
+                      style: context.text.labelSmall,
+                    ),
+            ),
+          ),
+      ],
     );
   }
 }

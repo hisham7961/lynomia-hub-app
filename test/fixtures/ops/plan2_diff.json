@@ -1,0 +1,54 @@
+{
+    "data": {
+        "plan_id": "d10a3b08-a718-4182-b95c-c68635e30664",
+        "name": "خطة النمو",
+        "from": {
+            "version": 1,
+            "state": "replaced",
+            "state_label": "حلّت محلها نسخة أحدث",
+            "from": "2026-01-01",
+            "to": "2026-12-31",
+            "base_version": null,
+            "because": null,
+            "decided_on": "2026-07-02",
+            "cancelled_why": null
+        },
+        "to": {
+            "version": 2,
+            "state": "in_force",
+            "state_label": "نافذة",
+            "from": "2026-01-01",
+            "to": "2026-12-31",
+            "base_version": 1,
+            "because": "تأخر ترخيصُ الفرع",
+            "decided_on": "2026-07-02",
+            "cancelled_why": null
+        },
+        "because": "تأخر ترخيصُ الفرع",
+        "trade_off": "نؤجّل فرع الأحمدي",
+        "eased": [
+            "أُجّل موعدُ «فتح فرع الجهراء»."
+        ],
+        "rows": [
+            {
+                "part": "المبادرات",
+                "how": "changed",
+                "how_label": "تغيّر",
+                "name": "فتح فرع الجهراء",
+                "fields": [
+                    {
+                        "label": "الموعد",
+                        "from": "2026-10-31",
+                        "to": "2026-12-15"
+                    },
+                    {
+                        "label": "الميزانية",
+                        "from": "654,321.5 د.ك",
+                        "to": "754,321.5 د.ك"
+                    }
+                ]
+            }
+        ]
+    },
+    "request_id": "eea5f8e1-809e-4b50-9864-d8f1150309da"
+}

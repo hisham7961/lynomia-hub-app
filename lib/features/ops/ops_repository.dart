@@ -131,6 +131,13 @@ class OpsRepository extends FeatureApi {
   Future<J> planReview(String id, String review) =>
       read('ops/plans/$id/reviews/$review');
 
+  Future<J> planVersion(String id, String number) =>
+      read('ops/plans/$id/versions/$number');
+
+  /// بلا رقم: آخر نسخة بما بُنيت عليه.
+  Future<J> planDifference(String id, String? to) =>
+      read('ops/plans/$id/difference', {'to': to});
+
   /// `why` بمفتاح السطر، ومراجعة واحدة لليوم.
   Future<J> reviewPlan(String id, Map<String, dynamic> body) =>
       write('POST', 'ops/plans/$id/reviews', body);

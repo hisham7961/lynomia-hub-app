@@ -1,0 +1,80 @@
+{
+    "data": {
+        "plan_id": "d10a3b08-a718-4182-b95c-c68635e30664",
+        "name": "خطة النمو",
+        "version": 1,
+        "state": "replaced",
+        "state_label": "حلّت محلها نسخة أحدث",
+        "from": "2026-01-01",
+        "to": "2026-12-31",
+        "base_version": null,
+        "because": null,
+        "decided_on": "2026-07-02",
+        "cancelled_why": null,
+        "owner": "قارئ",
+        "aim": "أن نكون المورد الأول لصيدليات المنطقة",
+        "trade_off": null,
+        "parts": [
+            {
+                "title": "الأهداف",
+                "items": [
+                    {
+                        "name": "الوصول إلى مئة عميل",
+                        "fields": [
+                            {
+                                "label": "البداية",
+                                "text": "2026-01-01"
+                            },
+                            {
+                                "label": "الموعد",
+                                "text": "2026-12-31"
+                            },
+                            {
+                                "label": "النتائج",
+                                "text": "عدد العملاء: 0 ← 100 "
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "المبادرات",
+                "items": [
+                    {
+                        "name": "فتح فرع الجهراء",
+                        "fields": [
+                            {
+                                "label": "المسؤول",
+                                "text": "قارئ"
+                            },
+                            {
+                                "label": "البداية",
+                                "text": "2026-02-01"
+                            },
+                            {
+                                "label": "الموعد",
+                                "text": "2026-10-31"
+                            },
+                            {
+                                "label": "الميزانية",
+                                "text": "654,321.5 د.ك"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "analysis": [
+            {
+                "key": "fdee552d-fc74-447d-b9e7-d4f422307654",
+                "kind": "swot",
+                "place": "strength",
+                "place_label": "قوة",
+                "text": "فريق توصيل خاص",
+                "standing": "بلا دليل",
+                "proven": false
+            }
+        ]
+    },
+    "request_id": "3026879d-30d5-4153-8f3e-01e2fe4cbfa1"
+}

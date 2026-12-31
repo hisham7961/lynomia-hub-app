@@ -5244,4 +5244,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wfFollowNoDone => 'Follow-up rejected';
+
+  @override
+  String get kpiRuleFirst => 'Its rule has not changed since it was built';
+
+  @override
+  String kpiRule(int n, String day) {
+    return 'Rule $n, since $day';
+  }
+
+  @override
+  String kpiSourceShut(String name) {
+    return 'Source: $name, not open to your account';
+  }
+
+  @override
+  String planEndedWhy(String why) {
+    return 'Why: $why';
+  }
+
+  @override
+  String get planDecisionGone =>
+      'The decision recorded for this review was deleted.';
+
+  @override
+  String get planDecisionHidden =>
+      'This review has a decision that is hidden from your account.';
+
+  @override
+  String get planDecisionNone => 'No decision was recorded for this review.';
+
+  @override
+  String get planVersions => 'Plan versions';
+
+  @override
+  String get planVersionDraft => 'Read on this page until it is approved.';
+
+  @override
+  String planBecause(String why) {
+    return 'Because: $why';
+  }
+
+  @override
+  String planCancelledWhy(String why) {
+    return 'Cancelled: $why';
+  }
+
+  @override
+  String planDecidedOn(String day) {
+    return 'Approved $day';
+  }
+
+  @override
+  String planChangedFrom(int n) {
+    return 'What changed from version $n';
+  }
+
+  @override
+  String get planTradeOff => 'What we give up for it';
+
+  @override
+  String get planDifference => 'What changed';
+
+  @override
+  String planBetween(int a, int b) {
+    return 'From version $a to version $b';
+  }
+
+  @override
+  String get planWhyChanged => 'Why it changed';
+
+  @override
+  String get planEased => 'What became easier';
+
+  @override
+  String get planEveryChange => 'Every change';
+
+  @override
+  String get planSame => 'No difference in what you can see.';
+
+  @override
+  String planWasValue(String v) {
+    return 'Was: $v';
+  }
+
+  @override
+  String planNowValue(String v) {
+    return 'Now: $v';
+  }
 }

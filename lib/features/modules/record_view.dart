@@ -5,6 +5,7 @@ library;
 import 'package:decimal/decimal.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../core/config/currencies.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/tokens.dart';
 import 'faces.g.dart';
@@ -34,6 +35,16 @@ String groupNum(String raw, {bool trim = false}) {
   final frac = parts.length > 1 ? parts[1] : '';
   final zero = RegExp(r'^0*$').hasMatch(frac);
   return '${neg ? '-' : ''}$whole${zero && (trim || frac.isEmpty) ? '' : '.$frac'}';
+}
+
+/// مبلغ بمنازل عملته: الدينار بثلاث وغيره باثنتين. تُكمَّل أصفار الخانات ولا
+/// تُقرَّب خانة وصلت، وعملة لا تُعرف تبقى كما وصلت.
+String cash(String raw, String? currency) {
+  final places = currencyPlaces(currency);
+  final n = Decimal.tryParse(raw);
+  if (n == null || places == null) return groupNum(raw);
+  final frac = raw.contains('.') ? raw.split('.').last.length : 0;
+  return groupNum(frac < places ? n.toStringAsFixed(places) : raw);
 }
 
 class RecordView {
@@ -103,7 +114,7 @@ class RecordView {
     final v = raw(role);
     if (v == null) return null;
     final cur = rec['currency']?.toString() ?? '';
-    return '${groupNum(v.toString())}${cur.isEmpty ? '' : ' $cur'}';
+    return '${cash(v.toString(), cur)}${cur.isEmpty ? '' : ' $cur'}';
   }
 
   bool yes(String role) {

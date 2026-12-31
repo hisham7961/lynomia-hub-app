@@ -4,13 +4,13 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../design/tokens.dart';
-import '../modules/record_view.dart' show groupNum;
+import '../modules/record_view.dart' show cash;
 import 'approval_repository.dart';
 
 /// المبلغ وعملته كما بُثّا: مئات الدينار بخاناتها.
 String? approvalMoney(ApprovalCard a) => a.amount == null
     ? null
-    : '${groupNum(a.amount!)} ${a.currency ?? ''}'.trim();
+    : '${cash(a.amount!, a.currency)} ${a.currency ?? ''}'.trim();
 
 /// أيام من اليوم إلى موعد خادمي، أو null بلا موعد.
 int? daysTo(String? due) {

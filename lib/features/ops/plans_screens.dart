@@ -352,7 +352,10 @@ class PlanScreen extends StatelessWidget {
                   ].join('\n'),
                   tone: Tone.neutral,
                 )
-              else if (!live)
+              else if (const {
+                'draft',
+                'waiting',
+              }.contains(d.str('version_state')))
                 NoticeBar(
                   d.str('version_state') == 'waiting'
                       ? l.planWaiting

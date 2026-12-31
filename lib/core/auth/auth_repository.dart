@@ -3,6 +3,7 @@ library;
 
 import 'dart:io' show Platform;
 
+import '../api/feature_api.dart';
 import '../api/api_client.dart';
 import '../errors/api_exception.dart';
 import '../telemetry/app_info.dart';
@@ -229,7 +230,11 @@ class AuthRepository {
 
   Future<List<MobileSessionInfo>> sessions({String? currentId}) async {
     final resp = await api.send(ApiRequest('GET', 'auth/sessions'));
-    final list = resp.dataMap['sessions'] as List? ?? resp.dataList;
+    final Iterable<Object?> list = resp.dataMap.isEmpty
+        ? resp.dataList
+        : complete(resp.dataMap, const [
+            'sessions',
+          ]).l('sessions').map((s) => s.m);
     return list
         .whereType<Map>()
         .where((e) => e['active'] != false) // المنتهية تاريخ لا جهاز يُنهى

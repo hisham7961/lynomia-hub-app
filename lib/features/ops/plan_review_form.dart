@@ -204,8 +204,8 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
         controller: _note,
         minLines: 3,
         maxLines: null,
-        maxLength: 3000,
-        buildCounter: counterNear,
+        inputFormatters: const [ServerLimit(3000)],
+        buildCounter: limitCounter(_note, 3000, near: true),
         onChanged: (_) => _touch(),
         decoration: InputDecoration(
           labelText: l.planSummaryHint,
@@ -238,8 +238,8 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
       focusNode: _node(key),
       minLines: 2,
       maxLines: null,
-      maxLength: 1000,
-      buildCounter: counterNear,
+      inputFormatters: const [ServerLimit(1000)],
+      buildCounter: limitCounter(_text(key), 1000, near: true),
       textInputAction: TextInputAction.newline,
       onChanged: (_) => _touch(key),
       decoration: InputDecoration(

@@ -90,14 +90,15 @@ class StockScreen extends StatefulWidget {
 
 class _StockScreenState extends State<StockScreen> with PagedItems {
   final _view = GlobalKey<LoadViewState<J>>();
-  late final Map<String, String> _q = {...widget.initial};
 
   @override
-  Future<J> fetchPage(int page) =>
-      context.hub.ops.stock({..._q, 'page': '$page'});
+  Map<String, String> get firstPicks => widget.initial;
+
+  @override
+  Future<J> fetchPage(Map<String, String> q) => context.hub.ops.stock(q);
 
   void _set(Map<String, String> change) {
-    setState(() => _q.addAll(change));
+    picks.set(change);
     _view.currentState?.reload();
   }
 
@@ -179,7 +180,7 @@ class _StockScreenState extends State<StockScreen> with PagedItems {
                     for (final s in d.l('states'))
                       (
                         s.str('key'),
-                        '${s.str('label')} ${counts.i(s.str('key'))}',
+                        [s.str('label'), ?counts.s(s.str('key'))].join(' '),
                       ),
                   ],
                   value: filter,

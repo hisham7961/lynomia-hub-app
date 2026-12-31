@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/api/json.dart';
 import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
+import '../../core/ui/step_up_flow.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/art.dart';
 import '../../design/icons.dart';
@@ -92,6 +93,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   @override
   void dispose() {
+    _prefsShown.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -99,7 +101,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Future<void> _loadPrefs() async {
     try {
       final p = await context.hub.serverPrefs.fetch();
-      if (mounted) setState(() => _prefs = p);
+      _setPrefs(() => _prefs = p);
     } on ApiException {
       // الكتم إضافة — غيابه لا يحجب القائمة.
     } on NetworkException {
@@ -207,73 +209,105 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     await _load();
   }
 
-  /// كل حفظ يُبنى على ما قبله: لمسة أثناء حفظ أخرى كانت تلغيها.
-  bool _saving = false;
+  /// يتقدم مع كل تغير في التفضيلات: ورقتها تُبنى منها ولو فُتحت أثناء حفظ.
+  final _prefsShown = ValueNotifier(0);
 
-  Future<void> _save(Future<void> Function() op) async {
-    if (_saving) return;
-    _saving = true;
+  /// رفض الحفظ يُقال في الورقة، فما تحتها لا يُرى.
+  String? _prefsError;
+  Future<void> _saving = Future.value();
+
+  void _setPrefs(VoidCallback change) {
+    if (!mounted) return;
+    setState(change);
+    _prefsShown.value++;
+  }
+
+  /// حفظ بعد حفظ: اللمسة الثانية تنتظر الأولى وتُبنى على ما حُفظ.
+  Future<void> _save(
+    Future<ServerPrefs> Function(PrefsRepository repo, ServerPrefs now) op,
+  ) {
+    final run = _saving.then((_) => _saveNow(op));
+    // عطل في حفظ لا يوقف ما بعده.
+    _saving = run.catchError((Object _) {});
+    return run;
+  }
+
+  Future<void> _saveNow(
+    Future<ServerPrefs> Function(PrefsRepository repo, ServerPrefs now) op,
+  ) async {
+    if (!mounted) return;
+    final repo = context.hub.serverPrefs;
+    _setPrefs(() => _prefsError = null);
     try {
-      await op();
-    } finally {
-      _saving = false;
+      late ServerPrefs saved;
+      await runWithStepUp(context, () async => saved = await op(repo, _prefs!));
+      _setPrefs(() => _prefs = saved);
+      await _loadPrefs();
+    } on Object catch (e) {
+      if (e is! ApiException && e is! NetworkException) rethrow;
+      if (mounted) _setPrefs(() => _prefsError = describeError(context, e));
     }
   }
 
-  Future<void> _setMute(MuteableKind k, bool muted) async {
-    final p = _prefs!;
-    if (await lynRun(
-      context,
-      () => context.hub.serverPrefs.setMute([
-        for (final m in p.muted)
-          if (m != k.key) m,
-        if (muted) k.key,
-      ]),
-      done: muted ? context.l.notifMuted(k.label) : null,
-    )) {
-      await _loadPrefs();
-    }
-  }
+  Future<void> _setMute(MuteableKind k, bool muted) => _save((repo, p) async {
+    final mute = [
+      for (final m in p.muted)
+        if (m != k.key) m,
+      if (muted) k.key,
+    ];
+    await repo.setMute(mute);
+    return p.saved(mute: mute);
+  });
 
   void _showPrefs() => showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    builder: (ctx) => StatefulBuilder(
-      builder: (ctx, refresh) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.l),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(ctx.l.notifPrefs, style: ctx.text.titleLarge),
-              const SizedBox(height: Gap.xs),
-              Text(ctx.l.notifPrefsHint, style: ctx.text.bodySmall),
-              const SizedBox(height: Gap.m),
-              for (final k in _prefs!.muteable)
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  secondary: IconTile(
-                    icon: _look(k.key).$1,
-                    hue: _look(k.key).$2,
-                  ),
-                  title: Text(k.label),
-                  value: !k.muted,
-                  onChanged: (on) async {
-                    await _save(() => _setMute(k, !on));
-                    if (ctx.mounted) refresh(() {});
-                  },
+    builder: (ctx) => ListenableBuilder(
+      listenable: _prefsShown,
+      builder: (ctx, _) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.l),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(ctx.l.notifPrefs, style: ctx.text.titleLarge),
+                    const SizedBox(height: Gap.xs),
+                    Text(ctx.l.notifPrefsHint, style: ctx.text.bodySmall),
+                    const SizedBox(height: Gap.m),
+                    for (final k in _prefs!.muteable)
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        secondary: IconTile(
+                          icon: _look(k.key).$1,
+                          hue: _look(k.key).$2,
+                        ),
+                        title: Text(k.label),
+                        value: !k.muted,
+                        onChanged: (on) => _setMute(k, !on),
+                      ),
+                    if (_prefs!.channels.isNotEmpty && _prefs!.types.isNotEmpty)
+                      ..._channels(ctx),
+                  ],
                 ),
-              if (_prefs!.channels.isNotEmpty && _prefs!.types.isNotEmpty)
-                ..._channels(ctx, refresh),
-            ],
-          ),
+              ),
+            ),
+            if (_prefsError case final why?)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.l),
+                child: NoticeBar(why, tone: Tone.bad),
+              ),
+          ],
         ),
       ),
     ),
-  );
+  ).whenComplete(() => _prefsError = null);
 
   /// أين يصل كل نوع غير الجرس. وما لا يُطفأ يُقال، وقناة لا تعمل بسببها.
-  List<Widget> _channels(BuildContext ctx, StateSetter refresh) {
+  List<Widget> _channels(BuildContext ctx) {
     final l = ctx.l;
     final p = _prefs!;
     final quiet = p.quiet;
@@ -310,10 +344,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     t.strings('locked').contains(c.str('key')) ||
                         c.has('closed') && c.str('key') != 'push'
                     ? null
-                    : (on) async {
-                        await _save(() => _setChannel(t, c.str('key'), on));
-                        if (ctx.mounted) refresh(() {});
-                      },
+                    : (on) => _setChannel(t.str('key'), c.str('key'), on),
               ),
           ],
         ),
@@ -340,16 +371,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   /// قنوات هذا النوع وحده، والكتم لا يُمس.
-  Future<void> _setChannel(J type, String channel, bool on) async {
-    final now = {...type.strings('on')};
-    on ? now.add(channel) : now.remove(channel);
-    if (await lynRun(
-      context,
-      () => context.hub.serverPrefs.setChannels(type.str('key'), [...now]),
-    )) {
-      await _loadPrefs();
-    }
-  }
+  Future<void> _setChannel(String type, String channel, bool on) =>
+      _save((repo, p) async {
+        final now = {
+          for (final t in p.types)
+            if (t.str('key') == type) ...t.strings('on'),
+        };
+        on ? now.add(channel) : now.remove(channel);
+        await repo.setChannels(type, [...now]);
+        return p.saved(type: type, on: [...now]);
+      });
 
   @override
   Widget build(BuildContext context) {

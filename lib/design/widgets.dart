@@ -750,6 +750,56 @@ void lynToast(
     );
 }
 
+/// حد الخادم بعدّه هو: كل محرف، والحركة محرف. وحقل الواجهة يعد الحرف بحركته
+/// واحداً، فيَعِد بأكثر مما يُقبل.
+class ServerLimit extends TextInputFormatter {
+  const ServerLimit(this.max);
+
+  final int max;
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue was,
+    TextEditingValue now,
+  ) {
+    if (now.text.runes.length <= max) return now;
+    if (was.text.runes.length == max && was.selection.isCollapsed) return was;
+    final kept = StringBuffer();
+    var n = 0;
+    for (final c in now.text.characters) {
+      if ((n += c.runes.length) > max) break;
+      kept.write(c);
+    }
+    final text = '$kept';
+    int at(int x) => x.clamp(0, text.length);
+    return TextEditingValue(
+      text: text,
+      selection: now.selection.isValid
+          ? now.selection.copyWith(
+              baseOffset: at(now.selection.start),
+              extentOffset: at(now.selection.end),
+            )
+          : TextSelection.collapsed(offset: text.length),
+    );
+  }
+}
+
+/// عداد [ServerLimit]. و[near] لحقل طويل: يظهر حين يقترب الحد وحده.
+InputCounterWidgetBuilder limitCounter(
+  TextEditingController of,
+  int max, {
+  bool near = false,
+}) => (context, {required currentLength, required isFocused, maxLength}) {
+  final n = of.text.runes.length;
+  return near && n < max * .8
+      ? null
+      : Text(
+          '$n / $max',
+          textDirection: TextDirection.ltr,
+          style: Theme.of(context).textTheme.bodySmall,
+        );
+};
+
 /// تأكيد بفعل مسمّى — الزر يقول ما سيحدث.
 Future<bool> lynConfirm(
   BuildContext context, {
@@ -793,6 +843,8 @@ Future<String?> lynPrompt(
   String? initial,
   int maxLines = 1,
   int? maxLength,
+  int minLength = 1,
+  String? helper,
   bool required = true,
   TextInputType? keyboard,
 }) {
@@ -817,15 +869,23 @@ Future<String?> lynPrompt(
             controller: controller,
             autofocus: true,
             maxLines: maxLines,
-            maxLength: maxLength,
+            inputFormatters: [if (maxLength != null) ServerLimit(maxLength)],
+            buildCounter: maxLength == null
+                ? null
+                : limitCounter(controller, maxLength),
             keyboardType: keyboard,
-            decoration: InputDecoration(labelText: label),
+            decoration: InputDecoration(
+              labelText: label,
+              helperText: helper,
+              helperMaxLines: 3,
+            ),
           ),
           const SizedBox(height: Gap.l),
           ListenableBuilder(
             listenable: controller,
             builder: (_, _) => FilledButton(
-              onPressed: required && controller.text.trim().isEmpty
+              onPressed:
+                  required && controller.text.trim().runes.length < minLength
                   ? null
                   : () => Navigator.pop(ctx, controller.text.trim()),
               child: Text(action),

@@ -117,7 +117,7 @@ class CustomersScreen extends StatefulWidget {
 
 class _CustomersScreenState extends State<CustomersScreen> {
   final _view = GlobalKey<LoadViewState<J>>();
-  late final Map<String, String> _q = {...widget.initial};
+  late final _picks = Picks(widget.initial);
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +126,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
       appBar: AppBar(title: BarTitle(l.customersTitle)),
       body: LoadView<J>(
         key: _view,
-        load: () => context.hub.ops.customers(_q),
+        load: () => _picks.load(context.hub.ops.customers),
         builder: (context, d, reload) {
           final company = d.str('company');
           final names = d.b('names_visible');
@@ -138,7 +138,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
               CompanyChip(
                 d,
                 onPick: (v) {
-                  setState(() => _q['company'] = v);
+                  _picks.set({'company': v});
                   _view.currentState?.reload();
                 },
               ),
@@ -498,8 +498,10 @@ class _CustomerListScreenState extends State<CustomerListScreen>
   String? _title;
 
   @override
-  Future<J> fetchPage(int page) =>
-      context.hub.ops.customerList({...widget.query, 'page': '$page'});
+  Map<String, String> get firstPicks => widget.query;
+
+  @override
+  Future<J> fetchPage(Map<String, String> q) => context.hub.ops.customerList(q);
 
   Future<J> _load() async {
     final d = await loadFirst();

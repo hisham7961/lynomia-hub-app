@@ -389,6 +389,7 @@ void main() {
         '/notifications',
         wire: (t) => t
           ..onData('GET notifications', {
+            'unread': 0,
             'notifications': [
               {
                 'id': 'n1',

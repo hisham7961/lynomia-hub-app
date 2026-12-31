@@ -61,7 +61,7 @@ class FaultReporter {
         _seen.clear();
       }
       final at = now();
-      if (_off || _sent >= _most || _sameDay(_stopped[_who], at)) return;
+      if (_off || _sent >= _most || _silent(at)) return;
       final kind = _cut('${error.runtimeType}', 200);
       final trace = _trace(stack);
       final same = '$kind|${trace.take(3).join('|')}';
@@ -75,7 +75,10 @@ class FaultReporter {
     }
   }
 
-  String? get _who => userOf?.call() ?? _session;
+  /// الجلسة وصاحبها معاً: قد يصل السقف قبل أن يُعرف من هو.
+  Set<String?> get _who => {_session, userOf?.call()}..remove(null);
+
+  bool _silent(DateTime at) => _who.any((w) => _sameDay(_stopped[w], at));
 
   Future<void> _send(String kind, String? message, List<String> trace) async {
     final info = api.appInfo, who = _who, session = _session;
@@ -95,7 +98,11 @@ class FaultReporter {
           },
         },
       );
-      if (d['stop'] == true) _stopped[who] = now();
+      if (d['stop'] == true) {
+        for (final w in who) {
+          _stopped[w] = now();
+        }
+      }
     } on ApiException catch (e) {
       // خادم أقدم لا يعرف النقطة، أو رفضها: سكوت بقية الجلسة. وعطل فيه يمر.
       if (e.httpStatus < 500 && session == _session) _off = true;

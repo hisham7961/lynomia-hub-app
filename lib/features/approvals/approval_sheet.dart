@@ -43,13 +43,10 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
   final _kept = <String, String>{};
 
   /// الورقة كما هي الآن عند الخادم تغلب ما سُجل هنا قبلها: قد يكون غيره أعاد
-  /// فتح الطلب. وقرار سُجل بعد خروج السؤال يبقى.
-  Future<ApprovalSheet> _load() async {
-    final had = _decided;
-    final a = await context.hub.approvals.show(widget.id);
-    if (_decided == had) _decided = null;
+  /// فتح الطلب. وكل قرار يتبعه سؤال جديد، فما طُلب قبله لا يصل إلى هنا.
+  void _shown(ApprovalSheet a) {
+    _decided = null;
     if (a.canDecide) _stepTaken = false;
-    return a;
   }
 
   /// خطوة على الطلب: مرة واحدة، والورقة تُقرأ من جديد حين يقول الخادم إن الحال
@@ -125,6 +122,7 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
       action: l.actionReject,
       initial: _kept['reject'],
       maxLines: 4,
+      maxLength: 2000,
       required: false,
     );
     if (note == null || !mounted) return;
@@ -175,6 +173,9 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
       action: title,
       initial: _kept['back'],
       maxLines: 3,
+      maxLength: 2000,
+      minLength: 3,
+      helper: l.approvalTakeBackMin,
     );
     if (why == null || !mounted) return;
     _kept['back'] = why;
@@ -196,7 +197,8 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
     appBar: AppBar(title: BarTitle(context.l.approvalsTitle)),
     body: LoadView<ApprovalSheet>(
       key: _view,
-      load: _load,
+      load: () => context.hub.approvals.show(widget.id),
+      onShown: _shown,
       builder: (context, a, _) => LynList(
         children: [
           if (_mine(a))
@@ -233,7 +235,7 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
     final back = a.j.b('can_take_back');
     final stepBack = back && a.card.decidedAt == null;
     final backTitle = stepBack ? l.approvalTakeBackStep : l.approvalTakeBack;
-    final open = !settled && a.card.decidedAt == null;
+    final open = !settled && a.card.decidedAt == null && a.verdict == null;
     final blocked = open && !_mine(a) ? a.blocked : null;
     final parts = <Widget>[
       if (blocked != null)
@@ -588,10 +590,12 @@ class _Chain extends StatelessWidget {
         'now' => s.b('able') ? l.approvalStepNow : l.approvalStepUnable,
         'wait' => l.approvalStepWait,
         'refused' => by == null ? l.approvalStepNo : l.approvalStepNoBy(by),
-        _ => l.approvalStepClosed,
+        'closed' => l.approvalStepClosed,
+        // حال لم يعرفها هذا الإصدار: لا يُقال عنها شيء.
+        _ => '',
       },
       if (at != null) context.ago(at),
-    ].join(' · ');
+    ].where((t) => t.isNotEmpty).join(' · ');
   }
 }
 

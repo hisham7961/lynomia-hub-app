@@ -921,6 +921,7 @@ class _WorkforceTaskScreenState extends State<WorkforceTaskScreen>
                   label: l.wfRefuseWhy,
                   action: l.wfFollowNo,
                   done: l.wfFollowNoDone,
+                  max: 290,
                   send: (why) => context.hub.ops.rejectWorkforceFollowUp(
                     round.str('id'),
                     why,
@@ -1461,6 +1462,9 @@ class _GiveSheetState extends State<_GiveSheet> {
   /// رفض بلا خانة هنا: يُقال داخل الورقة، فما تحتها لا يُرى.
   String? _refused;
 
+  bool get _asksProject =>
+      widget.give.l('projects').isNotEmpty || widget.give.b('needs_project');
+
   @override
   void dispose() {
     _title.dispose();
@@ -1490,7 +1494,7 @@ class _GiveSheetState extends State<_GiveSheet> {
       if (mounted) Navigator.pop(context, d!.o('task').str('id'));
     } on ApiException catch (e) {
       if (!mounted) return;
-      const here = {'title', 'what', 'due', 'project'};
+      final here = {'title', 'what', 'due', if (_asksProject) 'project'};
       setState(() {
         _errors = {
           for (final f in e.fieldErrors.entries) f.key: f.value.join('\n'),
@@ -1532,7 +1536,8 @@ class _GiveSheetState extends State<_GiveSheet> {
           const SizedBox(height: Gap.m),
           TextField(
             controller: _title,
-            maxLength: 200,
+            inputFormatters: const [ServerLimit(200)],
+            buildCounter: limitCounter(_title, 200),
             maxLines: null,
             decoration: InputDecoration(
               labelText: l.wfGiveTitle,
@@ -1559,7 +1564,7 @@ class _GiveSheetState extends State<_GiveSheet> {
             last: DateTime(now.year + 2, 12, 31),
             error: _errors['due'],
           ),
-          if (projects.isNotEmpty || needs) ...[
+          if (_asksProject) ...[
             const SizedBox(height: Gap.m),
             DropdownButtonFormField<String>(
               initialValue: _project,

@@ -240,9 +240,9 @@ class _EvidenceFormState extends State<EvidenceForm> {
       const SizedBox(height: Gap.xl),
       TextField(
         controller: _note,
-        maxLength: 300,
+        inputFormatters: const [ServerLimit(300)],
+        buildCounter: limitCounter(_note, 300, near: true),
         maxLines: null,
-        buildCounter: counterNear,
         onChanged: (_) => _set('note', () {}),
         decoration: InputDecoration(
           labelText: l.proofNote,

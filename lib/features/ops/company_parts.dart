@@ -583,16 +583,6 @@ class _FoldState extends State<Fold> {
   }
 }
 
-/// عداد الحروف حين يقترب الحد وحده: قبل ذلك ضجيج.
-Widget? counterNear(
-  BuildContext context, {
-  required int currentLength,
-  required bool isFocused,
-  required int? maxLength,
-}) => maxLength == null || currentLength < maxLength * .8
-    ? null
-    : Text(ltr('$currentLength / $maxLength'), style: context.text.bodySmall);
-
 /// من أين جاءت الأرقام: تعريفها، وملاحظات الخادم، وحتى متى اكتمل الاستيراد.
 class SourcePanel extends StatelessWidget {
   const SourcePanel(this.lines, {super.key, this.through});
@@ -702,6 +692,9 @@ class _FollowUpState extends State<FollowUp> {
     return true;
   });
 
+  /// سبب كُتب ولم يصل: يعود إلى خانته.
+  String? _why;
+
   Future<void> _reject() => _once(() async {
     final l = context.l;
     final why = await lynPrompt(
@@ -709,9 +702,12 @@ class _FollowUpState extends State<FollowUp> {
       title: l.salesReject,
       label: l.salesRejectWhy,
       action: l.salesReject,
+      initial: _why,
       maxLines: 3,
+      maxLength: 290,
     );
     if (why == null || !mounted) return false;
+    _why = why;
     await lynRun(context, () => widget.reject(why), done: widget.rejected);
     return true;
   });
@@ -822,7 +818,8 @@ class _TaskSheetState extends State<_TaskSheet> {
         children: [
           TextField(
             controller: _title,
-            maxLength: 200,
+            inputFormatters: const [ServerLimit(200)],
+            buildCounter: limitCounter(_title, 200),
             maxLines: null,
             decoration: InputDecoration(labelText: l.salesTaskTitle),
           ),
@@ -872,23 +869,52 @@ class _TaskSheetState extends State<_TaskSheet> {
   }
 }
 
-/// قائمة متصلة: الصفحة الأولى مع الشاشة، وما بعدها يُلحق بها.
+/// اختيارات الشاشة: ما طُلب، وما بُني عليه المعروض. فاختيار رُدّ أو انقطع لا
+/// يصف ما على الشاشة، ولا يعلق بما يُختار بعده.
+class Picks {
+  Picks(Map<String, String> first) : _asked = {...first}, shown = {...first};
+
+  Map<String, String> _asked, shown;
+  bool _failed = false;
+
+  void set(Map<String, String> change) {
+    _asked = {..._failed ? shown : _asked, ...change};
+    _failed = false;
+  }
+
+  Future<J> load(Future<J> Function(Map<String, String> q) op) async {
+    final q = _asked;
+    _failed = false;
+    try {
+      final d = await op(q);
+      if (identical(q, _asked)) shown = q;
+      return d;
+    } on Object {
+      if (identical(q, _asked)) _failed = true;
+      rethrow;
+    }
+  }
+}
+
+/// قائمة متصلة: الصفحة الأولى مع الشاشة، وما بعدها يُلحق بها. وما بعدها صفحات
+/// المعروض، لا صفحات اختيار لم يصل رده.
 mixin PagedItems<W extends StatefulWidget> on State<W> {
+  late final Picks picks = Picks(firstPicks);
   final List<J> _more = [];
-  int _page = 1, _gen = 0;
-  bool _busy = false;
 
-  /// اختيار لم يصل رده، والمعروض ما قبله: صفحاته ليست صفحات المعروض.
-  bool _stale = false;
+  /// [_gen] القائمة المعروضة، و[_asking] التي تُطلب صفحتها الآن.
+  int _page = 1, _gen = 0, _loads = 0;
+  int? _asking;
 
-  Future<J> fetchPage(int page);
+  Map<String, String> get firstPicks;
+
+  Future<J> fetchPage(Map<String, String> q);
 
   Future<J> loadFirst() async {
-    final gen = ++_gen;
-    _stale = true;
-    final d = await fetchPage(1);
-    if (gen == _gen) {
-      _stale = false;
+    final load = ++_loads;
+    final d = await picks.load((q) => fetchPage({...q, 'page': '1'}));
+    if (load == _loads) {
+      _gen++;
       _more.clear();
       _page = 1;
     }
@@ -898,22 +924,20 @@ mixin PagedItems<W extends StatefulWidget> on State<W> {
   List<J> itemsOf(J d) => [...d.l('items'), ..._more];
 
   Future<void> _next() async {
-    if (_busy || _stale) return;
-    _busy = true;
-    final gen = _gen;
+    if (_asking == _gen) return;
+    final gen = _asking = _gen;
     await lynRun(context, () async {
-      final d = await fetchPage(_page + 1);
+      final d = await fetchPage({...picks.shown, 'page': '${_page + 1}'});
       if (!mounted || gen != _gen) return;
       setState(() {
         _page++;
         _more.addAll(d.l('items'));
       });
     });
-    _busy = false;
+    if (_asking == gen) _asking = null;
   }
 
-  /// يغيب حتى يصل رد الاختيار الأخير، وإعادة المحاولة في لافتة الشاشة.
-  Widget moreButton(J d) => !_stale && _page < d.i('pages')
+  Widget moreButton(J d) => _page < d.i('pages')
       ? TextButton(onPressed: _next, child: Text(context.l.loadMore))
       : const SizedBox.shrink();
 }

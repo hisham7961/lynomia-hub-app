@@ -2,6 +2,7 @@
 library;
 
 import '../../core/api/api_client.dart';
+import '../../core/api/feature_api.dart';
 import '../../core/api/api_envelope.dart';
 import '../../core/api/json.dart';
 
@@ -107,10 +108,17 @@ class NotificationRepository {
     bool unreadOnly = false,
     int per = 25,
   }) async {
-    final data = await api.getData(
-      'notifications',
-      query: {'per': '$per', 'cursor': ?cursor, if (unreadOnly) 'unread': '1'},
-    );
+    final data = complete(
+      await api.getData(
+        'notifications',
+        query: {
+          'per': '$per',
+          'cursor': ?cursor,
+          if (unreadOnly) 'unread': '1',
+        },
+      ),
+      const ['notifications', 'unread'],
+    ).m;
     final cur = (data['cursor'] as Map?)?.cast<String, dynamic>() ?? const {};
     return NotificationsPage(
       items: (data['notifications'] as List? ?? const [])

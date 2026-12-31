@@ -81,6 +81,29 @@ class ServerPrefs {
     );
   }
 
+  /// بعد حفظ قبله الخادم: ما حُفظ معروف ولو تعذرت قراءته بعده.
+  ServerPrefs saved({String? type, List<String>? on, List<String>? mute}) =>
+      ServerPrefs(
+        muted: mute ?? muted,
+        muteable: [
+          for (final k in muteable)
+            MuteableKind(
+              key: k.key,
+              label: k.label,
+              muted: mute?.contains(k.key) ?? k.muted,
+            ),
+        ],
+        pinned: pinned,
+        pinTargets: pinTargets,
+        pinMax: pinMax,
+        channels: channels,
+        types: [
+          for (final t in types)
+            t.str('key') == type ? J({...t.m, 'on': on}) : t,
+        ],
+        quiet: quiet,
+      );
+
   final List<String> muted;
   final List<MuteableKind> muteable;
   final List<PinTarget> pinned;

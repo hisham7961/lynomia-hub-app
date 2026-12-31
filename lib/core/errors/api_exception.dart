@@ -34,6 +34,9 @@ enum ApiErrorCode {
   sessionRevoked('SESSION_REVOKED'),
   appUpdateRequired('APP_UPDATE_REQUIRED'),
 
+  /// لا يرسله الخادم: رد وصل بلا مفتاح تُبنى عليه الشاشة.
+  incompleteReply('INCOMPLETE_REPLY'),
+
   /// كود لم يعرفه هذا الإصدار — يُعامل معاملة خطأ عام دون انهيار.
   unknown('UNKNOWN');
 

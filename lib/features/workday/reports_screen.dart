@@ -41,6 +41,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         label: l.reportsFeedback,
         action: l.reportsRevise,
         maxLines: 4,
+        maxLength: 2000,
       );
       if (feedback == null) return;
     }

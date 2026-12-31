@@ -46,10 +46,10 @@ class OutlookScreen extends StatefulWidget {
 
 class _OutlookScreenState extends State<OutlookScreen> {
   final _view = GlobalKey<LoadViewState<J>>();
-  late final Map<String, String> _q = {...widget.initial};
+  late final _picks = Picks(widget.initial);
 
   void _set(Map<String, String> change) {
-    setState(() => _q.addAll(change));
+    _picks.set(change);
     _view.currentState?.reload();
   }
 
@@ -60,7 +60,7 @@ class _OutlookScreenState extends State<OutlookScreen> {
       appBar: AppBar(title: BarTitle(l.outTitle)),
       body: LoadView<J>(
         key: _view,
-        load: () => context.hub.ops.outlook(_q),
+        load: () => _picks.load(context.hub.ops.outlook),
         builder: (context, d, reload) {
           final reach = d.o('reach'), cash = d.o('cash');
           final company = d.str('company');
@@ -229,7 +229,7 @@ class _Reach extends StatelessWidget {
                       'on' => l.outOn,
                       'better' => l.outBetter,
                       'worse' => l.outWorse,
-                      final s => s,
+                      _ => '', // والفرق بعده مكتوب
                     },
                     money(so.str('difference'), sign: true),
                     if (so.has('pct'))
@@ -761,6 +761,17 @@ class _WhatIfState extends State<_WhatIf> {
   String _was(String k) {
     final x = widget.d.o('levers');
     return x.n(k) == 0 ? '' : x.str(k);
+  }
+
+  /// الخانات تتبع ما حسب به الخادم حين يتغير، وما كُتب ولم يُرسل يبقى.
+  @override
+  void didUpdateWidget(_WhatIf old) {
+    super.didUpdateWidget(old);
+    final was = old.d.o('levers'), now = widget.d.o('levers');
+    for (final e in _in.entries) {
+      if (was.n(e.key) != now.n(e.key)) e.value.text = _was(e.key);
+    }
+    if (was.b('once') != now.b('once')) _once = now.b('once');
   }
 
   @override

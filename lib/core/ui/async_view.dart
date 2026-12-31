@@ -29,6 +29,7 @@ String describeError(BuildContext context, Object error) {
     ApiErrorCode.accountRestricted => serverMsg ?? l.accountRestricted,
     ApiErrorCode.sessionRevoked => l.sessionRevoked,
     ApiErrorCode.serviceUnavailable => l.serverUnavailable,
+    ApiErrorCode.incompleteReply => l.errIncomplete,
     ApiErrorCode.businessRuleViolation ||
     ApiErrorCode.conflict ||
     ApiErrorCode.versionConflict ||
@@ -190,6 +191,7 @@ class LoadView<T> extends StatefulWidget {
     super.key,
     required this.load,
     required this.builder,
+    this.onShown,
     this.emptyWhen,
     this.emptyMessage,
     this.emptyHint,
@@ -197,6 +199,9 @@ class LoadView<T> extends StatefulWidget {
   });
 
   final Future<T> Function() load;
+
+  /// حين يصير الرد هو المعروض، لا حين يصل: رد تجاوزه غيره لا يغير شيئاً.
+  final void Function(T value)? onShown;
 
   /// يبني قائمة قابلة للتمرير (غالباً [LynList]) — السحب للتحديث حولها.
   final Widget Function(BuildContext, T, Future<void> Function() reload)
@@ -230,6 +235,7 @@ class LoadViewState<T> extends State<LoadView<T>> {
       final v = await widget.load();
       if (!mounted || gen != _gen) return;
       setState(() {
+        widget.onShown?.call(v);
         _value = v;
         _has = true;
         _at = DateTime.now();

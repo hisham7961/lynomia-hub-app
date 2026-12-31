@@ -38,6 +38,9 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
   /// قائمة تبدلت أو حُدثت: صفحة طُلبت قبلها لا تُلحق بها.
   int _gen = 0;
 
+  /// القائمة التي تُطلب صفحتها الآن: لمستان لا تكرران الصفحة.
+  int? _asking;
+
   /// ما اختاره القارئ، وقبل أن يختار: الطابور، أو طلباته إن خلا الطابور.
   bool? _mine;
 
@@ -55,11 +58,30 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
       },
     )..ignore();
     final q = await queue, own = await mine;
-    final r = (queue: q, mine: own, mineFailed: failed);
+    return (queue: q, mine: own, mineFailed: failed);
+  }
+
+  void _fresh() {
     _gen++;
     _more.clear();
     _page = 1;
-    return r;
+  }
+
+  Future<void> _next(bool mine) async {
+    if (_asking == _gen) return;
+    final next = _page + 1, gen = _asking = _gen;
+    final repo = context.hub.approvals;
+    await lynRun(context, () async {
+      final p = mine
+          ? await repo.mine(page: next)
+          : await repo.pending(page: next);
+      if (!mounted || p == null || gen != _gen) return;
+      setState(() {
+        _page = next;
+        _more.addAll(p.items);
+      });
+    });
+    if (_asking == gen) _asking = null;
   }
 
   @override
@@ -69,6 +91,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
       appBar: AppBar(title: BarTitle(l.approvalsTitle)),
       body: LoadView<_Queues>(
         load: _load,
+        onShown: (_) => _fresh(),
         emptyWhen: (r) =>
             r.mine == null && !r.mineFailed && r.queue.items.isEmpty,
         emptyMessage: l.approvalsEmpty,
@@ -96,9 +119,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
                   value: mine,
                   onChanged: (v) => setState(() {
                     _mine = v;
-                    _gen++;
-                    _more.clear();
-                    _page = 1;
+                    _fresh();
                   }),
                 ),
                 const SizedBox(height: Gap.l),
@@ -143,18 +164,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
               if (cards.length < first.total) ...[
                 const SizedBox(height: Gap.l),
                 OutlinedButton(
-                  onPressed: () => lynRun(context, () async {
-                    final next = _page + 1, gen = _gen;
-                    final repo = this.context.hub.approvals;
-                    final p = mine
-                        ? await repo.mine(page: next)
-                        : await repo.pending(page: next);
-                    if (!mounted || p == null || gen != _gen) return;
-                    setState(() {
-                      _page = next;
-                      _more.addAll(p.items);
-                    });
-                  }),
+                  onPressed: () => _next(mine),
                   child: Text(l.loadMore),
                 ),
               ],

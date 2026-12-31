@@ -117,7 +117,9 @@ void main() {
       ...((caps['error_codes'] as Map)['mobile_added'] as List).cast<String>(),
     };
     for (final code in ApiErrorCode.values) {
+      // ليسا من الخادم: كود مجهول، ورد ناقص يحكم به التطبيق.
       if (code == ApiErrorCode.unknown) continue;
+      if (code == ApiErrorCode.incompleteReply) continue;
       expect(
         declared,
         contains(code.wire),

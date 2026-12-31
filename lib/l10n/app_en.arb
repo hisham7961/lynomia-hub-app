@@ -2140,5 +2140,7 @@
   "recordKeptHint": "The version was restored, except for these fields.",
   "recordKeptAll": "Nothing changed: these fields are not restored from the version.",
   "approvalMineFailed": "Could not load “My requests”.",
-  "listJoin": ", "
+  "listJoin": ", ",
+  "approvalTakeBackMin": "At least three characters",
+  "errIncomplete": "The server reply arrived incomplete, so nothing from it is shown."
 }

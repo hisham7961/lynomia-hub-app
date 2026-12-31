@@ -115,27 +115,28 @@ class ComplianceScreen extends StatefulWidget {
 
 class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
   final _view = GlobalKey<LoadViewState<J>>();
-  late String _company = widget.initial['company'] ?? '';
-  late String _state = widget.initial['state'] ?? '';
   late String _tab = widget.initial['tab'] ?? 'week';
 
   /// ما بعد الخمسين الأولى من المخاطر.
   final List<J> _moreRisks = [];
-  int _riskPage = 1, _riskGen = 0;
-  bool _riskBusy = false;
 
-  /// مرشح القائمة المعروضة: ما اختير بعده ولم يصل رده لا يصفها.
-  String _shown = '';
+  /// [_riskGen] القائمة المعروضة، و[_riskAsking] التي تُطلب صفحتها الآن.
+  int _riskPage = 1, _riskGen = 0;
+  int? _riskAsking;
+
+  /// مرشح القائمة المعروضة.
+  String get _state => picks.shown['state'] ?? '';
 
   @override
-  Future<J> fetchPage(int page) => context.hub.ops.compliance({
-    'company': _company,
-    'state': _state,
-    'page': '$page',
-  });
+  Map<String, String> get firstPicks => {
+    for (final k in ['company', 'state']) k: widget.initial[k] ?? '',
+  };
 
-  void _ask(VoidCallback change) {
-    setState(change);
+  @override
+  Future<J> fetchPage(Map<String, String> q) => context.hub.ops.compliance(q);
+
+  void _ask(Map<String, String> change) {
+    picks.set(change);
     unawaited(_view.currentState?.reload());
   }
 
@@ -151,14 +152,11 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
       appBar: AppBar(title: BarTitle(l.dutiesTitle)),
       body: LoadView<J>(
         key: _view,
-        load: () async {
-          final asked = _state;
-          final d = await loadFirst();
-          _shown = asked;
+        load: loadFirst,
+        onShown: (_) {
           _riskGen++;
           _moreRisks.clear();
           _riskPage = 1;
-          return d;
         },
         builder: (context, d, reload) {
           final sections = d.strings('sections');
@@ -178,13 +176,7 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
           final plans = pathOf('/ops/continuity', {'company': company});
           return LynList(
             children: [
-              CompanyChip(
-                d,
-                onPick: (v) => _ask(() {
-                  _company = v;
-                  _state = '';
-                }),
-              ),
+              CompanyChip(d, onPick: (v) => _ask({'company': v, 'state': ''})),
               if (tabs.length > 1) ...[
                 const SizedBox(height: Gap.s),
                 Segmented(
@@ -293,10 +285,10 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
               onTap: switch (w.str('tab')) {
                 'plans' => () => _open(plans),
                 // القائمة بمرشح السطر نفسه: ما عُدّ فيه هو ما يُعرض.
-                'duties' when w.m.containsKey('state') => () => _ask(() {
-                  _tab = 'duties';
-                  _state = w.str('state');
-                }),
+                'duties' when w.m.containsKey('state') => () {
+                  setState(() => _tab = 'duties');
+                  _ask({'state': w.str('state')});
+                },
                 final t && ('duties' || 'risks' || 'procedures') =>
                   () => setState(() => _tab = t),
                 _ => null,
@@ -342,14 +334,14 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
               (s.str('key'), '${s.str('label')} ${counts.i(s.str('key'))}'),
           ],
           value: _state,
-          onChanged: (v) => _ask(() => _state = v),
+          onChanged: (v) => _ask({'state': v}),
         ),
         const SizedBox(height: Gap.m),
       ],
       if (items.isEmpty)
         Panel(
           child: Text(
-            _shown.isEmpty ? l.dutyNone : l.dutyNoneHere,
+            _state.isEmpty ? l.dutyNone : l.dutyNoneHere,
             style: context.text.bodyMedium,
           ),
         )
@@ -430,9 +422,8 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
   }
 
   Future<void> _nextRisks(String company) async {
-    if (_riskBusy) return;
-    _riskBusy = true;
-    final gen = _riskGen;
+    if (_riskAsking == _riskGen) return;
+    final gen = _riskAsking = _riskGen;
     await lynRun(context, () async {
       final next = await context.hub.ops.risks(company, _riskPage + 1);
       if (!mounted || gen != _riskGen) return;
@@ -441,7 +432,7 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
         _moreRisks.addAll(next.items);
       });
     });
-    _riskBusy = false;
+    if (_riskAsking == gen) _riskAsking = null;
   }
 
   // ── إجراءات العمل ──

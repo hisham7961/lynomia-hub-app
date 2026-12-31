@@ -62,7 +62,8 @@ class _ReportsCenterScreenState extends State<ReportsCenterScreen> {
         key: _view,
         load: () async {
           final asked = _q;
-          final list = context.hub.ops.reportList(q: asked);
+          // خطأ الدليل يُنتظر بعد المحفوظ، فلا يسقط بلا من يمسكه.
+          final list = context.hub.ops.reportList(q: asked)..ignore();
           final mine = context.hub.ops.savedReports();
           // فشل المحفوظ لا يحجب الدليل، ولا يُقرأ «لا محفوظ».
           final saved = await mine.then<J?>((d) => d, onError: (_) => null);
@@ -245,34 +246,16 @@ class ReportRunScreen extends StatefulWidget {
 
 class _ReportRunScreenState extends State<ReportRunScreen> with PagedItems {
   final _view = GlobalKey<LoadViewState<J>>();
-  late Map<String, String> _q = {...widget.initial};
-
-  /// ما بُني عليه المعروض. واختيار رُدّ لا يعلق بما يُختار بعده.
-  late Map<String, String> _shown = {...widget.initial};
-  bool _failed = false;
 
   @override
-  Future<J> fetchPage(int page) async {
-    final asked = _q;
-    try {
-      final d = await context.hub.ops.runReport(widget.report, {
-        ...asked,
-        'page': '$page',
-      });
-      if (identical(asked, _q)) {
-        _shown = asked;
-        _failed = false;
-      }
-      return d;
-    } on Object {
-      if (page == 1 && identical(asked, _q)) _failed = true;
-      rethrow;
-    }
-  }
+  Map<String, String> get firstPicks => widget.initial;
+
+  @override
+  Future<J> fetchPage(Map<String, String> q) =>
+      context.hub.ops.runReport(widget.report, q);
 
   void _set(Map<String, String> change) {
-    setState(() => _q = {..._failed ? _shown : _q, ...change});
-    _failed = false;
+    picks.set(change);
     _view.currentState?.reload();
   }
 
@@ -418,11 +401,12 @@ class _Filters extends StatelessWidget {
       ('unknown', l.repStateUnknown),
       ('all', l.repAll),
     ]);
-    // ما لا يعرفه هذا الإصدار يُعرض كما وصل.
-    String name(List<J> x, String key) => switch (labelOf(x, key)) {
-      '' => key,
-      final s => s,
-    };
+    // ما لا يعرفه هذا الإصدار يُسمى باسم اختياره لا برمزه.
+    String name(List<J> x, String key, String title) =>
+        switch (labelOf(x, key)) {
+          '' => title,
+          final s => s,
+        };
     Future<void> pick(String key, String title, List<J> x) async {
       final v = await pickOption(context, title, x);
       if (v == null || !context.mounted) return;
@@ -451,25 +435,25 @@ class _Filters extends StatelessWidget {
         ),
         if (f.has('period'))
           LinkChip(
-            name(periods, f.str('period')),
+            name(periods, f.str('period'), l.salesPeriod),
             icon: LynIcons.calendarDays,
             onTap: () => pick('period', l.salesPeriod, periods),
           ),
         if (f.has('compare'))
           LinkChip(
-            name(compares, f.str('compare')),
+            name(compares, f.str('compare'), l.salesCompare),
             icon: LynIcons.arrowUpDown,
             onTap: () => pick('compare', l.salesCompare, compares),
           ),
         if (f.has('by'))
           LinkChip(
-            name(dims, f.str('by')),
+            name(dims, f.str('by'), l.repBy),
             icon: LynIcons.layoutGrid,
             onTap: () => pick('by', l.repBy, dims),
           ),
         if (f.has('state'))
           LinkChip(
-            name(states, f.str('state')),
+            name(states, f.str('state'), l.repState),
             icon: LynIcons.boxes,
             onTap: () => pick('state', l.repState, states),
           ),

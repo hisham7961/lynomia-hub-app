@@ -199,7 +199,8 @@ class _NewTicketState extends State<_NewTicket> {
                   controller: _body,
                   minLines: 4,
                   maxLines: 10,
-                  maxLength: 5000,
+                  inputFormatters: const [ServerLimit(5000)],
+                  buildCounter: limitCounter(_body, 5000),
                   decoration: InputDecoration(labelText: l.ticketsBody),
                   validator: (v) => (v?.trim().isEmpty ?? true)
                       ? l.fieldRequired(l.ticketsBody)

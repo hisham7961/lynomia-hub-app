@@ -39,10 +39,10 @@ class BooksScreen extends StatefulWidget {
 
 class _BooksScreenState extends State<BooksScreen> {
   final _view = GlobalKey<LoadViewState<J>>();
-  late final Map<String, String> _q = {...widget.initial};
+  late final _picks = Picks(widget.initial);
 
   Future<void> _set(Map<String, String> change) async {
-    setState(() => _q.addAll(change));
+    _picks.set(change);
     await _view.currentState?.reload();
   }
 
@@ -53,7 +53,7 @@ class _BooksScreenState extends State<BooksScreen> {
       appBar: AppBar(title: BarTitle(l.booksTitle)),
       body: LoadView<J>(
         key: _view,
-        load: () => context.hub.ops.books(_q),
+        load: () => _picks.load(context.hub.ops.books),
         builder: (context, d, _) {
           final f = d.o('filters');
           final cur = d.str('currency_label');
@@ -793,8 +793,10 @@ class BooksStatementScreen extends StatefulWidget {
 
 class _BooksStatementScreenState extends State<BooksStatementScreen> {
   final _view = GlobalKey<LoadViewState<J>>();
-  late final Map<String, String> _q = {...widget.initial};
-  late String _kind = widget.kind;
+  late final _picks = Picks({...widget.initial, 'kind': widget.kind});
+
+  /// القائمة المعروضة، لا ما طُلب للتو.
+  String get _kind => _picks.shown['kind']!;
 
   Future<void> _reload() async => _view.currentState?.reload();
 
@@ -816,7 +818,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
       v = await pickRange(context, from: f.str('from'), to: f.str('to'));
     }
     if (v == null || !mounted) return;
-    setState(() => _q.addAll(v!));
+    _picks.set(v);
     await _reload();
   }
 
@@ -839,7 +841,13 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
       ),
       body: LoadView<J>(
         key: _view,
-        load: () => context.hub.ops.booksStatement(_kind, _q),
+        load: () => _picks.load(
+          (q) => context.hub.ops.booksStatement(
+            q['kind']!,
+            {...q}..remove('kind'),
+          ),
+        ),
+        onShown: (_) => setState(() {}),
         builder: (context, d, _) {
           final s = d.o('statement'), f = d.o('filters');
           final kind = s.str('kind'); // ما وصل، لا ما طُلب للتو
@@ -854,7 +862,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
                     : kinds,
                 value: _kind,
                 onChanged: (v) {
-                  setState(() => _kind = v);
+                  _picks.set({'kind': v});
                   _reload();
                 },
               ),
@@ -1063,21 +1071,22 @@ class BooksAgingScreen extends StatefulWidget {
 
 class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
   final _view = GlobalKey<LoadViewState<J>>();
-  late final Map<String, String> _q = {...widget.initial};
 
   @override
-  Future<J> fetchPage(int page) =>
-      context.hub.ops.booksAging({..._q, 'page': '$page'});
+  Map<String, String> get firstPicks => widget.initial;
+
+  @override
+  Future<J> fetchPage(Map<String, String> q) => context.hub.ops.booksAging(q);
 
   void _set(Map<String, String> change) {
-    setState(() => _q.addAll(change));
+    picks.set(change);
     _view.currentState?.reload();
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final side = _q['side'] == 'payable' ? 'payable' : 'receivable';
+    final side = picks.shown['side'] == 'payable' ? 'payable' : 'receivable';
     return Scaffold(
       appBar: AppBar(
         title: BarTitle(side == 'payable' ? l.booksPayable : l.booksReceivable),
@@ -1085,10 +1094,13 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
       body: LoadView<J>(
         key: _view,
         load: loadFirst,
+        // العنوان والجانب خارج القائمة، ويتبعان المعروض.
+        onShown: (_) => setState(() {}),
         builder: (context, d, _) {
           final a = d.o('summary');
           final cur = d.str('currency_label');
-          final bucket = _q['bucket'] ?? '', party = _q['party'] ?? '';
+          final bucket = picks.shown['bucket'] ?? '',
+              party = picks.shown['party'] ?? '';
           final items = itemsOf(d);
           final docs = d.str('by') == 'documents';
           final top = items.fold(
@@ -1097,7 +1109,9 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
           );
           final live = [
             for (final b in a.l('buckets'))
-              if (b.i('documents') > 0 || b.str('key') == bucket) b,
+              if (b.has('key') &&
+                  (b.i('documents') > 0 || b.str('key') == bucket))
+                b,
           ];
           return LynList(
             children: [
@@ -1239,7 +1253,11 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
   /// الشريط بطول دين الطرف قياساً إلى أكبرهم، وبلون عمره.
   Widget _party(J x, double top) => InkWell(
     onTap: () => context.push(
-      pathOf('/ops/books/aging', {..._q, 'by': '', 'party': x.str('key')}),
+      pathOf('/ops/books/aging', {
+        ...picks.shown,
+        'by': '',
+        'party': x.str('key'),
+      }),
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: Gap.m),
@@ -1259,7 +1277,7 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
           Text(
             listed(context, [
               _lateText(context, x),
-              context.l.booksDocsN(x.i('documents')),
+              if (x.has('documents')) context.l.booksDocsN(x.i('documents')),
             ]),
             style: context.text.bodySmall,
           ),
@@ -1319,8 +1337,10 @@ class BooksLinesScreen extends StatefulWidget {
 
 class _BooksLinesScreenState extends State<BooksLinesScreen> with PagedItems {
   @override
-  Future<J> fetchPage(int page) =>
-      context.hub.ops.booksLines({...widget.query, 'page': '$page'});
+  Map<String, String> get firstPicks => widget.query;
+
+  @override
+  Future<J> fetchPage(Map<String, String> q) => context.hub.ops.booksLines(q);
 
   @override
   Widget build(BuildContext context) {
@@ -1440,8 +1460,11 @@ class BooksReceiptsScreen extends StatefulWidget {
 class _BooksReceiptsScreenState extends State<BooksReceiptsScreen>
     with PagedItems {
   @override
-  Future<J> fetchPage(int page) =>
-      context.hub.ops.booksReceipts({...widget.query, 'page': '$page'});
+  Map<String, String> get firstPicks => widget.query;
+
+  @override
+  Future<J> fetchPage(Map<String, String> q) =>
+      context.hub.ops.booksReceipts(q);
 
   @override
   Widget build(BuildContext context) {

@@ -5523,4 +5523,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listJoin => ', ';
+
+  @override
+  String get approvalTakeBackMin => 'At least three characters';
+
+  @override
+  String get errIncomplete =>
+      'The server reply arrived incomplete, so nothing from it is shown.';
 }

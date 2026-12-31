@@ -155,6 +155,7 @@ class _RecordExtrasState extends State<RecordExtras> {
                         label: l.leaveReason,
                         action: l.leaveReject,
                         maxLines: 4,
+                        maxLength: 500,
                       );
                       if (why != null && mounted) {
                         await _do(
@@ -501,7 +502,8 @@ class _PaySheetState extends State<_PaySheet> {
                 const SizedBox(height: Gap.m),
                 TextFormField(
                   controller: _ref,
-                  maxLength: 200,
+                  inputFormatters: const [ServerLimit(200)],
+                  buildCounter: limitCounter(_ref, 200),
                   decoration: InputDecoration(labelText: l.payRef),
                 ),
                 const SizedBox(height: Gap.s),

@@ -9283,6 +9283,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'، '**
   String get listJoin;
+
+  /// No description provided for @approvalTakeBackMin.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثلاثة أحرف على الأقل'**
+  String get approvalTakeBackMin;
+
+  /// No description provided for @errIncomplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل رد الخادم ناقصاً، فلا يُعرض منه شيء.'**
+  String get errIncomplete;
 }
 
 class _AppLocalizationsDelegate

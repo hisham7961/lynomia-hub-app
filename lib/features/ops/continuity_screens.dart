@@ -616,8 +616,8 @@ class _ExerciseFormState extends State<ExerciseForm> {
         focusNode: _foundAt,
         minLines: 3,
         maxLines: null,
-        maxLength: 5000,
-        buildCounter: counterNear,
+        inputFormatters: const [ServerLimit(5000)],
+        buildCounter: limitCounter(_found, 5000, near: true),
         onChanged: (_) => _set('found', () {}),
         decoration: InputDecoration(
           labelText: l.exFound,

@@ -5519,4 +5519,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get listJoin => '، ';
+
+  @override
+  String get approvalTakeBackMin => 'ثلاثة أحرف على الأقل';
+
+  @override
+  String get errIncomplete => 'وصل رد الخادم ناقصاً، فلا يُعرض منه شيء.';
 }

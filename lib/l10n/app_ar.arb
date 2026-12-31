@@ -2734,5 +2734,7 @@
   "recordKeptHint": "استُعيدت النسخة، إلا هذه الحقول.",
   "recordKeptAll": "لم يتغير شيء: هذه الحقول لا تُستعاد من النسخة.",
   "approvalMineFailed": "تعذر تحميل «طلباتي».",
-  "listJoin": "، "
+  "listJoin": "، ",
+  "approvalTakeBackMin": "ثلاثة أحرف على الأقل",
+  "errIncomplete": "وصل رد الخادم ناقصاً، فلا يُعرض منه شيء."
 }

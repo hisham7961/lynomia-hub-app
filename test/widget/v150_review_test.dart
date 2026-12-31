@@ -170,14 +170,11 @@ void main() {
       down = true;
       await tapOn(tester, find.text('الشهر الماضي كاملاً'));
       await tapOn(tester, find.text('هذه السنة حتى أمس').last);
-      // المعروض ما زال تقرير الشهر الماضي، ولا صفحات له بعد الاختيار الجديد.
-      expect(find.text('تحميل المزيد'), findsNothing);
-      expect(
-        h.transport
-            .sent('GET ops/reports/run/receivable')
-            .where((r) => r.url.queryParameters['page'] == '2'),
-        isEmpty,
-      );
+      // المعروض ما زال تقرير الشهر الماضي، والصفحة التالية منه لا من غيره.
+      await tapOn(tester, find.text('تحميل المزيد'));
+      final last = h.transport.sent('GET ops/reports/run/receivable').last.url;
+      expect(last.queryParameters['page'], '2');
+      expect(last.queryParameters['period'], isNot('year'));
       expect(has('2026-05-31'), findsWidgets);
       expect(has('صفحة ثانية year'), findsNothing);
     });
@@ -433,8 +430,12 @@ void main() {
         '/notifications',
         harness: h,
         wire: (t) => t
-          ..onData('GET prefs', d)
-          ..on('PUT prefs', (_) => fx('prefs2_saved')),
+          ..on('GET prefs', (_) => okData(d))
+          ..on('PUT prefs', (r) {
+            (d['notify']['types'] as List)[row('dm')]['on'] =
+                r.jsonBody['channels']['dm'];
+            return okData(d);
+          }),
       );
       await tester.tap(find.byTooltip('ما الذي يصلك').first);
       await tester.pumpAndSettle();

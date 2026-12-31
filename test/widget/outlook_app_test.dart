@@ -151,10 +151,12 @@ void main() {
   ) async {
     final d = fxData('outlook');
     ((d['reach'] as Map)['year_end'] as Map)['reach'] = 'جديد';
-    ((d['reach'] as Map)['so_far'] as Map)['standing'] = 'حال جديدة';
+    ((d['reach'] as Map)['so_far'] as Map)['standing'] = 'zz_new';
     (d['todo'] as List).add({'key': 'new_thing', 'amount': '5'});
     await openOps(tester, _at, const {}, wire: (t) => t.onData('GET $_get', d));
-    expect(has('حال جديدة'), findsOneWidget);
+    // الرمز الآلي لا يُعرض، والفرق المكتوب بعده يبقى.
+    expect(has('zz_new'), findsNothing);
+    expect(has('25.000'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 

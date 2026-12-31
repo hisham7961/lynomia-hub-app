@@ -106,27 +106,25 @@ class ApprovalSheet {
       .map((e) => e.s('by'))
       .firstOrNull;
 
-  /// الحكم النهائي من رمز آخر حسم في السيرة، لا من نص الحال. و`null`: لم
-  /// يُحسم، أو أُعيد فتحه.
+  /// الحكم النهائي من رمز آخر حسم في السيرة. ومن نص الحال حين لا رمز: خادم
+  /// أقدم، أو طلب حُسم قبل أن تُكتب السيرة. و`null`: لم يُحسم، أو أُعيد فتحه.
   bool? get verdict {
-    // خادم أقدم بلا سيرة: لا رمز فيه، ونص الحال كل ما يُعرف.
-    if (!j.m.containsKey('history')) {
-      return switch (card.status) {
-        'معتمد' => true,
-        'مرفوض' => false,
-        _ => null,
-      };
-    }
-    if (card.decidedAt == null) return null;
-    for (final e in j.l('history').reversed) {
-      switch (e.str('action')) {
-        case 'approved':
-          return true;
-        case 'rejected':
-          return false;
+    if (j.m.containsKey('history')) {
+      if (card.decidedAt == null) return null;
+      for (final e in j.l('history').reversed) {
+        switch (e.str('action')) {
+          case 'approved':
+            return true;
+          case 'rejected':
+            return false;
+        }
       }
     }
-    return null;
+    return switch (card.status) {
+      'معتمد' => true,
+      'مرفوض' => false,
+      _ => null,
+    };
   }
 
   /// ما قرأه من يحسم: يعود مع قراره فلا يُحسم غيره.
@@ -181,6 +179,12 @@ class ApprovalRepository extends FeatureApi {
 
   Future<ApprovalSheet> show(String id) async {
     final d = await read('approvals/$id');
+    if (!d.has('approval')) complete(d.m, const ['id']);
+    complete(d.m, const [
+      'approval.history.*.at',
+      'approval.chain.steps.*.state',
+      'approval.chain.steps.*.able',
+    ]);
     return ApprovalSheet(d.has('approval') ? d.o('approval') : d);
   }
 

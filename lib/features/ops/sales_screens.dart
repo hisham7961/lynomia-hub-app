@@ -28,10 +28,10 @@ class SalesScreen extends StatefulWidget {
 
 class _SalesScreenState extends State<SalesScreen> {
   final _view = GlobalKey<LoadViewState<J>>();
-  late final Map<String, String> _q = {...widget.initial};
+  late final _picks = Picks(widget.initial);
 
   Future<void> _set(Map<String, String> change) async {
-    setState(() => _q.addAll(change));
+    _picks.set(change);
     await _view.currentState?.reload();
   }
 
@@ -55,7 +55,7 @@ class _SalesScreenState extends State<SalesScreen> {
       appBar: AppBar(title: BarTitle(l.salesTitle)),
       body: LoadView<J>(
         key: _view,
-        load: () => context.hub.ops.sales(_q),
+        load: () => _picks.load(context.hub.ops.sales),
         builder: (context, d, reload) {
           final f = d.o('filters'), a = d.o('answer');
           final metric = d
@@ -346,8 +346,11 @@ class SalesEvidenceScreen extends StatefulWidget {
 class _SalesEvidenceScreenState extends State<SalesEvidenceScreen>
     with PagedItems {
   @override
-  Future<J> fetchPage(int page) =>
-      context.hub.ops.salesEvidence({...widget.query, 'page': '$page'});
+  Map<String, String> get firstPicks => widget.query;
+
+  @override
+  Future<J> fetchPage(Map<String, String> q) =>
+      context.hub.ops.salesEvidence(q);
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,7 @@
 /// الإشعارات والرسائل والتعليقات والاعتمادات والبحث (§112–§115).
 library;
 
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -330,8 +331,9 @@ void main() {
       expect(session.token, 'up-1');
 
       h.transport.on('PUT files/upload-session/up-1/chunk', (req) {
-        expect(req.headers['Content-Type'], contains('octet-stream'));
-        return okData({'i': req.url.queryParameters['i']});
+        expect(utf8.decode(req.formParts['i']!), '0');
+        expect(req.formParts['chunk'], [1, 2, 3, 4]);
+        return okData({'received': 4, 'next': 1});
       });
       await h.container.files.uploadChunk(
         session.token,
@@ -341,7 +343,12 @@ void main() {
 
       h.transport.on('POST files/upload-session/up-1/complete', (req) {
         expect(req.headers['Idempotency-Key'], 'up-key');
-        expect(req.jsonBody['parts'], 1);
+        expect(req.jsonBody, {
+          'module': 'tasks',
+          'record_id': 't1',
+          'filename': 'doc.pdf',
+          'parts': 1,
+        });
         return okData({
           'attachments': [
             {
@@ -355,6 +362,9 @@ void main() {
       });
       final attachments = await h.container.files.completeUpload(
         session.token,
+        module: 'tasks',
+        recordId: 't1',
+        filename: 'doc.pdf',
         parts: 1,
         idempotencyKey: 'up-key',
       );

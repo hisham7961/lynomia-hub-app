@@ -86,6 +86,8 @@ class _AccountScreenState extends State<AccountScreen> {
     }
   }
 
+  bool _leaving = false;
+
   Future<void> _logout({required bool everywhere}) async {
     final l = context.l;
     if (!await lynConfirm(
@@ -99,7 +101,15 @@ class _AccountScreenState extends State<AccountScreen> {
         !mounted) {
       return;
     }
-    await context.hub.signOut(everywhere: everywhere);
+    setState(() => _leaving = true);
+    try {
+      await context.hub.signOut(everywhere: everywhere);
+    } on Object {
+      // لا يُرمى إلا من الخروج الشامل: لم يؤكده الخادم، وصاحبه ما زال داخلاً.
+      if (mounted) lynToast(context, l.logoutAllFailed, error: true);
+    } finally {
+      if (mounted) setState(() => _leaving = false);
+    }
   }
 
   @override
@@ -254,13 +264,13 @@ class _AccountScreenState extends State<AccountScreen> {
               // الخروج (§39)
               SectionHead(l.accountLeave),
               OutlinedButton.icon(
-                onPressed: () => _logout(everywhere: false),
+                onPressed: _leaving ? null : () => _logout(everywhere: false),
                 icon: const Icon(LynIcons.logOut, size: 18),
                 label: Text(l.actionLogout),
               ),
               const SizedBox(height: Gap.s),
               TextButton(
-                onPressed: () => _logout(everywhere: true),
+                onPressed: _leaving ? null : () => _logout(everywhere: true),
                 child: Text(l.actionLogoutAll),
               ),
             ],

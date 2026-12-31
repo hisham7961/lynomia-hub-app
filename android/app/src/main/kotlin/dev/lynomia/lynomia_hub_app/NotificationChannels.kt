@@ -30,4 +30,8 @@ object NotificationChannels {
         // متكرّرٌ بلا أثر: القناة القائمة يُحدَّث اسمها ووصفها فقط (الأهمية يملكها المستخدم بعدها).
         manager.createNotificationChannel(channel)
     }
+
+    fun clearDelivered(context: Context) {
+        context.getSystemService(NotificationManager::class.java)?.cancelAll()
+    }
 }

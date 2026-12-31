@@ -120,11 +120,15 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
           index += 1;
           if (mounted) setState(() => job.progress = sent / size);
         }
+        if (job.cancelled || c.session.epoch != epoch) return;
         job.sent = (token: session.token, parts: index);
       }
       // الإتمام idempotent — المفتاح ثابت لهذه الرفعة (§58).
       await c.files.completeUpload(
         job.sent!.token,
+        module: widget.module,
+        recordId: widget.recordId,
+        filename: name,
         parts: job.sent!.parts,
         idempotencyKey: job.completeKey,
       );
@@ -134,11 +138,26 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
       if (mounted) lynToast(context, l.filesUploadDone);
     } on Object catch (e) {
       if (!mounted) return;
-      if (e is ApiException && e.settled) job.sent = null;
+      // لم يُطلب إتمامها بعد: قطعة ضاع ردها لا تضع على السجل شيئاً.
+      final open = job.sent != null && !(e is ApiException && e.settled);
+      // رمز دُوّر بعد ضياع الرد: «ناقصة» تُقال أيضاً عن رفعة أُرفقت.
+      final unsure = job.lostIn != null && job.lostIn != c.session.sessionId;
+      if (open) {
+        job.lostIn ??= c.session.sessionId;
+      } else if (!unsure) {
+        job.sent = null;
+      }
       setState(() => job.failed = true);
+      if (open || unsure) {
+        unawaited(_view.currentState?.reload()); // لعله على السجل
+      }
       lynToast(
         context,
-        describeError(context, e),
+        job.sent == null && e is NetworkException
+            ? l.errNetwork
+            : unsure
+            ? l.errMaybeSaved
+            : describeError(context, e),
         error: true,
         action: SnackBarAction(
           label: l.actionRetry,
@@ -399,6 +418,9 @@ class _UploadJob {
 
   /// وصلت الأجزاء كلها، ولم يبق إلا الإتمام.
   ({String token, int parts})? sent;
+
+  /// جلسة ضاع فيها رد إتمامها.
+  String? lostIn;
   double progress = 0;
   bool cancelled = false;
   bool failed = false;

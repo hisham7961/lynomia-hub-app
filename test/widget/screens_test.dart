@@ -255,10 +255,10 @@ void main() {
     expect(start['size'], bytes.length);
     final parts = h.transport.sent('PUT $session/u1/chunk');
     expect(
-      [for (final p in parts) p.url.queryParameters['i']],
+      [for (final p in parts) String.fromCharCodes(p.formParts['i']!)],
       ['0', '1', '2'],
     );
-    expect([for (final p in parts) ...p.bodyBytes], bytes);
+    expect([for (final p in parts) ...p.formParts['chunk']!], bytes);
     expect(
       h.transport.sent('POST $session/u1/complete').single.jsonBody['parts'],
       3,

@@ -41,7 +41,7 @@ class AttachmentInfo {
 
   factory AttachmentInfo.fromJson(Map<String, dynamic> j) => AttachmentInfo(
     id: j['id']?.toString() ?? '',
-    name: (j['name'] ?? j['filename'])?.toString() ?? '',
+    name: (j['original_name'] ?? j['name'])?.toString() ?? '',
     size: (j['size'] as num?)?.toInt(),
     mime: j['mime']?.toString(),
     downloadPath: j['download']?.toString(),
@@ -86,28 +86,35 @@ class FileRepository {
     ),
   );
 
+  /// `PUT` بجسم multipart لا يقرؤه PHP قبل 8.4: يخرج `POST` وترويسته تقول `PUT`.
   Future<void> uploadChunk(String token, int index, Uint8List bytes) =>
-      api.send(
-        ApiRequest(
-          'PUT',
-          'files/upload-session/$token/chunk',
-          query: {'i': '$index'},
-          bodyBytes: bytes,
-          contentType: 'application/octet-stream',
-          timeout: const Duration(minutes: 3),
-        ),
+      api.uploadFile(
+        'files/upload-session/$token/chunk',
+        name: 'chunk',
+        field: 'chunk',
+        bytes: bytes,
+        fields: {'i': '$index'},
+        headers: const {'X-HTTP-Method-Override': 'PUT'},
       );
 
   /// الإتمام idempotent خادمياً — المفتاح ثابت للرفعة الواحدة (§58).
   Future<List<AttachmentInfo>> completeUpload(
     String token, {
+    required String module,
+    required String recordId,
+    required String filename,
     required int parts,
     String? idempotencyKey,
   }) async {
     final data = await api.sendOnce(
       'POST',
       'files/upload-session/$token/complete',
-      body: {'parts': parts},
+      body: {
+        'module': module,
+        'record_id': recordId,
+        'filename': filename,
+        'parts': parts,
+      },
       idempotencyKey: idempotencyKey,
     );
     return _attachments(data);

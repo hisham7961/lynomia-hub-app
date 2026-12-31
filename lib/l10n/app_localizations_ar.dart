@@ -6895,4 +6895,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get recordVersionMaybeMine =>
       'انقطع الاتصال أثناء حفظ سابق، فقد يكون تعديلك حُفظ، أو عدّل السجل غيرك. حمّل نسخة الخادم وتحقق منها قبل أن تحفظ ثانية.';
+
+  @override
+  String get logoutAllFailed =>
+      'لم يؤكد الخادم خروج أجهزتك، وما زلت داخلاً هنا. أعد المحاولة، أو اخرج من هذا الجهاز وحده.';
 }

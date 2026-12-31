@@ -11485,6 +11485,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'انقطع الاتصال أثناء حفظ سابق، فقد يكون تعديلك حُفظ، أو عدّل السجل غيرك. حمّل نسخة الخادم وتحقق منها قبل أن تحفظ ثانية.'**
   String get recordVersionMaybeMine;
+
+  /// No description provided for @logoutAllFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يؤكد الخادم خروج أجهزتك، وما زلت داخلاً هنا. أعد المحاولة، أو اخرج من هذا الجهاز وحده.'**
+  String get logoutAllFailed;
 }
 
 class _AppLocalizationsDelegate

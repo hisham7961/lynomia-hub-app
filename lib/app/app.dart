@@ -55,7 +55,9 @@ class _LynomiaAppState extends State<LynomiaApp> {
     DateFormat.useNativeDigitsByDefaultFor('ar', false);
     final c = widget.container;
     c.faults.screenOf = () => screenTemplate(_router);
-    c.launch.start();
+    c.launch
+      ..addListener(_activate)
+      ..start();
     // الإقلاع والاستئناف: صحة مقيدة، شارة حية، مزامنة القابل للتخبئة (§45 §60).
     c.resume.attach();
     _restorePrefs();
@@ -72,6 +74,7 @@ class _LynomiaAppState extends State<LynomiaApp> {
 
   @override
   void dispose() {
+    widget.container.launch.removeListener(_activate);
     widget.container.resume.detach();
     widget.container.pushCoordinator.detach();
     _bannerSub?.cancel();
@@ -108,10 +111,20 @@ class _LynomiaAppState extends State<LynomiaApp> {
     final location = foldDeepLink(uri);
     if (location == null) return;
     if (location.startsWith('/activate/')) {
-      _router.go(location);
+      _activation = location;
+      _activate();
     } else {
       widget.container.inbox.deliverLocation(location);
     }
+  }
+
+  /// رابط تفعيل ينتظر رفع البوابة: تحتها لا يُرى، والخادم لا يجيبه.
+  String? _activation;
+  void _activate() {
+    final location = _activation;
+    if (location == null || widget.container.launch.covered) return;
+    _activation = null;
+    _router.go(location);
   }
 
   /// دفعٌ فوق الوجهة الحالية كي يبقى الرجوع ممكناً. حساب العميل له قشرته:

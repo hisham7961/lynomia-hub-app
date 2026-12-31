@@ -16,9 +16,11 @@ class SessionTokens {
     refreshToken: json['refresh_token'] as String,
     sessionId: json['session_id']?.toString() ?? '',
     installationId: json['installation_id']?.toString() ?? '',
-    accessExpiresAt: DateTime.tryParse(
-      json['access_expires_at']?.toString() ?? '',
-    ),
+    // المدة قبل الموعد: ساعة جهاز متقدمة تجعل كل رمز منتهياً فيُدوَّر كل طلب.
+    accessExpiresAt: switch (json['access_expires_in']) {
+      final num s => DateTime.now().add(Duration(seconds: s.toInt())),
+      _ => DateTime.tryParse(json['access_expires_at']?.toString() ?? ''),
+    },
     refreshExpiresAt: DateTime.tryParse(
       json['refresh_expires_at']?.toString() ?? '',
     ),

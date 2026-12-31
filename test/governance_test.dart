@@ -222,6 +222,18 @@ void main() {
       }
     });
 
+    test('مسح الإشعارات عند الخروج: القناة نفسها في المنصتين', () {
+      for (final p in [
+        'android/app/src/main/kotlin/dev/lynomia/lynomia_hub_app/MainActivity.kt',
+        'ios/Runner/AppDelegate.swift',
+        'lib/core/push/delivered_notifications.dart',
+      ]) {
+        final s = read(p);
+        expect(s, contains('lynomia/notifications'), reason: p);
+        expect(s, contains('clearDelivered'), reason: p);
+      }
+    });
+
     test('Android: الإصدار يُوقَّع من خارج المستودع أو يفشل، ولا إضافة google-services', () {
       final g = read('android/app/build.gradle.kts');
       expect(g, contains('rootProject.file("key.properties")'));

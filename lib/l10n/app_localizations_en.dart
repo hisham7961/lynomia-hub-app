@@ -6875,4 +6875,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recordVersionMaybeMine =>
       'The connection dropped during an earlier save, so your edit may already be saved, or someone else changed the record. Load the server version and check it before saving again.';
+
+  @override
+  String get logoutAllFailed =>
+      'The server did not confirm signing out your devices, and you are still signed in here. Try again, or sign out of this device only.';
 }

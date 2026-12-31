@@ -116,6 +116,9 @@ class ApiRawResponse {
 /// حدث بث وسيط: اسمه وحمولته.
 typedef ApiEventSink = void Function(String event, Map<String, dynamic> data);
 
+/// رمز المحاولة: يُجدَّد إن قارب انتهاءه، أو يُدوَّر لأنه رُفض، أو الحالي كما هو.
+enum _Bearer { fresh, renewed, current }
+
 typedef _View = ({String? company, String? client});
 
 class ApiClient {
@@ -163,7 +166,7 @@ class ApiClient {
 
   Future<Map<String, String>> _headers(
     ApiRequest r, {
-    required bool refreshed,
+    required _Bearer bearer,
     required _View view,
   }) async {
     final h = <String, String>{
@@ -186,9 +189,11 @@ class ApiClient {
     if (r.jsonBody != null) h['Content-Type'] = 'application/json';
     if (r.contentType != null) h['Content-Type'] = r.contentType!;
     if (r.auth == AuthMode.required) {
-      final token = refreshed
-          ? session.accessToken
-          : await session.freshAccessToken();
+      // متسلسل — الكل ينتظر التدوير نفسه (§36)
+      if (bearer == _Bearer.renewed) await session.refreshNow();
+      final token = bearer == _Bearer.fresh
+          ? await session.freshAccessToken()
+          : session.accessToken;
       if (token == null) {
         throw ApiException(
           code: ApiErrorCode.unauthenticated,
@@ -212,27 +217,51 @@ class ApiClient {
     // وللشركة التي بدأ فيها، ولو بُدّلت قبل أن يُعاد.
     final view = (company: viewContext.companyId, client: viewContext.clientId);
     bool orphan() => r.auth == AuthMode.required && session.epoch != epoch;
-    var refreshedOnce = false;
+    var renewed = false, bearer = _Bearer.fresh;
     var attempt = 0;
-    var lost = false; // كتابة قد تكون نُفذت ولم يعد ردها
-    final writes = r.method != 'GET';
+    final writes = r.method != 'GET', key = r.idempotencyKey;
+    // كتابة قد تكون نُفذت ولم يعد ردها، ولو في ضغطة سبقت بالمفتاح نفسه.
+    var lost = key != null && _lost.contains(key);
+    String? usedIn, lostIn; // جلستها: مفتاحها لا يعرفه الخادم في غيرها
+    void lose() {
+      if (!writes) return;
+      lost = true;
+      lostIn ??= usedIn;
+      if (key != null) _lost.add(key);
+    }
+
     while (true) {
       attempt++;
       final http.Response resp;
+      String? used; // رمز المحاولة، و`null` ما لم تخرج
+      var over = false;
       try {
         final run = _execute(
           r,
-          refreshed: refreshedOnce,
+          bearer: bearer,
           view: view,
-          orphan: orphan,
+          leave: (token) {
+            if (orphan()) throw ApiException.sessionGone();
+            if (over) throw TimeoutException('انقضت مهلة المحاولة');
+            // دُوّر الرمز بعدها فلن يعرفها الخادم: إعادتها تنفيذ ثان.
+            if (lostIn != null && lostIn != session.sessionId) {
+              throw NetworkException('ضاع الرد ودُوّر الرمز');
+            }
+            used = token ?? '';
+            usedIn = session.sessionId;
+          },
           onEvent: onEvent == null
               ? null
               : (event, data) => orphan() ? null : onEvent(event, data),
         );
         resp = await (onEvent == null ? run.timeout(r.timeout) : run);
+      } on NetworkException catch (e) {
+        // من التدوير لا من الطلب: ما يُقال عن مصيره ما عُرف عنه هو.
+        throw NetworkException(e.message, cause: e, maybeDone: lost);
       } on TimeoutException catch (e) {
+        over = true;
         if (orphan()) throw ApiException.sessionGone();
-        lost = writes;
+        if (used != null) lose();
         if (r.retriable && attempt < _maxAttempts) {
           await _backoff(attempt);
           continue;
@@ -240,7 +269,7 @@ class ApiClient {
         throw NetworkException('مهلة الطلب', cause: e, maybeDone: lost);
       } on http.ClientException catch (e) {
         if (orphan()) throw ApiException.sessionGone();
-        lost = lost || writes && _left(e);
+        if (_left(e)) lose();
         if (r.retriable && attempt < _maxAttempts) {
           await _backoff(attempt);
           continue;
@@ -254,6 +283,7 @@ class ApiClient {
       }
       if (resp.statusCode >= 200 && resp.statusCode < 300) {
         final json = _decode(resp);
+        _lost.remove(key);
         // غلاف خطأ على 2xx (مثل APPROVAL_REQUIRED على 202: «صُفَّ طلبك») —
         // يُرمى مكتوباً كي يتفرع المستدعي على `code` لا على شكل الحمولة (§31).
         if (json is Map &&
@@ -270,13 +300,25 @@ class ApiClient {
       }
 
       final error = _asException(resp, maybeDone: lost);
+      if (error.code == ApiErrorCode.validationFailed) _lost.remove(key);
 
+      if (r.auth == AuthMode.required &&
+          (error.code == ApiErrorCode.unauthenticated ||
+              error.code == ApiErrorCode.sessionRevoked)) {
+        // التدوير يُبطل الرمز السابق فوراً: طلب خرج به قبله يُعاد بالجديد، ولا
+        // يُنهي الجلسة ولا يدوّرها ثانية.
+        await session.settled;
+        if (used != 'Bearer ${session.accessToken}') {
+          bearer = _Bearer.current;
+          continue;
+        }
+      }
       // انتهاء وصول على نقطة مصادقة ⇒ تدوير واحد ثم إعادة المرة الوحيدة.
       if (error.code == ApiErrorCode.unauthenticated &&
           r.auth == AuthMode.required &&
-          !refreshedOnce) {
-        refreshedOnce = true;
-        await session.refreshNow(); // متسلسل — الكل ينتظر التدوير نفسه (§36)
+          !renewed) {
+        renewed = true;
+        bearer = _Bearer.renewed;
         continue;
       }
       if (error.code == ApiErrorCode.sessionRevoked) {
@@ -296,7 +338,7 @@ class ApiClient {
           error.code != ApiErrorCode.lockdown &&
           r.retriable &&
           attempt < _maxAttempts) {
-        lost = writes;
+        lose();
         await _backoff(attempt);
         continue;
       }
@@ -306,13 +348,13 @@ class ApiClient {
 
   Future<http.Response> _execute(
     ApiRequest r, {
-    required bool refreshed,
+    required _Bearer bearer,
     required _View view,
-    required bool Function() orphan,
+    required void Function(String? token) leave,
     ApiEventSink? onEvent,
   }) async {
-    final headers = await _headers(r, refreshed: refreshed, view: view);
-    if (orphan()) throw ApiException.sessionGone();
+    final headers = await _headers(r, bearer: bearer, view: view);
+    leave(headers['Authorization']);
     final uri = _uri(r);
     _log.info('${r.method} ${uri.path}');
     final req = http.Request(r.method, uri)..headers.addAll(headers);
@@ -461,6 +503,9 @@ class ApiClient {
   final Map<String, ({String key, DateTime at})> _unsettled = {};
   static const _unsettledFor = Duration(minutes: 15);
 
+  /// مفاتيحها: رد لا يقول مصير الأولى (خنق مثلاً) لا يجعلها كأن لم تكن.
+  final Set<String> _lost = {};
+
   /// كتابة بمفتاح idempotency يخص **الفعل** لا المحاولة (§58): ضغط الزر ثانية
   /// بعد مهلة لا يدفع مرتين ولا يرسل الرسالة مرتين. ومتى عُرف المصير سقط المفتاح.
   Future<Map<String, dynamic>> sendOnce(
@@ -474,8 +519,8 @@ class ApiClient {
     }
     final now = DateTime.now();
     _unsettled.removeWhere((_, v) => now.difference(v.at) > _unsettledFor);
-    final what =
-        '${session.epoch} ${viewContext.cacheKey} $method $path ${jsonEncode(body)}';
+    final where = '${session.epoch} ${viewContext.cacheKey} $method $path ';
+    final what = '$where${jsonEncode(body)}';
     final key = _unsettled[what]?.key ?? const Uuid().v4();
     _unsettled[what] = (key: key, at: now);
     try {
@@ -486,6 +531,11 @@ class ApiClient {
         idempotencyKey: key,
       );
       _unsettled.remove(what);
+      // حال كُتبت بعد التي ضاع ردها: العودة إليها فعل جديد لا إعادة، وإلا رُد
+      // نجاح الأولى والسجل كما هو. ولا كذلك الدفع والرسالة.
+      if (method != 'POST' || path.contains('/actions/')) {
+        _unsettled.removeWhere((k, _) => k.startsWith(where));
+      }
       return data;
     } on ApiException catch (e) {
       if (e.settled) _unsettled.remove(what);
@@ -518,12 +568,14 @@ class ApiClient {
     String path, {
     required String name,
     required List<int> bytes,
-    required String idempotencyKey,
+    String? idempotencyKey,
+    String field = 'file',
     Map<String, String> fields = const {},
+    Map<String, String> headers = const {},
   }) async {
     final form = http.MultipartRequest('POST', _uri(ApiRequest('POST', path)))
       ..fields.addAll(fields)
-      ..files.add(http.MultipartFile.fromBytes('file', bytes, filename: name));
+      ..files.add(http.MultipartFile.fromBytes(field, bytes, filename: name));
     final body = await form.finalize().toBytes();
     return (await send(
       ApiRequest(
@@ -531,6 +583,7 @@ class ApiClient {
         path,
         bodyBytes: body,
         contentType: form.headers['content-type'],
+        headers: headers,
         idempotencyKey: idempotencyKey,
         timeout: const Duration(minutes: 5),
       ),

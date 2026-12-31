@@ -5,6 +5,7 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
@@ -52,6 +53,21 @@ class RecordedRequest {
   Map<String, dynamic> get jsonBody =>
       (jsonDecode(body) as Map).cast<String, dynamic>();
 
+  /// أجزاء `multipart/form-data` باسم حقلها، كما يقرؤها الخادم.
+  Map<String, List<int>> get formParts {
+    final type = headers['Content-Type'] ?? headers['content-type'] ?? '';
+    final edge = RegExp('boundary="?([^";]+)').firstMatch(type)?.group(1);
+    if (!type.startsWith('multipart/form-data') || edge == null) {
+      throw StateError('ليس multipart: $type');
+    }
+    return {
+      for (final p in latin1.decode(bodyBytes).split('--$edge'))
+        ?RegExp('name="([^"]+)"').firstMatch(p)?.group(1): latin1.encode(
+          p.substring(max(0, p.indexOf('\r\n\r\n') + 4), max(0, p.length - 2)),
+        ),
+    };
+  }
+
   /// المسار بعد `/api/mobile/v1/`.
   String get apiPath {
     const prefix = '/api/mobile/v1/';
@@ -91,7 +107,8 @@ class ScriptedHttpClient extends http.BaseClient {
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     final bytes = await request.finalize().toBytes();
     final rec = RecordedRequest(
-      request.method,
+      // كما يوجهه الخادم.
+      request.headers['X-HTTP-Method-Override'] ?? request.method,
       request.url,
       Map.of(request.headers),
       bytes,

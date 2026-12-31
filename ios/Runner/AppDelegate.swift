@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -12,5 +13,18 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // خرج صاحب الحساب: إشعاراته وشارتها لا تبقى لمن يمسك الجهاز بعده.
+    FlutterMethodChannel(
+      name: "lynomia/notifications",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    ).setMethodCallHandler { call, result in
+      guard call.method == "clearDelivered" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      UNUserNotificationCenter.current().removeAllDeliveredNotifications()
+      UIApplication.shared.applicationIconBadgeNumber = 0
+      result(nil)
+    }
   }
 }

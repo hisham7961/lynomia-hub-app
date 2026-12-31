@@ -83,7 +83,17 @@ class SessionManager extends ChangeNotifier {
 
   /// يكتب الزوج لجلسته وحدها: إن انتهت قبل كتابته أو أثناءها لم يعد.
   Future<void> _replace(SessionTokens t, int epoch) => _stored(() async {
-    if (_epoch == epoch) await _store.replace(t);
+    if (_epoch != epoch) throw ApiException.sessionGone();
+    final rotated = _tokens != null;
+    // المُدوَّر استُهلك سلفه: يحل محله في الذاكرة ولو تعذرت كتابته، فإعادة
+    // السلف تُبطل العائلة كلها.
+    if (rotated) _tokens = t;
+    try {
+      await _store.replace(t);
+    } on Object {
+      if (!rotated) rethrow;
+      _log.warn('تعذر حفظ الجلسة المدوَّرة');
+    }
     if (_epoch != epoch) throw ApiException.sessionGone();
     _tokens = t;
     notifyListeners();
@@ -117,6 +127,15 @@ class SessionManager extends ChangeNotifier {
     });
     _inflightRefresh = run;
     return run;
+  }
+
+  /// انتهى التدوير الدائر إن كان، نجح أو لم ينجح.
+  Future<void> get settled async {
+    try {
+      await _inflightRefresh;
+    } on Object {
+      // يقوله من بدأه.
+    }
   }
 
   Future<void> _doRefresh() async {

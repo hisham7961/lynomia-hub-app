@@ -16,6 +16,7 @@ import '../../core/auth/installation_id.dart';
 import '../../core/auth/session_manager.dart';
 import '../../core/auth/token_store.dart';
 import '../../core/config/app_env.dart';
+import '../../core/push/delivered_notifications.dart';
 import '../../core/push/firebase_push_boot.dart';
 import '../../core/push/push_registrar.dart';
 import '../../core/security/biometric_gate.dart';
@@ -74,6 +75,7 @@ class AppContainer {
     required this.biometricGate,
     required this.biometricPref,
     PushTokenProvider pushProvider = const NotConfiguredPushProvider(),
+    this.delivered = const NoDeliveredNotifications(),
     this.location = const GeolocatorLocationSource(),
     this.fileSource = const DeviceFileSource(),
   }) {
@@ -192,6 +194,7 @@ class AppContainer {
       biometricPref: BiometricPreference(prefs),
       // FCM حين تكتمل خيارات Firebase في --dart-define، وإلا NOT_CONFIGURED.
       pushProvider: await bootPushProvider(log),
+      delivered: const PlatformDeliveredNotifications(),
     );
     try {
       api.appInfo = await AppInfo.load();
@@ -210,6 +213,7 @@ class AppContainer {
     AppInfo? appInfo,
     BiometricGate? biometricGate,
     PushTokenProvider? pushProvider,
+    DeliveredNotifications? delivered,
     LocationSource? location,
     FileSource? fileSource,
   }) {
@@ -246,6 +250,7 @@ class AppContainer {
       biometricGate: biometricGate ?? _NoBiometrics(),
       biometricPref: BiometricPreference(prefs),
       pushProvider: pushProvider ?? const NotConfiguredPushProvider(),
+      delivered: delivered ?? const NoDeliveredNotifications(),
       location: location ?? const GeolocatorLocationSource(),
       fileSource: fileSource ?? const DeviceFileSource(),
     );
@@ -266,6 +271,9 @@ class AppContainer {
 
   /// مصدر الموقع — جلسة التتبع الصريحة فقط (§71).
   final LocationSource location;
+
+  /// إشعارات هذا الحساب الظاهرة في الجهاز.
+  final DeliveredNotifications delivered;
 
   /// الكاميرا ومكتبة الصور والمستندات (§68).
   final FileSource fileSource;
@@ -316,6 +324,7 @@ class AppContainer {
     syncScheduler.reset();
     modules.invalidateSchema();
     inbox.clear();
+    unawaited(delivered.clear().catchError((Object _) {}));
     try {
       await account.clearOnLogout();
     } finally {
@@ -325,19 +334,31 @@ class AppContainer {
 
   /// خروج كامل (§39): خادمياً ثم محلياً — دفع، رموز، خبيئة، سياق. وخادم لا يرد
   /// لا يؤخر محو الرموز: لكل نداء مهلته.
+  ///
+  /// و[everywhere] بيد الخادم وحده: إن لم يؤكده رُمي خطؤه وبقي صاحبه داخلاً،
+  /// فلا يُظن أن أجهزته الأخرى خرجت، وبيده أن يعيد.
   Future<void> signOut({bool everywhere = false}) async {
     final epoch = session.epoch;
-    // أُبطلت أثناء خروجه ودخل غيره: لا يُنهى ما ليس له، هنا ولا على الخادم.
-    for (final farewell in <Future<void> Function()>[
-      trackingSession.abandon,
-      push.unregisterQuietly,
-      everywhere ? auth.logoutAll : auth.logout,
-    ]) {
-      if (session.epoch != epoch) return;
+    if (everywhere) {
+      await trackingSession.settle(); // بعد الخروج لا تُقبل نقاطه
       try {
-        await farewell().timeout(const Duration(seconds: 5));
+        await auth.logoutAll(); // ويُسقط رموز الدفع معها
       } on Object {
-        // الخروج المحلي لا يُحجب بفشل شبكة — الخادم يبطل بالمهلة.
+        if (session.epoch == epoch) rethrow;
+      }
+    } else {
+      // أُبطلت أثناء خروجه ودخل غيره: لا يُنهى ما ليس له، هنا ولا على الخادم.
+      for (final farewell in [
+        trackingSession.abandon,
+        push.unregisterQuietly,
+        auth.logout,
+      ]) {
+        if (session.epoch != epoch) return;
+        try {
+          await farewell().timeout(const Duration(seconds: 5));
+        } on Object {
+          // الخروج المحلي لا يُحجب بفشل شبكة — الخادم يبطل بالمهلة.
+        }
       }
     }
     if (session.epoch != epoch) return;

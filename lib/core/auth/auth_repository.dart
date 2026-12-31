@@ -226,7 +226,15 @@ class AuthRepository {
 
   Future<void> logout() => api.sendData('POST', 'auth/logout');
 
-  Future<void> logoutAll() => api.sendData('POST', 'auth/logout-all');
+  /// محاولة واحدة قصيرة: صاحبها ينتظر جوابها، ولا تُنفذ بعد أن قيل إنها تعذرت.
+  Future<void> logoutAll() => api.send(
+    ApiRequest(
+      'POST',
+      'auth/logout-all',
+      timeout: const Duration(seconds: 15),
+      retriable: false,
+    ),
+  );
 
   Future<List<MobileSessionInfo>> sessions({String? currentId}) async {
     final resp = await api.send(ApiRequest('GET', 'auth/sessions'));

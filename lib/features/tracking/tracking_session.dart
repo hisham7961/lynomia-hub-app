@@ -218,6 +218,10 @@ class TrackingSession extends ChangeNotifier {
     if (_id == id) forget();
   }
 
+  /// يرسل ما جُمع إن أمكن، والتتبع كما هو.
+  Future<void> settle() =>
+      _quietFlush().timeout(const Duration(seconds: 5), onTimeout: () {});
+
   void forget() {
     _reset();
     notifyListeners();

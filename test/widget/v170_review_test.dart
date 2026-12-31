@@ -119,7 +119,7 @@ void main() {
     final wait = Completer<void>();
     var held = false;
     h.net.late_ = (r) {
-      if (held || r.method != 'PUT') return null;
+      if (held || !r.url.path.endsWith('/chunk')) return null;
       held = true;
       return wait.future;
     };
@@ -305,7 +305,7 @@ void main() {
     await tester.ensureVisible(chip('البريد'));
     await tester.pumpAndSettle();
     final wait = Completer<void>();
-    h.net.late_ = (r) => r.method == 'PUT' ? wait.future : null;
+    h.net.late_ = (r) => r.url.path.endsWith('/chunk') ? wait.future : null;
     await tester.tap(chip('تلجرام'));
     await tester.pump();
     await tester.tap(chip('البريد'));
@@ -326,7 +326,8 @@ void main() {
     expect(
       [
         for (final r in h.net.sent)
-          if (r.method == 'PUT' && r.headers['Authorization'] == 'Bearer acc_B')
+          if (r.url.path.endsWith('/chunk') &&
+              r.headers['Authorization'] == 'Bearer acc_B')
             (r as http.Request).body,
       ],
       isEmpty,

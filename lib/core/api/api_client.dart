@@ -116,6 +116,8 @@ class ApiRawResponse {
 /// حدث بث وسيط: اسمه وحمولته.
 typedef ApiEventSink = void Function(String event, Map<String, dynamic> data);
 
+typedef _View = ({String? company, String? client});
+
 class ApiClient {
   ApiClient({
     required this.env,
@@ -162,6 +164,7 @@ class ApiClient {
   Future<Map<String, String>> _headers(
     ApiRequest r, {
     required bool refreshed,
+    required _View view,
   }) async {
     final h = <String, String>{
       'Accept': 'application/json',
@@ -175,10 +178,8 @@ class ApiClient {
       h['X-Lynomia-App-Version'] = info.version;
       h['X-Lynomia-App-Build'] = info.build;
     }
-    final company = viewContext.companyId;
-    final client = viewContext.clientId;
-    if (company != null) h['X-Lynomia-Company'] = company;
-    if (client != null) h['X-Lynomia-Client'] = client;
+    if (view.company case final id?) h['X-Lynomia-Company'] = id;
+    if (view.client case final id?) h['X-Lynomia-Client'] = id;
     if (r.idempotencyKey != null) h['Idempotency-Key'] = r.idempotencyKey!;
     if (r.ifMatchVersion != null) h['If-Match'] = '"${r.ifMatchVersion}"';
     if (r.ifNoneMatch != null) h['If-None-Match'] = r.ifNoneMatch!;
@@ -206,11 +207,15 @@ class ApiClient {
   /// أو `error` يعود رداً عادياً — المصادقة والأخطاء بمسار واحد للنوعين.
   /// والمهلة حينها لانقطاع البث لا لطوله.
   Future<ApiRawResponse> send(ApiRequest r, {ApiEventSink? onEvent}) async {
-    // الطلب لجلسته: إعادته بعد خروج صاحبها لا تحمل رمز من دخل بعده.
+    // الطلب لجلسته: لا يحمل رمز من دخل بعد صاحبها، ولا يصله رده.
     final epoch = session.epoch;
+    // وللشركة التي بدأ فيها، ولو بُدّلت قبل أن يُعاد.
+    final view = (company: viewContext.companyId, client: viewContext.clientId);
     bool orphan() => r.auth == AuthMode.required && session.epoch != epoch;
     var refreshedOnce = false;
     var attempt = 0;
+    var lost = false; // كتابة قد تكون نُفذت ولم يعد ردها
+    final writes = r.method != 'GET';
     while (true) {
       attempt++;
       final http.Response resp;
@@ -218,24 +223,32 @@ class ApiClient {
         final run = _execute(
           r,
           refreshed: refreshedOnce,
+          view: view,
           orphan: orphan,
-          onEvent: onEvent,
+          onEvent: onEvent == null
+              ? null
+              : (event, data) => orphan() ? null : onEvent(event, data),
         );
         resp = await (onEvent == null ? run.timeout(r.timeout) : run);
       } on TimeoutException catch (e) {
+        if (orphan()) throw ApiException.sessionGone();
+        lost = writes;
         if (r.retriable && attempt < _maxAttempts) {
           await _backoff(attempt);
           continue;
         }
-        throw NetworkException('مهلة الطلب', cause: e);
+        throw NetworkException('مهلة الطلب', cause: e, maybeDone: lost);
       } on http.ClientException catch (e) {
+        if (orphan()) throw ApiException.sessionGone();
+        lost = lost || writes && _left(e);
         if (r.retriable && attempt < _maxAttempts) {
           await _backoff(attempt);
           continue;
         }
-        throw NetworkException('تعذر الاتصال', cause: e);
+        throw NetworkException('تعذر الاتصال', cause: e, maybeDone: lost);
       }
 
+      if (orphan()) throw ApiException.sessionGone();
       if (resp.statusCode == 304) {
         return ApiRawResponse(status: 304, headers: resp.headers);
       }
@@ -256,8 +269,7 @@ class ApiClient {
         );
       }
 
-      final error = _asException(resp);
-      if (orphan()) throw error;
+      final error = _asException(resp, maybeDone: lost);
 
       // انتهاء وصول على نقطة مصادقة ⇒ تدوير واحد ثم إعادة المرة الوحيدة.
       if (error.code == ApiErrorCode.unauthenticated &&
@@ -284,6 +296,7 @@ class ApiClient {
           error.code != ApiErrorCode.lockdown &&
           r.retriable &&
           attempt < _maxAttempts) {
+        lost = writes;
         await _backoff(attempt);
         continue;
       }
@@ -294,17 +307,12 @@ class ApiClient {
   Future<http.Response> _execute(
     ApiRequest r, {
     required bool refreshed,
+    required _View view,
     required bool Function() orphan,
     ApiEventSink? onEvent,
   }) async {
-    final headers = await _headers(r, refreshed: refreshed);
-    if (orphan()) {
-      throw ApiException(
-        code: ApiErrorCode.unauthenticated,
-        httpStatus: 401,
-        message: 'انتهت جلسة الطلب',
-      );
-    }
+    final headers = await _headers(r, refreshed: refreshed, view: view);
+    if (orphan()) throw ApiException.sessionGone();
     final uri = _uri(r);
     _log.info('${r.method} ${uri.path}');
     final req = http.Request(r.method, uri)..headers.addAll(headers);
@@ -398,7 +406,12 @@ class ApiClient {
     }
   }
 
-  ApiException _asException(http.Response resp) {
+  /// خرج الطلب من الجهاز؟ ما لم يُفتح اتصاله لم يصل يقيناً.
+  static bool _left(http.ClientException e) =>
+      !RegExp('^(Failed host lookup|Connection failed|Connection refused)')
+          .hasMatch(e.message);
+
+  ApiException _asException(http.Response resp, {bool maybeDone = false}) {
     final body = _decode(resp);
     final map = body is Map
         ? body.cast<String, dynamic>()
@@ -413,8 +426,12 @@ class ApiClient {
                 resp.headers['x-error-code'] ??
                 (isToken ? error : null))
             ?.toString();
+    final code = ApiErrorCode.parse(rawCode);
+    // رفض الحقول لا يقع إلا على ما لم يُنفذ، ولو سبقته محاولة ضاع ردها.
+    final open = maybeDone && code != ApiErrorCode.validationFailed;
     return ApiException(
-      code: ApiErrorCode.parse(rawCode),
+      code: code,
+      maybeDone: open,
       rawCode: rawCode,
       httpStatus: resp.statusCode,
       message: (isToken ? null : error) ?? map['message']?.toString() ?? '',
@@ -457,7 +474,8 @@ class ApiClient {
     }
     final now = DateTime.now();
     _unsettled.removeWhere((_, v) => now.difference(v.at) > _unsettledFor);
-    final what = '${session.epoch} $method $path ${jsonEncode(body)}';
+    final what =
+        '${session.epoch} ${viewContext.cacheKey} $method $path ${jsonEncode(body)}';
     final key = _unsettled[what]?.key ?? const Uuid().v4();
     _unsettled[what] = (key: key, at: now);
     try {

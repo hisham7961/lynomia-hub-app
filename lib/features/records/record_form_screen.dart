@@ -51,6 +51,9 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
   final Map<String, Object?> _values = {};
   Map<String, List<String>> _serverErrors = const {};
   bool _dirty = false;
+
+  /// حفظ من هذه الصفحة خرج ولم يعد رده.
+  bool _lost = false;
   bool _more = false;
 
   bool get isEdit => widget.recordId != null;
@@ -169,7 +172,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
             error: true,
           );
         case ApiErrorCode.versionConflict:
-          await _onVersionConflict(e);
+          await _onVersionConflict(e, mine: _lost || e.maybeDone);
         case ApiErrorCode.approvalRequired:
           // الكتابة المحمية صُفّت طلباً حقيقياً (§54) — ليس فشلاً.
           _dirty = false;
@@ -189,25 +192,32 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
           );
           closePage(context, true);
         default:
+          _lost = _lost || !e.settled;
           lynToast(context, describeError(context, e), error: true);
           // سُحب السجل أو الحق فيه: لا يبقى نموذجه.
           if (isWithdrawn(e)) await _page.currentState?.reload();
       }
-    } on NetworkException {
+    } on NetworkException catch (e) {
       if (!mounted) return;
+      _lost = _lost || e.maybeDone;
       // إعادة الحفظ نفسه تحمل مفتاحه (`sendOnce`) — لا سجلين (§58).
-      lynToast(context, l.errNetwork, error: true);
+      lynToast(context, describeError(context, e), error: true);
     }
   }
 
   /// تعارض نسخة (§57): لا كتابة صامتة فوق تعديل الغير — تحديث ثم إعادة تحرير.
-  Future<void> _onVersionConflict(ApiException e) async {
+  /// وإن كان له حفظ ضاع رده ([mine]) فقد يكون هو ما غيّرها: لا يُنسب إلى غيره.
+  Future<void> _onVersionConflict(ApiException e, {required bool mine}) async {
     final l = context.l;
     final reload = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l.recordVersionConflictTitle),
-        content: Text(l.recordVersionConflictBody('${e.serverVersion ?? '?'}')),
+        content: Text(
+          mine
+              ? l.recordVersionMaybeMine
+              : l.recordVersionConflictBody('${e.serverVersion ?? '?'}'),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -221,6 +231,7 @@ class _RecordFormScreenState extends State<RecordFormScreen> {
       ),
     );
     if (reload != true) return;
+    _lost = false;
     _replace = true;
     await _page.currentState?.reload();
   }

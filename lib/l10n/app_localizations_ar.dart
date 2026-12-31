@@ -6887,4 +6887,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get formWait => 'انتظار النتيجة';
+
+  @override
+  String get errMaybeSaved =>
+      'تعذر الاتصال، وقد يكون ما أرسلته حُفظ. أعد إرساله كما هو، أو تحقق منه قبل أن تعدّله.';
+
+  @override
+  String get recordVersionMaybeMine =>
+      'انقطع الاتصال أثناء حفظ سابق، فقد يكون تعديلك حُفظ، أو عدّل السجل غيرك. حمّل نسخة الخادم وتحقق منها قبل أن تحفظ ثانية.';
 }

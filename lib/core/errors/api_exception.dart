@@ -62,7 +62,15 @@ class ApiException implements Exception {
     this.details = const {},
     this.requestId,
     this.rawCode,
+    this.maybeDone = false,
   });
+
+  /// انتهت الجلسة التي بدأت الطلب: لا يُرسل باسم غيرها، ورده ليس لها.
+  factory ApiException.sessionGone() => ApiException(
+    code: ApiErrorCode.unauthenticated,
+    httpStatus: 401,
+    message: 'انتهت جلسة الطلب',
+  );
 
   final ApiErrorCode code;
   final int httpStatus;
@@ -75,9 +83,14 @@ class ApiException implements Exception {
   /// الكود الخام كما ورد (يفيد حين يكون [code] == unknown).
   final String? rawCode;
 
+  /// محاولة قبل هذا الرد وصلت ولم يعد ردها: قد تكون هي التي نُفذت.
+  final bool maybeDone;
+
   /// عُرف مصير الكتابة: رُدّت ولم تُنفذ. وما سواه قد يكون نُفذ.
   bool get settled =>
-      httpStatus < 500 && code != ApiErrorCode.idempotencyInProgress;
+      !maybeDone &&
+      httpStatus < 500 &&
+      code != ApiErrorCode.idempotencyInProgress;
 
   /// أخطاء 422 لكل حقل — الخادم يرسلها `details = {field: [msgs]}` مباشرة،
   /// ويُقبل الشكل المتداخل `details.errors` أيضاً.
@@ -132,7 +145,10 @@ class ApiException implements Exception {
 
 /// فشل نقل (شبكة/مهلة/انقطاع) — قابل لإعادة المحاولة حيث يكون ذلك آمناً.
 class NetworkException implements Exception {
-  NetworkException(this.message, {this.cause});
+  NetworkException(this.message, {this.cause, this.maybeDone = false});
+
+  /// كتابة خرجت من الجهاز ولم يعد ردها: قد تكون نُفذت.
+  final bool maybeDone;
   final String message;
   final Object? cause;
 

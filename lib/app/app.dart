@@ -14,6 +14,8 @@ import '../core/links/deep_link.dart';
 import '../design/theme.dart';
 import '../design/widgets.dart';
 import '../l10n/app_localizations.dart';
+import '../features/launch/launch_gate_screen.dart';
+import 'bootstrap/launch_controller.dart';
 import 'bootstrap/push_coordinator.dart';
 import 'di/app_scope.dart';
 import 'router/app_router.dart';
@@ -36,6 +38,7 @@ class LynomiaApp extends StatefulWidget {
 
 class _LynomiaAppState extends State<LynomiaApp> {
   late final GoRouter _router = buildRouter(widget.container);
+  late final _back = _GatedBack(widget.container.launch);
   StreamSubscription<PushBanner>? _bannerSub;
   StreamSubscription<Uri>? _linkSub;
   StreamSubscription<SessionEndReason>? _sessionSub;
@@ -168,7 +171,11 @@ class _LynomiaAppState extends State<LynomiaApp> {
       state: this,
       child: MaterialApp.router(
         title: 'Lynomia Hub',
-        routerConfig: _router,
+        routeInformationProvider: _router.routeInformationProvider,
+        routeInformationParser: _router.routeInformationParser,
+        routerDelegate: _router.routerDelegate,
+        backButtonDispatcher: _back,
+        builder: (context, child) => _Covered(widget.container.launch, child!),
         locale: _locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: const [
@@ -183,6 +190,44 @@ class _LynomiaAppState extends State<LynomiaApp> {
       ),
     ),
   );
+}
+
+/// بوابة الصيانة والانقطاع فوق الشاشات لا بدلها: ما كُتب تحتها يبقى.
+class _Covered extends StatelessWidget {
+  const _Covered(this.launch, this.child);
+
+  final LaunchController launch;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: launch,
+    child: child,
+    builder: (context, child) {
+      final covered = launch.covered;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          ExcludeFocus(
+            excluding: covered,
+            child: ExcludeSemantics(excluding: covered, child: child),
+          ),
+          if (covered) const LaunchGateScreen(),
+        ],
+      );
+    },
+  );
+}
+
+/// الرجوع والبوابة ظاهرة لا يغلق ما تحتها.
+class _GatedBack extends RootBackButtonDispatcher {
+  _GatedBack(this.launch);
+
+  final LaunchController launch;
+
+  @override
+  Future<bool> didPopRoute() =>
+      launch.covered ? Future.value(true) : super.didPopRoute();
 }
 
 /// وصول شاشات الإعدادات لتبديل اللغة/المظهر.

@@ -15,8 +15,12 @@ import 'step_up_flow.dart';
 /// الخادم العربية حيث تكون أدق، و`request_id` للتفاصيل التقنية.
 String describeError(BuildContext context, Object error) {
   final l = AppLocalizations.of(context)!;
-  if (error is NetworkException) return l.errNetwork;
+  if (error is NetworkException) {
+    return error.maybeDone ? l.errMaybeSaved : l.errNetwork;
+  }
   if (error is! ApiException) return l.stateError;
+  // رد لا يقول مصير محاولة سبقته: لا يُترك ليظن أنها لم تُحفظ.
+  if (error.maybeDone && error.httpStatus < 500) return l.errMaybeSaved;
   final serverMsg = error.message.isNotEmpty ? error.message : null;
   return switch (error.code) {
     ApiErrorCode.unauthenticated => l.errUnauthenticated,

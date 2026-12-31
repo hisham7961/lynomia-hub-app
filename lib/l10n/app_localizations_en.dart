@@ -6867,4 +6867,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get formWait => 'Wait for the result';
+
+  @override
+  String get errMaybeSaved =>
+      'Connection failed, and what you sent may have been saved. Send it again unchanged, or check it before you edit it.';
+
+  @override
+  String get recordVersionMaybeMine =>
+      'The connection dropped during an earlier save, so your edit may already be saved, or someone else changed the record. Load the server version and check it before saving again.';
 }

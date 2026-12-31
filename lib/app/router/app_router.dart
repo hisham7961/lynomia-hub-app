@@ -110,6 +110,7 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
       LaunchReady() => null,
       LaunchLoggedOut() when !atLogin => '/login',
       LaunchLoggedOut() => null,
+      _ when c.launch.covered => null, // تغطيها البوابة من فوقها
       _ when !atGate => '/launch',
       _ => null,
     };

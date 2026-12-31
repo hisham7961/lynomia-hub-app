@@ -90,37 +90,42 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
     if (file != null && mounted) await _upload(file);
   }
 
-  Future<void> _upload(PickedFile file) async {
-    final c = context.hub;
+  /// [again] رفعة وصلت أجزاؤها كلها وضاع رد إتمامها: يُعاد الإتمام وحده، فلا
+  /// ملفان.
+  Future<void> _upload(PickedFile file, {_UploadJob? again}) async {
+    final c = context.hub, epoch = c.session.epoch;
     final l = context.l;
     final name = file.name;
-    final job = _UploadJob(name: name);
-    setState(() => _job = job);
+    final job = again ?? _UploadJob(name: name);
+    setState(() => _job = job..failed = false);
 
     try {
-      final size = await file.data.length();
-      final session = await c.files.startUploadSession(
-        module: widget.module,
-        recordId: widget.recordId,
-        filename: name,
-        mime: _mimeOf(name),
-        size: size,
-      );
-      final chunkSize = max(64 * 1024, session.chunkSize);
-      var index = 0;
-      var sent = 0;
-      while (sent < size) {
-        if (job.cancelled) return;
-        final bytes = await _part(file, sent, min(sent + chunkSize, size));
-        await c.files.uploadChunk(session.token, index, bytes);
-        sent += bytes.length;
-        index += 1;
-        if (mounted) setState(() => job.progress = sent / size);
+      if (job.sent == null) {
+        final size = await file.data.length();
+        final session = await c.files.startUploadSession(
+          module: widget.module,
+          recordId: widget.recordId,
+          filename: name,
+          mime: _mimeOf(name),
+          size: size,
+        );
+        final chunkSize = max(64 * 1024, session.chunkSize);
+        var index = 0;
+        var sent = 0;
+        while (sent < size) {
+          if (job.cancelled || c.session.epoch != epoch) return;
+          final bytes = await _part(file, sent, min(sent + chunkSize, size));
+          await c.files.uploadChunk(session.token, index, bytes);
+          sent += bytes.length;
+          index += 1;
+          if (mounted) setState(() => job.progress = sent / size);
+        }
+        job.sent = (token: session.token, parts: index);
       }
       // الإتمام idempotent — المفتاح ثابت لهذه الرفعة (§58).
       await c.files.completeUpload(
-        session.token,
-        parts: index,
+        job.sent!.token,
+        parts: job.sent!.parts,
         idempotencyKey: job.completeKey,
       );
       if (!mounted) return;
@@ -129,6 +134,7 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
       if (mounted) lynToast(context, l.filesUploadDone);
     } on Object catch (e) {
       if (!mounted) return;
+      if (e is ApiException && e.settled) job.sent = null;
       setState(() => job.failed = true);
       lynToast(
         context,
@@ -136,7 +142,7 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
         error: true,
         action: SnackBarAction(
           label: l.actionRetry,
-          onPressed: () => _upload(file),
+          onPressed: () => _upload(file, again: job.sent == null ? null : job),
         ),
       );
     }
@@ -390,6 +396,9 @@ class _UploadJob {
 
   final String name;
   final String completeKey = const Uuid().v4();
+
+  /// وصلت الأجزاء كلها، ولم يبق إلا الإتمام.
+  ({String token, int parts})? sent;
   double progress = 0;
   bool cancelled = false;
   bool failed = false;

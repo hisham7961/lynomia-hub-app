@@ -59,7 +59,9 @@ class TrackingSession extends ChangeNotifier {
   /// `false` ⇒ إذن الموقع مرفوض، ولم تبدأ جلسة.
   Future<bool> start() async {
     if (active) return true;
+    final session = repo.api.session, epoch = session.epoch;
     if (!await location.ensurePermission()) return false;
+    if (session.epoch != epoch) throw ApiException.sessionGone();
     final id = await repo.start();
     if (id.isEmpty) {
       throw ApiException(code: ApiErrorCode.unknown, httpStatus: 0);
@@ -192,6 +194,7 @@ class TrackingSession extends ChangeNotifier {
     } on ApiException catch (e) {
       if (e.code != ApiErrorCode.resourceNotFound) rethrow;
     }
+    if (_id != id) return;
     _reset();
     notifyListeners();
   }
@@ -204,6 +207,7 @@ class TrackingSession extends ChangeNotifier {
 
   /// الخروج من الحساب: محاولة إنهاء واحدة قصيرة، ثم لا أثر.
   Future<void> abandon() async {
+    final id = _id;
     if (active) {
       try {
         await end().timeout(const Duration(seconds: 5));
@@ -211,7 +215,7 @@ class TrackingSession extends ChangeNotifier {
         // الخادم يغلق جلسة اليوم — ولا يبقى على الجهاز شيء.
       }
     }
-    forget();
+    if (_id == id) forget();
   }
 
   void forget() {

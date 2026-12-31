@@ -54,21 +54,46 @@ class SessionManager extends ChangeNotifier {
   String? get accessToken => _tokens?.accessToken;
   String? get sessionId => _tokens?.sessionId;
 
-  /// تبني زوجاً جديداً (دخول/MFA): استبدال ذري في المخزن الآمن ثم الذاكرة.
-  Future<void> adopt(SessionTokens t) {
-    _epoch++;
-    return _replace(t);
+  /// كتابات المخزن واحدة بعد واحدة: محو الخروج لا تسبقه كتابة بدأت قبله.
+  Future<void>? _storing;
+  Future<T> _stored<T>(Future<T> Function() op) async {
+    final before = _storing, mine = Completer<void>();
+    _storing = mine.future;
+    if (before != null) await before;
+    try {
+      return await op();
+    } finally {
+      if (identical(_storing, mine.future)) _storing = null;
+      mine.complete();
+    }
   }
 
-  Future<void> _replace(SessionTokens t) async {
-    await _store.replace(t);
+  /// جلسة غير التي كانت: ما بدأته الأولى، والتدوير منه، ليس للثانية.
+  void _turn() {
+    _epoch++;
+    _tokens = null;
+    _inflightRefresh = null;
+  }
+
+  /// تبني زوجاً جديداً (دخول/MFA): استبدال ذري في المخزن الآمن ثم الذاكرة.
+  Future<void> adopt(SessionTokens t) {
+    _turn();
+    return _replace(t, _epoch);
+  }
+
+  /// يكتب الزوج لجلسته وحدها: إن انتهت قبل كتابته أو أثناءها لم يعد.
+  Future<void> _replace(SessionTokens t, int epoch) => _stored(() async {
+    if (_epoch == epoch) await _store.replace(t);
+    if (_epoch != epoch) throw ApiException.sessionGone();
     _tokens = t;
     notifyListeners();
-  }
+  });
 
   /// استرجاع الجلسة عند الإقلاع البارد.
   Future<bool> restore() async {
-    _tokens = await _store.read();
+    final epoch = _epoch;
+    final read = await _stored(_store.read);
+    if (_epoch == epoch) _tokens = read;
     if (!_restored.isCompleted) _restored.complete();
     return _tokens != null;
   }
@@ -86,22 +111,26 @@ class SessionManager extends ChangeNotifier {
   Future<void> refreshNow() {
     final inflight = _inflightRefresh;
     if (inflight != null) return inflight;
-    final run = _doRefresh().whenComplete(() => _inflightRefresh = null);
+    late final Future<void> run;
+    run = _doRefresh().whenComplete(() {
+      if (identical(_inflightRefresh, run)) _inflightRefresh = null;
+    });
     _inflightRefresh = run;
     return run;
   }
 
   Future<void> _doRefresh() async {
-    final t = _tokens;
+    final t = _tokens, epoch = _epoch;
     final exec = refreshExecutor;
     if (t == null || exec == null) {
       throw StateError('لا جلسة أو لا منفذ تحديث');
     }
     try {
       final fresh = await exec(t.refreshToken);
-      await _replace(fresh); // §37: استبدال ذري — القديم مات
+      await _replace(fresh, epoch); // §37: استبدال ذري — القديم مات
       _log.info('تدوير جلسة ناجح');
     } on ApiException catch (e) {
+      if (_epoch != epoch) rethrow; // رفض رمز من خرج لا يُخرج من دخل بعده
       if (e.code == ApiErrorCode.refreshTokenInvalid ||
           e.code == ApiErrorCode.sessionRevoked ||
           e.code == ApiErrorCode.unauthenticated ||
@@ -122,9 +151,8 @@ class SessionManager extends ChangeNotifier {
 
   /// إنهاء الجلسة محلياً (بعد logout خادمي أو حكم إبطال) وبث السبب.
   Future<void> end(SessionEndReason reason) async {
-    _epoch++;
-    _tokens = null;
-    await _store.clear();
+    _turn();
+    await _stored(_store.clear);
     _ends.add(reason);
     notifyListeners();
   }

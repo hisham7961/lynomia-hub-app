@@ -120,7 +120,12 @@ class PushCoordinator {
   void onForeground(PushMessage m) {
     final p = PushPayload.of(m);
     _applyBadge(p);
-    _banners.add(PushBanner(p));
+    _show(p);
+  }
+
+  /// خرج ولم يبلغ الخادم خروجه: إشعاره لا يُعرض على من عند الجهاز.
+  void _show(PushPayload p) {
+    if (launch.state is! LaunchLoggedOut) _banners.add(PushBanner(p));
   }
 
   void onOpened(PushMessage m) {
@@ -128,7 +133,7 @@ class PushCoordinator {
     _applyBadge(p);
     if (p.isTest || !p.navigable) {
       // التجريبي/بلا وجهة: يُعرض ولا يُنقل منه.
-      _banners.add(PushBanner(p));
+      _show(p);
       return;
     }
     open(p);

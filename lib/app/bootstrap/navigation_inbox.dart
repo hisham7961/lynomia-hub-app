@@ -36,6 +36,9 @@ class NavigationInbox {
     _flush();
   }
 
+  /// ما انتظر من خرج لا يُفتح لمن دخل بعده.
+  void clear() => _pending = null;
+
   void _onLaunch() => _flush();
 
   Future<void> _flush() async {

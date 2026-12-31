@@ -55,8 +55,7 @@ class AccountState extends ChangeNotifier {
 
   /// تبديل سياق العرض (§43): تحديث الحالة والترويسات (يقرؤها العميل مباشرة)،
   /// وإبطال ما لا يتوافق (خبيئة المزامنة معزولة بالمفتاح بنيوياً — تبقى لسياقها)،
-  /// ثم إعادة جلب اللقطة. المزامنات المعلقة لا تُرسل بسياق آخر: الترويسات تُبنى
-  /// وقت الإرسال من [ViewContext] الواحد.
+  /// ثم إعادة جلب اللقطة. وما بدأ قبل التبديل يُعاد بسياقه الذي بدأ به.
   Future<void> switchCompany(String? id, {String? name}) async {
     viewContext.setCompany(id, name: name);
     bootstrapRepo.invalidate();

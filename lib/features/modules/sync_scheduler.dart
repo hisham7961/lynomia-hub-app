@@ -69,7 +69,10 @@ class SyncScheduler {
       return Future.value();
     }
     _lastBackground = _now();
-    final run = _runBackground().whenComplete(() => _backgroundRun = null);
+    late final Future<void> run;
+    run = _runBackground().whenComplete(() {
+      if (identical(_backgroundRun, run)) _backgroundRun = null;
+    });
     _backgroundRun = run;
     return run;
   }
@@ -138,5 +141,6 @@ class SyncScheduler {
     _recent.clear();
     _lastModuleSync.clear();
     _lastBackground = null;
+    _backgroundRun = null; // دورة من خرج لا ينتظرها من دخل
   }
 }

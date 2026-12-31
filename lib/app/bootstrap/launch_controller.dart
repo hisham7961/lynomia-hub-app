@@ -87,8 +87,14 @@ class LaunchController extends ChangeNotifier {
 
   LaunchState get state => _state;
 
+  /// دخل ثم حُجب (صيانة أو انقطاع): تُغطى شاشاته ولا تُهدم، ففيها ما يكتبه.
+  bool get covered => _entered && _state is! LaunchReady;
+  bool _entered = false;
+
   void _set(LaunchState s) {
     _state = s;
+    if (s is LaunchReady) _entered = true;
+    if (s is LaunchLoggedOut) _entered = false;
     notifyListeners();
   }
 
@@ -164,10 +170,16 @@ class LaunchController extends ChangeNotifier {
 
   /// (٥) bootstrap ثم الغلاف المصادق — يجدد الرمز ضمنياً إن لزم.
   Future<void> _enterAuthenticated() async {
+    final epoch = session.epoch;
     try {
       await account.loadBootstrap();
       _set(const LaunchReady());
     } on ApiException catch (e) {
+      // انتهت أثناءه: ما بعدها ليس له، ولا يُنهي جلسة من دخل بعده.
+      if (session.epoch != epoch) {
+        if (!session.hasSession) _set(const LaunchLoggedOut());
+        return;
+      }
       if (e.isAuthError) {
         await session.end(SessionEndReason.expired);
         _set(const LaunchLoggedOut());

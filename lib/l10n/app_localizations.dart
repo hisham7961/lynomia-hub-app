@@ -11473,6 +11473,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'انتظار النتيجة'**
   String get formWait;
+
+  /// No description provided for @errMaybeSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الاتصال، وقد يكون ما أرسلته حُفظ. أعد إرساله كما هو، أو تحقق منه قبل أن تعدّله.'**
+  String get errMaybeSaved;
+
+  /// No description provided for @recordVersionMaybeMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'انقطع الاتصال أثناء حفظ سابق، فقد يكون تعديلك حُفظ، أو عدّل السجل غيرك. حمّل نسخة الخادم وتحقق منها قبل أن تحفظ ثانية.'**
+  String get recordVersionMaybeMine;
 }
 
 class _AppLocalizationsDelegate

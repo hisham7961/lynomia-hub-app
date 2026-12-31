@@ -293,6 +293,50 @@ void main() {
       expect(_live(tester, button), isFalse);
     });
 
+    testWidgets('عاد بلا حفظ وقد تغير المحضر: القرار يُرد ويُقال ويُقرأ', (
+      tester,
+    ) async {
+      var down = false, reads = 0;
+      final h = await _open(
+        tester,
+        actScreen,
+        wire: (t) {
+          final record = _row('acts/$_any').$2;
+          t
+            ..on('GET $actPath', (r) {
+              if (down) throw http.ClientException('انقطع', r.url);
+              reads++;
+              return okData(waiting);
+            })
+            ..on('GET acts/$actId', (r) {
+              if (down) throw http.ClientException('انقطع', r.url);
+              return okData(record);
+            })
+            ..on(
+              'POST $actPath',
+              (_) => apiError('CONFLICT', 409, message: 'تغير المحضر بعدك.'),
+            );
+        },
+      );
+      await tapOn(tester, find.byTooltip('تعديل'));
+      down = true;
+      goBack(tester);
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      down = false;
+      final before = reads;
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'اعتمد المحضر'),
+      );
+      await _beat(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'اعتمد المحضر'));
+      await _beat(tester);
+      expect(h.transport.sent('POST $actPath'), hasLength(1));
+      expect(has('تغير المحضر بعدك.'), findsOneWidget);
+      expect(reads, greaterThan(before));
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+    });
+
     testWidgets('عاد عن تأكيد هويته: لم يقع شيء، فلا تُستبدل الشاشة بخطأ', (
       tester,
     ) async {

@@ -3,7 +3,7 @@ description: "Lynomia Hub — تطبيقُ الجوال الأصيل لمنصّ�
 publish_to: 'none'
 
 # النسخةُ تُدار عبر VERSION/README/CHANGELOG (راجع CLAUDE.md) — تطابقُها هنا إلزاميّ.
-version: 1.7.0+20
+version: 1.7.1+21
 
 environment:
   sdk: ^3.13.2
@@ -53,6 +53,7 @@ dependencies:
   device_info_plus: ^11.0.0
 
 dev_dependencies:
+  fake_async: ^1.3.0
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0

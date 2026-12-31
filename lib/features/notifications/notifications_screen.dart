@@ -233,8 +233,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   ) {
     if (_unsaved++ == 0) _setPrefs(() => _prefsError = null);
     final repo = context.hub.serverPrefs;
+    final session = context.hub.session, epoch = session.epoch;
     final run = _saving
-        .then((_) => _saveNow(repo, op))
+        // من خرج من حسابه لا يُكتب ما لمسه في حساب من دخل بعده.
+        .then((_) async => session.epoch == epoch ? _saveNow(repo, op) : null)
         .whenComplete(() => _unsaved--);
     // عطل في حفظ لا يوقف ما بعده.
     _saving = run.catchError((Object _) {});

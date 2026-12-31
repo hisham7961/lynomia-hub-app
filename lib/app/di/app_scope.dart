@@ -1,6 +1,7 @@
 /// حاوية التبعيات (§13) — توصيل واحد صريح، كل شيء قابل للحقن والاستبدال باختبار.
 library;
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
@@ -313,23 +314,38 @@ class AppContainer {
   Future<void> onSessionLost() async {
     trackingSession.forget();
     syncScheduler.reset();
-    await account.clearOnLogout();
-    launch.onSignedOut();
+    modules.invalidateSchema();
+    inbox.clear();
+    try {
+      await account.clearOnLogout();
+    } finally {
+      launch.onSignedOut();
+    }
   }
 
-  /// خروج كامل (§39): خادمياً ثم محلياً — دفع، رموز، خبيئة، سياق.
+  /// خروج كامل (§39): خادمياً ثم محلياً — دفع، رموز، خبيئة، سياق. وخادم لا يرد
+  /// لا يؤخر محو الرموز: لكل نداء مهلته.
   Future<void> signOut({bool everywhere = false}) async {
-    await trackingSession.abandon();
-    await push.unregisterQuietly();
-    try {
-      everywhere ? await auth.logoutAll() : await auth.logout();
-    } on Object {
-      // الخروج المحلي لا يُحجب بفشل شبكة — الخادم يبطل بالمهلة.
+    final epoch = session.epoch;
+    // أُبطلت أثناء خروجه ودخل غيره: لا يُنهى ما ليس له، هنا ولا على الخادم.
+    for (final farewell in <Future<void> Function()>[
+      trackingSession.abandon,
+      push.unregisterQuietly,
+      everywhere ? auth.logoutAll : auth.logout,
+    ]) {
+      if (session.epoch != epoch) return;
+      try {
+        await farewell().timeout(const Duration(seconds: 5));
+      } on Object {
+        // الخروج المحلي لا يُحجب بفشل شبكة — الخادم يبطل بالمهلة.
+      }
     }
-    syncScheduler.reset();
-    await account.clearOnLogout();
-    await session.end(SessionEndReason.loggedOut);
-    launch.onSignedOut();
+    if (session.epoch != epoch) return;
+    try {
+      await session.end(SessionEndReason.loggedOut);
+    } finally {
+      await onSessionLost();
+    }
   }
 }
 

@@ -8971,6 +8971,204 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'صار: {v}'**
   String planNowValue(String v);
+
+  /// No description provided for @dutyOwnerHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسؤول: لا يظهر لك'**
+  String get dutyOwnerHidden;
+
+  /// No description provided for @dutyOwnerNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مسؤول'**
+  String get dutyOwnerNone;
+
+  /// No description provided for @dutyTabProcedures.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجراءات'**
+  String get dutyTabProcedures;
+
+  /// No description provided for @dutyWebCalendar.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتابة الإجراءات واعتمادها، والتقويم، في Hub على الويب.'**
+  String get dutyWebCalendar;
+
+  /// No description provided for @dutyWeekUnsure.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا متأخر فيما يظهر لك، وبعض المواعيد محجوب عنك فقد يكون فيه ما تأخر.'**
+  String get dutyWeekUnsure;
+
+  /// No description provided for @dutyAskOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطلوب ممن يملكه: {act}'**
+  String dutyAskOther(String act);
+
+  /// No description provided for @riskUnproven.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُغلقت بلا دليل قائم'**
+  String get riskUnproven;
+
+  /// No description provided for @riskUnprovenNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يثبت شيء أنها زالت. أسند دليلها أو أعد فتحها.'**
+  String get riskUnprovenNote;
+
+  /// No description provided for @riskScoreHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'درجته لا تظهر لك'**
+  String get riskScoreHidden;
+
+  /// No description provided for @riskClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطر مغلق'**
+  String get riskClosed;
+
+  /// No description provided for @shownOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر {n} من {total}.'**
+  String shownOf(int n, int total);
+
+  /// No description provided for @procNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا إجراءات عمل مكتوبة لهذه الشركة.'**
+  String get procNone;
+
+  /// No description provided for @procApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتُمدت {day}'**
+  String procApproved(String day);
+
+  /// No description provided for @procWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة تنتظر الاعتماد'**
+  String get procWaiting;
+
+  /// No description provided for @procDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة لم تُرسل'**
+  String get procDraft;
+
+  /// No description provided for @procAck.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُقر الموظفون بقراءته'**
+  String get procAck;
+
+  /// No description provided for @procUnapproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا نسخة معتمدة'**
+  String get procUnapproved;
+
+  /// No description provided for @procClaimed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتوب «سارية» ولم تُعتمد له نسخة.'**
+  String get procClaimed;
+
+  /// No description provided for @proofLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'اربط سجلاً دليلاً'**
+  String get proofLink;
+
+  /// No description provided for @proofLinkFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أي سجلات'**
+  String get proofLinkFrom;
+
+  /// No description provided for @proofLinkMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر السجل أولاً'**
+  String get proofLinkMissing;
+
+  /// No description provided for @proofLinkDates.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل يُحكم عليه بتاريخه المسجل. اكتب التاريخ هنا إن لم يكن له تاريخ.'**
+  String get proofLinkDates;
+
+  /// No description provided for @proofSeen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخه'**
+  String get proofSeen;
+
+  /// No description provided for @proofLinkSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'اربط السجل'**
+  String get proofLinkSend;
+
+  /// No description provided for @proofLinked.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُبط السجل دليلاً'**
+  String get proofLinked;
+
+  /// No description provided for @proofOpenFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الملف'**
+  String get proofOpenFile;
+
+  /// No description provided for @proofWithdraw.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسحب الدليل'**
+  String get proofWithdraw;
+
+  /// No description provided for @proofWithdrawFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبقى الملف في مرفقات السجل، ولا يُحتسب دليلاً بعدها.'**
+  String get proofWithdrawFile;
+
+  /// No description provided for @proofWithdrawBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبقى السجل المربوط كما هو، ولا يُحتسب دليلاً بعدها.'**
+  String get proofWithdrawBody;
+
+  /// No description provided for @proofWithdrawn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُحب الدليل'**
+  String get proofWithdrawn;
+
+  /// No description provided for @contDepHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'زمن تعافيها لا يظهر لك'**
+  String get contDepHidden;
+
+  /// No description provided for @payBankMasked.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب المستند محجوب عنك. إن كان له حساب سُجلت الدفعة عليه ما لم تختر غيره.'**
+  String get payBankMasked;
+
+  /// No description provided for @payBankMaybe.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب المستند إن كان له'**
+  String get payBankMaybe;
 }
 
 class _AppLocalizationsDelegate

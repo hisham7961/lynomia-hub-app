@@ -1,0 +1,87 @@
+{
+    "data": {
+        "module": "compliance",
+        "id": "48439f35-bd2d-47a7-8849-5c559ac6b831",
+        "duty": {
+            "state_label": "ملتزم",
+            "owner": null,
+            "module": "compliance",
+            "id": "48439f35-bd2d-47a7-8849-5c559ac6b831",
+            "title": "رخصةُ المتجر",
+            "kind": "ضريبة",
+            "authority": null,
+            "due": "2027-12-31",
+            "every": null,
+            "owner_id": null,
+            "source": null,
+            "written": "مطلوب إجراء",
+            "proofs": 2,
+            "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+            "state": "ok",
+            "deadline": "2027-12-31",
+            "days": 296,
+            "why": "دليلُه سارٍ حتى 2028-12-31",
+            "notes": [],
+            "claim": null,
+            "owner_hidden": false
+        },
+        "risk": null,
+        "evidence": [
+            {
+                "id": "8456cac6-f5b8-497d-8210-70a9f75da9f5",
+                "kind": "file",
+                "label": "رخصة.pdf",
+                "statement": null,
+                "dated": null,
+                "added": "2027-03-10",
+                "valid_until": "2028-12-31",
+                "stale": null,
+                "can_withdraw": true,
+                "attachment": {
+                    "id": "6ac9b23a-7fe0-4327-b3b2-8f302a587c27",
+                    "original_name": "رخصة.pdf",
+                    "mime": "application/pdf",
+                    "size": 19,
+                    "can": {
+                        "download": true,
+                        "preview": true
+                    },
+                    "download": "/api/mobile/v1/files/6ac9b23a-7fe0-4327-b3b2-8f302a587c27/download",
+                    "stream": "/api/mobile/v1/files/6ac9b23a-7fe0-4327-b3b2-8f302a587c27/stream"
+                },
+                "record": null
+            },
+            {
+                "id": "d447c204-5f56-4abd-b06c-ef5a8db8ec04",
+                "kind": "record",
+                "label": "الملفات والمستندات: شهادةُ الدفاع المدني",
+                "statement": null,
+                "dated": "2027-02-01",
+                "added": "2027-03-10",
+                "valid_until": null,
+                "stale": null,
+                "can_withdraw": true,
+                "attachment": null,
+                "record": {
+                    "module": "files",
+                    "id": "3a01fa67-994a-45a3-8ba7-1187a367dfa4"
+                }
+            }
+        ],
+        "evidence_withheld": false,
+        "can_attach": true,
+        "can_move_due": true,
+        "linkable": [
+            {
+                "key": "files",
+                "label": "الملفات والمستندات"
+            },
+            {
+                "key": "contracts",
+                "label": "العقود والالتزامات"
+            }
+        ],
+        "upload_max_bytes": 2097152
+    },
+    "request_id": "544a84f4-28c9-4092-8d83-4cb597684095"
+}

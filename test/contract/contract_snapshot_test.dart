@@ -253,9 +253,6 @@ void main() {
       'POST ops/strategy/value/*/attest',
       // بنود v1.5.0 التي لم تُبن بعد: يخرج كل سطر مع بنده.
       'POST client-errors',
-      'GET ops/compliance/risks',
-      'POST ops/compliance/*/*/evidence/link',
-      'POST ops/compliance/*/*/evidence/*/withdraw',
       'GET */*/reads',
     };
     final source = [

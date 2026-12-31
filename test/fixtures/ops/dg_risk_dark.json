@@ -1,0 +1,51 @@
+{
+    "data": {
+        "module": "issues",
+        "id": "08a1b83e-019a-4132-bf70-af63f73b5c8a",
+        "duty": null,
+        "risk": {
+            "owner": null,
+            "module": "issues",
+            "id": "08a1b83e-019a-4132-bf70-af63f73b5c8a",
+            "title": "أُغلق بلا دليل",
+            "score": null,
+            "score_hidden": true,
+            "band": null,
+            "tone": "",
+            "likelihood": null,
+            "severity": "عالية",
+            "amount": null,
+            "currency": null,
+            "amount_why": "محجوبٌ عنك",
+            "basis": null,
+            "controls": null,
+            "owner_id": null,
+            "owner_hidden": true,
+            "review_on": null,
+            "closed": null,
+            "needs": null,
+            "late": null,
+            "hidden_note": "حالتُه محجوبةٌ عنك: قد يكون مغلقاً، وقد يكون تأخّر"
+        },
+        "evidence": [],
+        "evidence_withheld": false,
+        "can_attach": true,
+        "can_move_due": false,
+        "linkable": [
+            {
+                "key": "files",
+                "label": "الملفات والمستندات"
+            },
+            {
+                "key": "contracts",
+                "label": "العقود والالتزامات"
+            },
+            {
+                "key": "tasks",
+                "label": "المهام"
+            }
+        ],
+        "upload_max_bytes": 2097152
+    },
+    "request_id": "683ebfc8-5877-4859-be44-02a54131fe92"
+}

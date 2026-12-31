@@ -1,0 +1,76 @@
+{
+    "data": {
+        "module": "issues",
+        "id": "7a1b67ea-1423-4421-8a3e-b6d1f2be05f4",
+        "duty": null,
+        "risk": {
+            "owner": null,
+            "module": "issues",
+            "id": "7a1b67ea-1423-4421-8a3e-b6d1f2be05f4",
+            "title": "توقّفُ المورّد",
+            "score": 9,
+            "score_hidden": false,
+            "band": "عالية",
+            "tone": "wn",
+            "likelihood": "مرجّح",
+            "severity": "عالية",
+            "amount": null,
+            "currency": null,
+            "amount_why": "غير معروف",
+            "basis": null,
+            "controls": null,
+            "owner_id": null,
+            "owner_hidden": false,
+            "review_on": null,
+            "closed": true,
+            "needs": null,
+            "late": false,
+            "hidden_note": null
+        },
+        "evidence": [
+            {
+                "id": "1fea16d6-1b35-4a8b-a26a-c3eea505ba79",
+                "kind": "file",
+                "label": "رخصة.pdf",
+                "statement": null,
+                "dated": "2027-03-01",
+                "added": "2027-03-10",
+                "valid_until": null,
+                "stale": null,
+                "can_withdraw": true,
+                "attachment": {
+                    "id": "3515cf89-4045-4689-a7f3-6c613382dba0",
+                    "original_name": "رخصة.pdf",
+                    "mime": "application/pdf",
+                    "size": 19,
+                    "can": {
+                        "download": true,
+                        "preview": true
+                    },
+                    "download": "/api/mobile/v1/files/3515cf89-4045-4689-a7f3-6c613382dba0/download",
+                    "stream": "/api/mobile/v1/files/3515cf89-4045-4689-a7f3-6c613382dba0/stream"
+                },
+                "record": null
+            }
+        ],
+        "evidence_withheld": false,
+        "can_attach": true,
+        "can_move_due": false,
+        "linkable": [
+            {
+                "key": "files",
+                "label": "الملفات والمستندات"
+            },
+            {
+                "key": "contracts",
+                "label": "العقود والالتزامات"
+            },
+            {
+                "key": "tasks",
+                "label": "المهام"
+            }
+        ],
+        "upload_max_bytes": 2097152
+    },
+    "request_id": "5519b513-24ea-4cfa-a0fd-d6929dad06b5"
+}

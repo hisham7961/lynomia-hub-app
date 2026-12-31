@@ -1,0 +1,399 @@
+{
+    "data": {
+        "companies": [
+            {
+                "key": "851c34d2-bfa0-421b-a314-2b18b21b6be4",
+                "label": "شركةُ الواحة"
+            }
+        ],
+        "company": "851c34d2-bfa0-421b-a314-2b18b21b6be4",
+        "sections": [
+            "week",
+            "duties",
+            "risks",
+            "plans",
+            "procedures",
+            "calendar"
+        ],
+        "states": [
+            {
+                "key": "late",
+                "label": "متأخر"
+            },
+            {
+                "key": "soon",
+                "label": "ينتهي قريباً"
+            },
+            {
+                "key": "none",
+                "label": "بلا دليل"
+            },
+            {
+                "key": "unknown",
+                "label": "لا نعرف"
+            },
+            {
+                "key": "withheld",
+                "label": "لا يظهر لك"
+            },
+            {
+                "key": "ok",
+                "label": "ملتزم"
+            },
+            {
+                "key": "closed",
+                "label": "خارج المتابعة"
+            }
+        ],
+        "counts": {
+            "late": 1,
+            "soon": 0,
+            "none": 2,
+            "unknown": 1,
+            "withheld": 0,
+            "ok": 1,
+            "closed": 1
+        },
+        "week": [
+            {
+                "owner": null,
+                "do": true,
+                "kind": "duty",
+                "tone": "bad",
+                "title": "ب رخصةٌ فاتت",
+                "why": "فات موعدُه ولا دليلَ عليه",
+                "act": "جدّده وأسنِد دليلَه",
+                "day": "2027-03-01",
+                "days": -9,
+                "module": "compliance",
+                "id": "74b4265a-c611-444c-b542-1d5e830ed451",
+                "tab": "duties",
+                "state": null,
+                "unsure": false
+            },
+            {
+                "owner": null,
+                "do": true,
+                "kind": "many",
+                "tone": "",
+                "title": "بلا دليل: التزامان",
+                "why": "ما كُتب عنها قولٌ لا يُبرَز لأحد",
+                "act": "أسنِد أدلّتَها",
+                "day": null,
+                "days": null,
+                "module": null,
+                "id": null,
+                "tab": "duties",
+                "state": "none",
+                "unsure": false
+            },
+            {
+                "owner": null,
+                "do": true,
+                "kind": "many",
+                "tone": "",
+                "title": "حالتُها غيرُ معروفة: التزام واحد",
+                "why": "ينقصها موعدٌ أو تاريخُ دليل",
+                "act": "أكمل ما ينقصها",
+                "day": null,
+                "days": null,
+                "module": null,
+                "id": null,
+                "tab": "duties",
+                "state": "unknown",
+                "unsure": false
+            },
+            {
+                "owner": null,
+                "do": true,
+                "kind": "many",
+                "tone": "",
+                "title": "بلا تقييمٍ أو موعد مراجعة: خطران",
+                "why": "لا يُرتَّب خطرٌ بلا احتمالٍ وأثر",
+                "act": "أكمل تقييمَها",
+                "day": null,
+                "days": null,
+                "module": null,
+                "id": null,
+                "tab": "risks",
+                "state": null,
+                "unsure": false
+            }
+        ],
+        "items": [
+            {
+                "state_label": "متأخر",
+                "owner": null,
+                "module": "compliance",
+                "id": "74b4265a-c611-444c-b542-1d5e830ed451",
+                "title": "ب رخصةٌ فاتت",
+                "kind": "ضريبة",
+                "authority": null,
+                "due": "2027-03-01",
+                "every": 12,
+                "owner_id": null,
+                "source": null,
+                "written": "ملتزم",
+                "proofs": 0,
+                "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+                "state": "late",
+                "deadline": "2027-03-01",
+                "days": -9,
+                "why": "فات موعدُه ولا دليلَ عليه",
+                "notes": [],
+                "claim": "مكتوبٌ «ملتزم» بلا دليلٍ يثبته",
+                "owner_hidden": false
+            },
+            {
+                "state_label": "بلا دليل",
+                "owner": null,
+                "module": "compliance",
+                "id": "376c6398-1179-4ad8-ac12-abe0818348c1",
+                "title": "بلا دليل ب",
+                "kind": "ضريبة",
+                "authority": null,
+                "due": "2027-12-31",
+                "every": null,
+                "owner_id": null,
+                "source": null,
+                "written": "مطلوب إجراء",
+                "proofs": 0,
+                "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+                "state": "none",
+                "deadline": "2027-12-31",
+                "days": 296,
+                "why": "لم يُسند إليه دليل",
+                "notes": [],
+                "claim": null,
+                "owner_hidden": false
+            },
+            {
+                "state_label": "بلا دليل",
+                "owner": null,
+                "module": "compliance",
+                "id": "88f8e495-2d5a-484e-8f09-36c9b81f8e55",
+                "title": "بلا دليل أ",
+                "kind": "ضريبة",
+                "authority": null,
+                "due": "2027-12-31",
+                "every": null,
+                "owner_id": null,
+                "source": null,
+                "written": "مطلوب إجراء",
+                "proofs": 0,
+                "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+                "state": "none",
+                "deadline": "2027-12-31",
+                "days": 296,
+                "why": "لم يُسند إليه دليل",
+                "notes": [],
+                "claim": null,
+                "owner_hidden": false
+            },
+            {
+                "state_label": "لا نعرف",
+                "owner": null,
+                "module": "compliance",
+                "id": "7d192b4f-52cd-494c-8adf-353df0953ca7",
+                "title": "بلا موعد",
+                "kind": "ضريبة",
+                "authority": null,
+                "due": null,
+                "every": null,
+                "owner_id": null,
+                "source": null,
+                "written": "مطلوب إجراء",
+                "proofs": 0,
+                "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+                "state": "unknown",
+                "deadline": null,
+                "days": null,
+                "why": "لا موعدَ له ولا دليل",
+                "notes": [],
+                "claim": null,
+                "owner_hidden": false
+            },
+            {
+                "state_label": "ملتزم",
+                "owner": null,
+                "module": "compliance",
+                "id": "c25f3b1c-e5e6-4845-b641-f2ff84a81806",
+                "title": "أ رخصةٌ سارية",
+                "kind": "ضريبة",
+                "authority": null,
+                "due": "2027-12-31",
+                "every": null,
+                "owner_id": null,
+                "source": null,
+                "written": "ملتزم",
+                "proofs": 1,
+                "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+                "state": "ok",
+                "deadline": "2027-12-31",
+                "days": 296,
+                "why": "دليلُه سارٍ حتى 2028-12-31",
+                "notes": [],
+                "claim": null,
+                "owner_hidden": false
+            },
+            {
+                "state_label": "خارج المتابعة",
+                "owner": null,
+                "module": "compliance",
+                "id": "86f711d9-c6c4-419e-bf0a-7d34ff0a9a23",
+                "title": "ج معفاة",
+                "kind": "ضريبة",
+                "authority": null,
+                "due": "2027-03-01",
+                "every": null,
+                "owner_id": null,
+                "source": null,
+                "written": "معفى",
+                "proofs": 0,
+                "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+                "claim": "مكتوبٌ «معفى» بلا دليلٍ يثبته",
+                "state": "closed",
+                "deadline": null,
+                "days": null,
+                "why": "كُتب «معفى»",
+                "notes": [],
+                "owner_hidden": false
+            }
+        ],
+        "count": 6,
+        "page": 1,
+        "pages": 1,
+        "risks": [
+            {
+                "owner": null,
+                "module": "issues",
+                "id": "7e2b6bdf-d4a5-407d-9e40-4f1a5eaed461",
+                "title": "تسرّب بيانات",
+                "score": 9,
+                "score_hidden": false,
+                "band": "عالية",
+                "tone": "wn",
+                "likelihood": "مرجّح",
+                "severity": "عالية",
+                "amount": null,
+                "currency": null,
+                "amount_why": "غير معروف",
+                "basis": null,
+                "controls": null,
+                "owner_id": null,
+                "owner_hidden": false,
+                "review_on": null,
+                "closed": false,
+                "needs": "لا موعدَ لمراجعته",
+                "late": false,
+                "hidden_note": null
+            },
+            {
+                "owner": "شخص wRVl",
+                "module": "issues",
+                "id": "f1bfbfdc-9b51-444a-8b39-4a961b23ad31",
+                "title": "توقّفُ المورّد",
+                "score": 9,
+                "score_hidden": false,
+                "band": "عالية",
+                "tone": "wn",
+                "likelihood": "مرجّح",
+                "severity": "عالية",
+                "amount": "1200.500",
+                "currency": "د.ك",
+                "amount_why": null,
+                "basis": null,
+                "controls": null,
+                "owner_id": "7d19b8d8-604b-4a17-8b04-6aad13be8cf8",
+                "owner_hidden": false,
+                "review_on": null,
+                "closed": false,
+                "needs": "لا موعدَ لمراجعته",
+                "late": false,
+                "hidden_note": null
+            }
+        ],
+        "risks_count": 2,
+        "closed_unproven": [
+            {
+                "id": "08a1b83e-019a-4132-bf70-af63f73b5c8a",
+                "title": "أُغلق بلا دليل"
+            }
+        ],
+        "closed_unproven_count": 1,
+        "exposure": {
+            "known": {
+                "د.ك": "1200.500"
+            },
+            "unknown": 1,
+            "note": null
+        },
+        "procedures": [
+            {
+                "owner": null,
+                "id": "6af5a185-76af-4ae5-b5ca-188de907ed8f",
+                "title": "إجراءُ الاستلام",
+                "owner_id": null,
+                "owner_hidden": false,
+                "version": null,
+                "approved_on": null,
+                "waiting": false,
+                "draft": false,
+                "review": null,
+                "review_late": false,
+                "claimed": false,
+                "ack": false
+            },
+            {
+                "owner": "شخص wRVl",
+                "id": "5dbe529b-1baa-407f-ad00-28188d7e5710",
+                "title": "إجراءُ الصرف",
+                "owner_id": "7d19b8d8-604b-4a17-8b04-6aad13be8cf8",
+                "owner_hidden": false,
+                "version": 1,
+                "approved_on": "2027-03-10",
+                "waiting": true,
+                "draft": false,
+                "review": "2027-01-01",
+                "review_late": true,
+                "claimed": false,
+                "ack": false
+            }
+        ],
+        "procedures_count": 2,
+        "followup": {
+            "task": null,
+            "taken": false,
+            "proposed": false,
+            "can_decide": true,
+            "draft": {
+                "title": "التزاماتٌ ومخاطرُ تحتاج عملاً في شركةُ الواحة",
+                "due": "2027-03-13",
+                "body": "- التزاماتٌ متأخّرة: 1\n\nالتفاصيلُ في شاشة الامتثال. المتأخّرُ يُجدَّد ثم يُسند دليلُه بتاريخ سريانه."
+            },
+            "assignees": [
+                {
+                    "id": "799e4100-1ea9-4d81-a929-c73502b80c7a",
+                    "name": "المالك"
+                },
+                {
+                    "id": "d1a3b6d5-50f3-4036-8bb4-6ffea5c18be6",
+                    "name": "شخص cAfe"
+                },
+                {
+                    "id": "7d19b8d8-604b-4a17-8b04-6aad13be8cf8",
+                    "name": "شخص wRVl"
+                },
+                {
+                    "id": "aadefa2b-0b4f-47d2-96a1-3e37e9560a3c",
+                    "name": "مشاهد"
+                },
+                {
+                    "id": "2335aecb-acdb-4c75-b84f-10531f0a8412",
+                    "name": "موظفة"
+                }
+            ]
+        }
+    },
+    "request_id": "bd7b0b98-6d72-433e-8930-192d0eab884e"
+}

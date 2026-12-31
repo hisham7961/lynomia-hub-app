@@ -5332,4 +5332,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String planNowValue(String v) {
     return 'Now: $v';
   }
+
+  @override
+  String get dutyOwnerHidden => 'Owner: hidden from you';
+
+  @override
+  String get dutyOwnerNone => 'No owner';
+
+  @override
+  String get dutyTabProcedures => 'Procedures';
+
+  @override
+  String get dutyWebCalendar =>
+      'Writing and approving procedures, and the calendar, are in Hub on the web.';
+
+  @override
+  String get dutyWeekUnsure =>
+      'Nothing you can see is late, but some dates are hidden from you and may be late.';
+
+  @override
+  String dutyAskOther(String act) {
+    return 'Needed from whoever is allowed: $act';
+  }
+
+  @override
+  String get riskUnproven => 'Closed without standing evidence';
+
+  @override
+  String get riskUnprovenNote =>
+      'Nothing proves they are gone. Attach evidence or reopen them.';
+
+  @override
+  String get riskScoreHidden => 'Score hidden from you';
+
+  @override
+  String get riskClosed => 'Closed risk';
+
+  @override
+  String shownOf(int n, int total) {
+    return 'Showing $n of $total.';
+  }
+
+  @override
+  String get procNone => 'No written procedures for this company.';
+
+  @override
+  String procApproved(String day) {
+    return 'Approved $day';
+  }
+
+  @override
+  String get procWaiting => 'A version awaits approval';
+
+  @override
+  String get procDraft => 'Unsent draft';
+
+  @override
+  String get procAck => 'Staff confirm reading it';
+
+  @override
+  String get procUnapproved => 'No approved version';
+
+  @override
+  String get procClaimed => 'Marked in force, but no version was approved.';
+
+  @override
+  String get proofLink => 'Link a record as evidence';
+
+  @override
+  String get proofLinkFrom => 'From which records';
+
+  @override
+  String get proofLinkMissing => 'Choose the record first';
+
+  @override
+  String get proofLinkDates =>
+      'A record is judged by its own date. Enter a date here only if it has none.';
+
+  @override
+  String get proofSeen => 'Its date';
+
+  @override
+  String get proofLinkSend => 'Link record';
+
+  @override
+  String get proofLinked => 'Record linked as evidence';
+
+  @override
+  String get proofOpenFile => 'Open file';
+
+  @override
+  String get proofWithdraw => 'Withdraw evidence';
+
+  @override
+  String get proofWithdrawFile =>
+      'The file stays attached to the record but no longer counts as evidence.';
+
+  @override
+  String get proofWithdrawBody =>
+      'The linked record stays as it is but no longer counts as evidence.';
+
+  @override
+  String get proofWithdrawn => 'Evidence withdrawn';
+
+  @override
+  String get contDepHidden => 'Recovery time hidden from you';
+
+  @override
+  String get payBankMasked =>
+      'This document’s account is hidden from you. If it has one, the payment goes to it unless you choose another.';
+
+  @override
+  String get payBankMaybe => 'Document’s account, if any';
 }

@@ -1,0 +1,63 @@
+{
+    "data": {
+        "module": "compliance",
+        "id": "48439f35-bd2d-47a7-8849-5c559ac6b831",
+        "duty": {
+            "state_label": "لا نعرف",
+            "owner": null,
+            "module": "compliance",
+            "id": "48439f35-bd2d-47a7-8849-5c559ac6b831",
+            "title": "رخصةُ المتجر",
+            "kind": "ضريبة",
+            "authority": null,
+            "due": "2027-12-31",
+            "every": null,
+            "owner_id": null,
+            "source": null,
+            "written": "مطلوب إجراء",
+            "proofs": 1,
+            "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+            "state": "unknown",
+            "deadline": "2027-12-31",
+            "days": 296,
+            "why": "دليلُه مؤرَّخٌ قبل وقت هذا الموعد وبلا تاريخ انتهاء، فلا نعرف هل يغطّيه",
+            "notes": [],
+            "claim": null,
+            "owner_hidden": false
+        },
+        "risk": null,
+        "evidence": [
+            {
+                "id": "d447c204-5f56-4abd-b06c-ef5a8db8ec04",
+                "kind": "record",
+                "label": "الملفات والمستندات: شهادةُ الدفاع المدني",
+                "statement": null,
+                "dated": "2027-02-01",
+                "added": "2027-03-10",
+                "valid_until": null,
+                "stale": null,
+                "can_withdraw": true,
+                "attachment": null,
+                "record": {
+                    "module": "files",
+                    "id": "3a01fa67-994a-45a3-8ba7-1187a367dfa4"
+                }
+            }
+        ],
+        "evidence_withheld": false,
+        "can_attach": true,
+        "can_move_due": true,
+        "linkable": [
+            {
+                "key": "files",
+                "label": "الملفات والمستندات"
+            },
+            {
+                "key": "contracts",
+                "label": "العقود والالتزامات"
+            }
+        ],
+        "upload_max_bytes": 2097152
+    },
+    "request_id": "abcdc776-e096-4a91-9653-f2d1a22d2153"
+}

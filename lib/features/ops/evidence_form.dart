@@ -18,6 +18,7 @@ import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../files/file_source.dart';
+import '../records/ref_picker.dart';
 import 'company_parts.dart';
 
 class EvidenceForm extends StatefulWidget {
@@ -61,7 +62,13 @@ class _EvidenceFormState extends State<EvidenceForm> {
       ..remove(field == 'valid_until' ? 'issued_at' : field);
   });
 
-  Future<void> _pick(FileOrigin from) async {
+  /// سقف الخادم إن قاله، ودونه ما تحتمله الذاكرة.
+  int _cap(J d) => switch (d.i('upload_max_bytes')) {
+    > 0 && < _most && final n => n,
+    _ => _most,
+  };
+
+  Future<void> _pick(FileOrigin from, int cap) async {
     final l = context.l;
     final PickedFile? file;
     try {
@@ -74,7 +81,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
     if (file == null) return;
     final size = await file.data.length();
     if (!mounted) return;
-    if (size > _most) {
+    if (size > cap) {
       setState(() => _errors = {..._errors, 'file': l.proofTooBig});
       return;
     }
@@ -193,7 +200,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
         style: context.text.headlineSmall,
       ),
       SectionHead(l.proofFile),
-      _file == null ? _sources(context) : _chosen(context, _file!),
+      _file == null ? _sources(context, _cap(d)) : _chosen(context, _file!),
       FieldError(_errors['file']),
       const SizedBox(height: Gap.xl),
       DayField(
@@ -246,7 +253,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
     ];
   }
 
-  Widget _sources(BuildContext context) {
+  Widget _sources(BuildContext context, int cap) {
     final l = context.l;
     return Panel.rows([
       for (final (icon, label, from) in [
@@ -254,7 +261,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
         (LynIcons.image, l.filesGallery, FileOrigin.gallery),
         (LynIcons.folder, l.filesDocument, FileOrigin.document),
       ])
-        LynRow(icon: icon, title: label, onTap: () => _pick(from)),
+        LynRow(icon: icon, title: label, onTap: () => _pick(from, cap)),
     ]);
   }
 
@@ -273,4 +280,160 @@ class _EvidenceFormState extends State<EvidenceForm> {
       ],
     ),
   );
+}
+
+/// سجل في النظام يُسند دليلاً بدل ملف. ويُحكم عليه بتاريخه المسجل، فلا يُكتب
+/// هنا إلا لما لا تاريخ له.
+class EvidenceLinkForm extends StatefulWidget {
+  const EvidenceLinkForm({super.key, required this.module, required this.id});
+
+  final String module, id;
+
+  @override
+  State<EvidenceLinkForm> createState() => _EvidenceLinkFormState();
+}
+
+class _EvidenceLinkFormState extends State<EvidenceLinkForm> {
+  final _page = GlobalKey<WritingPageState>();
+  String _from = '';
+  RefItem? _record;
+  DateTime? _seen, _until;
+  Map<String, String> _errors = const {};
+  bool _dirty = false, _saving = false;
+
+  void _set(String field, VoidCallback change) => setState(() {
+    change();
+    _dirty = true;
+    _errors = {..._errors}..remove(field);
+  });
+
+  Future<void> _pick(J source) async {
+    final key = source.str('key');
+    final modules = context.hub.modules;
+    final picked = await pickRef(
+      context,
+      ref: key,
+      title: source.str('label'),
+      load: (q) async {
+        final schema =
+            (modules.lastSchema ?? await modules.schema()).modules[key];
+        final page = await modules.list(key, q: q);
+        return [
+          for (final r in page.items)
+            (id: r.id, name: schema == null ? r.id : r.display(schema)),
+        ];
+      },
+    );
+    if (picked == null || !mounted) return;
+    _set('link', () {
+      _from = key;
+      _record = picked;
+    });
+  }
+
+  void _wrong(Map<String, String> errors) {
+    setState(() => _errors = errors);
+    lynToast(context, errors.values.first, error: true);
+  }
+
+  Future<void> _save(J d) async {
+    if (_saving) return;
+    final l = context.l;
+    final record = _record;
+    if (record == null) return _wrong({'link': l.proofLinkMissing});
+    setState(() {
+      _saving = true;
+      _errors = const {};
+    });
+    try {
+      await runWithStepUp(
+        context,
+        () => context.hub.ops.linkEvidence(widget.module, widget.id, {
+          'link': 'm/$_from/${record.id}',
+          if (_seen case final d?) 'seen_on': isoDay(d),
+          if (_until case final d?) 'valid_until': isoDay(d),
+        }),
+      );
+      if (!mounted) return;
+      lynToast(context, l.proofLinked);
+      context.pop();
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      final said = {
+        if (e.code == ApiErrorCode.validationFailed)
+          for (final f in e.fieldErrors.entries)
+            if (f.value.isNotEmpty) f.key: serverText(context, f.value.first),
+      };
+      if (said.isNotEmpty) return _wrong(said);
+      lynToast(context, describeError(context, e), error: true);
+      unawaited(_page.currentState?.reload());
+    } on NetworkException catch (e) {
+      if (mounted) lynToast(context, describeError(context, e), error: true);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => WritingPage(
+    key: _page,
+    title: context.l.proofLink,
+    load: () => context.hub.ops.duty(widget.module, widget.id),
+    allowed: (d) => d.b('can_attach') && d.l('linkable').isNotEmpty,
+    denied: context.l.proofCannot,
+    fields: _fields,
+    action: context.l.proofLinkSend,
+    dirty: _dirty,
+    saving: _saving,
+    onSave: _save,
+  );
+
+  List<Widget> _fields(BuildContext context, J d) {
+    final l = context.l;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final about = d.has('duty') ? d.o('duty') : d.o('risk');
+    return [
+      Text(
+        serverText(context, about.str('title')),
+        style: context.text.headlineSmall,
+      ),
+      SectionHead(l.proofLinkFrom),
+      Panel.rows([
+        for (final m in d.l('linkable'))
+          LynRow(
+            title: m.str('label'),
+            subtitle: _from == m.str('key') ? _record?.name : null,
+            trailing: _from == m.str('key')
+                ? const Icon(LynIcons.check, size: 18)
+                : null,
+            onTap: _saving ? null : () => _pick(m),
+          ),
+      ]),
+      FieldError(_errors['link']),
+      const SizedBox(height: Gap.xl),
+      Text(l.proofLinkDates, style: context.text.bodyMedium),
+      const SizedBox(height: Gap.m),
+      DayField(
+        l.proofSeen,
+        value: _seen,
+        first: DateTime(now.year - 30),
+        last: today,
+        error: _errors['seen_on'],
+        onChanged: (v) => _set('seen_on', () => _seen = v),
+      ),
+      const SizedBox(height: Gap.m),
+      DayField(
+        l.proofUntil,
+        value: _until,
+        first: DateTime(now.year - 30),
+        last: DateTime(now.year + 30),
+        error: _errors['valid_until'],
+        onChanged: (v) => _set('valid_until', () => _until = v),
+      ),
+      for (final e in _errors.entries)
+        if (!const {'link', 'seen_on', 'valid_until'}.contains(e.key))
+          FieldError(e.value),
+    ];
+  }
 }

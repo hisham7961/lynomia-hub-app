@@ -398,7 +398,11 @@ class _PaySheetState extends State<_PaySheet> {
     final l = context.l;
     final left = widget.o.s('remaining');
     final options = [
-      if (_hidden) (_document, l.payBankDocument),
+      if (_hidden)
+        (
+          _document,
+          widget.o.b('bank_hidden') ? l.payBankMaybe : l.payBankDocument,
+        ),
       if (_none case final none?) (none, l.payBankNone),
       for (final b in _banks) (b.str('id'), b.str('name')),
     ];
@@ -473,7 +477,11 @@ class _PaySheetState extends State<_PaySheet> {
                   ),
                   if (_bank == _document) ...[
                     const SizedBox(height: Gap.s),
-                    NoticeBar(l.payBankHidden),
+                    NoticeBar(
+                      widget.o.b('bank_hidden')
+                          ? l.payBankMasked
+                          : l.payBankHidden,
+                    ),
                   ],
                 ],
                 const SizedBox(height: Gap.m),

@@ -1,6 +1,6 @@
 /// الامتثال على الهاتف: ما يحتاج قراراً الآن، والالتزامات بحالها كما يحكم بها
-/// الخادم من الدليل وسريانه والموعد (لا كما كُتبت)، والمخاطر بدرجتها. الرابط
-/// بسجل دليلاً، وسحب الدليل، وإجراءات العمل والتقويم في الويب.
+/// الخادم من الدليل وسريانه والموعد (لا كما كُتبت)، والمخاطر بدرجتها، وإجراءات
+/// العمل بنسخها. وكتابة الإجراءات والتقويم في الويب.
 library;
 
 import 'dart:async';
@@ -16,6 +16,7 @@ import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../files/file_opener.dart';
 import 'company_parts.dart';
 
 const kDuty = '⚖';
@@ -94,6 +95,14 @@ class Verdict extends StatelessWidget {
   );
 }
 
+/// المسؤول باسمه. وما حُجب يُقال محجوباً، ولا يُقال «بلا مسؤول» إلا إن قاله الخادم.
+String _owner(BuildContext context, J x) {
+  final l = context.l;
+  if (x.s('owner') case final who?) return l.dutyOwner(who);
+  if (!x.m.containsKey('owner_hidden')) return '';
+  return x.b('owner_hidden') ? l.dutyOwnerHidden : l.dutyOwnerNone;
+}
+
 class ComplianceScreen extends StatefulWidget {
   const ComplianceScreen({super.key, this.initial = const {}});
 
@@ -109,6 +118,11 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
   late String _company = widget.initial['company'] ?? '';
   late String _state = widget.initial['state'] ?? '';
   late String _tab = widget.initial['tab'] ?? 'week';
+
+  /// ما بعد الخمسين الأولى من المخاطر.
+  final List<J> _moreRisks = [];
+  int _riskPage = 1;
+  bool _riskBusy = false;
 
   @override
   Future<J> fetchPage(int page) => context.hub.ops.compliance({
@@ -134,7 +148,12 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
       appBar: AppBar(title: BarTitle(l.dutiesTitle)),
       body: LoadView<J>(
         key: _view,
-        load: loadFirst,
+        load: () async {
+          final d = await loadFirst();
+          _moreRisks.clear();
+          _riskPage = 1;
+          return d;
+        },
         builder: (context, d, reload) {
           final sections = d.strings('sections');
           final tabs = [
@@ -142,6 +161,9 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
               ('week', l.dutyTabWeek),
               ('duties', l.dutyTabAll),
               ('risks', l.dutyTabRisks),
+              // خادم أقدم يعلن القسم ولا يرسل منه شيئاً.
+              if (d.m.containsKey('procedures'))
+                ('procedures', l.dutyTabProcedures),
             ])
               if (sections.contains(k)) (k, label),
           ];
@@ -168,6 +190,7 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
               ...switch (tab) {
                 'duties' => _duties(context, d),
                 'risks' => _risks(context, d),
+                'procedures' => _procedures(context, d),
                 _ => _week(context, d, company, plans, reload),
               },
               if (sections.contains('plans')) ...[
@@ -187,7 +210,12 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
               if (sections.contains('procedures') ||
                   sections.contains('calendar')) ...[
                 const SizedBox(height: Gap.l),
-                Text(l.dutyWebOnly, style: context.text.bodySmall),
+                Text(
+                  d.m.containsKey('procedures')
+                      ? l.dutyWebCalendar
+                      : l.dutyWebOnly,
+                  style: context.text.bodySmall,
+                ),
               ],
             ],
           );
@@ -210,7 +238,11 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
     for (final w in d.l('week')) {
       (w.str('kind') == 'many' ? rest : now).add(w);
     }
+    // ما حُجب موعده قد يكون فيه ما تأخر: لا يُقال معه «لا شيء متأخر».
+    final unsure =
+        rest.any((w) => w.b('unsure')) || d.o('counts').i('withheld') > 0;
     final blank =
+        !unsure &&
         d.i('risks_count') == 0 &&
         d.l('states').every((s) => d.o('counts').i(s.str('key')) == 0);
     return [
@@ -218,7 +250,10 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
       if (now.isEmpty)
         Panel(
           child: Text(
-            [l.dutyWeekClear, if (blank) l.dutyWeekBlank].join('\n'),
+            [
+              unsure ? l.dutyWeekUnsure : l.dutyWeekClear,
+              if (blank) l.dutyWeekBlank,
+            ].join('\n'),
             style: context.text.bodyMedium,
           ),
         )
@@ -246,14 +281,18 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
               titleLines: 3,
               subtitle: serverText(
                 context,
-                '${w.str('why')}\n${l.dutyAsk(w.str('act'))}',
+                '${w.str('why')}\n${_asked(context, w)}',
               ),
               subtitleLines: 5,
               onTap: switch (w.str('tab')) {
                 'plans' => () => _open(plans),
-                final t && ('duties' || 'risks') => () => setState(
-                  () => _tab = t,
-                ),
+                // القائمة بمرشح السطر نفسه: ما عُدّ فيه هو ما يُعرض.
+                'duties' when w.m.containsKey('state') => () => _ask(() {
+                  _tab = 'duties';
+                  _state = w.str('state');
+                }),
+                final t && ('duties' || 'risks' || 'procedures') =>
+                  () => setState(() => _tab = t),
                 _ => null,
               },
             ),
@@ -325,12 +364,38 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
 
   List<Widget> _risks(BuildContext context, J d) {
     final l = context.l;
-    final all = d.l('risks');
+    final all = [...d.l('risks'), ..._moreRisks];
     final total = d.i('risks_count');
+    final loose = d.l('closed_unproven');
+    final looseN = d.i('closed_unproven_count');
+    final unproven = [
+      if (loose.isNotEmpty) ...[
+        SectionHead(l.riskUnproven, count: looseN),
+        Text(l.riskUnprovenNote, style: context.text.bodyMedium),
+        const SizedBox(height: Gap.m),
+        Panel.rows([
+          for (final x in loose)
+            LynRow(
+              title: serverText(context, x.str('title')),
+              titleLines: 3,
+              onTap: () => _open('/ops/compliance/issues/${x.str('id')}'),
+            ),
+        ]),
+        if (looseN > loose.length)
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.s),
+            child: Text(
+              l.shownOf(loose.length, looseN),
+              style: context.text.bodySmall,
+            ),
+          ),
+      ],
+    ];
     if (all.isEmpty) {
       return [
         const SizedBox(height: Gap.l),
         Panel(child: Text(l.riskNone, style: context.text.bodyMedium)),
+        ...unproven,
       ];
     }
     return [
@@ -347,8 +412,120 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
       if (total > all.length) ...[
         const SizedBox(height: Gap.s),
         Text(l.riskShown(all.length, total), style: context.text.bodySmall),
+        // الصفحات جاءت مع ما أُغلق بلا دليل: خادم أقدم لا يعرفها.
+        if (d.m.containsKey('closed_unproven_count'))
+          TextButton(
+            onPressed: () => _nextRisks(d.str('company')),
+            child: Text(l.loadMore),
+          ),
       ],
+      ...unproven,
     ];
+  }
+
+  Future<void> _nextRisks(String company) async {
+    if (_riskBusy) return;
+    _riskBusy = true;
+    await lynRun(context, () async {
+      final next = await context.hub.ops.risks(company, _riskPage + 1);
+      if (!mounted) return;
+      setState(() {
+        _riskPage++;
+        _moreRisks.addAll(next.items);
+      });
+    });
+    _riskBusy = false;
+  }
+
+  // ── إجراءات العمل ──
+
+  List<Widget> _procedures(BuildContext context, J d) {
+    final l = context.l;
+    final all = d.l('procedures');
+    final total = d.i('procedures_count');
+    return [
+      const SizedBox(height: Gap.l),
+      if (all.isEmpty)
+        Panel(child: Text(l.procNone, style: context.text.bodyMedium))
+      else
+        Panel.rows([
+          for (final x in all)
+            _ProcedureRow(x, onTap: () => _open('/r/policies/${x.str('id')}')),
+        ]),
+      if (total > all.length)
+        Padding(
+          padding: const EdgeInsets.only(top: Gap.s),
+          child: Text(
+            l.shownOf(all.length, total),
+            style: context.text.bodySmall,
+          ),
+        ),
+    ];
+  }
+}
+
+/// المطلوب لمن يملكه. ومن لا يملكه يُقال له إنه لغيره.
+String _asked(BuildContext context, J w) {
+  final act = w.str('act');
+  if (act.isEmpty) return '';
+  // ما حُجب عن القارئ عمله هو أن يسأل من يراه.
+  return w.m.containsKey('do') && !w.b('do') && !w.b('unsure')
+      ? context.l.dutyAskOther(act)
+      : context.l.dutyAsk(act);
+}
+
+/// إجراء عمل: نسخته النافذة، وما ينتظر، ومراجعته، وما كُتب بلا اعتماد.
+class _ProcedureRow extends StatelessWidget {
+  const _ProcedureRow(this.x, {required this.onTap});
+
+  final J x;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final live = x.has('version');
+    final facts = [
+      if (live && x.has('approved_on'))
+        l.procApproved(dayText(context, x.str('approved_on'))),
+      if (x.b('waiting')) l.procWaiting,
+      if (x.b('draft')) l.procDraft,
+      if (x.b('ack')) l.procAck,
+      _owner(context, x),
+    ];
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: Gap.m),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            NameWithState(
+              x.str('title'),
+              live ? l.planVersion(x.i('version')) : l.procUnapproved,
+              tone: live ? Tone.ok : Tone.neutral,
+            ),
+            if (x.b('claimed'))
+              Text(
+                l.procClaimed,
+                style: context.text.bodyMedium!.copyWith(
+                  color: context.lyn.fg(Tone.warn),
+                ),
+              ),
+            if (x.s('review') case final on?)
+              Text(
+                x.b('review_late')
+                    ? l.riskReviewWas(dayText(context, on))
+                    : l.riskReview(dayText(context, on)),
+                style: context.text.bodyMedium!.copyWith(
+                  color: x.b('review_late') ? context.lyn.fg(Tone.bad) : null,
+                ),
+              ),
+            Text(listed(context, facts), style: context.text.bodySmall),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -396,7 +573,7 @@ class _Decision extends StatelessWidget {
                     style: context.text.bodyMedium,
                   ),
                   Text(
-                    serverText(context, l.dutyAsk(w.str('act'))),
+                    serverText(context, _asked(context, w)),
                     style: context.text.bodyMedium!.copyWith(
                       color: context.lyn.ink,
                     ),
@@ -427,12 +604,11 @@ class _DutyRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l;
     final small = context.text.bodySmall;
     final about = listed(context, [
       x.str('kind'),
       x.str('authority'),
-      if (x.s('owner') case final who?) l.dutyOwner(who),
+      _owner(context, x),
     ]);
     final when = _dutyWhen(context, x);
     return InkWell(
@@ -505,12 +681,13 @@ class _Exposure extends StatelessWidget {
               '${money('${e.value}')} ${e.key}',
               style: context.text.headlineSmall,
             ),
-          if (dark > 0 || known.length > 1) ...[
+          if (dark > 0 || known.length > 1 || x.has('note')) ...[
             const SizedBox(height: Gap.xs),
             Text(
               [
                 if (known.length > 1) l.riskApart,
                 if (dark > 0) l.riskNoAmount(dark),
+                if (x.s('note') case final note?) serverText(context, '$note.'),
               ].join(' '),
               style: context.text.bodySmall,
             ),
@@ -523,6 +700,8 @@ class _Exposure extends StatelessWidget {
 
 String _score(BuildContext context, J x) => x.has('score')
     ? context.l.riskScore(x.i('score'), x.str('band'))
+    : x.b('score_hidden')
+    ? context.l.riskScoreHidden
     : context.l.riskUnscored;
 
 /// المبلغ ومن أين جاء، أو لماذا لا يُعرف كما قاله الخادم.
@@ -552,10 +731,7 @@ class _RiskRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final tone = _named(x.str('tone'));
-    final when = listed(context, [
-      _review(context, x),
-      if (x.s('owner') case final who?) l.dutyOwner(who),
-    ]);
+    final when = listed(context, [_review(context, x), _owner(context, x)]);
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -580,6 +756,8 @@ class _RiskRow extends StatelessWidget {
                   color: context.lyn.ink,
                 ),
               ),
+            if (x.s('hidden_note') case final note?)
+              Text(serverText(context, note), style: context.text.bodyMedium),
             Text(_amount(context, x), style: context.text.bodyMedium),
             if (x.s('controls') case final text?)
               Text(
@@ -618,15 +796,32 @@ class DutyScreen extends StatelessWidget {
           final add = d.b('can_attach')
               ? Padding(
                   padding: const EdgeInsets.only(top: Gap.l),
-                  child: FilledButton.icon(
-                    onPressed: () async {
-                      await context.push(
-                        '/ops/compliance/$module/$id/evidence',
-                      );
-                      if (context.mounted) await reload();
-                    },
-                    icon: const Icon(LynIcons.paperclip, size: 18),
-                    label: Text(l.proofAdd),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      FilledButton.icon(
+                        onPressed: () async {
+                          await context.push(
+                            '/ops/compliance/$module/$id/evidence',
+                          );
+                          if (context.mounted) await reload();
+                        },
+                        icon: const Icon(LynIcons.paperclip, size: 18),
+                        label: Text(l.proofAdd),
+                      ),
+                      if (d.l('linkable').isNotEmpty) ...[
+                        const SizedBox(height: Gap.s),
+                        OutlinedButton(
+                          onPressed: () async {
+                            await context.push(
+                              '/ops/compliance/$module/$id/link',
+                            );
+                            if (context.mounted) await reload();
+                          },
+                          child: Text(l.proofLink),
+                        ),
+                      ],
+                    ],
                   ),
                 )
               : null;
@@ -651,7 +846,9 @@ class DutyScreen extends StatelessWidget {
                         risk.str('likelihood'),
                         risk.str('severity'),
                       ),
+                    if (risk.b('closed')) l.riskClosed,
                     risk.s('needs'),
+                    risk.s('hidden_note'),
                   ],
                   when: _review(context, risk),
                 ),
@@ -661,7 +858,7 @@ class DutyScreen extends StatelessWidget {
               ],
               if (!settled) ?add,
               SectionHead(l.proofHead),
-              ..._proofs(context, d),
+              ..._proofs(context, d, reload),
               if (settled) ?add,
               if (duty.has('id'))
                 ..._dutyFacts(context, duty)
@@ -672,7 +869,7 @@ class DutyScreen extends StatelessWidget {
                 onPressed: () => context.push('/r/$module/$id'),
                 child: Text(l.proofOpenRecord),
               ),
-              if (d.b('can_attach')) ...[
+              if (d.b('can_attach') && !d.m.containsKey('linkable')) ...[
                 const SizedBox(height: Gap.l),
                 Text(l.proofWeb, style: context.text.bodySmall),
               ],
@@ -683,7 +880,11 @@ class DutyScreen extends StatelessWidget {
     );
   }
 
-  List<Widget> _proofs(BuildContext context, J d) {
+  List<Widget> _proofs(
+    BuildContext context,
+    J d,
+    Future<void> Function() reload,
+  ) {
     final l = context.l;
     final all = d.l('evidence');
     return [
@@ -697,11 +898,41 @@ class DutyScreen extends StatelessWidget {
       for (final e in all)
         Padding(
           padding: const EdgeInsets.only(bottom: Gap.m),
-          child: _Proof(e),
+          child: _Proof(
+            e,
+            withdraw: e.b('can_withdraw')
+                ? () => _withdraw(context, e, reload)
+                : null,
+          ),
         ),
       if (d.b('evidence_withheld'))
         Text(l.proofWithheld, style: context.text.bodyMedium),
     ];
+  }
+
+  /// يبقى الملف في مرفقات السجل، ويسقط كونه دليلاً.
+  Future<void> _withdraw(
+    BuildContext context,
+    J e,
+    Future<void> Function() reload,
+  ) async {
+    final l = context.l;
+    final sure = await lynConfirm(
+      context,
+      title: l.proofWithdraw,
+      body: e.has('attachment') ? l.proofWithdrawFile : l.proofWithdrawBody,
+      action: l.proofWithdraw,
+      cancel: l.actionCancel,
+      danger: true,
+    );
+    if (!sure || !context.mounted) return;
+    await lynRun(
+      context,
+      () => context.hub.ops.withdrawEvidence(module, id, e.str('id')),
+      done: l.proofWithdrawn,
+    );
+    // رُفض أو تم: الحال كما هي الآن عند الخادم.
+    if (context.mounted) await reload();
   }
 
   List<Widget> _dutyFacts(BuildContext context, J x) {
@@ -710,6 +941,7 @@ class DutyScreen extends StatelessWidget {
       x.str('kind'),
       x.str('authority'),
       if (x.s('source') case final from?) l.dutySource(from),
+      _owner(context, x),
     ]);
     return [
       if (about.isNotEmpty || x.strings('notes').isNotEmpty) ...[
@@ -730,6 +962,8 @@ class DutyScreen extends StatelessWidget {
     return [
       SectionHead(l.recordAbout),
       Text(_amount(context, x), style: context.text.bodyLarge),
+      if (_owner(context, x) case final who when who.isNotEmpty)
+        Text(who, style: context.text.bodyMedium),
       if (x.s('controls') case final text?) ...[
         const SizedBox(height: Gap.m),
         Text(
@@ -743,15 +977,26 @@ class DutyScreen extends StatelessWidget {
 
 /// دليل: ملفه، وما كُتب معه، وتاريخه وسريانه. وما سقط يقول سببه.
 class _Proof extends StatelessWidget {
-  const _Proof(this.e);
+  const _Proof(this.e, {this.withdraw});
 
   final J e;
+  final VoidCallback? withdraw;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
     final c = context.lyn;
     final stale = e.s('stale');
+    final file = e.o('attachment'), record = e.o('record');
+    final open = file.o('can').b('download')
+        ? () => openBytes(
+            context,
+            name: file.str('original_name'),
+            load: () => context.hub.files.download(file.str('id')),
+          )
+        : record.has('id')
+        ? () => context.push('/r/${record.str('module')}/${record.str('id')}')
+        : null;
     return Paper(
       hue: stale == null ? Hue.teal : Hue.coral,
       child: Column(
@@ -782,6 +1027,21 @@ class _Proof extends StatelessWidget {
             Text(
               serverText(context, stale),
               style: context.text.bodyMedium!.copyWith(color: c.fg(Tone.bad)),
+            ),
+          if (open != null || withdraw != null)
+            Wrap(
+              spacing: Gap.s,
+              children: [
+                if (open != null)
+                  TextButton(
+                    onPressed: open,
+                    child: Text(
+                      record.has('id') ? l.proofOpenRecord : l.proofOpenFile,
+                    ),
+                  ),
+                if (withdraw != null)
+                  TextButton(onPressed: withdraw, child: Text(l.proofWithdraw)),
+              ],
             ),
         ],
       ),
@@ -858,8 +1118,8 @@ class _JudgedPanelState extends State<JudgedPanel> {
             _named(risk.str('tone')),
             risk.has('score')
                 ? l.riskNow(_score(context, risk))
-                : l.riskUnscored,
-            [risk.str('needs')],
+                : _score(context, risk),
+            [risk.str('needs'), risk.str('hidden_note')],
           );
     final why = said.where((s) => s.isNotEmpty);
     return Padding(

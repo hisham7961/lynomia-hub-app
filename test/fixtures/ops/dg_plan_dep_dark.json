@@ -1,0 +1,116 @@
+{
+    "data": {
+        "plan": {
+            "state_label": "تمرّنت في مدّتها",
+            "module": "policies",
+            "id": "be14b4cd-4d94-48e0-bdf8-ed10e02fbbf3",
+            "title": "خطّةُ المتجر",
+            "state": "ok",
+            "version": 1,
+            "covers": "المتجر",
+            "rto_hours": 4,
+            "rpo_hours": 1,
+            "every_days": 90,
+            "deps": [
+                {
+                    "id": "930063a5-49e6-40bb-ab8d-2f816a24268b",
+                    "title": "بوّابةُ الدفع",
+                    "rto_hours": null,
+                    "slower": null
+                }
+            ],
+            "deps_hidden": 0,
+            "slower": null,
+            "due": "2027-06-08",
+            "days": 90,
+            "last": {
+                "id": "a8348ef3-8f6c-4b2a-bf44-bf1702eeb407",
+                "day": "2027-03-10",
+                "kind": "full",
+                "kind_label": "تمرين كامل",
+                "outcome": "partly",
+                "outcome_label": "نجح جزئيّاً",
+                "took_minutes": 400,
+                "in_time": false,
+                "found": "تأخّر المورّد",
+                "version": 1
+            }
+        },
+        "exercises": [
+            {
+                "id": "a8348ef3-8f6c-4b2a-bf44-bf1702eeb407",
+                "day": "2027-03-10",
+                "kind": "full",
+                "kind_label": "تمرين كامل",
+                "outcome": "partly",
+                "outcome_label": "نجح جزئيّاً",
+                "took_minutes": 400,
+                "in_time": false,
+                "found": "تأخّر المورّد",
+                "version": 1
+            }
+        ],
+        "can_record": true,
+        "record_from": "2027-03-10",
+        "can_open_task": true,
+        "kinds": [
+            {
+                "key": "tabletop",
+                "label": "على الطاولة"
+            },
+            {
+                "key": "restore",
+                "label": "استعادة جزئية"
+            },
+            {
+                "key": "full",
+                "label": "تمرين كامل"
+            }
+        ],
+        "outcomes": [
+            {
+                "key": "passed",
+                "label": "نجح"
+            },
+            {
+                "key": "partly",
+                "label": "نجح جزئيّاً"
+            },
+            {
+                "key": "failed",
+                "label": "لم ينجح"
+            }
+        ],
+        "assignees": [
+            {
+                "id": "799e4100-1ea9-4d81-a929-c73502b80c7a",
+                "name": "المالك"
+            },
+            {
+                "id": "e715d676-fd57-487e-ba7a-437c05204c42",
+                "name": "شخص GXDK"
+            },
+            {
+                "id": "750bc2f8-a1db-4aac-b4f7-77801cb04db3",
+                "name": "شخص WESb"
+            },
+            {
+                "id": "d1a3b6d5-50f3-4036-8bb4-6ffea5c18be6",
+                "name": "شخص cAfe"
+            },
+            {
+                "id": "7d19b8d8-604b-4a17-8b04-6aad13be8cf8",
+                "name": "شخص wRVl"
+            },
+            {
+                "id": "aadefa2b-0b4f-47d2-96a1-3e37e9560a3c",
+                "name": "مشاهد"
+            },
+            {
+                "id": "2335aecb-acdb-4c75-b84f-10531f0a8412",
+                "name": "موظفة"
+            }
+        ]
+    },
+    "request_id": "43d0ba82-1b88-4432-bd8d-152956c83a26"
+}

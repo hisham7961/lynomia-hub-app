@@ -17,16 +17,20 @@ Future<RefItem?> pickRef(
   BuildContext context, {
   required String ref,
   required String title,
+  Future<List<RefItem>> Function(String q)? load,
 }) => showModalBottomSheet<RefItem>(
   context: context,
   isScrollControlled: true,
-  builder: (_) => _RefSheet(ref: ref, title: title),
+  builder: (_) => _RefSheet(ref: ref, title: title, load: load),
 );
 
 class _RefSheet extends StatefulWidget {
-  const _RefSheet({required this.ref, required this.title});
+  const _RefSheet({required this.ref, required this.title, this.load});
 
   final String ref, title;
+
+  /// غير خيارات الحقول: سجلات وحدة يقرؤها المستخدم.
+  final Future<List<RefItem>> Function(String q)? load;
 
   @override
   State<_RefSheet> createState() => _RefSheetState();
@@ -60,7 +64,9 @@ class _RefSheetState extends State<_RefSheet> {
   Future<void> _search() async {
     final gen = ++_gen;
     try {
-      final items = await context.hub.modules.options(widget.ref, _q);
+      final items =
+          await (widget.load?.call(_q) ??
+              context.hub.modules.options(widget.ref, _q));
       if (mounted && gen == _gen) {
         setState(() {
           _items = items;

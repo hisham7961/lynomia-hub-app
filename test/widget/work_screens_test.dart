@@ -445,6 +445,33 @@ void main() {
         expect(body['amount'], '74.500');
       });
 
+      testWidgets(
+        'حساب محجوب: لا يُقال إن على المستند حساباً، ولا «بلا حساب»',
+        (tester) async {
+          final masked = fxData('pay_own')
+            ..['bank_hidden'] = true
+            ..['document_bank_unlisted'] = true
+            ..['default_bank_id'] = null
+            ..['no_bank_id'] = null;
+          final h = await _record(
+            tester,
+            'fin',
+            {'title': 'فاتورة', 'status': 'مرسلة'},
+            (t) => t
+              ..onData('GET fin/x1/pay-options', masked)
+              ..on('POST fin/x1/pay', (_) => fx('pay_done_none')),
+          );
+          await _tap(tester, _button('تسجيل دفعة'));
+          expect(hidden, findsNothing);
+          expect(find.textContaining('إن كان له حساب'), findsOneWidget);
+          await _tap(tester, field);
+          expect(find.text(none), findsNothing);
+          expect(find.text(document), findsNothing);
+          await _tap(tester, find.text('حساب المستند إن كان له').last);
+          expect(await pay(tester, h), isNot(contains('bankId')));
+        },
+      );
+
       testWidgets('ومن لم يغيّره دُفع على حساب المستند', (tester) async {
         final h = await open(tester, 'pay_own');
         expect((await pay(tester, h))['bankId'], _banks('pay_own')[own]);

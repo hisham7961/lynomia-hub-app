@@ -1,0 +1,46 @@
+{
+    "data": {
+        "module": "compliance",
+        "id": "4cead8b0-2f3a-48c9-b55e-4d8e792642da",
+        "duty": {
+            "state_label": "لا يظهر لك",
+            "owner": null,
+            "state": "withheld",
+            "claim": null,
+            "why": "موعدُه محجوبٌ عنك",
+            "due": null,
+            "every": null,
+            "deadline": null,
+            "days": null,
+            "notes": [],
+            "module": "compliance",
+            "id": "4cead8b0-2f3a-48c9-b55e-4d8e792642da",
+            "title": "ب رخصةٌ فاتت",
+            "kind": "ضريبة",
+            "authority": null,
+            "owner_id": null,
+            "source": null,
+            "written": "ملتزم",
+            "proofs": 0,
+            "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+            "owner_hidden": false
+        },
+        "risk": null,
+        "evidence": [],
+        "evidence_withheld": false,
+        "can_attach": true,
+        "can_move_due": false,
+        "linkable": [
+            {
+                "key": "files",
+                "label": "الملفات والمستندات"
+            },
+            {
+                "key": "contracts",
+                "label": "العقود والالتزامات"
+            }
+        ],
+        "upload_max_bytes": 2097152
+    },
+    "request_id": "b1b0eacd-d6f3-4e37-abb4-9edd8721f52f"
+}

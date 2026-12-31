@@ -1,0 +1,187 @@
+{
+    "data": {
+        "companies": [
+            {
+                "key": "e70adee0-d090-4d78-9927-d60715f35d18",
+                "label": "شركةُ الواحة"
+            }
+        ],
+        "company": "e70adee0-d090-4d78-9927-d60715f35d18",
+        "sections": [
+            "week",
+            "duties",
+            "risks",
+            "plans",
+            "procedures",
+            "calendar"
+        ],
+        "states": [
+            {
+                "key": "late",
+                "label": "متأخر"
+            },
+            {
+                "key": "soon",
+                "label": "ينتهي قريباً"
+            },
+            {
+                "key": "none",
+                "label": "بلا دليل"
+            },
+            {
+                "key": "unknown",
+                "label": "لا نعرف"
+            },
+            {
+                "key": "withheld",
+                "label": "لا يظهر لك"
+            },
+            {
+                "key": "ok",
+                "label": "ملتزم"
+            },
+            {
+                "key": "closed",
+                "label": "خارج المتابعة"
+            }
+        ],
+        "counts": {
+            "late": 0,
+            "soon": 0,
+            "none": 0,
+            "unknown": 0,
+            "withheld": 2,
+            "ok": 0,
+            "closed": 1
+        },
+        "week": [
+            {
+                "owner": null,
+                "do": false,
+                "kind": "many",
+                "tone": "",
+                "title": "موعدُها محجوبٌ عنك: التزامان",
+                "why": "قد يكون فيها ما تأخّر",
+                "act": "اسأل عنها من يرى مواعيدَها",
+                "day": null,
+                "days": null,
+                "module": null,
+                "id": null,
+                "tab": "duties",
+                "state": "withheld",
+                "unsure": true
+            }
+        ],
+        "items": [
+            {
+                "state_label": "لا يظهر لك",
+                "owner": null,
+                "state": "withheld",
+                "claim": null,
+                "why": "موعدُه محجوبٌ عنك",
+                "due": null,
+                "every": null,
+                "deadline": null,
+                "days": null,
+                "notes": [],
+                "module": "compliance",
+                "id": "3eaf020c-dfea-4687-a943-a63258548ccd",
+                "title": "أ رخصةٌ سارية",
+                "kind": "ضريبة",
+                "authority": null,
+                "owner_id": null,
+                "source": null,
+                "written": "ملتزم",
+                "proofs": 1,
+                "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+                "owner_hidden": false
+            },
+            {
+                "state_label": "لا يظهر لك",
+                "owner": null,
+                "state": "withheld",
+                "claim": null,
+                "why": "موعدُه محجوبٌ عنك",
+                "due": null,
+                "every": null,
+                "deadline": null,
+                "days": null,
+                "notes": [],
+                "module": "compliance",
+                "id": "4cead8b0-2f3a-48c9-b55e-4d8e792642da",
+                "title": "ب رخصةٌ فاتت",
+                "kind": "ضريبة",
+                "authority": null,
+                "owner_id": null,
+                "source": null,
+                "written": "ملتزم",
+                "proofs": 0,
+                "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+                "owner_hidden": false
+            },
+            {
+                "state_label": "خارج المتابعة",
+                "owner": null,
+                "due": null,
+                "every": null,
+                "deadline": null,
+                "days": null,
+                "notes": [],
+                "module": "compliance",
+                "id": "2687e854-821b-4bbb-ad01-19ff78be8b6f",
+                "title": "ج معفاة",
+                "kind": "ضريبة",
+                "authority": null,
+                "owner_id": null,
+                "source": null,
+                "written": "معفى",
+                "proofs": 0,
+                "impact": "غرامة تأخير تتراكم يومياً، وفوائد على المستحق، وقد تُحجب الشهادات الضريبية اللازمة للعطاءات.",
+                "claim": "مكتوبٌ «معفى» بلا دليلٍ يثبته",
+                "state": "closed",
+                "why": "كُتب «معفى»",
+                "owner_hidden": false
+            }
+        ],
+        "count": 3,
+        "page": 1,
+        "pages": 1,
+        "risks": [],
+        "risks_count": 0,
+        "closed_unproven": [],
+        "closed_unproven_count": 0,
+        "exposure": {
+            "known": [],
+            "unknown": 0,
+            "note": null
+        },
+        "procedures": [],
+        "procedures_count": 0,
+        "followup": {
+            "task": null,
+            "taken": false,
+            "proposed": false,
+            "can_decide": true,
+            "draft": null,
+            "assignees": [
+                {
+                    "id": "d89a20d6-3340-41bf-bfc3-890b1a7246e8",
+                    "name": "المالك"
+                },
+                {
+                    "id": "1e6e8350-e22a-41e0-ab23-53acc5c24f71",
+                    "name": "شخص Beaa"
+                },
+                {
+                    "id": "bf1dc35a-e25a-4550-8fd6-ccd59c88a66c",
+                    "name": "مشاهد"
+                },
+                {
+                    "id": "0a14e5d5-5a70-424e-b09d-47a7bb99e43e",
+                    "name": "موظفة"
+                }
+            ]
+        }
+    },
+    "request_id": "0ab5018a-88b5-4745-bf86-7abba6ca0455"
+}

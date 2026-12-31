@@ -2,6 +2,7 @@
 /// ما لا يملكه المستخدم يعود 403 من الخادم؛ `overview.access` يقول ما يُعرض.
 library;
 
+import '../../core/api/api_envelope.dart';
 import '../../core/api/feature_api.dart';
 import '../../core/api/json.dart';
 
@@ -164,6 +165,17 @@ class OpsRepository extends FeatureApi {
       fields: fields,
     ),
   );
+
+  /// المخاطر المفتوحة بعد الخمسين الأولى.
+  Future<ListPage<J>> risks(String company, int page) => api.getList(
+    'ops/compliance/risks',
+    J.new,
+    query: {if (company.isNotEmpty) 'company': company, 'page': '$page'},
+  );
+  Future<J> linkEvidence(String module, String id, Map<String, dynamic> body) =>
+      write('POST', 'ops/compliance/$module/$id/evidence/link', body);
+  Future<J> withdrawEvidence(String module, String id, String evidence) =>
+      write('POST', 'ops/compliance/$module/$id/evidence/$evidence/withdraw');
 
   Future<J> continuity(String company) =>
       read('ops/continuity', {'company': company});

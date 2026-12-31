@@ -5329,4 +5329,116 @@ class AppLocalizationsAr extends AppLocalizations {
   String planNowValue(String v) {
     return 'صار: $v';
   }
+
+  @override
+  String get dutyOwnerHidden => 'المسؤول: لا يظهر لك';
+
+  @override
+  String get dutyOwnerNone => 'بلا مسؤول';
+
+  @override
+  String get dutyTabProcedures => 'الإجراءات';
+
+  @override
+  String get dutyWebCalendar =>
+      'كتابة الإجراءات واعتمادها، والتقويم، في Hub على الويب.';
+
+  @override
+  String get dutyWeekUnsure =>
+      'لا متأخر فيما يظهر لك، وبعض المواعيد محجوب عنك فقد يكون فيه ما تأخر.';
+
+  @override
+  String dutyAskOther(String act) {
+    return 'المطلوب ممن يملكه: $act';
+  }
+
+  @override
+  String get riskUnproven => 'أُغلقت بلا دليل قائم';
+
+  @override
+  String get riskUnprovenNote =>
+      'لا يثبت شيء أنها زالت. أسند دليلها أو أعد فتحها.';
+
+  @override
+  String get riskScoreHidden => 'درجته لا تظهر لك';
+
+  @override
+  String get riskClosed => 'خطر مغلق';
+
+  @override
+  String shownOf(int n, int total) {
+    return 'يظهر $n من $total.';
+  }
+
+  @override
+  String get procNone => 'لا إجراءات عمل مكتوبة لهذه الشركة.';
+
+  @override
+  String procApproved(String day) {
+    return 'اعتُمدت $day';
+  }
+
+  @override
+  String get procWaiting => 'نسخة تنتظر الاعتماد';
+
+  @override
+  String get procDraft => 'مسودة لم تُرسل';
+
+  @override
+  String get procAck => 'يُقر الموظفون بقراءته';
+
+  @override
+  String get procUnapproved => 'بلا نسخة معتمدة';
+
+  @override
+  String get procClaimed => 'مكتوب «سارية» ولم تُعتمد له نسخة.';
+
+  @override
+  String get proofLink => 'اربط سجلاً دليلاً';
+
+  @override
+  String get proofLinkFrom => 'من أي سجلات';
+
+  @override
+  String get proofLinkMissing => 'اختر السجل أولاً';
+
+  @override
+  String get proofLinkDates =>
+      'السجل يُحكم عليه بتاريخه المسجل. اكتب التاريخ هنا إن لم يكن له تاريخ.';
+
+  @override
+  String get proofSeen => 'تاريخه';
+
+  @override
+  String get proofLinkSend => 'اربط السجل';
+
+  @override
+  String get proofLinked => 'رُبط السجل دليلاً';
+
+  @override
+  String get proofOpenFile => 'افتح الملف';
+
+  @override
+  String get proofWithdraw => 'اسحب الدليل';
+
+  @override
+  String get proofWithdrawFile =>
+      'يبقى الملف في مرفقات السجل، ولا يُحتسب دليلاً بعدها.';
+
+  @override
+  String get proofWithdrawBody =>
+      'يبقى السجل المربوط كما هو، ولا يُحتسب دليلاً بعدها.';
+
+  @override
+  String get proofWithdrawn => 'سُحب الدليل';
+
+  @override
+  String get contDepHidden => 'زمن تعافيها لا يظهر لك';
+
+  @override
+  String get payBankMasked =>
+      'حساب المستند محجوب عنك. إن كان له حساب سُجلت الدفعة عليه ما لم تختر غيره.';
+
+  @override
+  String get payBankMaybe => 'حساب المستند إن كان له';
 }

@@ -1,0 +1,63 @@
+{
+    "data": [
+        {
+            "owner": null,
+            "module": "issues",
+            "id": "7e2b6bdf-d4a5-407d-9e40-4f1a5eaed461",
+            "title": "تسرّب بيانات",
+            "score": 9,
+            "score_hidden": false,
+            "band": "عالية",
+            "tone": "wn",
+            "likelihood": "مرجّح",
+            "severity": "عالية",
+            "amount": null,
+            "currency": null,
+            "amount_why": "غير معروف",
+            "basis": null,
+            "controls": null,
+            "owner_id": null,
+            "owner_hidden": false,
+            "review_on": null,
+            "closed": false,
+            "needs": "لا موعدَ لمراجعته",
+            "late": false,
+            "hidden_note": null
+        },
+        {
+            "owner": "شخص wRVl",
+            "module": "issues",
+            "id": "f1bfbfdc-9b51-444a-8b39-4a961b23ad31",
+            "title": "توقّفُ المورّد",
+            "score": 9,
+            "score_hidden": false,
+            "band": "عالية",
+            "tone": "wn",
+            "likelihood": "مرجّح",
+            "severity": "عالية",
+            "amount": "1200.500",
+            "currency": "د.ك",
+            "amount_why": null,
+            "basis": null,
+            "controls": null,
+            "owner_id": "7d19b8d8-604b-4a17-8b04-6aad13be8cf8",
+            "owner_hidden": false,
+            "review_on": null,
+            "closed": false,
+            "needs": "لا موعدَ لمراجعته",
+            "late": false,
+            "hidden_note": null
+        }
+    ],
+    "total": 2,
+    "page": 1,
+    "last_page": 1,
+    "meta": {
+        "page": 1,
+        "per": 50,
+        "total": 2,
+        "last_page": 1,
+        "has_more": false
+    },
+    "request_id": "7b079be2-c0e6-492c-91a4-46b93a607867"
+}

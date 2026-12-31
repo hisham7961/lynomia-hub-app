@@ -500,6 +500,13 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
                 id: state.pathParameters['id']!,
               ),
             ),
+            GoRoute(
+              path: 'link',
+              builder: (context, state) => EvidenceLinkForm(
+                module: state.pathParameters['module']!,
+                id: state.pathParameters['id']!,
+              ),
+            ),
           ],
         ),
       ],

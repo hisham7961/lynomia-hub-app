@@ -330,13 +330,20 @@ List<Widget> _deps(BuildContext context, J p) {
                       value: x.n('rto_hours'),
                       max: max,
                       mark: p.has('rto_hours') ? rto : null,
-                      color: x.b('slower') ? c.bad : c.ok,
+                      // زمن محجوب لا يُحكم به: لا أخضر ولا أحمر.
+                      color: x.b('slower')
+                          ? c.bad
+                          : x.has('slower')
+                          ? c.ok
+                          : c.ink3,
                     ),
                     const SizedBox(height: Gap.xs),
                   ],
                   Text(
                     x.has('rto_hours')
                         ? l.contRtoIs(l.hoursN(x.i('rto_hours')))
+                        : x.m.containsKey('slower') && !x.has('slower')
+                        ? l.contDepHidden
                         : l.contDepNoTime,
                     style: context.text.bodySmall,
                   ),
@@ -555,7 +562,11 @@ class _ExerciseFormState extends State<ExerciseForm> {
         l.exDay,
         value: _day,
         clearable: false,
-        first: DateTime(today.year - 10),
+        // قبل أول اعتماد لا يُقبل تمرين.
+        first: switch (d.at('record_from')) {
+          final from? when !from.isAfter(today) => from,
+          _ => DateTime(today.year - 10),
+        },
         last: today,
         error: _errors['day'],
         onChanged: (v) => _set('day', () => _day = v ?? _day),

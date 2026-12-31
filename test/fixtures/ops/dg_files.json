@@ -1,0 +1,72 @@
+{
+    "data": [
+        {
+            "id": "3a01fa67-994a-45a3-8ba7-1187a367dfa4",
+            "name": "شهادةُ الدفاع المدني",
+            "cat": null,
+            "legal_cat": null,
+            "brand_kind": null,
+            "folder": null,
+            "task_id": null,
+            "company_id": "7dad406a-395a-4dd0-aa0e-6397d75e2432",
+            "project_id": null,
+            "ver": null,
+            "secrecy": null,
+            "link": null,
+            "att_id": null,
+            "issue_date": null,
+            "expiry": null,
+            "issuer": null,
+            "doc_no": null,
+            "doc_status": null,
+            "owner_id": null,
+            "alert": null,
+            "description": null,
+            "tags": null,
+            "custom": null,
+            "version": 1,
+            "archived": false,
+            "created_by": "e48a58ac-c6dc-44fa-b478-d01065da00c3",
+            "updated_by": null,
+            "created_at": "2027-03-10T06:00:00.000000Z",
+            "updated_at": "2027-03-10T06:00:00.000000Z",
+            "deleted_at": null,
+            "audience": "internal",
+            "client_id": null,
+            "legalCat": null,
+            "brandKind": null,
+            "taskId": null,
+            "companyId": "7dad406a-395a-4dd0-aa0e-6397d75e2432",
+            "projectId": null,
+            "clientId": null,
+            "att": null,
+            "issueDate": null,
+            "docNo": null,
+            "docStatus": null,
+            "ownerId": null,
+            "desc": null
+        }
+    ],
+    "total": 1,
+    "page": 1,
+    "last_page": 1,
+    "meta": {
+        "sort": "created_at",
+        "dir": "desc",
+        "trash": false,
+        "filters": {
+            "q": "شهادة"
+        },
+        "page": 1,
+        "per": 25,
+        "total": 1,
+        "last_page": 1,
+        "has_more": false
+    },
+    "request_id": "3accc03c-4625-43fb-b5b2-43f12dba3e07",
+    "refs": {
+        "companyId": {
+            "7dad406a-395a-4dd0-aa0e-6397d75e2432": "شركةُ الواحة"
+        }
+    }
+}

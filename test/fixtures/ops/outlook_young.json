@@ -1,0 +1,332 @@
+{
+    "data": {
+        "companies": [
+            {
+                "key": "e1f171a5-b644-4c9d-bcba-2e707bb4f793",
+                "label": "شركة ألف"
+            }
+        ],
+        "bases": [
+            {
+                "key": "sales.confirmed",
+                "label": "المبيعات المؤكدة"
+            }
+        ],
+        "cash_trial": null,
+        "followup": {
+            "cash": {
+                "task": null,
+                "taken": false,
+                "proposed": false,
+                "can_decide": false,
+                "draft": null,
+                "assignees": []
+            },
+            "budget": null
+        },
+        "company": "e1f171a5-b644-4c9d-bcba-2e707bb4f793",
+        "basis": "sales.confirmed",
+        "budgets_on": true,
+        "forecast_on": true,
+        "currency_label": "د.ك",
+        "reach": {
+            "state": "ok",
+            "reason": null,
+            "basis": "sales.confirmed",
+            "label": "المبيعات المؤكدة",
+            "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
+            "company_id": "e1f171a5-b644-4c9d-bcba-2e707bb4f793",
+            "currency": "KWD",
+            "year": "2026-01",
+            "as_of": "2026-09-09",
+            "complete_through": "2026-09-09T23:59:59+03:00",
+            "notes": [],
+            "budget": false,
+            "budget_reason": null,
+            "budget_id": null,
+            "closed": null,
+            "plan": null,
+            "so_far": null,
+            "left": null,
+            "year_end": null,
+            "year_reason": null,
+            "trial": null,
+            "parts": null,
+            "parts_reason": null,
+            "forecast": {
+                "state": "too_short",
+                "reason": "عندنا 3 أشهر من الشهور الكاملة المتتابعة، ويلزم 16 شهراً: سنةٌ نرى موسمَها وأربعةُ أشهرٍ نقيس عليها",
+                "method": null,
+                "method_label": null,
+                "method_text": null,
+                "error": null,
+                "tried": [],
+                "turn": null,
+                "lean": null,
+                "basis": null
+            },
+            "months": [
+                {
+                    "month": "2026-01",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "0.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "0.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-02",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "0.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "0.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-03",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "0.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "0.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-04",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "0.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "0.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-05",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "0.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "0.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-06",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "1000.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "1000.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-07",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "1100.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "2100.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-08",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "900.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "3000.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-09",
+                    "state": "current",
+                    "plan": null,
+                    "version": null,
+                    "actual": "0.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": null,
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-10",
+                    "state": "ahead",
+                    "plan": null,
+                    "version": null,
+                    "actual": null,
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": null,
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-11",
+                    "state": "ahead",
+                    "plan": null,
+                    "version": null,
+                    "actual": null,
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": null,
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-12",
+                    "state": "ahead",
+                    "plan": null,
+                    "version": null,
+                    "actual": null,
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": null,
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                }
+            ]
+        },
+        "cash": {
+            "state": "no_books",
+            "reason": "لا دفاترَ مستوردةً ومفعَّلةً لهذه الشركة ضمن ما تراه",
+            "currency": null,
+            "as_of": null,
+            "complete_through": null,
+            "opening": null,
+            "floor": null,
+            "past": [],
+            "weeks": [],
+            "days": [],
+            "recorded": null,
+            "expected": null,
+            "expected_reason": null,
+            "stuck": null,
+            "gaps": [],
+            "notes": [],
+            "same": [],
+            "twice": [],
+            "items": [],
+            "basis": []
+        },
+        "levers": {
+            "sales": "0",
+            "price": "0",
+            "delay": 0,
+            "expense": "0",
+            "once": false
+        },
+        "lever_words": [],
+        "lever_error": null,
+        "trials": [],
+        "can": {
+            "floor": false,
+            "write": true
+        },
+        "verdict": "لا موازنةَ يُقاس عليها",
+        "cash_verdict": "لا جواب: لا دفاترَ مستوردةً ومفعَّلةً لهذه الشركة ضمن ما تراه",
+        "todo": [
+            {
+                "key": "no_budget"
+            }
+        ]
+    },
+    "request_id": "b32ad8a0-345e-40a6-a013-2ee8d0525d98"
+}

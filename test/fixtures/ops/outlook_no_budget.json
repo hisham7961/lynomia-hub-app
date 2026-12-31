@@ -1,0 +1,1419 @@
+{
+    "data": {
+        "companies": [
+            {
+                "key": "e1307d95-b7b9-4d0b-8c1f-63dc1f9192b5",
+                "label": "شركة ألف"
+            }
+        ],
+        "bases": [
+            {
+                "key": "sales.confirmed",
+                "label": "المبيعات المؤكدة"
+            },
+            {
+                "key": "books.income",
+                "label": "إيراد الدفاتر"
+            },
+            {
+                "key": "books.expense",
+                "label": "مصروفات الدفاتر"
+            },
+            {
+                "key": "books.profit",
+                "label": "الربح في الدفاتر"
+            }
+        ],
+        "cash_trial": null,
+        "followup": {
+            "cash": {
+                "task": null,
+                "taken": false,
+                "proposed": false,
+                "can_decide": true,
+                "draft": null,
+                "assignees": [
+                    {
+                        "id": "5dc6e63a-cd55-42ec-a958-ae9f25c69074",
+                        "name": "المالك"
+                    },
+                    {
+                        "id": "80298a6b-6809-4d7a-93a2-f5c4ee92642e",
+                        "name": "قارئ"
+                    },
+                    {
+                        "id": "fa0b787a-0514-4aab-8f0e-0384515fa567",
+                        "name": "مشاهد"
+                    },
+                    {
+                        "id": "fc438816-e6d0-4406-b230-bcd069fae29e",
+                        "name": "موظفة"
+                    }
+                ]
+            },
+            "budget": null
+        },
+        "company": "e1307d95-b7b9-4d0b-8c1f-63dc1f9192b5",
+        "basis": "sales.confirmed",
+        "budgets_on": true,
+        "forecast_on": true,
+        "currency_label": "د.ك",
+        "reach": {
+            "state": "ok",
+            "reason": null,
+            "basis": "sales.confirmed",
+            "label": "المبيعات المؤكدة",
+            "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
+            "company_id": "e1307d95-b7b9-4d0b-8c1f-63dc1f9192b5",
+            "currency": "KWD",
+            "year": "2026-01",
+            "as_of": "2026-09-09",
+            "complete_through": "2026-09-09T23:59:59+03:00",
+            "notes": [],
+            "budget": false,
+            "budget_reason": null,
+            "budget_id": null,
+            "closed": null,
+            "plan": null,
+            "so_far": null,
+            "left": null,
+            "year_end": {
+                "expected": "13316.479",
+                "low": "12869.123",
+                "high": "13763.836",
+                "reach": null,
+                "difference": null,
+                "tries": 15
+            },
+            "year_reason": null,
+            "trial": null,
+            "parts": null,
+            "parts_reason": null,
+            "forecast": {
+                "state": "ok",
+                "reason": null,
+                "method": "trend",
+                "method_label": "خط الاتجاه",
+                "method_text": "خطٌّ مستقيمٌ يمرّ وسطَ الشهور ويمتدّ",
+                "error": {
+                    "ours": "12.7",
+                    "last_year": "20.3",
+                    "tries": 51,
+                    "better": true
+                },
+                "tried": [
+                    {
+                        "month": "2026-03",
+                        "said": "1084.491",
+                        "was": "1260.000"
+                    },
+                    {
+                        "month": "2026-04",
+                        "said": "1147.950",
+                        "was": "945.000"
+                    },
+                    {
+                        "month": "2026-05",
+                        "said": "1079.501",
+                        "was": "1125.000"
+                    },
+                    {
+                        "month": "2026-06",
+                        "said": "1120.256",
+                        "was": "1305.000"
+                    },
+                    {
+                        "month": "2026-07",
+                        "said": "1147.143",
+                        "was": "990.000"
+                    },
+                    {
+                        "month": "2026-08",
+                        "said": "1127.328",
+                        "was": "1170.000"
+                    }
+                ],
+                "turn": null,
+                "lean": null,
+                "basis": "متوقَّعٌ بطريقة «خط الاتجاه» من 30 شهراً كاملة. أخطأت هذه الطريقةُ في الماضي 12.7% في المتوسط، و«العام الماضي» 20.3% على الشهور نفسِها"
+            },
+            "months": [
+                {
+                    "month": "2026-01",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "900.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "900.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-02",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "1080.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "1980.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-03",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "1260.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "3240.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-04",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "945.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "4185.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-05",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "1125.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "5310.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-06",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "1305.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "6615.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-07",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "990.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "7605.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-08",
+                    "state": "over",
+                    "plan": null,
+                    "version": null,
+                    "actual": "1170.000",
+                    "difference": null,
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": null,
+                        "actual": "8775.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-09",
+                    "state": "current",
+                    "plan": null,
+                    "version": null,
+                    "actual": "0.000",
+                    "difference": null,
+                    "expected": "1133.793",
+                    "low": "920.367",
+                    "high": "1347.220",
+                    "total": {
+                        "plan": null,
+                        "actual": null,
+                        "expected": "9908.793",
+                        "low": "9695.367",
+                        "high": "10122.220"
+                    }
+                },
+                {
+                    "month": "2026-10",
+                    "state": "ahead",
+                    "plan": null,
+                    "version": null,
+                    "actual": null,
+                    "difference": null,
+                    "expected": "1134.844",
+                    "low": "887.830",
+                    "high": "1381.858",
+                    "total": {
+                        "plan": null,
+                        "actual": null,
+                        "expected": "11043.637",
+                        "low": "10732.033",
+                        "high": "11355.241"
+                    }
+                },
+                {
+                    "month": "2026-11",
+                    "state": "ahead",
+                    "plan": null,
+                    "version": null,
+                    "actual": null,
+                    "difference": null,
+                    "expected": "1135.895",
+                    "low": "888.881",
+                    "high": "1382.910",
+                    "total": {
+                        "plan": null,
+                        "actual": null,
+                        "expected": "12179.533",
+                        "low": "11867.929",
+                        "high": "12491.137"
+                    }
+                },
+                {
+                    "month": "2026-12",
+                    "state": "ahead",
+                    "plan": null,
+                    "version": null,
+                    "actual": null,
+                    "difference": null,
+                    "expected": "1136.947",
+                    "low": "886.841",
+                    "high": "1387.052",
+                    "total": {
+                        "plan": null,
+                        "actual": null,
+                        "expected": "13316.479",
+                        "low": "12869.123",
+                        "high": "13763.836"
+                    }
+                }
+            ]
+        },
+        "cash": {
+            "opening": "15168.000",
+            "floor": null,
+            "past": [
+                {
+                    "day": "2026-06-17",
+                    "amount": "13627.000"
+                },
+                {
+                    "day": "2026-06-24",
+                    "amount": "14572.000"
+                },
+                {
+                    "day": "2026-07-01",
+                    "amount": "14572.000"
+                },
+                {
+                    "day": "2026-07-08",
+                    "amount": "15877.000"
+                },
+                {
+                    "day": "2026-07-15",
+                    "amount": "15263.000"
+                },
+                {
+                    "day": "2026-07-22",
+                    "amount": "15083.000"
+                },
+                {
+                    "day": "2026-07-29",
+                    "amount": "15083.000"
+                },
+                {
+                    "day": "2026-08-05",
+                    "amount": "15083.000"
+                },
+                {
+                    "day": "2026-08-12",
+                    "amount": "14358.000"
+                },
+                {
+                    "day": "2026-08-19",
+                    "amount": "15348.000"
+                },
+                {
+                    "day": "2026-08-26",
+                    "amount": "15168.000"
+                },
+                {
+                    "day": "2026-09-02",
+                    "amount": "15168.000"
+                },
+                {
+                    "day": "2026-09-09",
+                    "amount": "15168.000"
+                }
+            ],
+            "weeks": [
+                {
+                    "week": 1,
+                    "from": "2026-09-10",
+                    "to": "2026-09-16",
+                    "recorded": "16338.000",
+                    "recorded_low": "15168.000",
+                    "recorded_high": "16338.000",
+                    "expected": "16063.226",
+                    "low": "14938.679",
+                    "high": "16063.226",
+                    "lowest": "14932.479",
+                    "parts": {
+                        "receivable": "1170.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "0.000",
+                        "cost": "-232.774",
+                        "expense": "-42.000"
+                    }
+                },
+                {
+                    "week": 2,
+                    "from": "2026-09-17",
+                    "to": "2026-09-23",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15788.452",
+                    "low": "15697.545",
+                    "high": "15879.359",
+                    "lowest": "15788.452",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "0.000",
+                        "cost": "-232.774",
+                        "expense": "-42.000"
+                    }
+                },
+                {
+                    "week": 3,
+                    "from": "2026-09-24",
+                    "to": "2026-09-30",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15513.678",
+                    "low": "15377.318",
+                    "high": "15650.038",
+                    "lowest": "15513.678",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "0.000",
+                        "cost": "-232.774",
+                        "expense": "-42.000"
+                    }
+                },
+                {
+                    "week": 4,
+                    "from": "2026-10-01",
+                    "to": "2026-10-07",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15315.347",
+                    "low": "15147.782",
+                    "high": "15482.912",
+                    "lowest": "15315.347",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "0.000",
+                        "cost": "-157.686",
+                        "expense": "-40.645"
+                    }
+                },
+                {
+                    "week": 5,
+                    "from": "2026-10-08",
+                    "to": "2026-10-14",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15170.650",
+                    "low": "15170.650",
+                    "high": "15366.995",
+                    "lowest": "15145.349",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "53.634",
+                        "cost": "-157.686",
+                        "expense": "-40.645"
+                    }
+                },
+                {
+                    "week": 6,
+                    "from": "2026-10-15",
+                    "to": "2026-10-21",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15347.757",
+                    "low": "15234.982",
+                    "high": "15586.208",
+                    "lowest": "15195.951",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "375.438",
+                        "cost": "-157.686",
+                        "expense": "-40.645"
+                    }
+                },
+                {
+                    "week": 7,
+                    "from": "2026-10-22",
+                    "to": "2026-10-28",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15524.864",
+                    "low": "15369.982",
+                    "high": "15805.422",
+                    "lowest": "15373.058",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "375.438",
+                        "cost": "-157.686",
+                        "expense": "-40.645"
+                    }
+                },
+                {
+                    "week": 8,
+                    "from": "2026-10-29",
+                    "to": "2026-11-04",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15680.891",
+                    "low": "15502.236",
+                    "high": "15875.735",
+                    "lowest": "15550.165",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "358.136",
+                        "cost": "-160.689",
+                        "expense": "-41.419"
+                    }
+                },
+                {
+                    "week": 9,
+                    "from": "2026-11-05",
+                    "to": "2026-11-11",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15730.278",
+                    "low": "15604.394",
+                    "high": "15942.442",
+                    "lowest": "15687.947",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "254.329",
+                        "cost": "-162.942",
+                        "expense": "-42.000"
+                    }
+                },
+                {
+                    "week": 10,
+                    "from": "2026-11-12",
+                    "to": "2026-11-18",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15779.665",
+                    "low": "15636.460",
+                    "high": "16009.149",
+                    "lowest": "15737.333",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "254.329",
+                        "cost": "-162.942",
+                        "expense": "-42.000"
+                    }
+                },
+                {
+                    "week": 11,
+                    "from": "2026-11-19",
+                    "to": "2026-11-25",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15829.052",
+                    "low": "15668.527",
+                    "high": "16075.856",
+                    "lowest": "15786.720",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "254.329",
+                        "cost": "-162.942",
+                        "expense": "-42.000"
+                    }
+                },
+                {
+                    "week": 12,
+                    "from": "2026-11-26",
+                    "to": "2026-12-02",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15880.328",
+                    "low": "15704.655",
+                    "high": "16148.787",
+                    "lowest": "15836.107",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "254.329",
+                        "cost": "-161.440",
+                        "expense": "-41.613"
+                    }
+                },
+                {
+                    "week": 13,
+                    "from": "2026-12-03",
+                    "to": "2026-12-09",
+                    "recorded": "16338.000",
+                    "recorded_low": "16338.000",
+                    "recorded_high": "16338.000",
+                    "expected": "15942.381",
+                    "low": "15750.936",
+                    "high": "16225.890",
+                    "lowest": "15888.327",
+                    "parts": {
+                        "receivable": "0.000",
+                        "payable": "0.000",
+                        "transit": "0.000",
+                        "payroll": "0.000",
+                        "subs": "0.000",
+                        "recur": "0.000",
+                        "obligations": "0.000",
+                        "sales": "260.384",
+                        "cost": "-157.686",
+                        "expense": "-40.645"
+                    }
+                }
+            ],
+            "days": [
+                {
+                    "day": "2026-09-10",
+                    "value": "15128.747",
+                    "low": "15122.253",
+                    "high": "15135.240"
+                },
+                {
+                    "day": "2026-09-11",
+                    "value": "15089.493",
+                    "low": "15076.506",
+                    "high": "15102.480"
+                },
+                {
+                    "day": "2026-09-12",
+                    "value": "15050.240",
+                    "low": "15030.760",
+                    "high": "15069.720"
+                },
+                {
+                    "day": "2026-09-13",
+                    "value": "15010.986",
+                    "low": "15010.986",
+                    "high": "16155.013"
+                },
+                {
+                    "day": "2026-09-14",
+                    "value": "14971.733",
+                    "low": "14971.733",
+                    "high": "16109.266"
+                },
+                {
+                    "day": "2026-09-15",
+                    "value": "14932.479",
+                    "low": "14932.479",
+                    "high": "16063.519"
+                },
+                {
+                    "day": "2026-09-16",
+                    "value": "16063.226",
+                    "low": "14938.679",
+                    "high": "16063.226"
+                },
+                {
+                    "day": "2026-09-17",
+                    "value": "16023.973",
+                    "low": "14905.919",
+                    "high": "16023.973"
+                },
+                {
+                    "day": "2026-09-18",
+                    "value": "15984.719",
+                    "low": "14873.159",
+                    "high": "15984.719"
+                },
+                {
+                    "day": "2026-09-19",
+                    "value": "15945.466",
+                    "low": "14840.399",
+                    "high": "15945.466"
+                },
+                {
+                    "day": "2026-09-20",
+                    "value": "15906.212",
+                    "low": "15834.785",
+                    "high": "15977.639"
+                },
+                {
+                    "day": "2026-09-21",
+                    "value": "15866.959",
+                    "low": "15789.039",
+                    "high": "15944.879"
+                },
+                {
+                    "day": "2026-09-22",
+                    "value": "15827.705",
+                    "low": "15743.292",
+                    "high": "15912.119"
+                },
+                {
+                    "day": "2026-09-23",
+                    "value": "15788.452",
+                    "low": "15697.545",
+                    "high": "15879.359"
+                },
+                {
+                    "day": "2026-09-24",
+                    "value": "15749.198",
+                    "low": "15651.798",
+                    "high": "15846.599"
+                },
+                {
+                    "day": "2026-09-25",
+                    "value": "15709.945",
+                    "low": "15606.052",
+                    "high": "15813.839"
+                },
+                {
+                    "day": "2026-09-26",
+                    "value": "15670.692",
+                    "low": "15560.305",
+                    "high": "15781.078"
+                },
+                {
+                    "day": "2026-09-27",
+                    "value": "15631.438",
+                    "low": "15514.558",
+                    "high": "15748.318"
+                },
+                {
+                    "day": "2026-09-28",
+                    "value": "15592.185",
+                    "low": "15468.811",
+                    "high": "15715.558"
+                },
+                {
+                    "day": "2026-09-29",
+                    "value": "15552.931",
+                    "low": "15423.064",
+                    "high": "15682.798"
+                },
+                {
+                    "day": "2026-09-30",
+                    "value": "15513.678",
+                    "low": "15377.318",
+                    "high": "15650.038"
+                },
+                {
+                    "day": "2026-10-01",
+                    "value": "15485.345",
+                    "low": "15344.527",
+                    "high": "15626.163"
+                },
+                {
+                    "day": "2026-10-02",
+                    "value": "15457.012",
+                    "low": "15311.736",
+                    "high": "15602.288"
+                },
+                {
+                    "day": "2026-10-03",
+                    "value": "15428.679",
+                    "low": "15278.945",
+                    "high": "15578.413"
+                },
+                {
+                    "day": "2026-10-04",
+                    "value": "15400.346",
+                    "low": "15246.155",
+                    "high": "15554.537"
+                },
+                {
+                    "day": "2026-10-05",
+                    "value": "15372.013",
+                    "low": "15213.364",
+                    "high": "15530.662"
+                },
+                {
+                    "day": "2026-10-06",
+                    "value": "15343.680",
+                    "low": "15180.573",
+                    "high": "15506.787"
+                },
+                {
+                    "day": "2026-10-07",
+                    "value": "15315.347",
+                    "low": "15147.782",
+                    "high": "15482.912"
+                },
+                {
+                    "day": "2026-10-08",
+                    "value": "15287.014",
+                    "low": "15179.098",
+                    "high": "15459.037"
+                },
+                {
+                    "day": "2026-10-09",
+                    "value": "15258.681",
+                    "low": "15210.414",
+                    "high": "15435.162"
+                },
+                {
+                    "day": "2026-10-10",
+                    "value": "15230.348",
+                    "low": "15230.348",
+                    "high": "15411.286"
+                },
+                {
+                    "day": "2026-10-11",
+                    "value": "15202.015",
+                    "low": "15202.015",
+                    "high": "15387.411"
+                },
+                {
+                    "day": "2026-10-12",
+                    "value": "15173.682",
+                    "low": "15173.682",
+                    "high": "15363.536"
+                },
+                {
+                    "day": "2026-10-13",
+                    "value": "15145.349",
+                    "low": "15145.349",
+                    "high": "15339.661"
+                },
+                {
+                    "day": "2026-10-14",
+                    "value": "15170.650",
+                    "low": "15170.650",
+                    "high": "15366.995"
+                },
+                {
+                    "day": "2026-10-15",
+                    "value": "15195.951",
+                    "low": "15195.951",
+                    "high": "15398.311"
+                },
+                {
+                    "day": "2026-10-16",
+                    "value": "15221.252",
+                    "low": "15221.252",
+                    "high": "15429.628"
+                },
+                {
+                    "day": "2026-10-17",
+                    "value": "15246.553",
+                    "low": "15244.160",
+                    "high": "15460.944"
+                },
+                {
+                    "day": "2026-10-18",
+                    "value": "15271.854",
+                    "low": "15220.285",
+                    "high": "15492.260"
+                },
+                {
+                    "day": "2026-10-19",
+                    "value": "15297.155",
+                    "low": "15196.410",
+                    "high": "15523.576"
+                },
+                {
+                    "day": "2026-10-20",
+                    "value": "15322.456",
+                    "low": "15215.696",
+                    "high": "15554.892"
+                },
+                {
+                    "day": "2026-10-21",
+                    "value": "15347.757",
+                    "low": "15234.982",
+                    "high": "15586.208"
+                },
+                {
+                    "day": "2026-10-22",
+                    "value": "15373.058",
+                    "low": "15254.267",
+                    "high": "15617.525"
+                },
+                {
+                    "day": "2026-10-23",
+                    "value": "15398.359",
+                    "low": "15273.553",
+                    "high": "15648.841"
+                },
+                {
+                    "day": "2026-10-24",
+                    "value": "15423.660",
+                    "low": "15292.839",
+                    "high": "15680.157"
+                },
+                {
+                    "day": "2026-10-25",
+                    "value": "15448.961",
+                    "low": "15312.125",
+                    "high": "15711.473"
+                },
+                {
+                    "day": "2026-10-26",
+                    "value": "15474.262",
+                    "low": "15331.410",
+                    "high": "15742.789"
+                },
+                {
+                    "day": "2026-10-27",
+                    "value": "15499.563",
+                    "low": "15350.696",
+                    "high": "15774.105"
+                },
+                {
+                    "day": "2026-10-28",
+                    "value": "15524.864",
+                    "low": "15369.982",
+                    "high": "15805.422"
+                },
+                {
+                    "day": "2026-10-29",
+                    "value": "15550.165",
+                    "low": "15389.268",
+                    "high": "15816.153"
+                },
+                {
+                    "day": "2026-10-30",
+                    "value": "15575.466",
+                    "low": "15408.553",
+                    "high": "15826.885"
+                },
+                {
+                    "day": "2026-10-31",
+                    "value": "15600.767",
+                    "low": "15427.839",
+                    "high": "15837.617"
+                },
+                {
+                    "day": "2026-11-01",
+                    "value": "15625.123",
+                    "low": "15446.438",
+                    "high": "15847.147"
+                },
+                {
+                    "day": "2026-11-02",
+                    "value": "15649.480",
+                    "low": "15465.037",
+                    "high": "15856.676"
+                },
+                {
+                    "day": "2026-11-03",
+                    "value": "15673.836",
+                    "low": "15483.637",
+                    "high": "15866.206"
+                },
+                {
+                    "day": "2026-11-04",
+                    "value": "15680.891",
+                    "low": "15502.236",
+                    "high": "15875.735"
+                },
+                {
+                    "day": "2026-11-05",
+                    "value": "15687.947",
+                    "low": "15520.835",
+                    "high": "15885.265"
+                },
+                {
+                    "day": "2026-11-06",
+                    "value": "15695.002",
+                    "low": "15539.434",
+                    "high": "15894.794"
+                },
+                {
+                    "day": "2026-11-07",
+                    "value": "15702.057",
+                    "low": "15558.033",
+                    "high": "15904.324"
+                },
+                {
+                    "day": "2026-11-08",
+                    "value": "15709.112",
+                    "low": "15576.632",
+                    "high": "15913.853"
+                },
+                {
+                    "day": "2026-11-09",
+                    "value": "15716.168",
+                    "low": "15595.232",
+                    "high": "15923.383"
+                },
+                {
+                    "day": "2026-11-10",
+                    "value": "15723.223",
+                    "low": "15599.813",
+                    "high": "15932.913"
+                },
+                {
+                    "day": "2026-11-11",
+                    "value": "15730.278",
+                    "low": "15604.394",
+                    "high": "15942.442"
+                },
+                {
+                    "day": "2026-11-12",
+                    "value": "15737.333",
+                    "low": "15608.974",
+                    "high": "15951.972"
+                },
+                {
+                    "day": "2026-11-13",
+                    "value": "15744.389",
+                    "low": "15613.555",
+                    "high": "15961.501"
+                },
+                {
+                    "day": "2026-11-14",
+                    "value": "15751.444",
+                    "low": "15618.136",
+                    "high": "15971.031"
+                },
+                {
+                    "day": "2026-11-15",
+                    "value": "15758.499",
+                    "low": "15622.717",
+                    "high": "15980.560"
+                },
+                {
+                    "day": "2026-11-16",
+                    "value": "15765.555",
+                    "low": "15627.298",
+                    "high": "15990.090"
+                },
+                {
+                    "day": "2026-11-17",
+                    "value": "15772.610",
+                    "low": "15631.879",
+                    "high": "15999.619"
+                },
+                {
+                    "day": "2026-11-18",
+                    "value": "15779.665",
+                    "low": "15636.460",
+                    "high": "16009.149"
+                },
+                {
+                    "day": "2026-11-19",
+                    "value": "15786.720",
+                    "low": "15641.041",
+                    "high": "16018.678"
+                },
+                {
+                    "day": "2026-11-20",
+                    "value": "15793.776",
+                    "low": "15645.622",
+                    "high": "16028.208"
+                },
+                {
+                    "day": "2026-11-21",
+                    "value": "15800.831",
+                    "low": "15650.203",
+                    "high": "16037.738"
+                },
+                {
+                    "day": "2026-11-22",
+                    "value": "15807.886",
+                    "low": "15654.784",
+                    "high": "16047.267"
+                },
+                {
+                    "day": "2026-11-23",
+                    "value": "15814.941",
+                    "low": "15659.365",
+                    "high": "16056.797"
+                },
+                {
+                    "day": "2026-11-24",
+                    "value": "15821.997",
+                    "low": "15663.946",
+                    "high": "16066.326"
+                },
+                {
+                    "day": "2026-11-25",
+                    "value": "15829.052",
+                    "low": "15668.527",
+                    "high": "16075.856"
+                },
+                {
+                    "day": "2026-11-26",
+                    "value": "15836.107",
+                    "low": "15673.108",
+                    "high": "16085.385"
+                },
+                {
+                    "day": "2026-11-27",
+                    "value": "15843.162",
+                    "low": "15677.689",
+                    "high": "16094.915"
+                },
+                {
+                    "day": "2026-11-28",
+                    "value": "15850.218",
+                    "low": "15682.270",
+                    "high": "16104.444"
+                },
+                {
+                    "day": "2026-11-29",
+                    "value": "15857.273",
+                    "low": "15686.851",
+                    "high": "16115.601"
+                },
+                {
+                    "day": "2026-11-30",
+                    "value": "15864.328",
+                    "low": "15691.432",
+                    "high": "16126.757"
+                },
+                {
+                    "day": "2026-12-01",
+                    "value": "15872.328",
+                    "low": "15698.044",
+                    "high": "16137.772"
+                },
+                {
+                    "day": "2026-12-02",
+                    "value": "15880.328",
+                    "low": "15704.655",
+                    "high": "16148.787"
+                },
+                {
+                    "day": "2026-12-03",
+                    "value": "15888.327",
+                    "low": "15711.267",
+                    "high": "16159.802"
+                },
+                {
+                    "day": "2026-12-04",
+                    "value": "15896.327",
+                    "low": "15717.878",
+                    "high": "16170.816"
+                },
+                {
+                    "day": "2026-12-05",
+                    "value": "15905.538",
+                    "low": "15724.490",
+                    "high": "16181.831"
+                },
+                {
+                    "day": "2026-12-06",
+                    "value": "15914.748",
+                    "low": "15731.101",
+                    "high": "16192.846"
+                },
+                {
+                    "day": "2026-12-07",
+                    "value": "15923.959",
+                    "low": "15737.713",
+                    "high": "16203.861"
+                },
+                {
+                    "day": "2026-12-08",
+                    "value": "15933.170",
+                    "low": "15744.325",
+                    "high": "16214.875"
+                },
+                {
+                    "day": "2026-12-09",
+                    "value": "15942.381",
+                    "low": "15750.936",
+                    "high": "16225.890"
+                }
+            ],
+            "recorded": {
+                "end": "16338.000",
+                "lowest": {
+                    "day": "2026-09-10",
+                    "amount": "15168.000"
+                },
+                "short": null,
+                "below": null,
+                "below_even_at_best": false,
+                "may_below": null
+            },
+            "expected": {
+                "end": "15942.381",
+                "lowest": {
+                    "day": "2026-09-15",
+                    "amount": "14932.479"
+                },
+                "short": null,
+                "below": null,
+                "below_even_at_best": false,
+                "may_below": null
+            },
+            "expected_reason": null,
+            "stuck": {
+                "amount": "440.250",
+                "documents": 1,
+                "measured": true
+            },
+            "gaps": [
+                "لا مسيّرَ رواتبٍ لهذه الشركة في Hub، فلم يُحسب راتبٌ قادم."
+            ],
+            "notes": [
+                "على العملاء 440.250 د.ك لا يُقدَّر موعدُها: تأخّرت أكثرَ من كلِّ ما سُدّد من قبل، فلم تُحسب داخلاً."
+            ],
+            "same": [],
+            "twice": [],
+            "items": [],
+            "basis": [
+                {
+                    "key": "receivable",
+                    "label": "تحصيل ما على العملاء",
+                    "recorded": true,
+                    "from": "فواتيرُ قائمةٌ في الدفاتر، في الموعد الذي اعتاد كلُّ عميلٍ السدادَ فيه"
+                },
+                {
+                    "key": "payable",
+                    "label": "سداد ما علينا",
+                    "recorded": true,
+                    "from": "فواتيرُ المورّدين القائمةُ في الدفاتر، في استحقاقها"
+                },
+                {
+                    "key": "transit",
+                    "label": "في الطريق إلى البنك",
+                    "recorded": true,
+                    "from": "شيكاتٌ ودفعاتٌ سُجّلت في آخر 30 يوماً ولم يظهر صرفُها في دفتر البنك، داخلةً وخارجة، في أوّل يوم"
+                },
+                {
+                    "key": "payroll",
+                    "label": "الرواتب",
+                    "recorded": true,
+                    "from": "مسيّراتُ Hub، والشهرُ الذي لا مسيّرَ له مثلُ آخرِ مسيّر"
+                },
+                {
+                    "key": "subs",
+                    "label": "الاشتراكات",
+                    "recorded": true,
+                    "from": "اشتراكاتُ Hub النشطةُ في مواعيد تجديدها"
+                },
+                {
+                    "key": "recur",
+                    "label": "المصروفات المتكررة",
+                    "recorded": true,
+                    "from": "مصروفاتُ Hub المتكرّرةُ في مواعيدها"
+                },
+                {
+                    "key": "obligations",
+                    "label": "التزامات العقود",
+                    "recorded": true,
+                    "from": "التزاماتُ العقود القائمةُ في Hub، عدا عقودِ العملاء"
+                },
+                {
+                    "key": "sales",
+                    "label": "تحصيل ما سيُباع",
+                    "recorded": false,
+                    "from": "توقعُ إيراد الدفاتر، بعد المدّة المعتادة بين الفاتورة وسدادها"
+                },
+                {
+                    "key": "cost",
+                    "label": "تكلفة ما سيُباع",
+                    "recorded": false,
+                    "from": "نسبةُ التكلفة من الإيراد في آخر 12 شهراً، بعد المدّة المعتادة لسداد المورّدين"
+                },
+                {
+                    "key": "expense",
+                    "label": "المصروف المعتاد",
+                    "recorded": false,
+                    "from": "متوسطُ آخر 6 أشهرٍ بلا إهلاك، بعد طرح ما حلّ فيها من التزامات Hub المتكرّرة: فتلك محسوبةٌ بأسمائها"
+                }
+            ],
+            "state": "ok",
+            "reason": null,
+            "currency": "KWD",
+            "as_of": "2026-09-09",
+            "complete_through": "2026-09-09T23:59:59+03:00"
+        },
+        "levers": {
+            "sales": "0",
+            "price": "0",
+            "delay": 0,
+            "expense": "0",
+            "once": false
+        },
+        "lever_words": [],
+        "lever_error": null,
+        "trials": [],
+        "can": {
+            "floor": false,
+            "write": true
+        },
+        "verdict": "لا موازنةَ يُقاس عليها",
+        "cash_verdict": "لا ينزل النقدُ عن الصفر في 13 أسبوعاً",
+        "todo": [
+            {
+                "key": "stuck",
+                "amount": "440.250",
+                "documents": 1,
+                "measured": true
+            },
+            {
+                "key": "no_floor"
+            },
+            {
+                "key": "gaps",
+                "count": 1
+            },
+            {
+                "key": "no_budget"
+            }
+        ]
+    },
+    "request_id": "3a5c71a2-369d-41ea-a8cf-5bf4f34e2470"
+}

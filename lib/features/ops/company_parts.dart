@@ -52,6 +52,78 @@ String dayText(BuildContext context, String iso) {
   return d == null ? iso : context.date(d);
 }
 
+/// شهر خادمي (`YYYY-MM`) بصيغة تُقرأ.
+String monthText(BuildContext context, String iso) {
+  final d = DateTime.tryParse('$iso-01');
+  return d == null ? iso : context.month(d);
+}
+
+/// جدول الرسم: كل رقم فيه بنصه. يُسحب أفقياً حين لا يسعه العرض، وأول عمود اسم
+/// السطر.
+class FigureTable extends StatelessWidget {
+  const FigureTable(this.heads, this.rows, {super.key, this.strong = const {}});
+
+  final List<String> heads;
+  final List<List<String>> rows;
+
+  /// سطور تُبرز: المجموع، أو الأسبوع الذي ينزل فيه.
+  final Set<int> strong;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.lyn;
+    Widget cell(String s, TextStyle style, {bool first = false}) => Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        first ? 0 : Gap.m,
+        Gap.s,
+        Gap.xs,
+        Gap.s,
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 230),
+        child: Text(s, style: style),
+      ),
+    );
+    return Scrollbar(
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Table(
+          defaultColumnWidth: const IntrinsicColumnWidth(),
+          border: TableBorder(horizontalInside: BorderSide(color: c.line)),
+          children: [
+            TableRow(
+              children: [
+                for (final (i, h) in heads.indexed)
+                  cell(h, context.text.bodySmall!, first: i == 0),
+              ],
+            ),
+            for (final (n, r) in rows.indexed)
+              TableRow(
+                decoration: strong.contains(n)
+                    ? BoxDecoration(color: c.up)
+                    : null,
+                children: [
+                  for (final (i, v) in r.indexed)
+                    cell(
+                      v,
+                      context.text.bodyMedium!.copyWith(
+                        color: c.ink,
+                        fontWeight: i == 0 || strong.contains(n)
+                            ? FontWeight.w600
+                            : null,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                      first: i == 0,
+                    ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// رابط شاشة بمفاتيحها غير الفارغة.
 String pathOf(String path, Map<String, String?> query) {
   final q = {

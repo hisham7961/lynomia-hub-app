@@ -101,6 +101,7 @@ String? screenPath(Object? json) {
     'stock' => '/ops/stock',
     'stock_item' => '/ops/stock/item',
     'customers' => '/ops/customers',
+    'outlook' => '/ops/outlook',
     // الاستمرارية قسم في الويب، وشاشة هنا.
     'compliance' =>
       params['tab'] == 'plans' ? '/ops/continuity' : '/ops/compliance',

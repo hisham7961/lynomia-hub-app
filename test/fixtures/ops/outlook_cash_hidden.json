@@ -1,0 +1,408 @@
+{
+    "data": {
+        "companies": [
+            {
+                "key": "e1307d95-b7b9-4d0b-8c1f-63dc1f9192b5",
+                "label": "شركة ألف"
+            }
+        ],
+        "bases": [
+            {
+                "key": "sales.confirmed",
+                "label": "المبيعات المؤكدة"
+            },
+            {
+                "key": "books.income",
+                "label": "إيراد الدفاتر"
+            },
+            {
+                "key": "books.expense",
+                "label": "مصروفات الدفاتر"
+            },
+            {
+                "key": "books.profit",
+                "label": "الربح في الدفاتر"
+            }
+        ],
+        "cash_trial": null,
+        "followup": {
+            "cash": {
+                "task": null,
+                "taken": false,
+                "proposed": false,
+                "can_decide": false,
+                "draft": null,
+                "assignees": []
+            },
+            "budget": null
+        },
+        "company": "e1307d95-b7b9-4d0b-8c1f-63dc1f9192b5",
+        "basis": "sales.confirmed",
+        "budgets_on": true,
+        "forecast_on": true,
+        "currency_label": "د.ك",
+        "reach": {
+            "state": "ok",
+            "reason": null,
+            "basis": "sales.confirmed",
+            "label": "المبيعات المؤكدة",
+            "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
+            "company_id": "e1307d95-b7b9-4d0b-8c1f-63dc1f9192b5",
+            "currency": "KWD",
+            "year": "2026-01",
+            "as_of": "2026-09-09",
+            "complete_through": "2026-09-09T23:59:59+03:00",
+            "notes": [
+                "اعتُمدت الموازنةُ أوّلَ مرّةٍ يوم 2026-09-10، فما قبله وُوزن بعد وقوعه."
+            ],
+            "budget": true,
+            "budget_reason": null,
+            "budget_id": "cf794182-5ffe-4175-a759-18405fed577e",
+            "closed": null,
+            "plan": "13200.000",
+            "so_far": {
+                "from": "2026-01",
+                "to": "2026-08",
+                "actual": "8775.000",
+                "plan": "8800.000",
+                "difference": "-25.000",
+                "pct": "-0.3",
+                "standing": "on"
+            },
+            "left": {
+                "amount": "4425.000",
+                "months": 4,
+                "days": 113,
+                "monthly": "1195.946",
+                "done": "8775.000"
+            },
+            "year_end": {
+                "expected": "13316.479",
+                "low": "12869.123",
+                "high": "13763.836",
+                "reach": "maybe",
+                "difference": "116.479",
+                "tries": 15
+            },
+            "year_reason": null,
+            "trial": null,
+            "parts": null,
+            "parts_reason": "لم تُكتب القطعُ في الموازنة، فلا يُفصل أثرُ الكميّة عن أثر السعر",
+            "forecast": {
+                "state": "ok",
+                "reason": null,
+                "method": "trend",
+                "method_label": "خط الاتجاه",
+                "method_text": "خطٌّ مستقيمٌ يمرّ وسطَ الشهور ويمتدّ",
+                "error": {
+                    "ours": "12.7",
+                    "last_year": "20.3",
+                    "tries": 51,
+                    "better": true
+                },
+                "tried": [
+                    {
+                        "month": "2026-03",
+                        "said": "1084.491",
+                        "was": "1260.000"
+                    },
+                    {
+                        "month": "2026-04",
+                        "said": "1147.950",
+                        "was": "945.000"
+                    },
+                    {
+                        "month": "2026-05",
+                        "said": "1079.501",
+                        "was": "1125.000"
+                    },
+                    {
+                        "month": "2026-06",
+                        "said": "1120.256",
+                        "was": "1305.000"
+                    },
+                    {
+                        "month": "2026-07",
+                        "said": "1147.143",
+                        "was": "990.000"
+                    },
+                    {
+                        "month": "2026-08",
+                        "said": "1127.328",
+                        "was": "1170.000"
+                    }
+                ],
+                "turn": null,
+                "lean": null,
+                "basis": "متوقَّعٌ بطريقة «خط الاتجاه» من 30 شهراً كاملة. أخطأت هذه الطريقةُ في الماضي 12.7% في المتوسط، و«العام الماضي» 20.3% على الشهور نفسِها"
+            },
+            "months": [
+                {
+                    "month": "2026-01",
+                    "state": "over",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": "900.000",
+                    "difference": "-200.000",
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": "1100.000",
+                        "actual": "900.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-02",
+                    "state": "over",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": "1080.000",
+                    "difference": "-20.000",
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": "2200.000",
+                        "actual": "1980.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-03",
+                    "state": "over",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": "1260.000",
+                    "difference": "160.000",
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": "3300.000",
+                        "actual": "3240.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-04",
+                    "state": "over",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": "945.000",
+                    "difference": "-155.000",
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": "4400.000",
+                        "actual": "4185.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-05",
+                    "state": "over",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": "1125.000",
+                    "difference": "25.000",
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": "5500.000",
+                        "actual": "5310.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-06",
+                    "state": "over",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": "1305.000",
+                    "difference": "205.000",
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": "6600.000",
+                        "actual": "6615.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-07",
+                    "state": "over",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": "990.000",
+                    "difference": "-110.000",
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": "7700.000",
+                        "actual": "7605.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-08",
+                    "state": "over",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": "1170.000",
+                    "difference": "70.000",
+                    "expected": null,
+                    "low": null,
+                    "high": null,
+                    "total": {
+                        "plan": "8800.000",
+                        "actual": "8775.000",
+                        "expected": null,
+                        "low": null,
+                        "high": null
+                    }
+                },
+                {
+                    "month": "2026-09",
+                    "state": "current",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": "0.000",
+                    "difference": null,
+                    "expected": "1133.793",
+                    "low": "920.367",
+                    "high": "1347.220",
+                    "total": {
+                        "plan": "9900.000",
+                        "actual": null,
+                        "expected": "9908.793",
+                        "low": "9695.367",
+                        "high": "10122.220"
+                    }
+                },
+                {
+                    "month": "2026-10",
+                    "state": "ahead",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": null,
+                    "difference": null,
+                    "expected": "1134.844",
+                    "low": "887.830",
+                    "high": "1381.858",
+                    "total": {
+                        "plan": "11000.000",
+                        "actual": null,
+                        "expected": "11043.637",
+                        "low": "10732.033",
+                        "high": "11355.241"
+                    }
+                },
+                {
+                    "month": "2026-11",
+                    "state": "ahead",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": null,
+                    "difference": null,
+                    "expected": "1135.895",
+                    "low": "888.881",
+                    "high": "1382.910",
+                    "total": {
+                        "plan": "12100.000",
+                        "actual": null,
+                        "expected": "12179.533",
+                        "low": "11867.929",
+                        "high": "12491.137"
+                    }
+                },
+                {
+                    "month": "2026-12",
+                    "state": "ahead",
+                    "plan": "1100.000",
+                    "version": 1,
+                    "actual": null,
+                    "difference": null,
+                    "expected": "1136.947",
+                    "low": "886.841",
+                    "high": "1387.052",
+                    "total": {
+                        "plan": "13200.000",
+                        "actual": null,
+                        "expected": "13316.479",
+                        "low": "12869.123",
+                        "high": "13763.836"
+                    }
+                }
+            ]
+        },
+        "cash": {
+            "state": "cash_hidden",
+            "reason": "محجوب: رصيدُ البنوك لا يظهر لحسابك، ولا ما يُستخرج منه",
+            "currency": null,
+            "as_of": null,
+            "complete_through": null,
+            "opening": null,
+            "floor": null,
+            "past": [],
+            "weeks": [],
+            "days": [],
+            "recorded": null,
+            "expected": null,
+            "expected_reason": null,
+            "stuck": null,
+            "gaps": [],
+            "notes": [],
+            "same": [],
+            "twice": [],
+            "items": [],
+            "basis": []
+        },
+        "levers": {
+            "sales": "0",
+            "price": "0",
+            "delay": 0,
+            "expense": "0",
+            "once": false
+        },
+        "lever_words": [],
+        "lever_error": null,
+        "trials": [],
+        "can": {
+            "floor": false,
+            "write": true
+        },
+        "verdict": "قد نصل وقد لا نصل: الموازنةُ داخل مدى التوقع",
+        "cash_verdict": "لا جواب: محجوب: رصيدُ البنوك لا يظهر لحسابك، ولا ما يُستخرج منه",
+        "todo": [
+            {
+                "key": "pace",
+                "amount": "4425.000",
+                "months": 4,
+                "days": 113,
+                "monthly": "1195.946",
+                "done": "8775.000"
+            }
+        ]
+    },
+    "request_id": "8aefc9aa-f49c-4514-8776-39364cdf7de2"
+}

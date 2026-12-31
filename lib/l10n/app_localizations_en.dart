@@ -4494,4 +4494,445 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionsWebNote =>
       'These are your phones only. Browsers signed in to your account are listed on the security page in Hub on the web.';
+
+  @override
+  String get outTitle => 'Where we are heading';
+
+  @override
+  String get outAbout =>
+      'Will we make it, when cash gets tight, and what to do';
+
+  @override
+  String get outBasis => 'Figure';
+
+  @override
+  String get outReach => 'Will we make it?';
+
+  @override
+  String outYear(String label, String month) {
+    return '$label, year starting $month';
+  }
+
+  @override
+  String get outYearEnd => 'Expected by year end';
+
+  @override
+  String get outYearEnded => 'The year ended at';
+
+  @override
+  String outBetween(String low, String high) {
+    return 'Between $low and $high';
+  }
+
+  @override
+  String outTo(String low, String high) {
+    return '$low to $high';
+  }
+
+  @override
+  String outNoRange(int n) {
+    return 'No range: $n past tries at this distance, too few to measure one';
+  }
+
+  @override
+  String get outNoRangePlain => 'No range';
+
+  @override
+  String outNoForecast(String why) {
+    return 'No forecast: $why';
+  }
+
+  @override
+  String get outBudget => 'Budget';
+
+  @override
+  String outSoFar(String month) {
+    return 'Through $month';
+  }
+
+  @override
+  String get outOn => 'On budget';
+
+  @override
+  String get outBetter => 'Better than budget';
+
+  @override
+  String get outWorse => 'Worse than budget';
+
+  @override
+  String get outLeft => 'Remaining';
+
+  @override
+  String get outSpent => 'Used up before year end';
+
+  @override
+  String get outReached => 'Reached before year end';
+
+  @override
+  String outInDays(String days) {
+    return 'in $days';
+  }
+
+  @override
+  String get outPerMonth => 'a month';
+
+  @override
+  String outMonthly(String amount, String days) {
+    return '$amount a month, $days left';
+  }
+
+  @override
+  String get outParts => 'What the gap to budget is made of';
+
+  @override
+  String get outPartQty => 'From quantity';
+
+  @override
+  String outPartUnits(String n, String planned) {
+    return '$n units against $planned';
+  }
+
+  @override
+  String get outPartPrice => 'From average price';
+
+  @override
+  String get outPartPriceNote => 'The price itself or the product mix';
+
+  @override
+  String get outPartRest => 'From price and sales without units';
+
+  @override
+  String outPartOther(String amount) {
+    return 'Includes revenue without units, such as delivery and services: $amount. It cannot be separated from price.';
+  }
+
+  @override
+  String outChartSay(String label) {
+    return '$label since the start of the year, month by month.';
+  }
+
+  @override
+  String get outDone => 'Actual, cumulative since the start of the year';
+
+  @override
+  String get outAhead => 'Expected';
+
+  @override
+  String get outRangeKey => 'Range: covers 8 of every 10 past errors';
+
+  @override
+  String get outMonthsTable => 'Month by month';
+
+  @override
+  String get outMonth => 'Month';
+
+  @override
+  String get outActual => 'Actual';
+
+  @override
+  String get outRangeCol => 'Range';
+
+  @override
+  String get outPartial => 'Not complete';
+
+  @override
+  String get outUnknown => 'Unknown';
+
+  @override
+  String get outHow => 'How we forecast it, and past errors';
+
+  @override
+  String outTurn(int n, String off) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months',
+      one: 'month',
+    );
+    return 'In the last $_temp0 actuals were $off off the forecast, more than usual, so the range was widened.';
+  }
+
+  @override
+  String outLeanMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months in a row',
+      one: 'one month',
+    );
+    return 'Actuals beat the forecast $_temp0.';
+  }
+
+  @override
+  String outLeanLess(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months in a row',
+      one: 'one month',
+    );
+    return 'Actuals fell short of the forecast $_temp0.';
+  }
+
+  @override
+  String get outSaid => 'We said';
+
+  @override
+  String get outWas => 'It was';
+
+  @override
+  String get outCash => 'When does cash get tight?';
+
+  @override
+  String get outCashUnknown => 'Cash ahead';
+
+  @override
+  String outWeeks(String day) {
+    return '13 weeks after $day';
+  }
+
+  @override
+  String outLowest(String day) {
+    return 'Lowest point, on $day';
+  }
+
+  @override
+  String get outLowestPoint => 'Lowest cash point';
+
+  @override
+  String outOpening(String day) {
+    return 'Cash in the books on $day';
+  }
+
+  @override
+  String get outAfterWeeks => 'After 13 weeks';
+
+  @override
+  String get outFloor => 'Floor';
+
+  @override
+  String get outUnset => 'Not set';
+
+  @override
+  String get outFloorZero => 'So we measure against zero';
+
+  @override
+  String outRecordedOnly(String why) {
+    return 'Drawn from recorded items only, without future sales or their cost: $why';
+  }
+
+  @override
+  String get outCashSay => 'Cash week by week so far, and day by day ahead.';
+
+  @override
+  String get outCashDone => 'Cash in the books';
+
+  @override
+  String get outRecorded => 'From recorded items only';
+
+  @override
+  String get outCashRange =>
+      'Range: faster or slower collection than usual, and sales at the ends of their forecast';
+
+  @override
+  String get outCashRangeRecorded =>
+      'Range: faster or slower collection than usual';
+
+  @override
+  String get outWeekTable => 'Balance week by week';
+
+  @override
+  String get outWeek => 'Week, to';
+
+  @override
+  String get outWeekLowest => 'Lowest day';
+
+  @override
+  String get outWeekEnd => 'Expected at its end';
+
+  @override
+  String get outWeekEndRecorded => 'Recorded only, at its end';
+
+  @override
+  String get outFlowTable => 'In and out each week';
+
+  @override
+  String outExpectedOf(String label) {
+    return '$label (expected)';
+  }
+
+  @override
+  String get outFrom => 'Where each figure comes from';
+
+  @override
+  String get outItems => 'Commitments in Hub';
+
+  @override
+  String get outItemPast => 'Past due, counted on the first day';
+
+  @override
+  String get outSame => 'Already in the books, counted from there only';
+
+  @override
+  String get outSameNote => 'Matched by amount and date, not by supplier name.';
+
+  @override
+  String get outTwice => 'Written in two places, counted once';
+
+  @override
+  String get outDo => 'What should I do?';
+
+  @override
+  String outDoShort(String amount, String day) {
+    return 'Short by $amount at the lowest point, on $day';
+  }
+
+  @override
+  String outDoShortNote(String later, String bills) {
+    return 'Customers owe $later not expected until after the tight week, and suppliers are due $bills before or during it.';
+  }
+
+  @override
+  String outDoStuck(String amount) {
+    return 'Customers owe $amount we do not count on';
+  }
+
+  @override
+  String get outDoStuckLate =>
+      'Later than anything paid before. Open the oldest.';
+
+  @override
+  String get outDoStuckUnmeasured =>
+      'Past due, with too few paid invoices to know when it will come. Open the oldest.';
+
+  @override
+  String outDoPace(String amount, String when) {
+    return '$amount $when is needed to reach the budget';
+  }
+
+  @override
+  String outDoPaceExpense(String amount, String when) {
+    return 'Spend no more than $amount $when to stay within budget';
+  }
+
+  @override
+  String outDaysLeft(String days) {
+    return '$days left in the year';
+  }
+
+  @override
+  String get outDoNoFloor => 'No cash floor is set';
+
+  @override
+  String get outDoNoFloorNote =>
+      'The owner sets it in Hub on the web. Until then we measure against zero.';
+
+  @override
+  String get outDoGaps => 'Commitments with no known amount';
+
+  @override
+  String get outDoGapsNote =>
+      'Listed under the cash chart. Complete them in their records to count them.';
+
+  @override
+  String get outDoNoBudget => 'No approved budget for this figure';
+
+  @override
+  String get outDoNoBudgetNote =>
+      'Without a budget we know where we are heading, not whether we make it. Write one in Hub on the web.';
+
+  @override
+  String get outTry => 'Try: what if?';
+
+  @override
+  String get outTryNote =>
+      'A calculation only. Nothing changes in Hub or Odoo.';
+
+  @override
+  String get outLeverSales => 'Sales quantity (%)';
+
+  @override
+  String get outLeverPrice => 'Price (%)';
+
+  @override
+  String get outLeverDelay => 'Collection delay (days)';
+
+  @override
+  String outLeverExpense(String currency) {
+    return 'New expense ($currency)';
+  }
+
+  @override
+  String get outLeverOnce => 'Once, not every month';
+
+  @override
+  String get outTryGo => 'Calculate';
+
+  @override
+  String get outTryBack => 'Back to actual';
+
+  @override
+  String outTryFailed(String why) {
+    return 'Not calculated: $why';
+  }
+
+  @override
+  String outIf(String words) {
+    return 'If: $words';
+  }
+
+  @override
+  String get outNow => 'Now';
+
+  @override
+  String get outThen => 'After';
+
+  @override
+  String outYearEndOf(String label) {
+    return '$label at year end';
+  }
+
+  @override
+  String get outFall => 'Falls below the floor';
+
+  @override
+  String outFallWeek(int n) {
+    return 'Week $n';
+  }
+
+  @override
+  String outFallMay(int n) {
+    return 'Might, in week $n';
+  }
+
+  @override
+  String get outFallNone => 'It does not';
+
+  @override
+  String get outOwnCash => 'Follow up on cash with a task';
+
+  @override
+  String get outOwnBudget => 'Follow up on the budget with a task';
+
+  @override
+  String get outProposedCash =>
+      'Proposed by the cash watch when it expected cash to fall below the floor. It is not created until you approve it.';
+
+  @override
+  String get outProposedBudget =>
+      'Proposed by the budget watch when spending passed or was expected to pass the budget. It is not created until you approve it.';
+
+  @override
+  String get outRejected =>
+      'Proposal rejected. It will not return for the same case.';
+
+  @override
+  String outAsOf(String day) {
+    return 'Last complete day $day. Anything after it is a forecast, not a measurement.';
+  }
+
+  @override
+  String outBooksAsOf(String day) {
+    return 'Books through $day.';
+  }
 }

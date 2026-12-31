@@ -7591,6 +7591,696 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذه هواتفك وحدها. المتصفحات المفتوحة بحسابك تراها من صفحة الأمان في Hub على الويب.'**
   String get sessionsWebNote;
+
+  /// No description provided for @outTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى أين نتجه'**
+  String get outTitle;
+
+  /// No description provided for @outAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل نصل، ومتى يضيق النقد، وماذا نفعل'**
+  String get outAbout;
+
+  /// No description provided for @outBasis.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم'**
+  String get outBasis;
+
+  /// No description provided for @outReach.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل نصل؟'**
+  String get outReach;
+
+  /// No description provided for @outYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'{label}، سنة تبدأ {month}'**
+  String outYear(String label, String month);
+
+  /// No description provided for @outYearEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتوقع نهاية السنة'**
+  String get outYearEnd;
+
+  /// No description provided for @outYearEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت السنة على'**
+  String get outYearEnded;
+
+  /// No description provided for @outBetween.
+  ///
+  /// In ar, this message translates to:
+  /// **'بين {low} و{high}'**
+  String outBetween(String low, String high);
+
+  /// No description provided for @outTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'{low} إلى {high}'**
+  String outTo(String low, String high);
+
+  /// No description provided for @outNoRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مدى: المحاولات على هذا البعد {n}، ولا تكفي لقياسه'**
+  String outNoRange(int n);
+
+  /// No description provided for @outNoRangePlain.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مدى'**
+  String get outNoRangePlain;
+
+  /// No description provided for @outNoForecast.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توقع: {why}'**
+  String outNoForecast(String why);
+
+  /// No description provided for @outBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموازنة'**
+  String get outBudget;
+
+  /// No description provided for @outSoFar.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى نهاية {month}'**
+  String outSoFar(String month);
+
+  /// No description provided for @outOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'على الموازنة'**
+  String get outOn;
+
+  /// No description provided for @outBetter.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفضل منها'**
+  String get outBetter;
+
+  /// No description provided for @outWorse.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسوأ منها'**
+  String get outWorse;
+
+  /// No description provided for @outLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتبقي'**
+  String get outLeft;
+
+  /// No description provided for @outSpent.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُنفدت قبل نهاية السنة'**
+  String get outSpent;
+
+  /// No description provided for @outReached.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلغناها قبل نهاية السنة'**
+  String get outReached;
+
+  /// No description provided for @outInDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'في {days}'**
+  String outInDays(String days);
+
+  /// No description provided for @outPerMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الشهر'**
+  String get outPerMonth;
+
+  /// No description provided for @outMonthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'{amount} في الشهر، والباقي {days}'**
+  String outMonthly(String amount, String days);
+
+  /// No description provided for @outParts.
+  ///
+  /// In ar, this message translates to:
+  /// **'مم الفرق عن الموازنة'**
+  String get outParts;
+
+  /// No description provided for @outPartQty.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الكمية'**
+  String get outPartQty;
+
+  /// No description provided for @outPartUnits.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} قطعة مقابل {planned}'**
+  String outPartUnits(String n, String planned);
+
+  /// No description provided for @outPartPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'من متوسط السعر'**
+  String get outPartPrice;
+
+  /// No description provided for @outPartPriceNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر نفسه أو مزيج الأصناف'**
+  String get outPartPriceNote;
+
+  /// No description provided for @outPartRest.
+  ///
+  /// In ar, this message translates to:
+  /// **'من السعر ومما بيع بلا قطع'**
+  String get outPartRest;
+
+  /// No description provided for @outPartOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'ومنه إيراد بلا قطع، كالتوصيل والخدمات: {amount}. ولا يُفصل عن السعر.'**
+  String outPartOther(String amount);
+
+  /// No description provided for @outChartSay.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموع {label} منذ أول السنة شهراً بشهر.'**
+  String outChartSay(String label);
+
+  /// No description provided for @outDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما حصل، مجموعاً منذ أول السنة'**
+  String get outDone;
+
+  /// No description provided for @outAhead.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما نتوقعه'**
+  String get outAhead;
+
+  /// No description provided for @outRangeKey.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدى: يسع 8 من كل 10 أخطاء وقعنا فيها من قبل'**
+  String get outRangeKey;
+
+  /// No description provided for @outMonthsTable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرقام شهراً بشهر'**
+  String get outMonthsTable;
+
+  /// No description provided for @outMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر'**
+  String get outMonth;
+
+  /// No description provided for @outActual.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما حصل'**
+  String get outActual;
+
+  /// No description provided for @outRangeCol.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدى'**
+  String get outRangeCol;
+
+  /// No description provided for @outPartial.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يكتمل'**
+  String get outPartial;
+
+  /// No description provided for @outUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير معروف'**
+  String get outUnknown;
+
+  /// No description provided for @outHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف توقعناه، وكم أخطأنا من قبل'**
+  String get outHow;
+
+  /// No description provided for @outTurn.
+  ///
+  /// In ar, this message translates to:
+  /// **'في آخر {n, plural, one{شهر} two{شهرين} few{{n} أشهر} other{{n} شهراً}} ابتعد الواقع عن التوقع {off}، أكثر مما اعتيد، فمُدّ المدى.'**
+  String outTurn(int n, String off);
+
+  /// No description provided for @outLeanMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'زاد الواقع على التوقع {n, plural, one{شهراً} two{شهرين متتابعين} few{{n} أشهر متتابعة} other{{n} شهراً متتابعاً}}.'**
+  String outLeanMore(int n);
+
+  /// No description provided for @outLeanLess.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقص الواقع عن التوقع {n, plural, one{شهراً} two{شهرين متتابعين} few{{n} أشهر متتابعة} other{{n} شهراً متتابعاً}}.'**
+  String outLeanLess(int n);
+
+  /// No description provided for @outSaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلنا'**
+  String get outSaid;
+
+  /// No description provided for @outWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'وكان'**
+  String get outWas;
+
+  /// No description provided for @outCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى يضيق النقد؟'**
+  String get outCash;
+
+  /// No description provided for @outCashUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقد القادم'**
+  String get outCashUnknown;
+
+  /// No description provided for @outWeeks.
+  ///
+  /// In ar, this message translates to:
+  /// **'13 أسبوعاً بعد {day}'**
+  String outWeeks(String day);
+
+  /// No description provided for @outLowest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدنى نقطة، يوم {day}'**
+  String outLowest(String day);
+
+  /// No description provided for @outLowestPoint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدنى نقطة للنقد'**
+  String get outLowestPoint;
+
+  /// No description provided for @outOpening.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقد الدفاتر في {day}'**
+  String outOpening(String day);
+
+  /// No description provided for @outAfterWeeks.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد 13 أسبوعاً'**
+  String get outAfterWeeks;
+
+  /// No description provided for @outFloor.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد'**
+  String get outFloor;
+
+  /// No description provided for @outUnset.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب'**
+  String get outUnset;
+
+  /// No description provided for @outFloorZero.
+  ///
+  /// In ar, this message translates to:
+  /// **'فالقياس على الصفر'**
+  String get outFloorZero;
+
+  /// No description provided for @outRecordedOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرسوم مما هو مسجل وحده، بلا مبيعات قادمة ولا تكلفتها: {why}'**
+  String outRecordedOnly(String why);
+
+  /// No description provided for @outCashSay.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقد أسبوعاً بأسبوع فيما مضى، ويوماً بيوم فيما يأتي.'**
+  String get outCashSay;
+
+  /// No description provided for @outCashDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقد الدفاتر'**
+  String get outCashDone;
+
+  /// No description provided for @outRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'مما هو مسجل وحده'**
+  String get outRecorded;
+
+  /// No description provided for @outCashRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدى: تحصيل أسرع أو أبطأ مما اعتدناه، ومبيعات في حدي توقعها'**
+  String get outCashRange;
+
+  /// No description provided for @outCashRangeRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدى: تحصيل أسرع أو أبطأ مما اعتدناه'**
+  String get outCashRangeRecorded;
+
+  /// No description provided for @outWeekTable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرصيد أسبوعاً بأسبوع'**
+  String get outWeekTable;
+
+  /// No description provided for @outWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع، حتى'**
+  String get outWeek;
+
+  /// No description provided for @outWeekLowest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدنى يوم فيه'**
+  String get outWeekLowest;
+
+  /// No description provided for @outWeekEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوقع في آخره'**
+  String get outWeekEnd;
+
+  /// No description provided for @outWeekEndRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'من المسجل وحده في آخره'**
+  String get outWeekEndRecorded;
+
+  /// No description provided for @outFlowTable.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يدخل وما يخرج كل أسبوع'**
+  String get outFlowTable;
+
+  /// No description provided for @outExpectedOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{label} (متوقع)'**
+  String outExpectedOf(String label);
+
+  /// No description provided for @outFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أين كل رقم'**
+  String get outFrom;
+
+  /// No description provided for @outItems.
+  ///
+  /// In ar, this message translates to:
+  /// **'التزامات في Hub'**
+  String get outItems;
+
+  /// No description provided for @outItemPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'مضى موعده، فحُسب في أول يوم'**
+  String get outItemPast;
+
+  /// No description provided for @outSame.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل إلى الدفاتر، فحُسب منها وحدها'**
+  String get outSame;
+
+  /// No description provided for @outSameNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُعرف بمبلغه وقرب موعده لا باسم المورّد.'**
+  String get outSameNote;
+
+  /// No description provided for @outTwice.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتوب في وحدتين، فحُسب مرة'**
+  String get outTwice;
+
+  /// No description provided for @outDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا أفعل؟'**
+  String get outDo;
+
+  /// No description provided for @outDoShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينقص {amount} عند أدنى نقطة، يوم {day}'**
+  String outDoShort(String amount, String day);
+
+  /// No description provided for @outDoShortNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'على العملاء {later} لا ننتظرها إلا بعد أسبوع الضيق، وللمورّدين {bills} تُدفع قبله أو فيه.'**
+  String outDoShortNote(String later, String bills);
+
+  /// No description provided for @outDoStuck.
+  ///
+  /// In ar, this message translates to:
+  /// **'على العملاء {amount} لا نعوّل عليها'**
+  String outDoStuck(String amount);
+
+  /// No description provided for @outDoStuckLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأخرت أكثر من كل ما سُدد من قبل. افتح أقدمها.'**
+  String get outDoStuckLate;
+
+  /// No description provided for @outDoStuckUnmeasured.
+  ///
+  /// In ar, this message translates to:
+  /// **'فات موعدها، ولا تكفي الفواتير المسددة لنعرف متى تُدفع. افتح أقدمها.'**
+  String get outDoStuckUnmeasured;
+
+  /// No description provided for @outDoPace.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلزم {amount} {when} لنبلغ الموازنة'**
+  String outDoPace(String amount, String when);
+
+  /// No description provided for @outDoPaceExpense.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يزيد المصروف على {amount} {when} لنبقى ضمن الموازنة'**
+  String outDoPaceExpense(String amount, String when);
+
+  /// No description provided for @outDaysLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'والباقي من السنة {days}'**
+  String outDaysLeft(String days);
+
+  /// No description provided for @outDoNoFloor.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُكتب حد للنقد'**
+  String get outDoNoFloor;
+
+  /// No description provided for @outDoNoFloorNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يكتبه المالك من Hub على الويب. وإلى أن يُكتب فالقياس على الصفر.'**
+  String get outDoNoFloorNote;
+
+  /// No description provided for @outDoGaps.
+  ///
+  /// In ar, this message translates to:
+  /// **'التزامات لا يُعرف مبلغها'**
+  String get outDoGaps;
+
+  /// No description provided for @outDoGapsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'مذكورة تحت رسم النقد. أكملها في سجلاتها فيدخل مبلغها.'**
+  String get outDoGapsNote;
+
+  /// No description provided for @outDoNoBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا موازنة معتمدة لهذا الرقم'**
+  String get outDoNoBudget;
+
+  /// No description provided for @outDoNoBudgetNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا موازنة نعرف إلى أين نتجه لا هل نصل. تُكتب من Hub على الويب.'**
+  String get outDoNoBudgetNote;
+
+  /// No description provided for @outTry.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب: ماذا لو؟'**
+  String get outTry;
+
+  /// No description provided for @outTryNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب فقط. لا يتغير سجل في Hub ولا في أودو.'**
+  String get outTryNote;
+
+  /// No description provided for @outLeverSales.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمية المبيعات (%)'**
+  String get outLeverSales;
+
+  /// No description provided for @outLeverPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر (%)'**
+  String get outLeverPrice;
+
+  /// No description provided for @outLeverDelay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتأخر التحصيل (يوم)'**
+  String get outLeverDelay;
+
+  /// No description provided for @outLeverExpense.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف جديد ({currency})'**
+  String outLeverExpense(String currency);
+
+  /// No description provided for @outLeverOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة واحدة، لا كل شهر'**
+  String get outLeverOnce;
+
+  /// No description provided for @outTryGo.
+  ///
+  /// In ar, this message translates to:
+  /// **'احسب التجربة'**
+  String get outTryGo;
+
+  /// No description provided for @outTryBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُد إلى الأصل'**
+  String get outTryBack;
+
+  /// No description provided for @outTryFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُحسب التجربة: {why}'**
+  String outTryFailed(String why);
+
+  /// No description provided for @outIf.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو: {words}'**
+  String outIf(String words);
+
+  /// No description provided for @outNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآن'**
+  String get outNow;
+
+  /// No description provided for @outThen.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد التجربة'**
+  String get outThen;
+
+  /// No description provided for @outYearEndOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{label} في نهاية السنة'**
+  String outYearEndOf(String label);
+
+  /// No description provided for @outFall.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينزل عن الحد'**
+  String get outFall;
+
+  /// No description provided for @outFallWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع {n}'**
+  String outFallWeek(int n);
+
+  /// No description provided for @outFallMay.
+  ///
+  /// In ar, this message translates to:
+  /// **'قد ينزل في الأسبوع {n}'**
+  String outFallMay(int n);
+
+  /// No description provided for @outFallNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ينزل'**
+  String get outFallNone;
+
+  /// No description provided for @outOwnCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع تدبير النقد بمهمة'**
+  String get outOwnCash;
+
+  /// No description provided for @outOwnBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع الموازنة بمهمة'**
+  String get outOwnBudget;
+
+  /// No description provided for @outProposedCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترحها راصد النقد حين توقع أن ينزل عن الحد. لا تُنشأ حتى تعتمدها.'**
+  String get outProposedCash;
+
+  /// No description provided for @outProposedBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترحها راصد الموازنة حين تجاوزها المصروف أو توقع تجاوزها. لا تُنشأ حتى تعتمدها.'**
+  String get outProposedBudget;
+
+  /// No description provided for @outRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُفض الاقتراح، ولا يعود للحال نفسها.'**
+  String get outRejected;
+
+  /// No description provided for @outAsOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر يوم مكتمل {day}. وما بعده توقع لا قياس.'**
+  String outAsOf(String day);
+
+  /// No description provided for @outBooksAsOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'والدفاتر حتى {day}.'**
+  String outBooksAsOf(String day);
 }
 
 class _AppLocalizationsDelegate

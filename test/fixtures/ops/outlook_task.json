@@ -1,0 +1,17 @@
+{
+    "data": {
+        "created": true,
+        "task": {
+            "id": "b90043b0-a8d6-4586-ac76-0dfe5a32acbf",
+            "title": "🛠 معالجة: مراجعة تحصيل شركة ألف ودفعاتها القادمة",
+            "status": "جديدة",
+            "open": true
+        },
+        "taken": false,
+        "proposed": false,
+        "can_decide": false,
+        "draft": null,
+        "assignees": []
+    },
+    "request_id": "3ebc9bbb-68d9-40f8-9a09-d1d96c3c8d7b"
+}

@@ -1,0 +1,16 @@
+{
+    "error": "حقل السبب إلزامي.",
+    "code": "VALIDATION_FAILED",
+    "message": "حقل السبب إلزامي.",
+    "details": {
+        "reason": [
+            "حقل السبب إلزامي."
+        ]
+    },
+    "errors": {
+        "reason": [
+            "حقل السبب إلزامي."
+        ]
+    },
+    "request_id": "8c11fc26-ad10-4c7c-b52d-8acadc6e245b"
+}

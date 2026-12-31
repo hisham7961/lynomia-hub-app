@@ -72,6 +72,18 @@ class OpsRepository extends FeatureApi {
     {'company': company, 'reason': reason},
   );
 
+  /// إلى أين نتجه: هل نصل، ومتى يضيق النقد. ومفاتيح المقابض (sales · price ·
+  /// delay · expense · once) تجربة تُحسب ولا تُكتب.
+  Future<J> outlook(Map<String, String?> q) => read('ops/outlook', q);
+  Future<J> outlookFollowUp(Map<String, String?> body) =>
+      write('POST', 'ops/outlook/followup', body);
+  Future<J> rejectOutlookFollowUp(String of, String company, String reason) =>
+      write('POST', 'ops/outlook/followup/reject', {
+        'of': of,
+        'company': company,
+        'reason': reason,
+      });
+
   /// الموظفون الرقميون: من هم وما ينتظر إنساناً، والإيقاف، وقرار المسودة.
   Future<J> workforce() => read('ops/workforce');
   Future<J> workforceEmployee(String id) => read('ops/workforce/$id');

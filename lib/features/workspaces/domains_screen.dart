@@ -83,6 +83,8 @@ class _DomainsScreenState extends State<DomainsScreen> {
           l.customersAbout,
           '/ops/customers',
         ),
+      if (can('outlook'))
+        (LynIcons.trendingUp, l.outTitle, l.outAbout, '/ops/outlook'),
       if (can('plans')) (kPlan, l.planTitle, l.planAbout, '/ops/plans'),
       if (can('compliance'))
         (kDuty, l.dutiesTitle, l.dutiesAbout, '/ops/compliance'),

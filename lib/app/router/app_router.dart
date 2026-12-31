@@ -31,6 +31,7 @@ import '../../features/ops/customers_screens.dart';
 import '../../features/ops/evidence_form.dart';
 import '../../features/ops/flow_screens.dart';
 import '../../features/ops/ops_screens.dart';
+import '../../features/ops/outlook_screen.dart';
 import '../../features/ops/plan_review_form.dart';
 import '../../features/ops/plans_screens.dart';
 import '../../features/ops/sales_screens.dart';
@@ -444,6 +445,11 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
               CustomerListScreen(query: state.uri.queryParameters),
         ),
       ],
+    ),
+    GoRoute(
+      path: '/ops/outlook',
+      builder: (context, state) =>
+          OutlookScreen(initial: state.uri.queryParameters),
     ),
     GoRoute(
       path: '/ops/workforce',

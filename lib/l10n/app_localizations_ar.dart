@@ -4494,4 +4494,447 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get sessionsWebNote =>
       'هذه هواتفك وحدها. المتصفحات المفتوحة بحسابك تراها من صفحة الأمان في Hub على الويب.';
+
+  @override
+  String get outTitle => 'إلى أين نتجه';
+
+  @override
+  String get outAbout => 'هل نصل، ومتى يضيق النقد، وماذا نفعل';
+
+  @override
+  String get outBasis => 'الرقم';
+
+  @override
+  String get outReach => 'هل نصل؟';
+
+  @override
+  String outYear(String label, String month) {
+    return '$label، سنة تبدأ $month';
+  }
+
+  @override
+  String get outYearEnd => 'نتوقع نهاية السنة';
+
+  @override
+  String get outYearEnded => 'انتهت السنة على';
+
+  @override
+  String outBetween(String low, String high) {
+    return 'بين $low و$high';
+  }
+
+  @override
+  String outTo(String low, String high) {
+    return '$low إلى $high';
+  }
+
+  @override
+  String outNoRange(int n) {
+    return 'بلا مدى: المحاولات على هذا البعد $n، ولا تكفي لقياسه';
+  }
+
+  @override
+  String get outNoRangePlain => 'بلا مدى';
+
+  @override
+  String outNoForecast(String why) {
+    return 'لا توقع: $why';
+  }
+
+  @override
+  String get outBudget => 'الموازنة';
+
+  @override
+  String outSoFar(String month) {
+    return 'حتى نهاية $month';
+  }
+
+  @override
+  String get outOn => 'على الموازنة';
+
+  @override
+  String get outBetter => 'أفضل منها';
+
+  @override
+  String get outWorse => 'أسوأ منها';
+
+  @override
+  String get outLeft => 'المتبقي';
+
+  @override
+  String get outSpent => 'استُنفدت قبل نهاية السنة';
+
+  @override
+  String get outReached => 'بلغناها قبل نهاية السنة';
+
+  @override
+  String outInDays(String days) {
+    return 'في $days';
+  }
+
+  @override
+  String get outPerMonth => 'في الشهر';
+
+  @override
+  String outMonthly(String amount, String days) {
+    return '$amount في الشهر، والباقي $days';
+  }
+
+  @override
+  String get outParts => 'مم الفرق عن الموازنة';
+
+  @override
+  String get outPartQty => 'من الكمية';
+
+  @override
+  String outPartUnits(String n, String planned) {
+    return '$n قطعة مقابل $planned';
+  }
+
+  @override
+  String get outPartPrice => 'من متوسط السعر';
+
+  @override
+  String get outPartPriceNote => 'السعر نفسه أو مزيج الأصناف';
+
+  @override
+  String get outPartRest => 'من السعر ومما بيع بلا قطع';
+
+  @override
+  String outPartOther(String amount) {
+    return 'ومنه إيراد بلا قطع، كالتوصيل والخدمات: $amount. ولا يُفصل عن السعر.';
+  }
+
+  @override
+  String outChartSay(String label) {
+    return 'مجموع $label منذ أول السنة شهراً بشهر.';
+  }
+
+  @override
+  String get outDone => 'ما حصل، مجموعاً منذ أول السنة';
+
+  @override
+  String get outAhead => 'ما نتوقعه';
+
+  @override
+  String get outRangeKey => 'المدى: يسع 8 من كل 10 أخطاء وقعنا فيها من قبل';
+
+  @override
+  String get outMonthsTable => 'الأرقام شهراً بشهر';
+
+  @override
+  String get outMonth => 'الشهر';
+
+  @override
+  String get outActual => 'ما حصل';
+
+  @override
+  String get outRangeCol => 'المدى';
+
+  @override
+  String get outPartial => 'لم يكتمل';
+
+  @override
+  String get outUnknown => 'غير معروف';
+
+  @override
+  String get outHow => 'كيف توقعناه، وكم أخطأنا من قبل';
+
+  @override
+  String outTurn(int n, String off) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n شهراً',
+      few: '$n أشهر',
+      two: 'شهرين',
+      one: 'شهر',
+    );
+    return 'في آخر $_temp0 ابتعد الواقع عن التوقع $off، أكثر مما اعتيد، فمُدّ المدى.';
+  }
+
+  @override
+  String outLeanMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n شهراً متتابعاً',
+      few: '$n أشهر متتابعة',
+      two: 'شهرين متتابعين',
+      one: 'شهراً',
+    );
+    return 'زاد الواقع على التوقع $_temp0.';
+  }
+
+  @override
+  String outLeanLess(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n شهراً متتابعاً',
+      few: '$n أشهر متتابعة',
+      two: 'شهرين متتابعين',
+      one: 'شهراً',
+    );
+    return 'نقص الواقع عن التوقع $_temp0.';
+  }
+
+  @override
+  String get outSaid => 'قلنا';
+
+  @override
+  String get outWas => 'وكان';
+
+  @override
+  String get outCash => 'متى يضيق النقد؟';
+
+  @override
+  String get outCashUnknown => 'النقد القادم';
+
+  @override
+  String outWeeks(String day) {
+    return '13 أسبوعاً بعد $day';
+  }
+
+  @override
+  String outLowest(String day) {
+    return 'أدنى نقطة، يوم $day';
+  }
+
+  @override
+  String get outLowestPoint => 'أدنى نقطة للنقد';
+
+  @override
+  String outOpening(String day) {
+    return 'نقد الدفاتر في $day';
+  }
+
+  @override
+  String get outAfterWeeks => 'بعد 13 أسبوعاً';
+
+  @override
+  String get outFloor => 'الحد';
+
+  @override
+  String get outUnset => 'لم يُكتب';
+
+  @override
+  String get outFloorZero => 'فالقياس على الصفر';
+
+  @override
+  String outRecordedOnly(String why) {
+    return 'المرسوم مما هو مسجل وحده، بلا مبيعات قادمة ولا تكلفتها: $why';
+  }
+
+  @override
+  String get outCashSay =>
+      'النقد أسبوعاً بأسبوع فيما مضى، ويوماً بيوم فيما يأتي.';
+
+  @override
+  String get outCashDone => 'نقد الدفاتر';
+
+  @override
+  String get outRecorded => 'مما هو مسجل وحده';
+
+  @override
+  String get outCashRange =>
+      'المدى: تحصيل أسرع أو أبطأ مما اعتدناه، ومبيعات في حدي توقعها';
+
+  @override
+  String get outCashRangeRecorded => 'المدى: تحصيل أسرع أو أبطأ مما اعتدناه';
+
+  @override
+  String get outWeekTable => 'الرصيد أسبوعاً بأسبوع';
+
+  @override
+  String get outWeek => 'الأسبوع، حتى';
+
+  @override
+  String get outWeekLowest => 'أدنى يوم فيه';
+
+  @override
+  String get outWeekEnd => 'المتوقع في آخره';
+
+  @override
+  String get outWeekEndRecorded => 'من المسجل وحده في آخره';
+
+  @override
+  String get outFlowTable => 'ما يدخل وما يخرج كل أسبوع';
+
+  @override
+  String outExpectedOf(String label) {
+    return '$label (متوقع)';
+  }
+
+  @override
+  String get outFrom => 'من أين كل رقم';
+
+  @override
+  String get outItems => 'التزامات في Hub';
+
+  @override
+  String get outItemPast => 'مضى موعده، فحُسب في أول يوم';
+
+  @override
+  String get outSame => 'وصل إلى الدفاتر، فحُسب منها وحدها';
+
+  @override
+  String get outSameNote => 'يُعرف بمبلغه وقرب موعده لا باسم المورّد.';
+
+  @override
+  String get outTwice => 'مكتوب في وحدتين، فحُسب مرة';
+
+  @override
+  String get outDo => 'ماذا أفعل؟';
+
+  @override
+  String outDoShort(String amount, String day) {
+    return 'ينقص $amount عند أدنى نقطة، يوم $day';
+  }
+
+  @override
+  String outDoShortNote(String later, String bills) {
+    return 'على العملاء $later لا ننتظرها إلا بعد أسبوع الضيق، وللمورّدين $bills تُدفع قبله أو فيه.';
+  }
+
+  @override
+  String outDoStuck(String amount) {
+    return 'على العملاء $amount لا نعوّل عليها';
+  }
+
+  @override
+  String get outDoStuckLate => 'تأخرت أكثر من كل ما سُدد من قبل. افتح أقدمها.';
+
+  @override
+  String get outDoStuckUnmeasured =>
+      'فات موعدها، ولا تكفي الفواتير المسددة لنعرف متى تُدفع. افتح أقدمها.';
+
+  @override
+  String outDoPace(String amount, String when) {
+    return 'يلزم $amount $when لنبلغ الموازنة';
+  }
+
+  @override
+  String outDoPaceExpense(String amount, String when) {
+    return 'لا يزيد المصروف على $amount $when لنبقى ضمن الموازنة';
+  }
+
+  @override
+  String outDaysLeft(String days) {
+    return 'والباقي من السنة $days';
+  }
+
+  @override
+  String get outDoNoFloor => 'لم يُكتب حد للنقد';
+
+  @override
+  String get outDoNoFloorNote =>
+      'يكتبه المالك من Hub على الويب. وإلى أن يُكتب فالقياس على الصفر.';
+
+  @override
+  String get outDoGaps => 'التزامات لا يُعرف مبلغها';
+
+  @override
+  String get outDoGapsNote =>
+      'مذكورة تحت رسم النقد. أكملها في سجلاتها فيدخل مبلغها.';
+
+  @override
+  String get outDoNoBudget => 'لا موازنة معتمدة لهذا الرقم';
+
+  @override
+  String get outDoNoBudgetNote =>
+      'بلا موازنة نعرف إلى أين نتجه لا هل نصل. تُكتب من Hub على الويب.';
+
+  @override
+  String get outTry => 'جرّب: ماذا لو؟';
+
+  @override
+  String get outTryNote => 'حساب فقط. لا يتغير سجل في Hub ولا في أودو.';
+
+  @override
+  String get outLeverSales => 'كمية المبيعات (%)';
+
+  @override
+  String get outLeverPrice => 'السعر (%)';
+
+  @override
+  String get outLeverDelay => 'يتأخر التحصيل (يوم)';
+
+  @override
+  String outLeverExpense(String currency) {
+    return 'مصروف جديد ($currency)';
+  }
+
+  @override
+  String get outLeverOnce => 'مرة واحدة، لا كل شهر';
+
+  @override
+  String get outTryGo => 'احسب التجربة';
+
+  @override
+  String get outTryBack => 'عُد إلى الأصل';
+
+  @override
+  String outTryFailed(String why) {
+    return 'لم تُحسب التجربة: $why';
+  }
+
+  @override
+  String outIf(String words) {
+    return 'لو: $words';
+  }
+
+  @override
+  String get outNow => 'الآن';
+
+  @override
+  String get outThen => 'بعد التجربة';
+
+  @override
+  String outYearEndOf(String label) {
+    return '$label في نهاية السنة';
+  }
+
+  @override
+  String get outFall => 'ينزل عن الحد';
+
+  @override
+  String outFallWeek(int n) {
+    return 'الأسبوع $n';
+  }
+
+  @override
+  String outFallMay(int n) {
+    return 'قد ينزل في الأسبوع $n';
+  }
+
+  @override
+  String get outFallNone => 'لا ينزل';
+
+  @override
+  String get outOwnCash => 'تابع تدبير النقد بمهمة';
+
+  @override
+  String get outOwnBudget => 'تابع الموازنة بمهمة';
+
+  @override
+  String get outProposedCash =>
+      'اقترحها راصد النقد حين توقع أن ينزل عن الحد. لا تُنشأ حتى تعتمدها.';
+
+  @override
+  String get outProposedBudget =>
+      'اقترحها راصد الموازنة حين تجاوزها المصروف أو توقع تجاوزها. لا تُنشأ حتى تعتمدها.';
+
+  @override
+  String get outRejected => 'رُفض الاقتراح، ولا يعود للحال نفسها.';
+
+  @override
+  String outAsOf(String day) {
+    return 'آخر يوم مكتمل $day. وما بعده توقع لا قياس.';
+  }
+
+  @override
+  String outBooksAsOf(String day) {
+    return 'والدفاتر حتى $day.';
+  }
 }

@@ -4937,4 +4937,208 @@ class AppLocalizationsAr extends AppLocalizations {
   String outBooksAsOf(String day) {
     return 'والدفاتر حتى $day.';
   }
+
+  @override
+  String get repTitle => 'مركز التقارير';
+
+  @override
+  String get repAbout => 'أرقام الشركة بسؤالها ورسمها';
+
+  @override
+  String get repOne => 'تقرير';
+
+  @override
+  String get repAsk => 'اسأل بكلماتك: من لم يسدد لنا؟';
+
+  @override
+  String get repClear => 'امسح البحث';
+
+  @override
+  String get repSaved => 'تقاريري المحفوظة';
+
+  @override
+  String get repReceived => 'يصلني من زملائي';
+
+  @override
+  String repFrom(String who) {
+    return 'من $who';
+  }
+
+  @override
+  String get repNone => 'لا تقارير تفتح لحسابك.';
+
+  @override
+  String get repNoMatch => 'لا تقرير يجيب هذا السؤال. جرّب كلمات أخرى.';
+
+  @override
+  String get repClosest => 'الأقرب إلى سؤالك';
+
+  @override
+  String get repOther => 'تقارير أخرى';
+
+  @override
+  String get repOnWeb => 'يُفتح على الويب';
+
+  @override
+  String get repShut => 'لم يعد يفتح لحسابك';
+
+  @override
+  String repSends(String when) {
+    return 'يُرسل $when';
+  }
+
+  @override
+  String get repPaused => 'إرساله موقوف';
+
+  @override
+  String get repLastFailed => 'تعذّر إرساله آخر مرة';
+
+  @override
+  String get repWaiting => 'ينتظر اكتمال مصدره ثم يُرسل';
+
+  @override
+  String get repOwnerLost => 'توقف إرساله: لم يعد يفتح لصاحبه';
+
+  @override
+  String repBadPeriod(String why) {
+    return 'تعذرت قراءة الفترة: $why. المعروض الشهر حتى أمس.';
+  }
+
+  @override
+  String get repDetail => 'التفصيل';
+
+  @override
+  String get repEmpty => 'لا صفوف في هذه الاختيارات. هذا فراغ مقروء من المصدر.';
+
+  @override
+  String repSource(String name) {
+    return 'المصدر: $name، مستوردة للقراءة. ولا تُجمع مع سجلات Hub.';
+  }
+
+  @override
+  String get repSaveOnWeb =>
+      'حفظ التقرير وجدولته وتنزيله CSV من Hub على الويب.';
+
+  @override
+  String get repOpen => 'افتح شاشته';
+
+  @override
+  String get repOpenWeb => 'افتح شاشته على الويب';
+
+  @override
+  String get repMonth => 'هذا الشهر حتى أمس';
+
+  @override
+  String get repLastMonth => 'الشهر الماضي كاملاً';
+
+  @override
+  String get repDays30 => 'آخر 30 يوماً';
+
+  @override
+  String get repQuarter => 'هذا الربع حتى أمس';
+
+  @override
+  String get repYear => 'هذه السنة حتى أمس';
+
+  @override
+  String get repCustom => 'فترة أحددها';
+
+  @override
+  String get repPrevious => 'الفترة السابقة';
+
+  @override
+  String get repLastYear => 'نفس الفترة من العام الماضي';
+
+  @override
+  String get repBy => 'بحسب';
+
+  @override
+  String get repByProduct => 'المنتج';
+
+  @override
+  String get repByChannel => 'القناة';
+
+  @override
+  String get repByCustomer => 'العميل';
+
+  @override
+  String get repState => 'الحال';
+
+  @override
+  String get repNeeds => 'يحتاج قراراً';
+
+  @override
+  String get repOut => 'نفد';
+
+  @override
+  String get repShort => 'ينفد قبل وصول التوريد';
+
+  @override
+  String get repReorder => 'حان طلبه';
+
+  @override
+  String get repEnough => 'يكفي';
+
+  @override
+  String get repIdle => 'لا بيع حديثاً';
+
+  @override
+  String get repStateUnknown => 'غير معلوم';
+
+  @override
+  String get repAll => 'كل الأصناف';
+
+  @override
+  String repNoCompare(String why) {
+    return 'بلا مقارنة: $why';
+  }
+
+  @override
+  String get repUp => 'زاد';
+
+  @override
+  String get repDown => 'نقص';
+
+  @override
+  String get repFlat => 'لم يتغير';
+
+  @override
+  String repWas(String amount) {
+    return 'وكان $amount';
+  }
+
+  @override
+  String get repIncomplete =>
+      'مصدر هذه الفترة لم يصل كاملاً بعد، فلا تعتمد الرقم نهائياً.';
+
+  @override
+  String repTotal(String amount) {
+    return 'المجموع $amount.';
+  }
+
+  @override
+  String repIn(String currency) {
+    return 'المبالغ بـ$currency.';
+  }
+
+  @override
+  String get repUnknown => 'غير معلوم';
+
+  @override
+  String get repParts => 'الأجزاء جدولاً';
+
+  @override
+  String get repCameFrom => 'من أين جاء';
+
+  @override
+  String get repWentTo => 'أين ذهب';
+
+  @override
+  String repMain(String column) {
+    return 'الرقم بجانب كل سطر: $column';
+  }
+
+  @override
+  String get repSavedFailed =>
+      'تعذرت قراءة تقاريرك المحفوظة الآن. اسحب للتحديث.';
 }

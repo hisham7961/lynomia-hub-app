@@ -1,0 +1,252 @@
+{
+    "data": {
+        "report": {
+            "report": "balance",
+            "title": "الميزانية العموميّة",
+            "question": "ما للشركة وما عليها في نهاية يوم؟",
+            "source": "دفاترُ أودو المرحّلة",
+            "company": {
+                "id": "f123146f-bfa1-4555-add8-5fe7f977a291",
+                "name": "شركة ألف"
+            },
+            "currency_label": "د.ك",
+            "state": "ok",
+            "reason": null,
+            "definition": "أرصدةُ الحسابات من أوّل قيدٍ حتى نهاية اليوم. وأودو لا يُقفل السنةَ بقيد، فنتيجةُ الإيرادات والمصروفات تدخل حقوقَ الملكيّة بسطرين: ما قبل السنة الماليّة وما فيها.",
+            "currency": "KWD",
+            "complete_through": "2026-06-15T09:00:00+03:00",
+            "complete": true,
+            "notes": [],
+            "gaps": [],
+            "source_url": "/company-books/statement/balance?company=f123146f-bfa1-4555-add8-5fe7f977a291&period=last_month",
+            "as_of": "2026-05-31",
+            "comparison": null,
+            "comparison_reason": null,
+            "headline": {
+                "label": "مجموع الأصول",
+                "value": "2550.250",
+                "type": "money",
+                "previous": null,
+                "delta": null,
+                "pct": null,
+                "pct_reason": null,
+                "direction": "unknown"
+            },
+            "measures": [
+                {
+                    "label": "مجموع الالتزامات",
+                    "value": "400.100",
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "مجموع حقوق الملكيّة",
+                    "value": "2150.150",
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                }
+            ],
+            "columns": [
+                {
+                    "key": "label",
+                    "label": "البند",
+                    "type": "text"
+                },
+                {
+                    "key": "code",
+                    "label": "الرمز",
+                    "type": "text"
+                },
+                {
+                    "key": "amount",
+                    "label": "الرصيد",
+                    "type": "money"
+                },
+                {
+                    "key": "note",
+                    "label": "ملاحظة",
+                    "type": "text"
+                }
+            ],
+            "charts": [
+                {
+                    "type": "walk",
+                    "key": "sides",
+                    "question": "ممَّ مُوّلت الأصول، وهل يتساوى الجانبان؟",
+                    "steps": [
+                        {
+                            "from": "0",
+                            "to": "400.100",
+                            "key": "liabilities",
+                            "label": "الالتزامات",
+                            "kind": "up",
+                            "value": "400.100",
+                            "open": null,
+                            "note": null
+                        },
+                        {
+                            "from": "400.100",
+                            "to": "2550.250",
+                            "key": "equity",
+                            "label": "حقوق الملكيّة",
+                            "kind": "up",
+                            "value": "2150.150",
+                            "open": null,
+                            "note": null
+                        },
+                        {
+                            "from": "0",
+                            "to": "2550.250",
+                            "key": "assets",
+                            "label": "الأصول",
+                            "kind": "total",
+                            "value": "2550.250",
+                            "open": null,
+                            "note": null
+                        }
+                    ],
+                    "verdict": {
+                        "agrees": true,
+                        "difference": null,
+                        "text": "الخطواتُ تبلغ رقمَ النهاية تماماً."
+                    }
+                }
+            ],
+            "period": null
+        },
+        "when": "في نهاية 2026-05-31",
+        "items": [
+            {
+                "level": "heading",
+                "cells": {
+                    "code": null,
+                    "label": "الأصول",
+                    "note": null
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "1010",
+                    "label": "البنك",
+                    "amount": "1850.000",
+                    "note": "النقد في الصندوق والبنوك"
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "1200",
+                    "label": "العملاء",
+                    "amount": "700.250",
+                    "note": "ذمم العملاء"
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "مجموع الأصول",
+                    "amount": "2550.250",
+                    "note": null
+                }
+            },
+            {
+                "level": "heading",
+                "cells": {
+                    "code": null,
+                    "label": "الالتزامات",
+                    "note": null
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "2100",
+                    "label": "المورّدون",
+                    "amount": "400.100",
+                    "note": "ذمم المورّدين"
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "مجموع الالتزامات",
+                    "amount": "400.100",
+                    "note": null
+                }
+            },
+            {
+                "level": "heading",
+                "cells": {
+                    "code": null,
+                    "label": "حقوق الملكيّة",
+                    "note": null
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "3000",
+                    "label": "رأس المال",
+                    "amount": "1000.000",
+                    "note": "رأس المال والاحتياطيّات"
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": null,
+                    "label": "أرباحُ ما قبل السنة الماليّة غيرُ الموزّعة",
+                    "amount": "200.000",
+                    "note": "حتى ما قبل 2026-01-01"
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": null,
+                    "label": "ربحُ السنة الماليّة الجارية",
+                    "amount": "950.150",
+                    "note": "من 2026-01-01 إلى 2026-05-31"
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "مجموع حقوق الملكيّة",
+                    "amount": "2150.150",
+                    "note": null
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "مجموع الالتزامات وحقوق الملكيّة",
+                    "amount": "2550.250",
+                    "note": null
+                }
+            }
+        ],
+        "count": 13,
+        "page": 1,
+        "pages": 1,
+        "filters": {
+            "company": "f123146f-bfa1-4555-add8-5fe7f977a291",
+            "period": "last_month"
+        },
+        "filter_error": null
+    },
+    "request_id": "243a9439-3a00-44dd-a0c4-ad987ac6e57b"
+}

@@ -8281,6 +8281,372 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'والدفاتر حتى {day}.'**
   String outBooksAsOf(String day);
+
+  /// No description provided for @repTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز التقارير'**
+  String get repTitle;
+
+  /// No description provided for @repAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرقام الشركة بسؤالها ورسمها'**
+  String get repAbout;
+
+  /// No description provided for @repOne.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير'**
+  String get repOne;
+
+  /// No description provided for @repAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل بكلماتك: من لم يسدد لنا؟'**
+  String get repAsk;
+
+  /// No description provided for @repClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح البحث'**
+  String get repClear;
+
+  /// No description provided for @repSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقاريري المحفوظة'**
+  String get repSaved;
+
+  /// No description provided for @repReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصلني من زملائي'**
+  String get repReceived;
+
+  /// No description provided for @repFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {who}'**
+  String repFrom(String who);
+
+  /// No description provided for @repNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تقارير تفتح لحسابك.'**
+  String get repNone;
+
+  /// No description provided for @repNoMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تقرير يجيب هذا السؤال. جرّب كلمات أخرى.'**
+  String get repNoMatch;
+
+  /// No description provided for @repClosest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقرب إلى سؤالك'**
+  String get repClosest;
+
+  /// No description provided for @repOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقارير أخرى'**
+  String get repOther;
+
+  /// No description provided for @repOnWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُفتح على الويب'**
+  String get repOnWeb;
+
+  /// No description provided for @repShut.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يعد يفتح لحسابك'**
+  String get repShut;
+
+  /// No description provided for @repSends.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُرسل {when}'**
+  String repSends(String when);
+
+  /// No description provided for @repPaused.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرساله موقوف'**
+  String get repPaused;
+
+  /// No description provided for @repLastFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إرساله آخر مرة'**
+  String get repLastFailed;
+
+  /// No description provided for @repWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر اكتمال مصدره ثم يُرسل'**
+  String get repWaiting;
+
+  /// No description provided for @repOwnerLost.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقف إرساله: لم يعد يفتح لصاحبه'**
+  String get repOwnerLost;
+
+  /// No description provided for @repBadPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذرت قراءة الفترة: {why}. المعروض الشهر حتى أمس.'**
+  String repBadPeriod(String why);
+
+  /// No description provided for @repDetail.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفصيل'**
+  String get repDetail;
+
+  /// No description provided for @repEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا صفوف في هذه الاختيارات. هذا فراغ مقروء من المصدر.'**
+  String get repEmpty;
+
+  /// No description provided for @repSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: {name}، مستوردة للقراءة. ولا تُجمع مع سجلات Hub.'**
+  String repSource(String name);
+
+  /// No description provided for @repSaveOnWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التقرير وجدولته وتنزيله CSV من Hub على الويب.'**
+  String get repSaveOnWeb;
+
+  /// No description provided for @repOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح شاشته'**
+  String get repOpen;
+
+  /// No description provided for @repOpenWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح شاشته على الويب'**
+  String get repOpenWeb;
+
+  /// No description provided for @repMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الشهر حتى أمس'**
+  String get repMonth;
+
+  /// No description provided for @repLastMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر الماضي كاملاً'**
+  String get repLastMonth;
+
+  /// No description provided for @repDays30.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر 30 يوماً'**
+  String get repDays30;
+
+  /// No description provided for @repQuarter.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الربع حتى أمس'**
+  String get repQuarter;
+
+  /// No description provided for @repYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه السنة حتى أمس'**
+  String get repYear;
+
+  /// No description provided for @repCustom.
+  ///
+  /// In ar, this message translates to:
+  /// **'فترة أحددها'**
+  String get repCustom;
+
+  /// No description provided for @repPrevious.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة السابقة'**
+  String get repPrevious;
+
+  /// No description provided for @repLastYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفس الفترة من العام الماضي'**
+  String get repLastYear;
+
+  /// No description provided for @repBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحسب'**
+  String get repBy;
+
+  /// No description provided for @repByProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنتج'**
+  String get repByProduct;
+
+  /// No description provided for @repByChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'القناة'**
+  String get repByChannel;
+
+  /// No description provided for @repByCustomer.
+  ///
+  /// In ar, this message translates to:
+  /// **'العميل'**
+  String get repByCustomer;
+
+  /// No description provided for @repState.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحال'**
+  String get repState;
+
+  /// No description provided for @repNeeds.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج قراراً'**
+  String get repNeeds;
+
+  /// No description provided for @repOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفد'**
+  String get repOut;
+
+  /// No description provided for @repShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينفد قبل وصول التوريد'**
+  String get repShort;
+
+  /// No description provided for @repReorder.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان طلبه'**
+  String get repReorder;
+
+  /// No description provided for @repEnough.
+  ///
+  /// In ar, this message translates to:
+  /// **'يكفي'**
+  String get repEnough;
+
+  /// No description provided for @repIdle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا بيع حديثاً'**
+  String get repIdle;
+
+  /// No description provided for @repStateUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير معلوم'**
+  String get repStateUnknown;
+
+  /// No description provided for @repAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الأصناف'**
+  String get repAll;
+
+  /// No description provided for @repNoCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا مقارنة: {why}'**
+  String repNoCompare(String why);
+
+  /// No description provided for @repUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'زاد'**
+  String get repUp;
+
+  /// No description provided for @repDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقص'**
+  String get repDown;
+
+  /// No description provided for @repFlat.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتغير'**
+  String get repFlat;
+
+  /// No description provided for @repWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'وكان {amount}'**
+  String repWas(String amount);
+
+  /// No description provided for @repIncomplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر هذه الفترة لم يصل كاملاً بعد، فلا تعتمد الرقم نهائياً.'**
+  String get repIncomplete;
+
+  /// No description provided for @repTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع {amount}.'**
+  String repTotal(String amount);
+
+  /// No description provided for @repIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبالغ بـ{currency}.'**
+  String repIn(String currency);
+
+  /// No description provided for @repUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير معلوم'**
+  String get repUnknown;
+
+  /// No description provided for @repParts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجزاء جدولاً'**
+  String get repParts;
+
+  /// No description provided for @repCameFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أين جاء'**
+  String get repCameFrom;
+
+  /// No description provided for @repWentTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين ذهب'**
+  String get repWentTo;
+
+  /// No description provided for @repMain.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم بجانب كل سطر: {column}'**
+  String repMain(String column);
+
+  /// No description provided for @repSavedFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذرت قراءة تقاريرك المحفوظة الآن. اسحب للتحديث.'**
+  String get repSavedFailed;
 }
 
 class _AppLocalizationsDelegate

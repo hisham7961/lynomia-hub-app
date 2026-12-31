@@ -1,0 +1,220 @@
+{
+    "data": {
+        "report": {
+            "report": "trial",
+            "title": "ميزان المراجعة",
+            "question": "ما رصيدُ كلِّ حسابٍ وما تحرّك فيه؟",
+            "source": "دفاترُ أودو المرحّلة",
+            "company": {
+                "id": "f123146f-bfa1-4555-add8-5fe7f977a291",
+                "name": "شركة ألف"
+            },
+            "currency_label": "د.ك",
+            "state": "ok",
+            "reason": null,
+            "definition": "لكلِّ حسابٍ رصيدُه أوّلَ الفترة وما تحرّك فيها ورصيدُه آخرَها. الرصيدُ مدينٌ ناقص دائن، فالدائنُ سالب.",
+            "currency": "KWD",
+            "complete_through": "2026-06-15T09:00:00+03:00",
+            "complete": true,
+            "notes": [],
+            "gaps": [],
+            "source_url": "/company-books/statement/trial?company=f123146f-bfa1-4555-add8-5fe7f977a291&period=last_month",
+            "period": {
+                "from": "2026-05-01",
+                "to": "2026-05-31",
+                "days": 31
+            },
+            "comparison": null,
+            "comparison_reason": null,
+            "headline": {
+                "label": "ما تحرّك مديناً في الفترة",
+                "value": "1850.350",
+                "type": "money",
+                "previous": null,
+                "delta": null,
+                "pct": null,
+                "pct_reason": null,
+                "direction": "unknown"
+            },
+            "measures": [
+                {
+                    "label": "رصيد أوّل الفترة",
+                    "value": "0.000",
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "ما تحرّك دائناً",
+                    "value": "1850.350",
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "رصيد آخر الفترة",
+                    "value": "0.000",
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                }
+            ],
+            "columns": [
+                {
+                    "key": "label",
+                    "label": "البند",
+                    "type": "text"
+                },
+                {
+                    "key": "code",
+                    "label": "الرمز",
+                    "type": "text"
+                },
+                {
+                    "key": "opening",
+                    "label": "رصيد أوّل الفترة",
+                    "type": "money"
+                },
+                {
+                    "key": "debit",
+                    "label": "مدين",
+                    "type": "money"
+                },
+                {
+                    "key": "credit",
+                    "label": "دائن",
+                    "type": "money"
+                },
+                {
+                    "key": "closing",
+                    "label": "رصيد آخر الفترة",
+                    "type": "money"
+                },
+                {
+                    "key": "note",
+                    "label": "ملاحظة",
+                    "type": "text"
+                }
+            ],
+            "charts": [],
+            "as_of": null
+        },
+        "when": "من 2026-05-01 إلى 2026-05-31",
+        "items": [
+            {
+                "level": "account",
+                "cells": {
+                    "code": "1010",
+                    "label": "البنك",
+                    "opening": "1700.000",
+                    "debit": "300.000",
+                    "credit": "150.000",
+                    "closing": "1850.000",
+                    "note": "النقد في الصندوق والبنوك"
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "1200",
+                    "label": "العملاء",
+                    "opening": "0.000",
+                    "debit": "1000.250",
+                    "credit": "300.000",
+                    "closing": "700.250",
+                    "note": "ذمم العملاء"
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "2100",
+                    "label": "المورّدون",
+                    "opening": "0.000",
+                    "debit": "0.000",
+                    "credit": "400.100",
+                    "closing": "-400.100",
+                    "note": "ذمم المورّدين"
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "3000",
+                    "label": "رأس المال",
+                    "opening": "-1000.000",
+                    "debit": "0.000",
+                    "credit": "0.000",
+                    "closing": "-1000.000",
+                    "note": "رأس المال والاحتياطيّات"
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "4000",
+                    "label": "مبيعات",
+                    "opening": "-700.000",
+                    "debit": "0.000",
+                    "credit": "1000.250",
+                    "closing": "-1700.250",
+                    "note": "إيرادات النشاط"
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "5000",
+                    "label": "تكلفة البضاعة",
+                    "opening": "0.000",
+                    "debit": "400.100",
+                    "credit": "0.000",
+                    "closing": "400.100",
+                    "note": "تكلفة المبيعات"
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "6000",
+                    "label": "إيجار",
+                    "opening": "0.000",
+                    "debit": "150.000",
+                    "credit": "0.000",
+                    "closing": "150.000",
+                    "note": "مصروفات تشغيليّة"
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "المجموع",
+                    "opening": "0.000",
+                    "debit": "1850.350",
+                    "credit": "1850.350",
+                    "closing": "0.000",
+                    "note": null
+                }
+            }
+        ],
+        "count": 8,
+        "page": 1,
+        "pages": 1,
+        "filters": {
+            "company": "f123146f-bfa1-4555-add8-5fe7f977a291",
+            "period": "last_month"
+        },
+        "filter_error": null
+    },
+    "request_id": "63b9c3f0-caee-4e28-a837-fe39d6a5ccb3"
+}

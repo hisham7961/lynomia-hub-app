@@ -72,6 +72,12 @@ class OpsRepository extends FeatureApi {
     {'company': company, 'reason': reason},
   );
 
+  /// التقارير: ما يفتح لصاحب الحساب وحده. والمحجوب والمجهول كلاهما 404.
+  Future<J> reportList({String? q}) => read('ops/reports', {'q': q});
+  Future<J> savedReports() => read('ops/reports/saved');
+  Future<J> runReport(String key, Map<String, String?> q) =>
+      read('ops/reports/run/$key', q);
+
   /// إلى أين نتجه: هل نصل، ومتى يضيق النقد. ومفاتيح المقابض (sales · price ·
   /// delay · expense · once) تجربة تُحسب ولا تُكتب.
   Future<J> outlook(Map<String, String?> q) => read('ops/outlook', q);

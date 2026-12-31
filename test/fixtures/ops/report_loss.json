@@ -1,0 +1,328 @@
+{
+    "data": {
+        "report": {
+            "report": "profit",
+            "title": "قائمة الدخل",
+            "question": "كم ربحنا في الدفاتر، وما الذي أكل الإيراد؟",
+            "source": "دفاترُ أودو المرحّلة",
+            "company": {
+                "id": "b44d9ccd-596d-427d-923f-72c960623521",
+                "name": "شركة ألف"
+            },
+            "currency_label": "د.ك",
+            "state": "ok",
+            "reason": null,
+            "definition": "إيرادُ الدفاتر ناقصَ التكلفة والمصروفات، من القيود المرحّلة وحدها وبتاريخ القيد، بعملة دفاتر الشركة. وليس ما قُبض.",
+            "currency": "KWD",
+            "complete_through": "2026-06-15T09:00:00+03:00",
+            "complete": true,
+            "notes": [
+                "أوّلُ يومٍ مستورد 2026-05-02، فالفترةُ تُقرأ منه."
+            ],
+            "gaps": [],
+            "source_url": "/company-books/statement/profit?company=b44d9ccd-596d-427d-923f-72c960623521&period=last_month&compare=previous",
+            "period": {
+                "from": "2026-05-01",
+                "to": "2026-05-31",
+                "days": 31
+            },
+            "comparison": {
+                "mode": "previous",
+                "from": "2026-04-01",
+                "to": "2026-04-30",
+                "days": 30
+            },
+            "comparison_reason": "المقارنةُ تبدأ 2026-04-01 وأوّلُ يومٍ مستورد 2026-05-02",
+            "headline": {
+                "label": "الربح في الدفاتر",
+                "value": "-50.000",
+                "type": "money",
+                "previous": null,
+                "delta": null,
+                "pct": null,
+                "pct_reason": "الفترةُ تبدأ قبل أوّلِ يومٍ مستورد",
+                "direction": "unknown"
+            },
+            "measures": [
+                {
+                    "label": "إيراد الدفاتر",
+                    "value": "100.000",
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "تكلفة المبيعات",
+                    "value": null,
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "المصروفات",
+                    "value": "150.000",
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                }
+            ],
+            "columns": [
+                {
+                    "key": "label",
+                    "label": "البند",
+                    "type": "text"
+                },
+                {
+                    "key": "code",
+                    "label": "الرمز",
+                    "type": "text"
+                },
+                {
+                    "key": "amount",
+                    "label": "هذه الفترة",
+                    "type": "money"
+                },
+                {
+                    "key": "previous",
+                    "label": "الفترة السابقة",
+                    "type": "money"
+                },
+                {
+                    "key": "note",
+                    "label": "ملاحظة",
+                    "type": "text"
+                }
+            ],
+            "charts": [
+                {
+                    "type": "river",
+                    "key": "river",
+                    "question": "من أين جاء المالُ وأين ذهب؟",
+                    "sources": [
+                        {
+                            "key": "account:9ea62723-3bd0-4cfe-a65a-15781c66c30d:40",
+                            "label": "مبيعات",
+                            "value": "100.000",
+                            "kind": "in",
+                            "open": {
+                                "account": "9ea62723-3bd0-4cfe-a65a-15781c66c30d:40",
+                                "from": "2026-05-01",
+                                "to": "2026-05-31"
+                            }
+                        },
+                        {
+                            "key": "loss",
+                            "label": "لم يغطّه الإيراد (الخسارة)",
+                            "value": "50.000",
+                            "kind": "loss",
+                            "open": null
+                        }
+                    ],
+                    "branches": [
+                        {
+                            "key": "account:9ea62723-3bd0-4cfe-a65a-15781c66c30d:60",
+                            "label": "إيجار",
+                            "value": "150.000",
+                            "kind": "out",
+                            "open": {
+                                "account": "9ea62723-3bd0-4cfe-a65a-15781c66c30d:60",
+                                "from": "2026-05-01",
+                                "to": "2026-05-31"
+                            }
+                        },
+                        {
+                            "key": "no_cost",
+                            "label": "تكلفةُ المبيعات غيرُ مرحّلة",
+                            "value": null,
+                            "kind": "unknown",
+                            "open": null
+                        }
+                    ],
+                    "total": "150.000",
+                    "verdict": {
+                        "agrees": true,
+                        "difference": null,
+                        "text": "ما دخل يساوي ما خرج وما بقي تماماً."
+                    }
+                },
+                {
+                    "type": "walk",
+                    "key": "falls",
+                    "question": "ما الذي أكل الإيراد؟",
+                    "steps": [
+                        {
+                            "from": "0",
+                            "to": "100.000",
+                            "key": "income",
+                            "label": "إيراد الدفاتر",
+                            "kind": "total",
+                            "value": "100.000",
+                            "open": {
+                                "section": "income",
+                                "from": "2026-05-01",
+                                "to": "2026-05-31"
+                            },
+                            "note": null
+                        },
+                        {
+                            "from": null,
+                            "to": null,
+                            "key": "no_cost",
+                            "label": "تكلفة المبيعات",
+                            "kind": "unknown",
+                            "value": null,
+                            "note": "لا تكلفةَ مرحّلةً في هذه الفترة",
+                            "open": null
+                        },
+                        {
+                            "from": "100.000",
+                            "to": "-50.000",
+                            "key": "account:9ea62723-3bd0-4cfe-a65a-15781c66c30d:60",
+                            "label": "إيجار",
+                            "kind": "down",
+                            "value": "-150.000",
+                            "open": {
+                                "account": "9ea62723-3bd0-4cfe-a65a-15781c66c30d:60",
+                                "from": "2026-05-01",
+                                "to": "2026-05-31"
+                            },
+                            "note": null
+                        },
+                        {
+                            "from": "0",
+                            "to": "-50.000",
+                            "key": "net",
+                            "label": "الخسارة",
+                            "kind": "total",
+                            "value": "-50.000",
+                            "open": null,
+                            "note": null
+                        }
+                    ],
+                    "verdict": {
+                        "agrees": true,
+                        "difference": null,
+                        "text": "الخطواتُ تبلغ رقمَ النهاية تماماً."
+                    }
+                }
+            ],
+            "as_of": null
+        },
+        "when": "من 2026-05-01 إلى 2026-05-31",
+        "items": [
+            {
+                "level": "heading",
+                "cells": {
+                    "code": null,
+                    "label": "الإيرادات",
+                    "note": null
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "4000",
+                    "label": "مبيعات",
+                    "amount": "100.000",
+                    "previous": null,
+                    "note": null
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "إيراد الدفاتر",
+                    "amount": "100.000",
+                    "previous": null,
+                    "note": null
+                }
+            },
+            {
+                "level": "heading",
+                "cells": {
+                    "code": null,
+                    "label": "تكلفة المبيعات",
+                    "note": null
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "مجموع تكلفة المبيعات",
+                    "amount": "0.000",
+                    "previous": null,
+                    "note": null
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "الربح الإجماليّ",
+                    "amount": null,
+                    "previous": null,
+                    "note": "لا تكلفةَ مبيعاتٍ مرحّلةً في هذه الفترة، فلا يُحسب ربحٌ إجماليّ"
+                }
+            },
+            {
+                "level": "heading",
+                "cells": {
+                    "code": null,
+                    "label": "المصروفات",
+                    "note": null
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": "6000",
+                    "label": "إيجار",
+                    "amount": "150.000",
+                    "previous": null,
+                    "note": null
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "مجموع المصروفات",
+                    "amount": "150.000",
+                    "previous": null,
+                    "note": null
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "الربح في الدفاتر",
+                    "amount": "-50.000",
+                    "previous": null,
+                    "note": null
+                }
+            }
+        ],
+        "count": 10,
+        "page": 1,
+        "pages": 1,
+        "filters": {
+            "company": "b44d9ccd-596d-427d-923f-72c960623521",
+            "period": "last_month",
+            "compare": "previous"
+        },
+        "filter_error": null
+    },
+    "request_id": "0a83f076-8f48-4ea6-b50d-ed9472f3ccf3"
+}

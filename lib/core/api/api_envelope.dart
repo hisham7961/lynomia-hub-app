@@ -102,6 +102,10 @@ String? screenPath(Object? json) {
     'stock_item' => '/ops/stock/item',
     'customers' => '/ops/customers',
     'outlook' => '/ops/outlook',
+    'report' => switch (params.remove('report')) {
+      final key? => '/ops/reports/run/$key',
+      _ => '/ops/reports',
+    },
     // الاستمرارية قسم في الويب، وشاشة هنا.
     'compliance' =>
       params['tab'] == 'plans' ? '/ops/continuity' : '/ops/compliance',

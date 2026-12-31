@@ -1,0 +1,89 @@
+{
+    "data": {
+        "report": {
+            "report": "sales_confirmed",
+            "title": "المبيعات المؤكدة",
+            "question": "كم بعنا، وما الذي صنع الفرق؟",
+            "source": "أوامرُ البيع في أودو",
+            "company": {
+                "id": "9794a9b7-e3bd-4557-b330-52a6a132fe3a",
+                "name": "شركة ألف"
+            },
+            "currency_label": "د.ك",
+            "state": "ok",
+            "reason": null,
+            "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
+            "currency": "KWD",
+            "period": {
+                "from": "2026-06-01",
+                "to": "2026-06-14",
+                "days": 14
+            },
+            "comparison": {
+                "mode": "previous",
+                "from": "2026-05-01",
+                "to": "2026-05-14",
+                "days": 14
+            },
+            "comparison_reason": null,
+            "complete_through": "2026-12-31T23:59:59+03:00",
+            "complete": true,
+            "headline": {
+                "label": "المبيعات المؤكدة",
+                "value": "0.000",
+                "type": "money",
+                "previous": "0.000",
+                "delta": "0.000",
+                "pct": null,
+                "pct_reason": "لا مبيعاتَ في الفترتين",
+                "direction": "flat"
+            },
+            "columns": [
+                {
+                    "key": "label",
+                    "label": "المنتج",
+                    "type": "text"
+                },
+                {
+                    "key": "current",
+                    "label": "هذه الفترة",
+                    "type": "money"
+                },
+                {
+                    "key": "previous",
+                    "label": "المقابلة",
+                    "type": "money"
+                },
+                {
+                    "key": "delta",
+                    "label": "الفرق",
+                    "type": "money"
+                },
+                {
+                    "key": "share",
+                    "label": "حصّتُه من الفرق",
+                    "type": "percent"
+                }
+            ],
+            "notes": [],
+            "source_url": "/company-sales?metric=sales.confirmed&company=9794a9b7-e3bd-4557-b330-52a6a132fe3a&period=month&compare=previous&by=product",
+            "as_of": null,
+            "measures": [],
+            "gaps": [],
+            "charts": []
+        },
+        "when": "من 2026-06-01 إلى 2026-06-14",
+        "items": [],
+        "count": 0,
+        "page": 1,
+        "pages": 1,
+        "filters": {
+            "company": "9794a9b7-e3bd-4557-b330-52a6a132fe3a",
+            "period": "month",
+            "compare": "previous",
+            "by": "product"
+        },
+        "filter_error": null
+    },
+    "request_id": "2702ee62-7339-405f-be0a-8acc53369589"
+}

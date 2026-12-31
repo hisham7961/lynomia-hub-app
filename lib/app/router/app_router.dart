@@ -32,6 +32,7 @@ import '../../features/ops/evidence_form.dart';
 import '../../features/ops/flow_screens.dart';
 import '../../features/ops/ops_screens.dart';
 import '../../features/ops/outlook_screen.dart';
+import '../../features/ops/reports_screens.dart';
 import '../../features/ops/plan_review_form.dart';
 import '../../features/ops/plans_screens.dart';
 import '../../features/ops/sales_screens.dart';
@@ -443,6 +444,19 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           path: 'list',
           builder: (context, state) =>
               CustomerListScreen(query: state.uri.queryParameters),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/ops/reports',
+      builder: (context, state) => const ReportsCenterScreen(),
+      routes: [
+        GoRoute(
+          path: 'run/:key',
+          builder: (context, state) => ReportRunScreen(
+            report: state.pathParameters['key']!,
+            initial: state.uri.queryParameters,
+          ),
         ),
       ],
     ),

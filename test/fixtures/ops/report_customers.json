@@ -1,0 +1,187 @@
+{
+    "data": {
+        "report": {
+            "report": "customers",
+            "title": "شرائح العملاء",
+            "question": "من عملاؤنا، وكم يشتري كلُّ نوعٍ منهم؟",
+            "source": "أوامرُ البيع في أودو",
+            "company": {
+                "id": "f123146f-bfa1-4555-add8-5fe7f977a291",
+                "name": "شركة ألف"
+            },
+            "currency_label": "د.ك",
+            "state": "ok",
+            "reason": null,
+            "currency": "KWD",
+            "period": {
+                "from": "2025-06-15",
+                "to": "2026-06-14",
+                "days": 365
+            },
+            "complete": true,
+            "complete_through": "2026-12-31T23:59:59+03:00",
+            "notes": [],
+            "definition": "كلُّ عميلٍ في شريحةٍ واحدة: متى آخرُ أمر، وكم أمراً، وبكم، في آخر سنةٍ مكتملة",
+            "headline": {
+                "label": "ما اشتراه العملاء في سنة",
+                "value": "1902.765",
+                "type": "money",
+                "previous": null,
+                "delta": null,
+                "pct": null,
+                "pct_reason": null,
+                "direction": "unknown"
+            },
+            "measures": [
+                {
+                    "label": "عددُ العملاء",
+                    "value": "3",
+                    "type": "count",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                }
+            ],
+            "columns": [
+                {
+                    "key": "label",
+                    "label": "الشريحة",
+                    "type": "text"
+                },
+                {
+                    "key": "customers",
+                    "label": "العملاء",
+                    "type": "count"
+                },
+                {
+                    "key": "amount",
+                    "label": "المبيعات",
+                    "type": "money"
+                },
+                {
+                    "key": "share",
+                    "label": "الحصّة",
+                    "type": "percent"
+                }
+            ],
+            "source_url": "/company-customers?company=f123146f-bfa1-4555-add8-5fe7f977a291",
+            "as_of": null,
+            "comparison": null,
+            "comparison_reason": null,
+            "gaps": [],
+            "charts": []
+        },
+        "when": "من 2025-06-15 إلى 2026-06-14",
+        "items": [
+            {
+                "level": "row",
+                "cells": {
+                    "label": "الأفضل",
+                    "customers": "0",
+                    "amount": "0.000",
+                    "share": "0.0"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "لا يُحتمل فقدُهم",
+                    "customers": "0",
+                    "amount": "0.000",
+                    "share": "0.0"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "الأوفياء",
+                    "customers": "1",
+                    "amount": "353.800",
+                    "share": "18.6"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "جدد",
+                    "customers": "0",
+                    "amount": "0.000",
+                    "share": "0.0"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "قليلو الأوامر كبارُها",
+                    "customers": "0",
+                    "amount": "0.000",
+                    "share": "0.0"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "وفاءٌ محتمل",
+                    "customers": "2",
+                    "amount": "1548.965",
+                    "share": "81.4"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "يحتاجون متابعة",
+                    "customers": "0",
+                    "amount": "0.000",
+                    "share": "0.0"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "معرَّضون للفقد",
+                    "customers": "0",
+                    "amount": "0.000",
+                    "share": "0.0"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "مفقودون",
+                    "customers": "0",
+                    "amount": "0.000",
+                    "share": "0.0"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "خاملون",
+                    "customers": "0",
+                    "amount": "0.000",
+                    "share": "0.0"
+                }
+            },
+            {
+                "level": "row",
+                "cells": {
+                    "label": "مشتركون",
+                    "customers": "0",
+                    "amount": "0.000",
+                    "share": "0.0"
+                }
+            }
+        ],
+        "count": 11,
+        "page": 1,
+        "pages": 1,
+        "filters": {
+            "company": "f123146f-bfa1-4555-add8-5fe7f977a291"
+        },
+        "filter_error": null
+    },
+    "request_id": "89cb658a-e46c-437b-b9bb-2816f2eb0f79"
+}

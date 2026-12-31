@@ -1,0 +1,182 @@
+{
+    "data": {
+        "report": {
+            "report": "stock",
+            "title": "تغطية المخزون",
+            "question": "ماذا سينفد، ومتى؟",
+            "source": "مخزونُ أودو ومشترياته",
+            "company": {
+                "id": "f123146f-bfa1-4555-add8-5fe7f977a291",
+                "name": "شركة ألف"
+            },
+            "currency_label": null,
+            "as_of": "2026-06-14",
+            "complete_through": "2026-12-31T23:59:59+03:00",
+            "definition": "المتاحُ في المواقع الداخلية بمعدّل بيعه في 90 يوماً مكتملاً",
+            "headline": {
+                "label": "أصنافٌ تحتاج قراراً",
+                "value": "0",
+                "type": "count",
+                "previous": null,
+                "delta": null,
+                "pct": null,
+                "pct_reason": null,
+                "direction": "unknown"
+            },
+            "measures": [
+                {
+                    "label": "نفد",
+                    "value": "0",
+                    "type": "count",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "ينفد قبل وصول التوريد",
+                    "value": "0",
+                    "type": "count",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "حان طلبُه",
+                    "value": "0",
+                    "type": "count",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "يكفي",
+                    "value": "0",
+                    "type": "count",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "لا بيعَ حديثاً",
+                    "value": "1",
+                    "type": "count",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "غيرُ معلوم",
+                    "value": "0",
+                    "type": "count",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                }
+            ],
+            "columns": [
+                {
+                    "key": "name",
+                    "label": "الصنف",
+                    "type": "text"
+                },
+                {
+                    "key": "state",
+                    "label": "الحال",
+                    "type": "text"
+                },
+                {
+                    "key": "free",
+                    "label": "المتاح",
+                    "type": "number"
+                },
+                {
+                    "key": "unit",
+                    "label": "الوحدة",
+                    "type": "text"
+                },
+                {
+                    "key": "rate",
+                    "label": "البيع اليوميّ",
+                    "type": "number"
+                },
+                {
+                    "key": "cover",
+                    "label": "يكفي أيّاماً",
+                    "type": "count"
+                },
+                {
+                    "key": "incoming",
+                    "label": "في الطريق",
+                    "type": "number"
+                },
+                {
+                    "key": "arrives",
+                    "label": "يصل",
+                    "type": "day"
+                },
+                {
+                    "key": "suggest",
+                    "label": "اطلب نحو",
+                    "type": "number"
+                },
+                {
+                    "key": "why",
+                    "label": "السبب",
+                    "type": "text"
+                }
+            ],
+            "notes": [
+                "ما طُلب من المورّدين غيرُ معلوم: لا تملك صلاحيةَ هذا الرقم. فلا تُقترح كميّة، ولا يُحكم على صنفٍ قد يكون توريدُه في الطريق."
+            ],
+            "source_url": "/company-stock?company=f123146f-bfa1-4555-add8-5fe7f977a291&state=all",
+            "state": "ok",
+            "reason": null,
+            "currency": null,
+            "period": null,
+            "complete": true,
+            "comparison": null,
+            "comparison_reason": null,
+            "gaps": [],
+            "charts": []
+        },
+        "when": "في نهاية 2026-06-14",
+        "items": [
+            {
+                "level": "row",
+                "cells": {
+                    "name": "حامل",
+                    "state": "لا بيعَ حديثاً",
+                    "free": "14",
+                    "unit": null,
+                    "rate": null,
+                    "cover": null,
+                    "incoming": null,
+                    "arrives": null,
+                    "suggest": null,
+                    "why": "لا بيعَ في المدّة"
+                }
+            }
+        ],
+        "count": 1,
+        "page": 1,
+        "pages": 1,
+        "filters": {
+            "company": "f123146f-bfa1-4555-add8-5fe7f977a291",
+            "state": "all"
+        },
+        "filter_error": null
+    },
+    "request_id": "46fcf207-0994-4a37-88f5-090601c02606"
+}

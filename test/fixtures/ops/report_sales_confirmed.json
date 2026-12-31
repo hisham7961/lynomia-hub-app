@@ -1,0 +1,102 @@
+{
+    "data": {
+        "report": {
+            "report": "sales_confirmed",
+            "title": "المبيعات المؤكدة",
+            "question": "كم بعنا، وما الذي صنع الفرق؟",
+            "source": "أوامرُ البيع في أودو",
+            "company": {
+                "id": "f123146f-bfa1-4555-add8-5fe7f977a291",
+                "name": "شركة ألف"
+            },
+            "currency_label": "د.ك",
+            "state": "ok",
+            "reason": null,
+            "definition": "مجموعُ بنود أوامر البيع المؤكّدة قبل الضريبة، بيوم الأمر. لا تُطرح منه المرتجعات.",
+            "currency": "KWD",
+            "period": {
+                "from": "2026-05-01",
+                "to": "2026-05-31",
+                "days": 31
+            },
+            "comparison": {
+                "mode": "previous",
+                "from": "2026-04-01",
+                "to": "2026-04-30",
+                "days": 30
+            },
+            "comparison_reason": null,
+            "complete_through": "2026-12-31T23:59:59+03:00",
+            "complete": true,
+            "headline": {
+                "label": "المبيعات المؤكدة",
+                "value": "838.340",
+                "type": "money",
+                "previous": "300.500",
+                "delta": "537.840",
+                "pct": "178.98",
+                "pct_reason": null,
+                "direction": "up"
+            },
+            "columns": [
+                {
+                    "key": "label",
+                    "label": "المنتج",
+                    "type": "text"
+                },
+                {
+                    "key": "current",
+                    "label": "هذه الفترة",
+                    "type": "money"
+                },
+                {
+                    "key": "previous",
+                    "label": "المقابلة",
+                    "type": "money"
+                },
+                {
+                    "key": "delta",
+                    "label": "الفرق",
+                    "type": "money"
+                },
+                {
+                    "key": "share",
+                    "label": "حصّتُه من الفرق",
+                    "type": "percent"
+                }
+            ],
+            "notes": [
+                "فترةُ المقارنة 30 يوماً مقابل 31 يوماً، لاختلاف طول الشهور."
+            ],
+            "source_url": "/company-sales?metric=sales.confirmed&company=f123146f-bfa1-4555-add8-5fe7f977a291&period=last_month&compare=previous&by=product",
+            "as_of": null,
+            "measures": [],
+            "gaps": [],
+            "charts": []
+        },
+        "when": "من 2026-05-01 إلى 2026-05-31",
+        "items": [
+            {
+                "level": "row",
+                "cells": {
+                    "label": "شاشة عرض",
+                    "current": "838.340",
+                    "previous": "300.500",
+                    "delta": "537.840",
+                    "share": "100.0"
+                }
+            }
+        ],
+        "count": 1,
+        "page": 1,
+        "pages": 1,
+        "filters": {
+            "company": "f123146f-bfa1-4555-add8-5fe7f977a291",
+            "period": "last_month",
+            "compare": "previous",
+            "by": "product"
+        },
+        "filter_error": null
+    },
+    "request_id": "a8fb6899-b98c-4d88-81b8-94a0d51fc56e"
+}

@@ -4935,4 +4935,210 @@ class AppLocalizationsEn extends AppLocalizations {
   String outBooksAsOf(String day) {
     return 'Books through $day.';
   }
+
+  @override
+  String get repTitle => 'Report centre';
+
+  @override
+  String get repAbout => 'Company figures, each with its question and chart';
+
+  @override
+  String get repOne => 'Report';
+
+  @override
+  String get repAsk => 'Ask in your words: who has not paid us?';
+
+  @override
+  String get repClear => 'Clear search';
+
+  @override
+  String get repSaved => 'My saved reports';
+
+  @override
+  String get repReceived => 'Sent to me by colleagues';
+
+  @override
+  String repFrom(String who) {
+    return 'From $who';
+  }
+
+  @override
+  String get repNone => 'No reports are open to your account.';
+
+  @override
+  String get repNoMatch => 'No report answers this. Try other words.';
+
+  @override
+  String get repClosest => 'Closest to your question';
+
+  @override
+  String get repOther => 'Other reports';
+
+  @override
+  String get repOnWeb => 'Opens on the web';
+
+  @override
+  String get repShut => 'No longer open to your account';
+
+  @override
+  String repSends(String when) {
+    return 'Sent $when';
+  }
+
+  @override
+  String get repPaused => 'Sending is paused';
+
+  @override
+  String get repLastFailed => 'The last send failed';
+
+  @override
+  String get repWaiting => 'Waiting for its source, then it will be sent';
+
+  @override
+  String get repOwnerLost =>
+      'Sending stopped: it is no longer open to its owner';
+
+  @override
+  String repBadPeriod(String why) {
+    return 'Could not read the period: $why. Showing the month through yesterday.';
+  }
+
+  @override
+  String get repDetail => 'Details';
+
+  @override
+  String get repEmpty =>
+      'No rows for these choices. The source was read and is empty.';
+
+  @override
+  String repSource(String name) {
+    return 'Source: $name, imported read-only. Never added to Hub records.';
+  }
+
+  @override
+  String get repSaveOnWeb =>
+      'Save, schedule or download as CSV in Hub on the web.';
+
+  @override
+  String get repOpen => 'Open its screen';
+
+  @override
+  String get repOpenWeb => 'Open its screen on the web';
+
+  @override
+  String get repMonth => 'This month through yesterday';
+
+  @override
+  String get repLastMonth => 'All of last month';
+
+  @override
+  String get repDays30 => 'Last 30 days';
+
+  @override
+  String get repQuarter => 'This quarter through yesterday';
+
+  @override
+  String get repYear => 'This year through yesterday';
+
+  @override
+  String get repCustom => 'A period I choose';
+
+  @override
+  String get repPrevious => 'Previous period';
+
+  @override
+  String get repLastYear => 'Same period last year';
+
+  @override
+  String get repBy => 'By';
+
+  @override
+  String get repByProduct => 'Product';
+
+  @override
+  String get repByChannel => 'Channel';
+
+  @override
+  String get repByCustomer => 'Customer';
+
+  @override
+  String get repState => 'State';
+
+  @override
+  String get repNeeds => 'Needs a decision';
+
+  @override
+  String get repOut => 'Out of stock';
+
+  @override
+  String get repShort => 'Runs out before supply arrives';
+
+  @override
+  String get repReorder => 'Time to reorder';
+
+  @override
+  String get repEnough => 'Enough';
+
+  @override
+  String get repIdle => 'No recent sales';
+
+  @override
+  String get repStateUnknown => 'Unknown';
+
+  @override
+  String get repAll => 'All items';
+
+  @override
+  String repNoCompare(String why) {
+    return 'No comparison: $why';
+  }
+
+  @override
+  String get repUp => 'Up';
+
+  @override
+  String get repDown => 'Down';
+
+  @override
+  String get repFlat => 'No change';
+
+  @override
+  String repWas(String amount) {
+    return 'was $amount';
+  }
+
+  @override
+  String get repIncomplete =>
+      'The source for this period has not fully arrived, so do not treat the figure as final.';
+
+  @override
+  String repTotal(String amount) {
+    return 'Total $amount.';
+  }
+
+  @override
+  String repIn(String currency) {
+    return 'Amounts in $currency.';
+  }
+
+  @override
+  String get repUnknown => 'Unknown';
+
+  @override
+  String get repParts => 'The parts as a table';
+
+  @override
+  String get repCameFrom => 'Where it came from';
+
+  @override
+  String get repWentTo => 'Where it went';
+
+  @override
+  String repMain(String column) {
+    return 'The figure beside each row: $column';
+  }
+
+  @override
+  String get repSavedFailed =>
+      'Could not read your saved reports now. Pull to refresh.';
 }

@@ -1,0 +1,69 @@
+{
+    "data": {
+        "saved": [
+            {
+                "params": [],
+                "id": "d73112ac-7f6f-43f5-a722-98de4f9c690f",
+                "name": "تقريرٌ محفوظ في 2026-06-15",
+                "open": false,
+                "report": null,
+                "title": null,
+                "about": null,
+                "fixed": false,
+                "schedule": null
+            },
+            {
+                "params": {
+                    "company": "f123146f-bfa1-4555-add8-5fe7f977a291",
+                    "period": "last_month",
+                    "compare": "previous"
+                },
+                "id": "aec6ca54-3566-445b-8dba-b2767cd9f0ad",
+                "name": "ربح الشهر",
+                "open": true,
+                "report": "profit",
+                "title": "قائمة الدخل",
+                "about": "شركة ألف، الشهر الماضي كاملاً",
+                "fixed": false,
+                "schedule": {
+                    "id": "a97b1610-0644-479b-a38f-a701873d1c23",
+                    "active": true,
+                    "frequency": "monthly",
+                    "day": 3,
+                    "hour": 9,
+                    "words": "يوم 3 من كلِّ شهر الساعة 09:00",
+                    "status": null,
+                    "next": "2026-07-03 09:00",
+                    "people": [
+                        {
+                            "id": "e496f0ab-b8a0-4d89-8c0e-54602f2b1feb",
+                            "name": "قارئ",
+                            "last": null
+                        },
+                        {
+                            "id": "4182a8d9-d818-4b2c-a0ba-12e6fe7e403b",
+                            "name": "قارئ",
+                            "last": null
+                        }
+                    ]
+                }
+            },
+            {
+                "params": {
+                    "company": "f123146f-bfa1-4555-add8-5fe7f977a291",
+                    "period": "last_month"
+                },
+                "id": "fdaeb508-2335-42c1-ada0-031142ca1609",
+                "name": "من لم يسدد",
+                "open": true,
+                "report": "receivable",
+                "title": "أعمار ما لنا",
+                "about": "شركة ألف، الشهر الماضي كاملاً",
+                "fixed": false,
+                "schedule": null
+            }
+        ],
+        "received": []
+    },
+    "request_id": "585ebe23-1e0a-49d3-8d98-9056e79b3185"
+}

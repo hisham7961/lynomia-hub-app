@@ -1,0 +1,227 @@
+{
+    "data": {
+        "report": {
+            "report": "cashflow",
+            "title": "حركة النقد",
+            "question": "ما الذي زاد النقدَ وما الذي نقّصه؟",
+            "source": "دفاترُ أودو المرحّلة",
+            "company": {
+                "id": "f123146f-bfa1-4555-add8-5fe7f977a291",
+                "name": "شركة ألف"
+            },
+            "currency_label": "د.ك",
+            "state": "ok",
+            "reason": null,
+            "definition": "الأطرافُ الأخرى لكلِّ قيدٍ مسَّ حسابَ نقدٍ في الفترة. والتحويلُ بين حسابَي نقدٍ للشركة لا طرفَ له فلا يظهر.",
+            "currency": "KWD",
+            "complete_through": "2026-06-15T09:00:00+03:00",
+            "complete": true,
+            "notes": [],
+            "gaps": [],
+            "source_url": "/company-books/statement/cashflow?company=f123146f-bfa1-4555-add8-5fe7f977a291&period=last_month",
+            "period": {
+                "from": "2026-05-01",
+                "to": "2026-05-31",
+                "days": 31
+            },
+            "comparison": null,
+            "comparison_reason": null,
+            "headline": {
+                "label": "صافي حركة النقد",
+                "value": "150.000",
+                "type": "money",
+                "previous": null,
+                "delta": null,
+                "pct": null,
+                "pct_reason": null,
+                "direction": "unknown"
+            },
+            "measures": [
+                {
+                    "label": "النقد أوّلَ الفترة",
+                    "value": "1700.000",
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                },
+                {
+                    "label": "النقد آخرَ الفترة",
+                    "value": "1850.000",
+                    "type": "money",
+                    "previous": null,
+                    "delta": null,
+                    "pct": null,
+                    "pct_reason": null,
+                    "direction": "unknown"
+                }
+            ],
+            "columns": [
+                {
+                    "key": "label",
+                    "label": "البند",
+                    "type": "text"
+                },
+                {
+                    "key": "code",
+                    "label": "الرمز",
+                    "type": "text"
+                },
+                {
+                    "key": "amount",
+                    "label": "المبلغ",
+                    "type": "money"
+                },
+                {
+                    "key": "note",
+                    "label": "ملاحظة",
+                    "type": "text"
+                }
+            ],
+            "charts": [
+                {
+                    "type": "walk",
+                    "key": "bridge",
+                    "question": "ما الذي نقل النقدَ من رصيدٍ إلى رصيد؟",
+                    "steps": [
+                        {
+                            "from": "0",
+                            "to": "1700.000",
+                            "key": "opening",
+                            "label": "النقد أوّلَ الفترة",
+                            "kind": "total",
+                            "value": "1700.000",
+                            "open": null,
+                            "note": null
+                        },
+                        {
+                            "from": "1700.000",
+                            "to": "2000.000",
+                            "key": "from:asset_receivable",
+                            "label": "من العملاء",
+                            "kind": "up",
+                            "value": "300.000",
+                            "open": {
+                                "section": "kind:asset_receivable",
+                                "cash": "1",
+                                "from": "2026-05-01",
+                                "to": "2026-05-31"
+                            },
+                            "note": null
+                        },
+                        {
+                            "from": "2000.000",
+                            "to": "1850.000",
+                            "key": "from:expense",
+                            "label": "مصروفات دُفعت مباشرة",
+                            "kind": "down",
+                            "value": "-150.000",
+                            "open": {
+                                "section": "kind:expense",
+                                "cash": "1",
+                                "from": "2026-05-01",
+                                "to": "2026-05-31"
+                            },
+                            "note": null
+                        },
+                        {
+                            "from": "0",
+                            "to": "1850.000",
+                            "key": "closing",
+                            "label": "النقد آخرَ الفترة",
+                            "kind": "total",
+                            "value": "1850.000",
+                            "open": {
+                                "section": "kind:asset_cash",
+                                "to": "2026-05-31"
+                            },
+                            "note": null
+                        }
+                    ],
+                    "verdict": {
+                        "agrees": true,
+                        "difference": null,
+                        "text": "الخطواتُ تبلغ رقمَ النهاية تماماً."
+                    }
+                }
+            ],
+            "as_of": null
+        },
+        "when": "من 2026-05-01 إلى 2026-05-31",
+        "items": [
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "النقد في الدفتر أوّلَ الفترة",
+                    "amount": "1700.000",
+                    "note": null
+                }
+            },
+            {
+                "level": "heading",
+                "cells": {
+                    "code": null,
+                    "label": "التشغيل",
+                    "note": null
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": null,
+                    "label": "من العملاء",
+                    "amount": "300.000",
+                    "note": null
+                }
+            },
+            {
+                "level": "account",
+                "cells": {
+                    "code": null,
+                    "label": "مصروفات دُفعت مباشرة",
+                    "amount": "-150.000",
+                    "note": null
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "صافي التشغيل",
+                    "amount": "150.000",
+                    "note": null
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "صافي الحركة",
+                    "amount": "150.000",
+                    "note": null
+                }
+            },
+            {
+                "level": "total",
+                "cells": {
+                    "code": null,
+                    "label": "النقد في الدفتر آخرَ الفترة",
+                    "amount": "1850.000",
+                    "note": null
+                }
+            }
+        ],
+        "count": 7,
+        "page": 1,
+        "pages": 1,
+        "filters": {
+            "company": "f123146f-bfa1-4555-add8-5fe7f977a291",
+            "period": "last_month"
+        },
+        "filter_error": null
+    },
+    "request_id": "bf410b5f-41b6-4c96-b865-1819cd8d555a"
+}

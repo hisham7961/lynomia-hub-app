@@ -1,0 +1,194 @@
+{
+    "data": {
+        "groups": [
+            {
+                "key": "money",
+                "label": "المال والدفاتر"
+            },
+            {
+                "key": "sales",
+                "label": "المبيعات والعملاء"
+            },
+            {
+                "key": "stock",
+                "label": "المخزون والموردون"
+            },
+            {
+                "key": "work",
+                "label": "العمل والفريق"
+            }
+        ],
+        "reports": [
+            {
+                "key": "receivable",
+                "title": "أعمار ما لنا",
+                "question": "من لم يسدّد لنا، ومنذ متى؟",
+                "source": "دفاترُ أودو المرحّلة",
+                "group": "money",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "period"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/receivable"
+            },
+            {
+                "key": "balance",
+                "title": "الميزانية العموميّة",
+                "question": "ما للشركة وما عليها في نهاية يوم؟",
+                "source": "دفاترُ أودو المرحّلة",
+                "group": "money",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "period"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/balance"
+            },
+            {
+                "key": "trial",
+                "title": "ميزان المراجعة",
+                "question": "ما رصيدُ كلِّ حسابٍ وما تحرّك فيه؟",
+                "source": "دفاترُ أودو المرحّلة",
+                "group": "money",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "period"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/trial"
+            },
+            {
+                "key": "sales_confirmed",
+                "title": "المبيعات المؤكدة",
+                "question": "كم بعنا، وما الذي صنع الفرق؟",
+                "source": "أوامرُ البيع في أودو",
+                "group": "sales",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "period",
+                    "compare",
+                    "by"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/sales_confirmed"
+            },
+            {
+                "key": "sales_invoiced",
+                "title": "صافي المبيعات المفوترة",
+                "question": "كم فوترنا بعد المرتجعات؟",
+                "source": "فواتيرُ أودو",
+                "group": "sales",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "period",
+                    "compare",
+                    "by"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/sales_invoiced"
+            },
+            {
+                "key": "classes",
+                "title": "الأصناف بحصّتها من المبيعات",
+                "question": "أيُّ الأصناف يصنع المبيعات؟",
+                "source": "أوامرُ البيع في أودو",
+                "group": "sales",
+                "runs": true,
+                "filters": [
+                    "company"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/classes"
+            },
+            {
+                "key": "stock",
+                "title": "تغطية المخزون",
+                "question": "ماذا سينفد، ومتى؟",
+                "source": "مخزونُ أودو ومشترياته",
+                "group": "stock",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "state"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/stock"
+            },
+            {
+                "key": "finrep",
+                "title": "التقارير المالية",
+                "question": "كم دخل وكم صُرف وكم الصافي من مستندات Hub؟",
+                "source": "مستنداتُ Hub الماليّة",
+                "group": "money",
+                "runs": false,
+                "filters": [],
+                "url": "http://127.0.0.1:8200/reports/finance"
+            },
+            {
+                "key": "payable",
+                "title": "أعمار ما علينا",
+                "question": "لمن ندفع، وما الذي تأخّر؟",
+                "source": "دفاترُ أودو المرحّلة",
+                "group": "money",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "period"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/payable"
+            },
+            {
+                "key": "lapsed",
+                "title": "عملاء توقّفوا عن الشراء",
+                "question": "من نخسره من العملاء المنتظمين؟",
+                "source": "أوامرُ البيع في أودو",
+                "group": "sales",
+                "runs": true,
+                "filters": [
+                    "company"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/lapsed"
+            },
+            {
+                "key": "profit",
+                "title": "قائمة الدخل",
+                "question": "كم ربحنا في الدفاتر، وما الذي أكل الإيراد؟",
+                "source": "دفاترُ أودو المرحّلة",
+                "group": "money",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "period",
+                    "compare"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/profit"
+            },
+            {
+                "key": "cashflow",
+                "title": "حركة النقد",
+                "question": "ما الذي زاد النقدَ وما الذي نقّصه؟",
+                "source": "دفاترُ أودو المرحّلة",
+                "group": "money",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "period"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/cashflow"
+            },
+            {
+                "key": "cash",
+                "title": "النقد في الدفتر",
+                "question": "كم في الصندوق والبنوك دفتريّاً؟",
+                "source": "دفاترُ أودو المرحّلة",
+                "group": "money",
+                "runs": true,
+                "filters": [
+                    "company",
+                    "period"
+                ],
+                "url": "http://127.0.0.1:8200/report-center/cash"
+            }
+        ]
+    },
+    "request_id": "9abad297-50a7-4d60-8661-cb205e326978"
+}

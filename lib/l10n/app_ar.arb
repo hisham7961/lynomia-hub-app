@@ -3167,5 +3167,7 @@
   "lawGiveFromHint": "بلا يوم: يبدأ اليوم.",
   "lawSomeOf": "يظهر {n} من {total}",
   "@lawSomeOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
-  "closeNothingLeft": "أُقفل حتى أمس، فلا يوم يُقفل الآن."
+  "closeNothingLeft": "أُقفل حتى أمس، فلا يوم يُقفل الآن.",
+  "domainAccessUnknown": "قد تغيب مداخل عن هذه القائمة: لم يُعرف ما تفتحه منها. {why}",
+  "@domainAccessUnknown": {"placeholders": {"why": {"type": "String"}}}
 }

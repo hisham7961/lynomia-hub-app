@@ -43,6 +43,15 @@ class DraftGuard extends StatelessWidget {
   }
 }
 
+/// يُغلق صفحة [context] نفسها ومعها ما فُتح فوقها من ورقة أو سؤال أو صفحة، لا
+/// أعلى ما في الشاشة. وما أغلقه صاحبه من قبل لا يُغلق غيره بدلاً منه.
+void closePage(BuildContext context, [Object? result]) {
+  final route = ModalRoute.of(context);
+  if (route == null || !route.isActive) return;
+  final nav = Navigator.of(context)..popUntil((r) => r == route);
+  nav.pop(result);
+}
+
 /// زر الحفظ تحت الصفحة، ثابت مهما طالت.
 class SaveBar extends StatelessWidget {
   const SaveBar(
@@ -120,6 +129,15 @@ class WritingPageState extends State<WritingPage> {
   final _view = GlobalKey<LoadViewState<J>>();
   J? _d;
 
+  @override
+  void didUpdateWidget(WritingPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // ما أُرسل لا يُعدَّل وهو في الطريق.
+    if (widget.saving && !oldWidget.saving) {
+      FocusManager.instance.primaryFocus?.unfocus();
+    }
+  }
+
   /// الحال من جديد: ما كُتب يبقى، والحفظ يغيب إن سُحب الحق.
   Future<void> reload() async => _view.currentState?.reload();
 
@@ -159,9 +177,12 @@ class WritingPageState extends State<WritingPage> {
                   child: Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: kReadable),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: widget.fields(context, d),
+                      child: AbsorbPointer(
+                        absorbing: widget.saving,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: widget.fields(context, d),
+                        ),
                       ),
                     ),
                   ),

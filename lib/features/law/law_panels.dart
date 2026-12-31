@@ -18,7 +18,14 @@ import 'law_forms.dart' show ownerOptions;
 import 'law_parts.dart';
 
 class LawPanel extends StatefulWidget {
-  const LawPanel(this.module, this.id, {super.key, this.of, this.onChanged});
+  const LawPanel(
+    this.module,
+    this.id, {
+    super.key,
+    this.of,
+    this.behind,
+    this.onChanged,
+  });
 
   static const modules = {'cases', 'acts', 'letters', 'companies', 'files'};
 
@@ -26,6 +33,9 @@ class LawPanel extends StatefulWidget {
 
   /// السجل كما قُرئ: نسخة جديدة منه تعني قراءة جديدة هنا.
   final Object? of;
+
+  /// لِمَ لم يُقرأ السجل بعد آخر تغيير: لا قرار على ما كان فيه.
+  final Object? behind;
 
   /// السجل نفسه يتغير بالفعل (حاله، تاريخ اعتماده): يُقرأ من جديد.
   final VoidCallback? onChanged;
@@ -47,13 +57,27 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
   @override
   void didUpdateWidget(LawPanel old) {
     super.didUpdateWidget(old);
-    if (!identical(old.of, widget.of)) _load();
+    if (identical(old.of, widget.of)) return;
+    // لا زر حي على ما قبل التعديل حتى يُقرأ ما بعده.
+    if (busy) {
+      _load();
+    } else {
+      once(() async {
+        await _load();
+        return false;
+      });
+    }
   }
 
   /// رقم القراءة: متأخرة سبقتها أخرى لا تعيد زراً حُسم طلبه.
   int _gen = 0;
 
-  Future<void> _load() async {
+  /// آخر قراءة بدأت: من تجاوزته غيره ينتظرها.
+  Future<void> _last = Future.value();
+
+  Future<void> _load() => _last = _read();
+
+  Future<void> _read() async {
     final gen = ++_gen;
     final law = context.hub.law;
     try {
@@ -64,13 +88,15 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
         'files' => law.paper('document', widget.id),
         _ => law.company(widget.id),
       };
-      if (!mounted || gen != _gen) return;
+      if (!mounted) return;
+      if (gen != _gen) return await _last;
       setState(() {
         _d = d;
         _error = null;
       });
     } on ApiException catch (e) {
-      if (!mounted || gen != _gen) return;
+      if (!mounted) return;
+      if (gen != _gen) return await _last;
       // القسم مطفأ أو محجوب، أو خادم لا يعرفه: لا شيء يُقال.
       final none =
           e.code == ApiErrorCode.forbidden ||
@@ -81,12 +107,12 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
       });
     } on NetworkException catch (e) {
       // قرار على ما لم يُقرأ من جديد لا يُعرض: قد يكون حُسم.
-      if (mounted && gen == _gen) {
-        setState(() {
-          _d = null;
-          _error = e;
-        });
-      }
+      if (!mounted) return;
+      if (gen != _gen) return await _last;
+      setState(() {
+        _d = null;
+        _error = e;
+      });
     }
   }
 
@@ -107,14 +133,14 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
   @override
   Widget build(BuildContext context) {
     final d = _d;
-    if (_error case final e?) {
+    if (widget.behind ?? _error case final e?) {
       return Padding(
         padding: const EdgeInsets.only(top: Gap.m),
         child: NoticeBar(
           context.l.lawPanelFailed(describeError(context, e)),
           tone: Tone.warn,
           action: context.l.actionRetry,
-          onAction: _load,
+          onAction: widget.behind == null ? _load : widget.onChanged,
         ),
       );
     }
@@ -353,7 +379,8 @@ class _LawPanelState extends State<LawPanel> with ActsOnce {
                       onPressed: busy
                           ? null
                           : () => actWhy(
-                              'reject',
+                              // سبب لطلب لا يُعرض لطلب بعده.
+                              'reject${w.str('for')}${w.str('seen')}',
                               (why) => _decide('reject', {'note': why}),
                               title: l.actionReject,
                               label: l.approvalReason,
@@ -668,7 +695,7 @@ class _LawPaperScreenState extends State<LawPaperScreen> with ActsOnce {
   final _view = GlobalKey<LoadViewState<J>>();
 
   @override
-  Future<void> reread() async => _view.currentState?.reloadActed();
+  Future<void> reread() => shown(_view.currentState);
 
   Future<void> _mark(J d) async {
     final l = context.l;
@@ -704,6 +731,7 @@ class _LawPaperScreenState extends State<LawPaperScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawPrivilege)),
       body: LoadView<J>(
+        single: true,
         key: _view,
         load: () => context.hub.law.paper(widget.of, widget.id),
         builder: (context, d, _) {

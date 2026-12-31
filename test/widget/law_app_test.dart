@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:lynomia_hub_app/core/api/api_envelope.dart';
+import 'package:lynomia_hub_app/design/widgets.dart' show Panel;
 
 import '../fakes/fakes.dart';
 import '../fakes/ops_open.dart' show goBack, has, squeeze, tapOn;
@@ -500,6 +501,60 @@ void main() {
     testWidgets('بابها لحامل إذنها وحده', (tester) async {
       await open(tester, (_) => apiError('FORBIDDEN', 403));
       expect(find.byTooltip('السرية المهنية'), findsNothing);
+    });
+
+    testWidgets('القائمة تقولها لكل ملف: لا يُسأل عن أولها، ولا تهبط القرص', (
+      tester,
+    ) async {
+      Map<String, Object?> file(String id, bool privileged, bool may) => {
+        'id': id,
+        'original_name': '$id.pdf',
+        'privileged': privileged,
+        'can': {'download': true, 'delete': false, 'privilege': may},
+      };
+      final h = await _open(
+        tester,
+        _record('acts').$1,
+        wire: (t) => t
+          ..onData('GET attachments', {
+            'files': [
+              file('plain', false, false),
+              file('free', false, true),
+              file('held', true, true),
+              file('kept', true, false),
+            ],
+          })
+          ..on('GET $paper', (_) => okData(d)),
+      );
+      List<String> disk() =>
+          [for (final f in h.tempDir.listSync(recursive: true)) f.path]..sort();
+      final before = disk();
+      await tapOn(tester, find.text('المرفقات').first);
+      Finder on(String id, Finder what) => find.descendant(
+        of: find
+            .ancestor(
+              of: find.textContaining('$id.pdf'),
+              matching: find.byType(Panel),
+            )
+            .first,
+        matching: what,
+      );
+      for (final (id, door, held) in [
+        ('plain', false, false),
+        ('free', true, false),
+        ('held', true, true),
+        ('kept', true, true),
+      ]) {
+        final n = door ? findsOneWidget : findsNothing;
+        expect(on(id, find.byTooltip('السرية المهنية')), n, reason: id);
+        final p = held ? findsOneWidget : findsNothing;
+        expect(on(id, find.text('سرية مهنياً')), p, reason: id);
+      }
+      expect(
+        h.transport.requests.where((r) => r.key.contains('law/papers')),
+        isEmpty,
+      );
+      expect(disk(), before);
     });
 
     testWidgets('حاملها يضعها بسبب، ومن غير قضية', (tester) async {

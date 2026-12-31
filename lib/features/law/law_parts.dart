@@ -329,7 +329,7 @@ mixin ServerFields<W extends StatefulWidget> on State<W> {
       if (r == null || !mounted) return;
       dirty = false;
       if (r.has('said')) lynToast(context, serverText(context, r.str('said')));
-      context.pop(r.s('id'));
+      closePage(context, r.s('id'));
     } on ApiException catch (e) {
       if (!mounted) return;
       final refused = refusedOf(context, e);

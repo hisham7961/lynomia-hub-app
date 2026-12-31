@@ -11437,6 +11437,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أُقفل حتى أمس، فلا يوم يُقفل الآن.'**
   String get closeNothingLeft;
+
+  /// No description provided for @domainAccessUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'قد تغيب مداخل عن هذه القائمة: لم يُعرف ما تفتحه منها. {why}'**
+  String domainAccessUnknown(String why);
 }
 
 class _AppLocalizationsDelegate

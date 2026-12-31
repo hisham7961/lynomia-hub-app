@@ -2,7 +2,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/api/json.dart';
 import '../../core/errors/api_exception.dart';
@@ -114,7 +113,7 @@ class _PlanReviewFormState extends State<PlanReviewForm> {
       if (!mounted) return;
       _dirty = false;
       lynToast(context, l.planSaved);
-      context.pop();
+      closePage(context);
     } on ApiException catch (e) {
       if (!mounted) return;
       await _refused(e, asks);

@@ -2499,5 +2499,6 @@
   "lawDiffers": "Different",
   "lawGiveFromHint": "Without a day: it starts today.",
   "lawSomeOf": "Showing {n} of {total}",
-  "closeNothingLeft": "Closed through yesterday, so there is no day to close now."
+  "closeNothingLeft": "Closed through yesterday, so there is no day to close now.",
+  "domainAccessUnknown": "Some entries may be missing here: what you can open is not known yet. {why}"
 }

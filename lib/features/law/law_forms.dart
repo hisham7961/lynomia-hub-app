@@ -43,22 +43,16 @@ class _EntityFormState extends State<EntityForm> with ServerFields {
     // الفارغ يُرسل فارغاً: به يُمحى ما كان مكتوباً.
     final body = {
       for (final f in d.l('fields')) f.str('key'): saidOf(f.str('key')),
+      if (widget.id != null && d.b('asks_how')) ...{
+        'how': _changed ? 'change' : 'correct',
+        if (_changed) 'from': saidOf('from') else 'reason': saidOf('reason'),
+      },
     };
     if (widget.id case final id?) {
       return sendTwin(
         context,
         'another',
-        (more) => law.onEntity(id, 'save', {
-          ...body,
-          ...more,
-          if (d.b('asks_how')) ...{
-            'how': _changed ? 'change' : 'correct',
-            if (_changed)
-              'from': saidOf('from')
-            else
-              'reason': saidOf('reason'),
-          },
-        }),
+        (more) => law.onEntity(id, 'save', {...body, ...more}),
       );
     }
     return sendTwin(
@@ -152,26 +146,27 @@ class _FactFormState extends State<FactForm> with ServerFields {
   Future<void> _save(J d) => save(() {
     final what = d.str('do'); // ما وصل نموذجه، لا ما طُلب للتو
     final fact = d.o('fact').s('id');
+    final body = {
+      'do': what,
+      'key': d.str('key'),
+      'fact': fact,
+      if (d.b('writes')) ...{
+        'value': {
+          for (final f in d.l('fields'))
+            f.str('key'): saidOf('value.${f.str('key')}'),
+        },
+        for (final k in ['from', 'to', 'source', 'note'])
+          if (saidOf(k).isNotEmpty) k: saidOf(k),
+      },
+      if (what == 'correct' || what == 'withdraw') 'reason': saidOf('reason'),
+      if (what == 'end') ...{
+        'last_day': saidOf('last_day'),
+        if (saidOf('note').isNotEmpty) 'note': saidOf('note'),
+      },
+    };
     return runWithStepUp(
       context,
-      () => context.hub.law.saveFact(widget.of, widget.id, {
-        'do': what,
-        'key': d.str('key'),
-        'fact': fact,
-        if (d.b('writes')) ...{
-          'value': {
-            for (final f in d.l('fields'))
-              f.str('key'): saidOf('value.${f.str('key')}'),
-          },
-          for (final k in ['from', 'to', 'source', 'note'])
-            if (saidOf(k).isNotEmpty) k: saidOf(k),
-        },
-        if (what == 'correct' || what == 'withdraw') 'reason': saidOf('reason'),
-        if (what == 'end') ...{
-          'last_day': saidOf('last_day'),
-          if (saidOf('note').isNotEmpty) 'note': saidOf('note'),
-        },
-      }),
+      () => context.hub.law.saveFact(widget.of, widget.id, body),
     );
   });
 
@@ -271,18 +266,19 @@ class GrantForm extends StatefulWidget {
 class _GrantFormState extends State<GrantForm> with ServerFields {
   final _areas = <String>{};
 
-  Future<void> _save(J d) => save(
-    () => runWithStepUp(
+  Future<void> _save(J d) => save(() {
+    final body = {
+      for (final k in ['user', 'purpose', 'from', 'until']) k: saidOf(k),
+      'areas': [
+        for (final a in d.l('areas'))
+          if (_areas.contains(a.str('key'))) a.str('key'),
+      ],
+    };
+    return runWithStepUp(
       context,
-      () => context.hub.law.onEntity(widget.id, 'give', {
-        for (final k in ['user', 'purpose', 'from', 'until']) k: saidOf(k),
-        'areas': [
-          for (final a in d.l('areas'))
-            if (_areas.contains(a.str('key'))) a.str('key'),
-        ],
-      }),
-    ),
-  );
+      () => context.hub.law.onEntity(widget.id, 'give', body),
+    );
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -376,27 +372,28 @@ class _CaseCostFormState extends State<CaseCostForm> with ServerFields {
       start('kind', old.s('kind'));
       start('note', old.s('note'));
     }
-    _paper ??= d.l('documents').isNotEmpty;
+    // لم يبق مستند يُختار: يُكتب بلا مستند.
+    _paper = d.l('documents').isNotEmpty && (_paper ?? true);
   }
 
   bool get _byPaper => widget.replaces != null || (_paper ?? false);
 
   Future<void> _save(J d) => save(() {
     final paper = _byPaper;
+    final body = {
+      'do': 'add',
+      'replaces': widget.replaces,
+      for (final k in [
+        'kind',
+        'note',
+        if (paper) 'document' else ...['amount', 'currency', 'spent_on'],
+      ])
+        k: saidOf(k),
+    };
     return sendTwin(
       context,
       'apart',
-      (more) => context.hub.law.cost(widget.id, {
-        'do': 'add',
-        'replaces': widget.replaces,
-        for (final k in [
-          'kind',
-          'note',
-          if (paper) 'document' else ...['amount', 'currency', 'spent_on'],
-        ])
-          k: saidOf(k),
-        ...more,
-      }),
+      (more) => context.hub.law.cost(widget.id, {...body, ...more}),
     );
   });
 
@@ -457,20 +454,22 @@ class _DividendPayFormState extends State<DividendPayForm> with ServerFields {
 
   void _start(J d) {
     start('owner', widget.owner);
-    _paper ??= d.l('documents').isNotEmpty;
+    // لم يبق مستند يُختار: يُكتب بلا مستند.
+    _paper = d.l('documents').isNotEmpty && (_paper ?? true);
   }
 
   Future<void> _save(J d) => save(() {
     final paper = _paper ?? false;
+    final body = {
+      for (final k in [
+        'owner',
+        if (paper) 'document' else ...['amount', 'paid_on', 'reference'],
+      ])
+        k: saidOf(k),
+    };
     return runWithStepUp(
       context,
-      () => context.hub.law.decide(widget.id, 'pay', {
-        for (final k in [
-          'owner',
-          if (paper) 'document' else ...['amount', 'paid_on', 'reference'],
-        ])
-          k: saidOf(k),
-      }),
+      () => context.hub.law.decide(widget.id, 'pay', body),
     );
   });
 

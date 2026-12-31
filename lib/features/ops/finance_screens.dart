@@ -372,7 +372,7 @@ class _ClosingScreenState extends State<ClosingScreen> with ActsOnce {
   late final _picks = Picks(widget.initial);
 
   @override
-  Future<void> reread() async => _view.currentState?.reloadActed();
+  Future<void> reread() => shown(_view.currentState);
 
   Future<J> _send(J d, String what, Map<String, String?> more) => context
       .hub
@@ -660,24 +660,28 @@ class _BooksKindsScreenState extends State<BooksKindsScreen> with ActsOnce {
   });
 
   @override
-  Future<void> reread() async => _view.currentState?.reloadActed();
+  Future<void> reread() => shown(_view.currentState);
 
   void _set(Map<String, String> v) {
     _picks.set(v);
     _view.currentState?.reload();
   }
 
+  /// تصنيف كُتب ولم يصل: يعود إلى ورقة حسابه وحده.
+  final _drafts = <String, (String, String)>{};
+
   Future<void> _give(J d, J x) => once(() async {
     final l = context.l;
+    final key = '${d.str('company')}/${x.str('key')}';
     final said = await showModalBottomSheet<(String, String)>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _KindSheet(x, d.l('kinds')),
+      builder: (_) => _KindSheet(x, d.l('kinds'), _drafts[key]),
     );
     if (said == null || !mounted) return false;
     final (kind, note) = said;
-    await lynRun(
-      context,
+    _drafts[key] = said;
+    final ok = await tell(
       () => context.hub.ops.giveBooksKind({
         'company': d.str('company'),
         'account': x.str('key'),
@@ -687,6 +691,7 @@ class _BooksKindsScreenState extends State<BooksKindsScreen> with ActsOnce {
       }),
       done: l.kindSaved,
     );
+    if (ok) _drafts.remove(key);
     return true;
   });
 
@@ -809,20 +814,23 @@ class _Account extends StatelessWidget {
 
 /// النوع والملاحظة. و«بلا تصنيف» لما صنفه شخص وحده.
 class _KindSheet extends StatefulWidget {
-  const _KindSheet(this.x, this.kinds);
+  const _KindSheet(this.x, this.kinds, this.draft);
 
   final J x;
   final List<J> kinds;
+  final (String, String)? draft;
 
   @override
   State<_KindSheet> createState() => _KindSheetState();
 }
 
 class _KindSheetState extends State<_KindSheet> {
-  late final _note = TextEditingController(text: widget.x.str('note'));
+  late final _note = TextEditingController(
+    text: widget.draft?.$2 ?? widget.x.str('note'),
+  );
 
   /// المقترح لا يُختار عن أحد: يُعلَّم ويبقى القرار لمن يلمسه.
-  late String? _kind = widget.x.s('kind');
+  late String? _kind = widget.draft?.$1 ?? widget.x.s('kind');
 
   @override
   void dispose() {

@@ -831,7 +831,9 @@ class _TaskSheetState extends State<_TaskSheet> {
   late final J _d = widget.draft;
   late final _title = TextEditingController(text: _d.str('title'));
   late DateTime _due = DateTime.tryParse(_d.str('due')) ?? DateTime.now();
-  String _who = '';
+  late String _who = widget.people.any((p) => p.$1 == _d.str('assignee_id'))
+      ? _d.str('assignee_id')
+      : '';
   bool _sent = false;
 
   @override
@@ -918,7 +920,14 @@ class _TaskSheetState extends State<_TaskSheet> {
 mixin ActsOnce<W extends StatefulWidget> on State<W> {
   bool busy = false;
 
+  /// ما كان معروضاً قد حُسم. ولا يُنفى إلا حين يعود صاحبه عن تأكيد هويته.
+  bool _acted = true;
+
   Future<void> reread();
+
+  /// يُقرأ [view] بعد الفعل: وما حُسم لا يبقى معروضاً إن لم يُقرأ.
+  Future<void> shown(LoadViewState<Object?>? view) async =>
+      _acted ? view?.reloadActed() : view?.reload();
 
   Future<void> once(Future<bool> Function() op) async {
     if (busy) return;
@@ -940,9 +949,17 @@ mixin ActsOnce<W extends StatefulWidget> on State<W> {
   /// يُقال [done]، أو ما قاله الخادم نفسه (`said`): جملته أدق مما يُكتب هنا.
   Future<bool> tell(Future<Object?> Function() op, {String? done}) async {
     Object? r;
-    if (!await lynRun(context, () async => r = await op(), done: done)) {
-      return false;
+    Future<void> send() async {
+      _acted = true;
+      try {
+        r = await op();
+      } on ApiException catch (e) {
+        _acted = e.code != ApiErrorCode.stepUpRequired;
+        rethrow;
+      }
     }
+
+    if (!await lynRun(context, send, done: done)) return false;
     if (r case {'said': final String said} when done == null && mounted) {
       lynToast(context, serverText(context, said));
     }

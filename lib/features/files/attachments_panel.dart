@@ -47,15 +47,18 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
   final _view = GlobalKey<LoadViewState<List<J>>>();
   _UploadJob? _job;
 
-  /// يضع السرية المهنية أو يرفعها. لا شيء في القائمة يقوله، فيُسأل الخادم عن أول
-  /// ملف مرة: ومن لا يملك إذنها لا يظهر له بابها.
+  /// باب السرية المهنية حين لا تقوله القائمة (قارئ بلا إذنها، أو خادم أقدم):
+  /// يُسأل الخادم عن أول ملف مرة، ومن لا يملك إذنها لا يظهر له بابها.
   bool _privilege = false;
   bool _asked = false;
+
+  /// قالت القائمة حال الملف من السرية: لا يغيب المفتاحان إلا معاً.
+  static bool _told(J f) => f.has('privileged');
 
   Future<List<J>> _load() async {
     final c = context.hub;
     final files = await c.files.forRecord(widget.module, widget.recordId);
-    if (files.isNotEmpty && !_asked) {
+    if (files.isNotEmpty && !files.any(_told) && !_asked) {
       _asked = true;
       unawaited(
         c.law
@@ -183,7 +186,14 @@ class _AttachmentsPanelState extends State<AttachmentsPanel> {
               AutoGrid(
                 children: [
                   for (final f in files)
-                    _FileCard(f, privilege: _privilege, onChanged: reload),
+                    _FileCard(
+                      f,
+                      // والسري يُقرأ من وضعه ولماذا، ولو لم يُرفع من هنا.
+                      privilege: _told(f)
+                          ? f.b('privileged') || f.o('can').b('privilege')
+                          : _privilege,
+                      onChanged: reload,
+                    ),
                 ],
               ),
             ],
@@ -329,6 +339,7 @@ class _FileCard extends StatelessWidget {
                   ].where((s) => s.isNotEmpty).join(' · '),
                   style: context.text.bodySmall,
                 ),
+                if (f.b('privileged')) StatusPill(l.lawPrivileged),
                 if (infected)
                   StatusPill(l.filesInfected, tone: Tone.bad)
                 else if (av == 'pending')

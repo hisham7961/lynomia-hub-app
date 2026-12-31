@@ -6864,4 +6864,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get closeNothingLeft => 'أُقفل حتى أمس، فلا يوم يُقفل الآن.';
+
+  @override
+  String domainAccessUnknown(String why) {
+    return 'قد تغيب مداخل عن هذه القائمة: لم يُعرف ما تفتحه منها. $why';
+  }
 }

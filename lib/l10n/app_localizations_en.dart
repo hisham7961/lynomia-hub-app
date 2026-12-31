@@ -6844,4 +6844,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get closeNothingLeft =>
       'Closed through yesterday, so there is no day to close now.';
+
+  @override
+  String domainAccessUnknown(String why) {
+    return 'Some entries may be missing here: what you can open is not known yet. $why';
+  }
 }

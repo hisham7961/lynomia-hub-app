@@ -259,7 +259,10 @@ class _BooksFindingScreenState extends State<BooksFindingScreen> with ActsOnce {
   final _view = GlobalKey<LoadViewState<J>>();
 
   @override
-  Future<void> reread() async => _view.currentState?.reloadActed();
+  Future<void> reread() => shown(_view.currentState);
+
+  /// مهمة كُتبت ولم تصل: تعود إلى ورقتها.
+  Map<String, String?> _task = const {};
 
   Future<void> _decide(J d, String what) async {
     final l = context.l;
@@ -291,11 +294,15 @@ class _BooksFindingScreenState extends State<BooksFindingScreen> with ActsOnce {
               'title': f.str('title'),
               'due': isoDay(DateTime(now.year, now.month, now.day + 3)),
               'body': serverText(context, f.str('do')),
+              ..._task,
             }),
             [for (final p in d.l('people')) (p.str('key'), p.str('label'))],
           );
           if (input == null || !mounted) return false;
-          await lynRun(context, () => send(input), done: l.auditSaved);
+          _task = input;
+          if (await tell(() => send(input), done: l.auditSaved)) {
+            _task = const {};
+          }
           return true;
         });
       default:
@@ -309,6 +316,7 @@ class _BooksFindingScreenState extends State<BooksFindingScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.auditOne)),
       body: LoadView<J>(
+        single: true,
         key: _view,
         load: () => context.hub.ops.booksFinding(widget.id),
         builder: (context, d, _) {

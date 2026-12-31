@@ -193,6 +193,7 @@ class LoadView<T> extends StatefulWidget {
   const LoadView({
     super.key,
     required this.load,
+    this.single = false,
     required this.builder,
     this.onShown,
     this.emptyWhen,
@@ -202,6 +203,10 @@ class LoadView<T> extends StatefulWidget {
   });
 
   final Future<T> Function() load;
+
+  /// صفحة شيء واحد: رفضها أو غيابها سحبٌ له، فلا يبقى معروضاً. أما قائمة تُختار
+  /// شركتها فرفض المختارة لا يمحو التي قبلها.
+  final bool single;
 
   /// حين يصير الرد هو المعروض، لا حين يصل: رد تجاوزه غيره لا يغير شيئاً.
   final void Function(T value)? onShown;
@@ -217,6 +222,12 @@ class LoadView<T> extends StatefulWidget {
   @override
   State<LoadView<T>> createState() => LoadViewState<T>();
 }
+
+/// قال الخادم إن هذا ليس لهذا الحساب، أو لم يعد موجوداً.
+bool isWithdrawn(Object e) =>
+    e is ApiException &&
+    (e.code == ApiErrorCode.forbidden ||
+        e.code == ApiErrorCode.resourceNotFound);
 
 class LoadViewState<T> extends State<LoadView<T>> {
   T? _value;
@@ -239,12 +250,18 @@ class LoadViewState<T> extends State<LoadView<T>> {
     return reload();
   }
 
-  Future<void> reload() async {
+  /// آخر قراءة بدأت: من تجاوزته غيره ينتظرها، فلا يُقال «قُرئ» والمعروض قديم.
+  Future<void> _last = Future.value();
+
+  Future<void> reload() => _last = _read();
+
+  Future<void> _read() async {
     final gen = ++_gen;
     if (_error != null) setState(() => _error = null);
     try {
       final v = await widget.load();
-      if (!mounted || gen != _gen) return;
+      if (!mounted) return;
+      if (gen != _gen) return await _last;
       setState(() {
         widget.onShown?.call(v);
         _value = v;
@@ -253,12 +270,12 @@ class LoadViewState<T> extends State<LoadView<T>> {
         _at = DateTime.now();
       });
     } on Object catch (e) {
-      if (mounted && gen == _gen) {
-        setState(() {
-          _error = e;
-          if (_acted) _has = false;
-        });
-      }
+      if (!mounted) return;
+      if (gen != _gen) return await _last;
+      setState(() {
+        _error = e;
+        if (_acted || (widget.single && isWithdrawn(e))) _has = false;
+      });
     }
   }
 

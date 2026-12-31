@@ -21,16 +21,12 @@ import '../ops/workforce_screens.dart' show kRobot;
 import '../shell/app_shell.dart';
 import 'ia_models.dart';
 
-class DomainsScreen extends StatefulWidget {
-  const DomainsScreen({super.key});
-
-  @override
-  State<DomainsScreen> createState() => _DomainsScreenState();
-}
-
-class _DomainsScreenState extends State<DomainsScreen> {
-  /// ما يملكه المستخدم من المراكز — يقوله الخادم (`overview.access`).
+/// ما يملكه المستخدم من المراكز — يقوله الخادم (`overview.access`).
+mixin _Access<W extends StatefulWidget> on State<W> {
   J? _access;
+
+  /// عطل لا جواب: الإذن غير معروف، وغياب مدخله يُقال.
+  Object? _failed;
 
   @override
   void initState() {
@@ -41,12 +37,74 @@ class _DomainsScreenState extends State<DomainsScreen> {
   Future<void> _loadAccess() async {
     try {
       final o = await context.hub.ops.overview();
-      if (mounted) setState(() => _access = o.o('access'));
-    } on Object {
+      if (!mounted) return;
+      setState(() {
+        _access = o.o('access');
+        _failed = null;
+      });
+    } on Object catch (e) {
+      if (mounted && !isWithdrawn(e)) {
+        setState(() => _failed = e);
+      }
       // المراكز إضافة على الشجرة — غيابها لا يحجب المجالات.
     }
   }
+}
 
+class DomainsScreen extends StatefulWidget {
+  const DomainsScreen({super.key});
+
+  @override
+  State<DomainsScreen> createState() => _DomainsScreenState();
+}
+
+/// وجهات مراكزها أحدث من أقدم خادم: تظهر حين يمنحها الخادم (`overview.access`)،
+/// فلا تفتح على خادم لا يعرفها شاشة «غير موجود».
+const _granted = {
+  'law.index': 'law',
+  'sources.quality': 'sources',
+  'companychanges.index': 'changes',
+  'closing.index': 'closing',
+  'currency.rates': 'exchange_rates',
+};
+
+/// ما يظهر من وجهات القسم.
+List<IaDestination> _shown(IaSection s, J? access) => [
+  for (final x in s.destinations)
+    if (_granted[x.route] case final k
+        when k == null || (access?.b(k) ?? false))
+      x,
+];
+
+/// أفي هذه المجالات مدخل لا يُعرف أيُمنح؟
+bool _unsure(Iterable<IaDomain> domains) => domains.any(
+  (d) => d.sections.any(
+    (s) => s.destinations.any((x) => _granted.containsKey(x.route)),
+  ),
+);
+
+/// مدخل غاب لأن إذنه لم يُعرف، لا لأنه لم يُمنح.
+class _AccessFailed extends StatelessWidget {
+  const _AccessFailed(this.error, this.onRetry);
+
+  final Object error;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: Gap.m),
+    child: NoticeBar(
+      context.l.domainAccessUnknown(describeError(context, error)),
+      action: context.l.actionRetry,
+      onAction: onRetry,
+    ),
+  );
+}
+
+int _count(IaDomain d, J? access) =>
+    d.sections.fold(0, (n, s) => n + _shown(s, access).length);
+
+class _DomainsScreenState extends State<DomainsScreen> with _Access {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -136,6 +194,9 @@ class _DomainsScreenState extends State<DomainsScreen> {
           },
           child: LynList(
             children: [
+              if (_failed case final e?
+                  when a == null && _unsure(account.ia.domains))
+                _AccessFailed(e, _loadAccess),
               if (account.ia.domains.isEmpty)
                 const EmptyView()
               else
@@ -143,7 +204,11 @@ class _DomainsScreenState extends State<DomainsScreen> {
                   min: 158,
                   children: [
                     for (final (i, d) in account.ia.domains.indexed)
-                      _DomainBlock(d, hue: domainHue(d, i)),
+                      _DomainBlock(
+                        d,
+                        hue: domainHue(d, i),
+                        items: _count(d, a),
+                      ),
                   ],
                 ),
               if (centers.isNotEmpty) ...[
@@ -196,10 +261,11 @@ Hue domainHue(IaDomain d, int i) {
 }
 
 class _DomainBlock extends StatelessWidget {
-  const _DomainBlock(this.d, {required this.hue});
+  const _DomainBlock(this.d, {required this.hue, required this.items});
 
   final IaDomain d;
   final Hue hue;
+  final int items;
 
   @override
   Widget build(BuildContext context) => InkWell(
@@ -216,12 +282,7 @@ class _DomainBlock extends StatelessWidget {
             LynGlyph(d.icon ?? '📁', size: 30, color: context.lyn.hue(hue).on),
             const Spacer(),
             HueText(d.label, context.text.titleMedium, lines: 2),
-            HueText(
-              context.l.domainItems(
-                d.sections.fold(0, (n, s) => n + s.destinations.length),
-              ),
-              context.text.bodySmall,
-            ),
+            HueText(context.l.domainItems(items), context.text.bodySmall),
           ],
         ),
       ),
@@ -229,11 +290,16 @@ class _DomainBlock extends StatelessWidget {
   );
 }
 
-class DomainDetailScreen extends StatelessWidget {
+class DomainDetailScreen extends StatefulWidget {
   const DomainDetailScreen({super.key, required this.domainKey});
 
   final String domainKey;
 
+  @override
+  State<DomainDetailScreen> createState() => _DomainDetailScreenState();
+}
+
+class _DomainDetailScreenState extends State<DomainDetailScreen> with _Access {
   @override
   Widget build(BuildContext context) {
     final account = AppScope.of(context).account;
@@ -241,14 +307,17 @@ class DomainDetailScreen extends StatelessWidget {
       listenable: account,
       builder: (context, _) {
         final domain = account.ia.domains
-            .where((d) => d.key == domainKey)
+            .where((d) => d.key == widget.domainKey)
             .firstOrNull;
         return Scaffold(
-          appBar: AppBar(title: Text(domain?.label ?? domainKey)),
+          appBar: AppBar(title: Text(domain?.label ?? widget.domainKey)),
           body: domain == null
               ? const EmptyView()
               : LynList(
                   children: [
+                    if (_failed case final e?
+                        when _access == null && _unsure([domain]))
+                      _AccessFailed(e, _loadAccess),
                     HueHero(
                       hue: domainHue(domain, 0),
                       child: Row(
@@ -261,29 +330,27 @@ class DomainDetailScreen extends StatelessWidget {
                           const SizedBox(width: Gap.l),
                           Expanded(
                             child: HueText(
-                              context.l.domainItems(
-                                domain.sections.fold(
-                                  0,
-                                  (n, s) => n + s.destinations.length,
-                                ),
-                              ),
+                              context.l.domainItems(_count(domain, _access)),
                               context.text.headlineSmall,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    for (final section in domain.sections) ...[
-                      SectionHead(section.label),
-                      AutoGrid(
-                        min: 300,
-                        gap: 0,
-                        children: [
-                          for (final dest in _ordered(section.destinations))
-                            DestinationTile(destination: dest),
-                        ],
-                      ),
-                    ],
+                    for (final (section, shown) in domain.sections.map(
+                      (s) => (s, _shown(s, _access)),
+                    ))
+                      if (shown.isNotEmpty || section.destinations.isEmpty) ...[
+                        SectionHead(section.label),
+                        AutoGrid(
+                          min: 300,
+                          gap: 0,
+                          children: [
+                            for (final dest in _ordered(shown))
+                              DestinationTile(destination: dest),
+                          ],
+                        ),
+                      ],
                   ],
                 ),
         );

@@ -517,7 +517,7 @@ class _ExerciseFormState extends State<ExerciseForm> {
                 onPressed: () => router.push('/r/tasks/$opened'),
               ),
       );
-      context.pop();
+      closePage(context);
     } on ApiException catch (e) {
       if (!mounted) return;
       final said = {

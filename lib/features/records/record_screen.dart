@@ -52,6 +52,9 @@ class _RecordScreenState extends State<RecordScreen> {
   ActionsEnvelope? _actions;
   Object? _error;
 
+  /// لِمَ لم تنجح آخر قراءة: المعروض أقدم من السجل.
+  Object? _behind;
+
   @override
   void initState() {
     super.initState();
@@ -74,15 +77,20 @@ class _RecordScreenState extends State<RecordScreen> {
       setState(() {
         _schema = snapshot.modules[widget.module];
         _record = record;
+        _behind = null;
         _actions = actions;
       });
     } on Object catch (e) {
       if (!mounted) return;
       // فشل التحديث لا يمحو سجلاً معروضاً — يُقال ويبقى.
-      if (_record != null) {
+      if (_record != null && !isWithdrawn(e)) {
         lynToast(context, describeError(context, e), error: true);
       }
-      setState(() => _error = e);
+      setState(() {
+        _error = _behind = e;
+        // ما سُحب أو حُذف لا يبقى معروضاً.
+        if (isWithdrawn(e)) _record = null;
+      });
     }
   }
 
@@ -340,7 +348,7 @@ class _RecordScreenState extends State<RecordScreen> {
           ],
           body: TabBarView(
             children: [
-              _FieldsTab(v, onChanged: _load),
+              _FieldsTab(v, behind: _behind, onChanged: _load),
               if (hasActions)
                 _ActionsTab(
                   v: v,
@@ -457,7 +465,9 @@ class _OnBlockPill extends StatelessWidget {
 }
 
 class _FieldsTab extends StatefulWidget {
-  const _FieldsTab(this.v, {required this.onChanged});
+  const _FieldsTab(this.v, {this.behind, required this.onChanged});
+
+  final Object? behind;
 
   final RecordView v;
   final Future<void> Function() onChanged;
@@ -543,7 +553,13 @@ class _FieldsTabState extends State<_FieldsTab>
       if (JudgedPanel.modules.contains(v.module))
         JudgedPanel(v.module, v.rec.id),
       if (LawPanel.modules.contains(v.module))
-        LawPanel(v.module, v.rec.id, of: v.rec, onChanged: widget.onChanged),
+        LawPanel(
+          v.module,
+          v.rec.id,
+          of: v.rec,
+          behind: widget.behind,
+          onChanged: widget.onChanged,
+        ),
       if (at >= 0 && stages.length > 1) ...[
         SectionHead(l.recordStage),
         Panel(

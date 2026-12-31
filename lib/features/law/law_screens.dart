@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/api/json.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
+import '../../core/ui/writing.dart';
 import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
@@ -229,7 +230,7 @@ class _LawEntityScreenState extends State<LawEntityScreen> with ActsOnce {
   /// ما لم يعد يصله هذا الحساب لا يُقرأ ثانية: تُغلق صفحته.
   @override
   Future<void> reread() async =>
-      _gone ? context.pop() : await _view.currentState?.reloadActed();
+      _gone ? closePage(context) : await shown(_view.currentState);
 
   Future<J> _send(String what, Map<String, dynamic> body) async {
     final r = await context.hub.law.onEntity(widget.id, what, body);
@@ -300,6 +301,7 @@ class _LawEntityScreenState extends State<LawEntityScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawEntity)),
       body: LoadView<J>(
+        single: true,
         key: _view,
         load: () =>
             _picks.load((q) => context.hub.law.entity(widget.id, q['on'])),
@@ -608,7 +610,8 @@ class _LawEntityScreenState extends State<LawEntityScreen> with ActsOnce {
     final companies = d.l('companies'), regs = d.l('registrations');
     return [
       SectionHead(l.lawCompanies),
-      if (companies.isEmpty) Panel(child: Text(l.lawCompaniesNone)),
+      if (companies.isEmpty && d.i('companies_hidden') == 0)
+        Panel(child: Text(l.lawCompaniesNone)),
       if (companies.isNotEmpty)
         Panel.rows([
           for (final c in companies)
@@ -698,6 +701,7 @@ class _LawCompanyScreenState extends State<LawCompanyScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawCompany)),
       body: LoadView<J>(
+        single: true,
         key: _view,
         load: () =>
             _picks.load((q) => context.hub.law.company(widget.id, q['on'])),
@@ -811,6 +815,7 @@ class LawLogScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawLog)),
       body: LoadView<J>(
+        single: true,
         load: () => context.hub.law.log(of, id),
         emptyWhen: (d) => d.l('items').isEmpty,
         emptyMessage: l.lawLogNone,
@@ -871,7 +876,7 @@ class _LawAccessScreenState extends State<LawAccessScreen> with ActsOnce {
   /// من سحب وصوله هو: لا قائمة تُقرأ بعدها.
   @override
   Future<void> reread() async =>
-      _gone ? context.pop() : await _view.currentState?.reloadActed();
+      _gone ? closePage(context) : await shown(_view.currentState);
 
   Future<void> _take(J g) => actWhy(
     g.str('id'),
@@ -894,6 +899,7 @@ class _LawAccessScreenState extends State<LawAccessScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.lawAccess)),
       body: LoadView<J>(
+        single: true,
         key: _view,
         load: () => context.hub.law.access(widget.id),
         builder: (context, d, reload) => LynList(

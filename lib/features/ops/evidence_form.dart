@@ -5,7 +5,6 @@ import 'dart:async';
 import 'dart:io' show FileSystemException;
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../core/api/json.dart';
@@ -126,7 +125,7 @@ class _EvidenceFormState extends State<EvidenceForm> {
       );
       if (!mounted) return;
       lynToast(context, l.proofSaved);
-      context.pop();
+      closePage(context);
     } on ApiException catch (e) {
       if (!mounted) return;
       _key = null;
@@ -356,7 +355,7 @@ class _EvidenceLinkFormState extends State<EvidenceLinkForm> {
       );
       if (!mounted) return;
       lynToast(context, l.proofLinked);
-      context.pop();
+      closePage(context);
     } on ApiException catch (e) {
       if (!mounted) return;
       final said = {

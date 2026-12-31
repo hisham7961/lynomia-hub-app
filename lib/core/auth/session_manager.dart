@@ -89,10 +89,14 @@ class SessionManager extends ChangeNotifier {
     } on ApiException catch (e) {
       if (e.code == ApiErrorCode.refreshTokenInvalid ||
           e.code == ApiErrorCode.sessionRevoked ||
-          e.code == ApiErrorCode.unauthenticated) {
+          e.code == ApiErrorCode.unauthenticated ||
+          e.policy != null) {
+        // والسياسة غير المستوفاة أبطلت الجلسة خادمياً: الدخول يقول سببها.
         // §37/§38: لا إعادة للرمز القديم — مسح والعودة للمصادقة.
         await end(
-          e.code == ApiErrorCode.sessionRevoked
+          e.policy != null
+              ? SessionEndReason.restricted
+              : e.code == ApiErrorCode.sessionRevoked
               ? SessionEndReason.revoked
               : SessionEndReason.expired,
         );

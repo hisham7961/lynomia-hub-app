@@ -1,0 +1,13 @@
+{
+ "error": "الرمز غير صحيح أو انتهى — جرّب الرمز الحالي في التطبيق",
+ "code": "MFA_REQUIRED",
+ "message": "الرمز غير صحيح أو انتهى — جرّب الرمز الحالي في التطبيق",
+ "details": {
+  "reason": "code_invalid",
+  "methods": [
+   "totp",
+   "recovery"
+  ]
+ },
+ "request_id": "e8b5cbc8-ace3-44d7-8704-0e53450d9208"
+}

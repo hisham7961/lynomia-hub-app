@@ -50,6 +50,7 @@ dependencies:
   # فتح روابط المتجر/الدعم والوجهات web-only (§46 §16)
   url_launcher: ^6.3.0
   intl: any
+  device_info_plus: ^11.0.0
 
 dev_dependencies:
   flutter_test:

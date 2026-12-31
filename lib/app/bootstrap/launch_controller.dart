@@ -177,7 +177,7 @@ class LaunchController extends ChangeNotifier {
         _set(LaunchUpdateRequired(appConfig!));
         return;
       }
-      if (e.code == ApiErrorCode.accountRestricted) {
+      if (e.code == ApiErrorCode.accountRestricted || e.policy != null) {
         await session.end(SessionEndReason.restricted);
         _set(const LaunchLoggedOut());
         return;

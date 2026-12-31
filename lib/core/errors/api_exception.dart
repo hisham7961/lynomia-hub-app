@@ -97,6 +97,16 @@ class ApiException implements Exception {
       .map((e) => e.toString())
       .toList();
 
+  /// ما قاله الخادم عن رمزٍ لم يُقبل: `code_required` · `code_invalid` ·
+  /// `challenge_expired`، أو `null` من خادم لا يقوله.
+  String? get mfaReason => details['reason']?.toString();
+
+  /// سياسة لا تُستوفى من التطبيق فلا جلسة قبلها (428 بلا غرض تصعيد):
+  /// `must_change_password` · `auth.2fa_required_priv` · غيرها مما يُضاف.
+  String? get policy => code == ApiErrorCode.stepUpRequired
+      ? details['policy']?.toString()
+      : null;
+
   /// وجهة الموافقة المصفوفة عند `APPROVAL_REQUIRED` (202): `details.approval`.
   Map<String, dynamic>? get approvalTarget => details['approval'] is Map
       ? (details['approval'] as Map).cast<String, dynamic>()

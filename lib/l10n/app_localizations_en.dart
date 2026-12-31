@@ -247,7 +247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountTitle => 'Account';
 
   @override
-  String get accountSessions => 'Mobile sessions';
+  String get accountSessions => 'Where your account is open';
 
   @override
   String get accountSessionCurrent => 'Current session';
@@ -4452,4 +4452,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get approvalMasked =>
       'Some fields of this request are not shown to you';
+
+  @override
+  String get loginMustChange =>
+      'You signed in with a temporary password. Change it first in Hub on the web, then sign in here with the new one.';
+
+  @override
+  String get loginMust2fa =>
+      'Your account has sensitive permissions, so your organisation requires two-step verification. Turn it on in Hub on the web, then sign in here.';
+
+  @override
+  String get loginOpenWeb => 'Open Hub on the web';
+
+  @override
+  String mfaRecoveryLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You have $n recovery codes left.',
+      one: 'You have one recovery code left. Create a new list in Hub on the web.',
+      zero: 'That was your last recovery code. Create a new list in Hub on the web before you sign out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionsApp(String v) {
+    return 'App $v';
+  }
+
+  @override
+  String sessionsIp(String ip) {
+    return 'IP $ip';
+  }
+
+  @override
+  String sessionsOpened(String when) {
+    return 'Opened $when';
+  }
+
+  @override
+  String get sessionsWebNote =>
+      'These are your phones only. Browsers signed in to your account are listed on the security page in Hub on the web.';
 }

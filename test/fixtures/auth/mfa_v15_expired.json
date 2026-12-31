@@ -1,0 +1,12 @@
+{
+ "error": "انتهى تحدّي التحقق أو أنه غير صالح — أعد تسجيل الدخول",
+ "code": "MFA_REQUIRED",
+ "message": "انتهى تحدّي التحقق أو أنه غير صالح — أعد تسجيل الدخول",
+ "details": {
+  "reason": "challenge_expired",
+  "methods": [
+   "totp"
+  ]
+ },
+ "request_id": "14fb3ad7-5edd-4582-b811-67d387e85748"
+}

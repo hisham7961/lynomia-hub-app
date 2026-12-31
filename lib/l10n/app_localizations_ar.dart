@@ -244,7 +244,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountTitle => 'حسابي';
 
   @override
-  String get accountSessions => 'جلسات الجوال';
+  String get accountSessions => 'أين حسابك مفتوح';
 
   @override
   String get accountSessionCurrent => 'الجلسة الحالية';
@@ -4450,4 +4450,48 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get approvalMasked => 'حقول في هذا الطلب لا تظهر لك';
+
+  @override
+  String get loginMustChange =>
+      'دخلت بكلمة مرور مؤقتة. غيّرها أولاً من Hub على الويب، ثم ادخل هنا بالجديدة.';
+
+  @override
+  String get loginMust2fa =>
+      'حسابك صاحب صلاحيات حساسة، والمنشأة تشترط له التحقق بخطوتين. فعّله من Hub على الويب، ثم ادخل هنا.';
+
+  @override
+  String get loginOpenWeb => 'افتح Hub على الويب';
+
+  @override
+  String mfaRecoveryLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'بقي لك $n رمز استرداد.',
+      few: 'بقي لك $n رموز استرداد.',
+      two: 'بقي لك رمزا استرداد.',
+      one: 'بقي لك رمز استرداد واحد. أنشئ قائمة جديدة من Hub على الويب.',
+      zero: 'كان هذا آخر رمز استرداد لديك. أنشئ قائمة جديدة من Hub على الويب قبل خروجك التالي.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionsApp(String v) {
+    return 'التطبيق $v';
+  }
+
+  @override
+  String sessionsIp(String ip) {
+    return 'العنوان $ip';
+  }
+
+  @override
+  String sessionsOpened(String when) {
+    return 'فُتحت $when';
+  }
+
+  @override
+  String get sessionsWebNote =>
+      'هذه هواتفك وحدها. المتصفحات المفتوحة بحسابك تراها من صفحة الأمان في Hub على الويب.';
 }

@@ -50,9 +50,12 @@ sealed class LoginOutcome {
 }
 
 class LoginSession extends LoginOutcome {
-  const LoginSession(this.tokens, this.user);
+  const LoginSession(this.tokens, this.user, {this.recoveryLeft});
   final SessionTokens tokens;
   final AuthUser user;
+
+  /// كم بقي من رموز الاسترداد لمن دخل بواحد منها، و`null` لغيره.
+  final int? recoveryLeft;
 }
 
 class LoginMfaChallenge extends LoginOutcome {
@@ -70,12 +73,19 @@ class LoginMfaChallenge extends LoginOutcome {
 
   /// التحدي بعد رمز رُفض بـ`MFA_REQUIRED`، أو `null` إن انتهى.
   ///
-  /// الكود واحد للرمز الخاطئ وللتحدي المنتهي، فيُعرف المنتهي بمهلته، وبسقوط
-  /// `recovery` من طرقه وقد كانت فيها.
+  /// `details.reason` يحسم. وخادم لا يرسله كوده واحد للرمز الخاطئ وللتحدي
+  /// المنتهي، فيُعرف المنتهي بمهلته، وبسقوط `recovery` من طرقه وقد كانت فيها.
   LoginMfaChallenge? refused(ApiException e) {
     final left = e.mfaMethods;
-    if (expiresAt?.isBefore(DateTime.now()) ?? false) return null;
-    if (hasRecovery && !left.contains('recovery')) return null;
+    switch (e.mfaReason) {
+      case 'challenge_expired':
+        return null;
+      case 'code_invalid':
+        break;
+      default:
+        if (expiresAt?.isBefore(DateTime.now()) ?? false) return null;
+        if (hasRecovery && !left.contains('recovery')) return null;
+    }
     return LoginMfaChallenge(
       challengeId: challengeId,
       methods: left,
@@ -89,6 +99,9 @@ class MobileSessionInfo {
     required this.id,
     this.platform,
     this.appVersion,
+    this.deviceModel,
+    this.osVersion,
+    this.lastIp,
     this.createdAt,
     this.lastUsedAt,
     this.current = false,
@@ -101,6 +114,9 @@ class MobileSessionInfo {
     id: j['id']?.toString() ?? '',
     platform: j['platform']?.toString(),
     appVersion: j['app_version']?.toString(),
+    deviceModel: j['device_model']?.toString(),
+    osVersion: j['os_version']?.toString(),
+    lastIp: j['last_ip']?.toString(),
     createdAt: DateTime.tryParse(j['created_at']?.toString() ?? ''),
     lastUsedAt: DateTime.tryParse(
       (j['last_used_at'] ?? j['last_seen_at'])?.toString() ?? '',
@@ -113,6 +129,9 @@ class MobileSessionInfo {
   final String id;
   final String? platform;
   final String? appVersion;
+  final String? deviceModel;
+  final String? osVersion;
+  final String? lastIp;
   final DateTime? createdAt;
   final DateTime? lastUsedAt;
   final bool current;
@@ -136,8 +155,6 @@ class AuthRepository {
     required String password,
     String? locale,
     String? timezone,
-    String? deviceModel,
-    String? osVersion,
   }) async {
     try {
       final data = await api.sendData(
@@ -151,8 +168,8 @@ class AuthRepository {
           'platform': _platform,
           'app_version': ?_appInfo?.version,
           'app_build': ?_appInfo?.build,
-          'device_model': ?deviceModel,
-          'os_version': ?osVersion,
+          'device_model': ?_appInfo?.deviceModel,
+          'os_version': ?_appInfo?.osVersion,
           'locale': ?locale,
           'tz': ?timezone,
         },
@@ -192,6 +209,7 @@ class AuthRepository {
     AuthUser.fromJson(
       (data['user'] as Map?)?.cast<String, dynamic>() ?? const {},
     ),
+    recoveryLeft: (data['recovery_left'] as num?)?.toInt(),
   );
 
   /// `POST auth/refresh` — يستدعيه [SessionManager] حصراً (تسلسل §36).

@@ -16,7 +16,11 @@ Future<T> runWithStepUp<T>(
   try {
     return await operation();
   } on ApiException catch (e) {
-    if (e.code != ApiErrorCode.stepUpRequired || !context.mounted) rethrow;
+    if (e.code != ApiErrorCode.stepUpRequired ||
+        e.policy != null || // تُستوفى على الويب، ولا يرفعها اعتماد يُكتب هنا
+        !context.mounted) {
+      rethrow;
+    }
     final purpose = e.details['purpose']?.toString() ?? '';
     final method = e.details['method']?.toString() ?? 'password';
     final granted = await _promptAndGrant(

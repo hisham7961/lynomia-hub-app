@@ -1,0 +1,33 @@
+{
+ "data": {
+  "sessions": [
+   {
+    "id": "338d2eba-5fc2-46f3-a693-f61a492c626e",
+    "platform": "android",
+    "app_version": "1.5.0",
+    "device_model": "Google Pixel 9",
+    "os_version": "16",
+    "last_used_at": "2026-12-31T17:46:07+03:00",
+    "last_ip": "127.0.0.1",
+    "created_at": "2026-12-31T17:46:07+03:00",
+    "revoked_at": null,
+    "active": true,
+    "current": true
+   },
+   {
+    "id": "7586ef84-be51-4ed7-a56a-e5c07d0dd45c",
+    "platform": "android",
+    "app_version": "1.5.0",
+    "device_model": "Google Pixel 9",
+    "os_version": "16",
+    "last_used_at": "2026-12-31T17:46:06+03:00",
+    "last_ip": "127.0.0.1",
+    "created_at": "2026-12-31T17:46:06+03:00",
+    "revoked_at": null,
+    "active": true,
+    "current": false
+   }
+  ]
+ },
+ "request_id": "4dc4b854-82d2-4fbd-b18c-4ad870d51fc4"
+}

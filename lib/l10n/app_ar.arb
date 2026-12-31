@@ -83,7 +83,7 @@
   "searchMinChars": "أدخل حرفين على الأقل",
   "searchNoResults": "لا نتائج مطابقة",
   "accountTitle": "حسابي",
-  "accountSessions": "جلسات الجوال",
+  "accountSessions": "أين حسابك مفتوح",
   "accountSessionCurrent": "الجلسة الحالية",
   "accountSessionRevoke": "إبطال الجلسة",
   "accountContext": "سياق العرض",
@@ -2377,5 +2377,17 @@
   "notifFollowHint": "لم يتابعه أحد بعد. إن تابعته لم يصعد إلى من فوقك.",
   "notifFollow": "أتابعه",
   "approvalAmountHidden": "المبلغ لا يظهر لك",
-  "approvalMasked": "حقول في هذا الطلب لا تظهر لك"
+  "approvalMasked": "حقول في هذا الطلب لا تظهر لك",
+  "loginMustChange": "دخلت بكلمة مرور مؤقتة. غيّرها أولاً من Hub على الويب، ثم ادخل هنا بالجديدة.",
+  "loginMust2fa": "حسابك صاحب صلاحيات حساسة، والمنشأة تشترط له التحقق بخطوتين. فعّله من Hub على الويب، ثم ادخل هنا.",
+  "loginOpenWeb": "افتح Hub على الويب",
+  "mfaRecoveryLeft": "{n, plural, =0{كان هذا آخر رمز استرداد لديك. أنشئ قائمة جديدة من Hub على الويب قبل خروجك التالي.} =1{بقي لك رمز استرداد واحد. أنشئ قائمة جديدة من Hub على الويب.} =2{بقي لك رمزا استرداد.} few{بقي لك {n} رموز استرداد.} other{بقي لك {n} رمز استرداد.}}",
+  "@mfaRecoveryLeft": {"placeholders": {"n": {"type": "int"}}},
+  "sessionsApp": "التطبيق {v}",
+  "@sessionsApp": {"placeholders": {"v": {"type": "String"}}},
+  "sessionsIp": "العنوان {ip}",
+  "@sessionsIp": {"placeholders": {"ip": {"type": "String"}}},
+  "sessionsOpened": "فُتحت {when}",
+  "@sessionsOpened": {"placeholders": {"when": {"type": "String"}}},
+  "sessionsWebNote": "هذه هواتفك وحدها. المتصفحات المفتوحة بحسابك تراها من صفحة الأمان في Hub على الويب."
 }

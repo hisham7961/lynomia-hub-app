@@ -557,7 +557,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountSessions.
   ///
   /// In ar, this message translates to:
-  /// **'جلسات الجوال'**
+  /// **'أين حسابك مفتوح'**
   String get accountSessions;
 
   /// No description provided for @accountSessionCurrent.
@@ -7543,6 +7543,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حقول في هذا الطلب لا تظهر لك'**
   String get approvalMasked;
+
+  /// No description provided for @loginMustChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخلت بكلمة مرور مؤقتة. غيّرها أولاً من Hub على الويب، ثم ادخل هنا بالجديدة.'**
+  String get loginMustChange;
+
+  /// No description provided for @loginMust2fa.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابك صاحب صلاحيات حساسة، والمنشأة تشترط له التحقق بخطوتين. فعّله من Hub على الويب، ثم ادخل هنا.'**
+  String get loginMust2fa;
+
+  /// No description provided for @loginOpenWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح Hub على الويب'**
+  String get loginOpenWeb;
+
+  /// No description provided for @mfaRecoveryLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{كان هذا آخر رمز استرداد لديك. أنشئ قائمة جديدة من Hub على الويب قبل خروجك التالي.} =1{بقي لك رمز استرداد واحد. أنشئ قائمة جديدة من Hub على الويب.} =2{بقي لك رمزا استرداد.} few{بقي لك {n} رموز استرداد.} other{بقي لك {n} رمز استرداد.}}'**
+  String mfaRecoveryLeft(int n);
+
+  /// No description provided for @sessionsApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطبيق {v}'**
+  String sessionsApp(String v);
+
+  /// No description provided for @sessionsIp.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان {ip}'**
+  String sessionsIp(String ip);
+
+  /// No description provided for @sessionsOpened.
+  ///
+  /// In ar, this message translates to:
+  /// **'فُتحت {when}'**
+  String sessionsOpened(String when);
+
+  /// No description provided for @sessionsWebNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه هواتفك وحدها. المتصفحات المفتوحة بحسابك تراها من صفحة الأمان في Hub على الويب.'**
+  String get sessionsWebNote;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,5 @@
-/// جلسات الجوال (§39) — هذا الجهاز أولاً بحجمه، ثم أجهزة أخرى تُنهى من مكانها.
+/// أين حسابك مفتوح (§39) — هذا الجهاز أولاً بحجمه، ثم أجهزة أخرى تُنهى من
+/// مكانها. الخادم يعيد هواتف الحساب وحدها، والمتصفحات تُرى من الويب: تُقال.
 library;
 
 import 'package:flutter/material.dart';
@@ -10,25 +11,44 @@ import '../../design/icons.dart';
 import '../../design/shapes.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../ops/company_parts.dart' show ltr;
 
 class SessionsScreen extends StatelessWidget {
   const SessionsScreen({super.key});
 
-  static String _name(BuildContext context, MobileSessionInfo s) => [
-    switch (s.platform) {
-      'ios' => 'iPhone / iPad',
+  /// الطراز إن عُرف، وإلا المنصة.
+  static String _name(BuildContext context, MobileSessionInfo s) =>
+      (s.deviceModel?.trim().isNotEmpty ?? false)
+      ? s.deviceModel!.trim()
+      : switch (s.platform) {
+          'ios' => 'iPhone / iPad',
+          'android' => 'Android',
+          final String p when p.isNotEmpty => p,
+          _ => context.l.sessionsUnknown,
+        };
+
+  /// ما يعرف به صاحب الحساب جهازاً ليس له: نظامه، وعنوانه، ومتى فُتح.
+  static String _facts(BuildContext context, MobileSessionInfo s) {
+    final l = context.l;
+    final os = switch (s.platform) {
+      'ios' => 'iOS',
       'android' => 'Android',
-      final String p when p.isNotEmpty => p,
-      _ => context.l.sessionsUnknown,
-    },
-    if (s.appVersion != null) 'v${s.appVersion}',
-  ].join(' · ');
+      _ => '',
+    };
+    return [
+      if (s.osVersion != null) ltr('$os ${s.osVersion}'.trim()),
+      if (s.appVersion != null) l.sessionsApp(ltr(s.appVersion!)),
+      if (s.lastIp != null) l.sessionsIp(ltr(s.lastIp!)),
+      if (s.createdAt != null)
+        l.sessionsOpened(context.date(s.createdAt!.toLocal())),
+    ].join(' · ');
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
     return Scaffold(
-      appBar: AppBar(title: Text(l.accountSessions)),
+      appBar: AppBar(title: BarTitle(l.accountSessions)),
       body: LoadView<List<MobileSessionInfo>>(
         load: () =>
             context.hub.auth.sessions(currentId: context.hub.session.sessionId),
@@ -63,6 +83,10 @@ class SessionsScreen extends StatelessWidget {
                               _name(context, mine),
                               context.text.titleLarge,
                             ),
+                            HueText(
+                              _facts(context, mine),
+                              context.text.bodySmall,
+                            ),
                           ],
                         ),
                       ),
@@ -75,7 +99,11 @@ class SessionsScreen extends StatelessWidget {
                   LynRow(
                     icon: LynIcons.smartphone,
                     title: _name(context, s),
-                    subtitle: s.lastUsedAt == null ? null : when(s),
+                    subtitle: [
+                      if (s.lastUsedAt != null) when(s),
+                      _facts(context, s),
+                    ].where((t) => t.isNotEmpty).join(' · '),
+                    subtitleLines: 3,
                     trailing: TextButton(
                       onPressed: () async {
                         if (await lynConfirm(
@@ -98,6 +126,8 @@ class SessionsScreen extends StatelessWidget {
                     ),
                   ),
               ],
+              const SizedBox(height: Gap.m),
+              NoticeBar(l.sessionsWebNote, tone: Tone.info),
             ],
           );
         },

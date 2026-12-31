@@ -83,7 +83,7 @@
   "searchMinChars": "Enter at least two characters",
   "searchNoResults": "No matching results",
   "accountTitle": "Account",
-  "accountSessions": "Mobile sessions",
+  "accountSessions": "Where your account is open",
   "accountSessionCurrent": "Current session",
   "accountSessionRevoke": "Revoke session",
   "accountContext": "Viewing context",
@@ -1850,5 +1850,13 @@
   "notifFollowHint": "No one is on this yet. If you take it, it will not escalate above you.",
   "notifFollow": "I’m on it",
   "approvalAmountHidden": "The amount is not shown to you",
-  "approvalMasked": "Some fields of this request are not shown to you"
+  "approvalMasked": "Some fields of this request are not shown to you",
+  "loginMustChange": "You signed in with a temporary password. Change it first in Hub on the web, then sign in here with the new one.",
+  "loginMust2fa": "Your account has sensitive permissions, so your organisation requires two-step verification. Turn it on in Hub on the web, then sign in here.",
+  "loginOpenWeb": "Open Hub on the web",
+  "mfaRecoveryLeft": "{n, plural, =0{That was your last recovery code. Create a new list in Hub on the web before you sign out.} =1{You have one recovery code left. Create a new list in Hub on the web.} other{You have {n} recovery codes left.}}",
+  "sessionsApp": "App {v}",
+  "sessionsIp": "IP {ip}",
+  "sessionsOpened": "Opened {when}",
+  "sessionsWebNote": "These are your phones only. Browsers signed in to your account are listed on the security page in Hub on the web."
 }

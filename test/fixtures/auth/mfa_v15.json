@@ -1,0 +1,15 @@
+{
+ "error": "تسجيلُ الدخول يتطلّب رمزَ التحقق بخطوتين",
+ "code": "MFA_REQUIRED",
+ "message": "تسجيلُ الدخول يتطلّب رمزَ التحقق بخطوتين",
+ "details": {
+  "reason": "code_required",
+  "challenge_id": "92411859-e0b5-4663-9801-7c0ae29b8f8f",
+  "methods": [
+   "totp",
+   "recovery"
+  ],
+  "expires_at": "2026-12-31T17:51:03+03:00"
+ },
+ "request_id": "af2e6500-9add-4ca8-99fe-06e6e510e15c"
+}

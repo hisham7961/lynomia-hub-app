@@ -2,8 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
-
-import '../../design/icons.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/di/app_scope.dart';
 import '../../core/auth/auth_repository.dart';
@@ -12,6 +11,7 @@ import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/writing.dart';
 import '../../design/art.dart';
+import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -39,6 +39,9 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _busy = false;
   bool _visible = false;
   String? _error;
+
+  /// الحساب صحيح وينقصه ما لا يُستوفى إلا على الويب: ما هو، وأين.
+  String? _policy;
   LoginMfaChallenge? _challenge;
 
   /// ليس معه هاتفه: خانة رمز الاسترداد بدل رمز التطبيق.
@@ -59,7 +62,9 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() {
       _busy = true;
       _error = null;
+      _policy = null;
     });
+    final messenger = ScaffoldMessenger.of(context);
     final c = AppScope.of(context);
     try {
       final LoginOutcome outcome;
@@ -80,13 +85,23 @@ class _LoginScreenState extends State<LoginScreen> {
       switch (outcome) {
         case final LoginMfaChallenge challenge:
           setState(() => _challenge = challenge);
-        case LoginSession(:final tokens):
+        case LoginSession(:final tokens, :final recoveryLeft):
           _code.clear();
           _spare.clear();
           await c.session.adopt(tokens);
           // الجاهزية تطلق تسجيل الدفع عبر PushCoordinator، للدخول وللجلسة
           // المستعادة معاً (§74).
           await c.launch.onSignedIn();
+          // خارج هذه الشاشة وقد غادرها: كم بقي له، ليجدد قائمته قبل أن تنفد.
+          if (recoveryLeft != null) {
+            messenger.showSnackBar(
+              SnackBar(
+                duration: const Duration(seconds: 12),
+                showCloseIcon: true,
+                content: Text(l.mfaRecoveryLeft(recoveryLeft)),
+              ),
+            );
+          }
       }
     } on ApiException catch (e) {
       if (mounted) setState(() => _refused(e));
@@ -101,6 +116,16 @@ class _LoginScreenState extends State<LoginScreen> {
   void _refused(ApiException e) {
     final l = AppLocalizations.of(context)!;
     final challenge = _challenge;
+    if (e.policy != null) {
+      _password.clear(); // تتغير على الويب، أو يُدخل بها من جديد
+      _restart(switch (e.policy) {
+        'must_change_password' => l.loginMustChange,
+        'auth.2fa_required_priv' => l.loginMust2fa,
+        _ => e.message.isNotEmpty ? e.message : l.errServer,
+      });
+      _policy = e.policy;
+      return;
+    }
     if (challenge == null) {
       _error = describeError(context, e);
       return;
@@ -294,7 +319,20 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
           if (_error != null) ...[
             const SizedBox(height: Gap.m),
-            NoticeBar(_error!, tone: Tone.bad, icon: LynIcons.circleAlert),
+            NoticeBar(
+              _error!,
+              tone: _policy == null ? Tone.bad : Tone.warn,
+              icon: _policy == null ? LynIcons.circleAlert : LynIcons.lock,
+            ),
+            if (_policy != null)
+              OutlinedButton.icon(
+                onPressed: () => launchUrl(
+                  AppScope.of(context).env.apiRoot,
+                  mode: LaunchMode.externalApplication,
+                ),
+                icon: const Icon(LynIcons.externalLink, size: 18),
+                label: Text(l.loginOpenWeb),
+              ),
           ],
           const SizedBox(height: 24),
           FilledButton(

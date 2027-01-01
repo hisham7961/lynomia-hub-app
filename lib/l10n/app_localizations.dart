@@ -11995,6 +11995,906 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المهمة محفوظة'**
   String get figuresTaskKept;
+
+  /// No description provided for @wfDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم ونهايته'**
+  String get wfDay;
+
+  /// No description provided for @wfDayAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما بيدهم وما ينتظر وما انتهى، والبحث في أعمالهم'**
+  String get wfDayAbout;
+
+  /// No description provided for @wfDayNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get wfDayNow;
+
+  /// No description provided for @wfDayOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم {day}'**
+  String wfDayOf(String day);
+
+  /// No description provided for @wfDayBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'عد إلى اليوم'**
+  String get wfDayBack;
+
+  /// No description provided for @wfDayPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما كان مفتوحاً في يوم مضى لا يُحفظ، فلا يُعرض هنا.'**
+  String get wfDayPast;
+
+  /// No description provided for @wfDayNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء في: {lists}'**
+  String wfDayNone(String lists);
+
+  /// No description provided for @wfDayHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'{list}: {why}'**
+  String wfDayHidden(String list, String why);
+
+  /// No description provided for @wfFind.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث فيهم وفي أعمالهم'**
+  String get wfFind;
+
+  /// No description provided for @wfFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتائج «{q}»'**
+  String wfFound(String q);
+
+  /// No description provided for @wfFoundNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا موظف رقمي ولا عمل تراه بهذا الاسم.'**
+  String get wfFoundNone;
+
+  /// No description provided for @wfFoundOlder.
+  ///
+  /// In ar, this message translates to:
+  /// **'بُحث في أحدث الأعمال وحدها.'**
+  String get wfFoundOlder;
+
+  /// No description provided for @wfLearning.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات والمعرفة'**
+  String get wfLearning;
+
+  /// No description provided for @wfLearningAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يقرؤون به، وما اعتُمد لهم'**
+  String get wfLearningAbout;
+
+  /// No description provided for @wfLearningWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة فقط. تُوقف المهارة وتُعتمد المعرفة في Hub على الويب.'**
+  String get wfLearningWeb;
+
+  /// No description provided for @wfLearningNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شركة تراها هنا'**
+  String get wfLearningNone;
+
+  /// No description provided for @wfSkills.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات'**
+  String get wfSkills;
+
+  /// No description provided for @wfSkillReads.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرأ: {what}'**
+  String wfSkillReads(String what);
+
+  /// No description provided for @wfSkillStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوفة'**
+  String get wfSkillStopped;
+
+  /// No description provided for @wfSkillStoppedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقفها {by} في {day}'**
+  String wfSkillStoppedBy(String by, String day);
+
+  /// No description provided for @wfSkillBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل بها: {who}'**
+  String wfSkillBy(String who);
+
+  /// No description provided for @wfSkillByNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يعمل بها أحد ممن تراهم.'**
+  String get wfSkillByNone;
+
+  /// No description provided for @wfSkillUsed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرات القراءة بها مؤخراً: {n}'**
+  String wfSkillUsed(String n);
+
+  /// No description provided for @wfSkillEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'منها بلا نتيجة: {n}'**
+  String wfSkillEmpty(String n);
+
+  /// No description provided for @wfSkillLast.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخرها {day}'**
+  String wfSkillLast(String day);
+
+  /// No description provided for @wfSkillsIdle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات لا يعمل بها أحد ({n})'**
+  String wfSkillsIdle(int n);
+
+  /// No description provided for @wfKnowledge.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعرفة المعتمدة'**
+  String get wfKnowledge;
+
+  /// No description provided for @wfKnowledgeNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا معرفة معتمدة تراها في هذه الشركة.'**
+  String get wfKnowledgeNone;
+
+  /// No description provided for @wfKnowledgeOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرؤونها'**
+  String get wfKnowledgeOn;
+
+  /// No description provided for @wfKnowledgeOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يقرؤونها'**
+  String get wfKnowledgeOff;
+
+  /// No description provided for @wfKnowledgeUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمدة حتى {day}'**
+  String wfKnowledgeUntil(String day);
+
+  /// No description provided for @wfKnowledgeBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتمدها {by}'**
+  String wfKnowledgeBy(String by);
+
+  /// No description provided for @wfKnowledgeOffice.
+  ///
+  /// In ar, this message translates to:
+  /// **'لمكتب {office} وحده'**
+  String wfKnowledgeOffice(String office);
+
+  /// No description provided for @wfPlans.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطط العمل'**
+  String get wfPlans;
+
+  /// No description provided for @wfPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة عمل'**
+  String get wfPlan;
+
+  /// No description provided for @wfPlanAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب عملاً يُقسم عليهم'**
+  String get wfPlanAsk;
+
+  /// No description provided for @wfPlanAskDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض خطته'**
+  String get wfPlanAskDo;
+
+  /// No description provided for @wfPlanAskNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يبدأ شيء قبل أن ترى الخطوات وتسندها.'**
+  String get wfPlanAskNote;
+
+  /// No description provided for @wfPlanWhat.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطلوب'**
+  String get wfPlanWhat;
+
+  /// No description provided for @wfPlanBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبها {by}'**
+  String wfPlanBy(String by);
+
+  /// No description provided for @wfPlanHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص الطلب محجوب عنك'**
+  String get wfPlanHidden;
+
+  /// No description provided for @wfPlanNever.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يفعل موظف رقمي: {what}. ينجزه إنسان بعد القراءة.'**
+  String wfPlanNever(String what);
+
+  /// No description provided for @wfPlanBook.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتيّب العمل'**
+  String get wfPlanBook;
+
+  /// No description provided for @wfPlanBookNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعرف العمل من كلمات الطلب. اختر الأقرب إليه.'**
+  String get wfPlanBookNone;
+
+  /// No description provided for @wfPlanBookAmong.
+  ///
+  /// In ar, this message translates to:
+  /// **'يشبه الطلب أكثر من عمل. اختر واحداً.'**
+  String get wfPlanBookAmong;
+
+  /// No description provided for @wfPlanBookAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الكتيّبات'**
+  String get wfPlanBookAll;
+
+  /// No description provided for @wfPlanBookOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر كتيّباً آخر'**
+  String get wfPlanBookOther;
+
+  /// No description provided for @wfPlanBookSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختير الكتيّب'**
+  String get wfPlanBookSet;
+
+  /// No description provided for @wfPlanModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل نموذجاً (بكلفة)'**
+  String get wfPlanModel;
+
+  /// No description provided for @wfPlanModelAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤال نموذج عن الكتيّب؟'**
+  String get wfPlanModelAsk;
+
+  /// No description provided for @wfPlanModelBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُسأل مرة واحدة عن هذا الطلب، وله كلفة. ويبقى لك أن تختار غيره.'**
+  String get wfPlanModelBody;
+
+  /// No description provided for @wfPlanModelDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأله'**
+  String get wfPlanModelDo;
+
+  /// No description provided for @wfPlanModelDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أجاب النموذج'**
+  String get wfPlanModelDone;
+
+  /// No description provided for @wfPlanSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوات'**
+  String get wfPlanSteps;
+
+  /// No description provided for @wfPlanAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'قُبل {n} من {all}'**
+  String wfPlanAccepted(int n, int all);
+
+  /// No description provided for @wfPlanNobody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا أحد'**
+  String get wfPlanNobody;
+
+  /// No description provided for @wfPlanWhoHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'من بيده محجوب عنك'**
+  String get wfPlanWhoHidden;
+
+  /// No description provided for @wfPlanSkips.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمضي الخطة بلاها'**
+  String get wfPlanSkips;
+
+  /// No description provided for @wfPlanCostHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلفة محجوبة عنك'**
+  String get wfPlanCostHidden;
+
+  /// No description provided for @wfPlanWorkHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمتها لا تظهر لك'**
+  String get wfPlanWorkHidden;
+
+  /// No description provided for @wfPlanWhyNot.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تُسند كما هي: {why}'**
+  String wfPlanWhyNot(String why);
+
+  /// No description provided for @wfPlanGive.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسند الخطوات'**
+  String get wfPlanGive;
+
+  /// No description provided for @wfPlanGiveAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد الخطوات؟'**
+  String get wfPlanGiveAsk;
+
+  /// No description provided for @wfPlanGiveBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصير كل خطوة مهمة باسمك عند من يأخذها، وتبدأ كلفتها ضمن سقفه.'**
+  String get wfPlanGiveBody;
+
+  /// No description provided for @wfPlanGiven.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُسندت الخطوات'**
+  String get wfPlanGiven;
+
+  /// No description provided for @wfPlanDrop.
+  ///
+  /// In ar, this message translates to:
+  /// **'اترك هذه الخطة'**
+  String get wfPlanDrop;
+
+  /// No description provided for @wfPlanDropAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترك هذه الخطة؟'**
+  String get wfPlanDropAsk;
+
+  /// No description provided for @wfPlanDropBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تُسند منها خطوة بعد ذلك.'**
+  String get wfPlanDropBody;
+
+  /// No description provided for @wfPlanDropped.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُركت الخطة'**
+  String get wfPlanDropped;
+
+  /// No description provided for @wfReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة المستقلة'**
+  String get wfReview;
+
+  /// No description provided for @wfReviewOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{verdict}، راجعها {by}'**
+  String wfReviewOf(String verdict, String by);
+
+  /// No description provided for @wfReviewFault.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع العيب'**
+  String get wfReviewFault;
+
+  /// No description provided for @wfReviewMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجعها لأنه لا يد لك فيها.'**
+  String get wfReviewMine;
+
+  /// No description provided for @wfReviewOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'سليمة'**
+  String get wfReviewOk;
+
+  /// No description provided for @wfReviewOkAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسودة سليمة؟'**
+  String get wfReviewOkAsk;
+
+  /// No description provided for @wfReviewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة، إن وُجدت'**
+  String get wfReviewNote;
+
+  /// No description provided for @wfReviewBad.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيها عيب'**
+  String get wfReviewBad;
+
+  /// No description provided for @wfReviewWhere.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين العيب؟'**
+  String get wfReviewWhere;
+
+  /// No description provided for @wfReviewSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل المراجعة'**
+  String get wfReviewSend;
+
+  /// No description provided for @wfReviewed.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجلت المراجعة'**
+  String get wfReviewed;
+
+  /// No description provided for @wfFaultFigure.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم خاطئ'**
+  String get wfFaultFigure;
+
+  /// No description provided for @wfFaultMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'ناقصة'**
+  String get wfFaultMissing;
+
+  /// No description provided for @wfFaultUnclear.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير واضحة'**
+  String get wfFaultUnclear;
+
+  /// No description provided for @wfFaultOffTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست المطلوب'**
+  String get wfFaultOffTask;
+
+  /// No description provided for @wfFaultOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير ذلك'**
+  String get wfFaultOther;
+
+  /// No description provided for @wfMandate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفويض المالك'**
+  String get wfMandate;
+
+  /// No description provided for @wfMandateBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتبه {by}'**
+  String wfMandateBy(String by);
+
+  /// No description provided for @wfMandateUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'يسري حتى {day}'**
+  String wfMandateUntil(String day);
+
+  /// No description provided for @wfMandateRounds.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجولات: {n} من {all}'**
+  String wfMandateRounds(String n, String all);
+
+  /// No description provided for @wfMandateWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُكتب التفويض في Hub على الويب.'**
+  String get wfMandateWeb;
+
+  /// No description provided for @wfMandateTake.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسحب التفويض'**
+  String get wfMandateTake;
+
+  /// No description provided for @wfMandateTakeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب تفويض {who}؟ يتوقف في الحال.'**
+  String wfMandateTakeTitle(String who);
+
+  /// No description provided for @wfMandateWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب السحب'**
+  String get wfMandateWhy;
+
+  /// No description provided for @wfMandateTakeDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسحبه الآن'**
+  String get wfMandateTakeDo;
+
+  /// No description provided for @wfMandateTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُحب التفويض'**
+  String get wfMandateTaken;
+
+  /// No description provided for @wfVoices.
+  ///
+  /// In ar, this message translates to:
+  /// **'آراء الموظفين الرقميين'**
+  String get wfVoices;
+
+  /// No description provided for @wfPapers.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوراق الموظفين الرقميين للاجتماع'**
+  String get wfPapers;
+
+  /// No description provided for @wfVoicesNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'آراء استشارية لا تغيّر القرار ولا خياراته. وكل قول بلا دليل موسوم.'**
+  String get wfVoicesNote;
+
+  /// No description provided for @wfPapersNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يقترحونه لا يصير قراراً حتى يقرّه إنسان.'**
+  String get wfPapersNote;
+
+  /// No description provided for @wfVoicesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسأل أحد بعد.'**
+  String get wfVoicesNone;
+
+  /// No description provided for @wfVoicesN.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{لم يُسأل أحد بعد} one{رأي واحد} two{رأيان} few{{n} آراء} many{{n} رأياً} other{{n} رأي}}'**
+  String wfVoicesN(int n);
+
+  /// No description provided for @wfPapersN.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{لم يُسأل أحد بعد} one{ورقة واحدة} two{ورقتان} few{{n} أوراق} many{{n} ورقة} other{{n} ورقة}}'**
+  String wfPapersN(int n);
+
+  /// No description provided for @wfVoiceAsked.
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال: {q}'**
+  String wfVoiceAsked(String q);
+
+  /// No description provided for @wfVoiceChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُحب دليل بُني عليه هذا الرأي بعد كتابته.'**
+  String get wfVoiceChanged;
+
+  /// No description provided for @wfVoiceCase.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الجولة {n} من القرار'**
+  String wfVoiceCase(int n);
+
+  /// No description provided for @wfVoiceLines.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما اقترحه'**
+  String get wfVoiceLines;
+
+  /// No description provided for @wfVoiceLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, one{في الورقة سطر أطول من أن يُقرّ من هنا. اكتبه قراراً بنفسك.} two{في الورقة سطران أطول من أن يُقرّا من هنا. اكتبهما قراراً بنفسك.} few{في الورقة {n} سطور أطول من أن تُقرّ من هنا. اكتبها قراراً بنفسك.} many{في الورقة {n} سطراً أطول من أن تُقرّ من هنا. اكتبها قراراً بنفسك.} other{في الورقة {n} سطر أطول من أن تُقرّ من هنا. اكتبها قراراً بنفسك.}}'**
+  String wfVoiceLong(int n);
+
+  /// No description provided for @wfVoiceWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح عمله'**
+  String get wfVoiceWork;
+
+  /// No description provided for @wfAdopt.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرّه قراراً'**
+  String get wfAdopt;
+
+  /// No description provided for @wfAdoptAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقرار هذا قراراً باسمك؟'**
+  String get wfAdoptAsk;
+
+  /// No description provided for @wfAdopted.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُقرّ'**
+  String get wfAdopted;
+
+  /// No description provided for @wfAdoptDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'كُتب في سجل القرارات باسمك'**
+  String get wfAdoptDone;
+
+  /// No description provided for @wfVoicesAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل عن رأيهم'**
+  String get wfVoicesAsk;
+
+  /// No description provided for @wfPapersAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب ورقة للاجتماع'**
+  String get wfPapersAsk;
+
+  /// No description provided for @wfVoicesWho.
+  ///
+  /// In ar, this message translates to:
+  /// **'من تسأل؟ حتى {n}'**
+  String wfVoicesWho(int n);
+
+  /// No description provided for @wfVoicesQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤال محدد (اختياري)'**
+  String get wfVoicesQuestion;
+
+  /// No description provided for @wfVoicesCap.
+  ///
+  /// In ar, this message translates to:
+  /// **'سقف كلفة الجلسة كلها بالدولار'**
+  String get wfVoicesCap;
+
+  /// No description provided for @wfVoicesCapNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُقسم عليهم بالتساوي.'**
+  String get wfVoicesCapNote;
+
+  /// No description provided for @wfVoicesDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسألهم'**
+  String get wfVoicesDo;
+
+  /// No description provided for @wfVoicesAsked.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسل السؤال'**
+  String get wfVoicesAsked;
+
+  /// No description provided for @lawChanges.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تغيّر في النصوص الرسمية'**
+  String get lawChanges;
+
+  /// No description provided for @lawChangesWait.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر من ينظر فيه: {n}'**
+  String lawChangesWait(int n);
+
+  /// No description provided for @lawChangesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تغيّر ينتظر النظر.'**
+  String get lawChangesNone;
+
+  /// No description provided for @lawChangesShown.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعروض أقدم {n} من {all}.'**
+  String lawChangesShown(int n, int all);
+
+  /// No description provided for @lawChangesWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة فقط. يُسجَّل النظر في التغيّر في Hub على الويب.'**
+  String get lawChangesWeb;
+
+  /// No description provided for @lawChangeSeen.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُصد في {day}'**
+  String lawChangeSeen(String day);
+
+  /// No description provided for @lawChangeSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر قراءة قبله في {day}'**
+  String lawChangeSince(String day);
+
+  /// No description provided for @lawChangeGone.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما ذهب: {n}'**
+  String lawChangeGone(int n);
+
+  /// No description provided for @lawChangeNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما جدّ: {n}'**
+  String lawChangeNew(int n);
+
+  /// No description provided for @lawChangeLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'سطر {n}'**
+  String lawChangeLine(String n);
+
+  /// No description provided for @lawChangeKept.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ منها {n} من {all}.'**
+  String lawChangeKept(int n, int all);
+
+  /// No description provided for @lawChangeRules.
+  ///
+  /// In ar, this message translates to:
+  /// **'قواعد معتمدة تستند إليه'**
+  String get lawChangeRules;
+
+  /// No description provided for @lawChangeNoRules.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تستند إليه قاعدة معتمدة وقت رصده.'**
+  String get lawChangeNoRules;
+
+  /// No description provided for @lawRuleWaits.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج نظراً'**
+  String get lawRuleWaits;
+
+  /// No description provided for @lawRules.
+  ///
+  /// In ar, this message translates to:
+  /// **'القواعد المعتمدة'**
+  String get lawRules;
+
+  /// No description provided for @lawRulesAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تقوله عن هذا الكيان'**
+  String get lawRulesAbout;
+
+  /// No description provided for @lawRulesOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'في {day}'**
+  String lawRulesOn(String day);
+
+  /// No description provided for @lawRulesCovers.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تغطّيه'**
+  String get lawRulesCovers;
+
+  /// No description provided for @lawRulesLacks.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما لا تغطّيه'**
+  String get lawRulesLacks;
+
+  /// No description provided for @lawRulesCountry.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدولة: {code}'**
+  String lawRulesCountry(String code);
+
+  /// No description provided for @lawRulesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا قاعدة معتمدة تسري في هذا اليوم. لا يعني هذا أن لا شيء يلزم.'**
+  String get lawRulesNone;
+
+  /// No description provided for @lawRuleVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'{rule}، النسخة {n}'**
+  String lawRuleVersion(String rule, int n);
+
+  /// No description provided for @lawRuleReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج نظراً: {why}'**
+  String lawRuleReview(String why);
+
+  /// No description provided for @lawRuleMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينقصنا'**
+  String get lawRuleMissing;
+
+  /// No description provided for @lawRuleUnverified.
+  ///
+  /// In ar, this message translates to:
+  /// **'بُني على ما لم يُتحقَّق منه.'**
+  String get lawRuleUnverified;
+
+  /// No description provided for @lawRuleFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسري من {day}'**
+  String lawRuleFrom(String day);
+
+  /// No description provided for @lawRuleUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى {day}'**
+  String lawRuleUntil(String day);
+
+  /// No description provided for @lawRuleSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر'**
+  String get lawRuleSources;
+
+  /// No description provided for @lawRuleQuestions.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما ليس في الملف'**
+  String get lawRuleQuestions;
+
+  /// No description provided for @lawRuleQuestionsWeb.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُجاب في Hub على الويب، ويُحسب بها هناك.'**
+  String get lawRuleQuestionsWeb;
 }
 
 class _AppLocalizationsDelegate

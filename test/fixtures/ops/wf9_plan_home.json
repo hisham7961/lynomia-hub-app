@@ -1,0 +1,79 @@
+{
+ "data": {
+  "employees": [
+   {
+    "id": "2afe2e8b-6d94-4fed-a210-b792cff45f5c",
+    "name": "سعد",
+    "role": "stock_watcher",
+    "role_label": "مراقب مخزون",
+    "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+    "company": {
+     "id": "3553c9be-ec98-42b6-a6e0-998455518b33",
+     "name": "شركةُ ألِف"
+    },
+    "office": null,
+    "responsible": {
+     "id": "2fef0955-b98b-4479-8dd8-e4cc329d4cf0",
+     "name": "مسؤول المخزون"
+    },
+    "state": "active",
+    "state_label": "يعمل",
+    "level": 1,
+    "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+    "hold": null,
+    "stopped_why": null,
+    "now": null,
+    "queued": 0,
+    "waiting": 1,
+    "draft_terms": null,
+    "cost": {
+     "month": "0.0005",
+     "total": "0.0005",
+     "cap": "5.0000",
+     "unknown": 0,
+     "month_unknown": 0,
+     "currency": "USD"
+    },
+    "can": {
+     "give": true,
+     "hold": true,
+     "manage": false
+    }
+   }
+  ],
+  "offices": [],
+  "waiting": [
+   {
+    "kind": "review",
+    "label": "مسودة تنتظر قرار إنسان",
+    "deployment_id": "2afe2e8b-6d94-4fed-a210-b792cff45f5c",
+    "name": "سعد",
+    "run_id": "3992a7e6-e424-43e9-930c-ef572196bf09",
+    "task_id": "feb0b3e4-bdfc-4588-b483-f6724543b5cb",
+    "title": "إعادة الطلب: ما سينفد ومتى",
+    "why": null
+   }
+  ],
+  "holds": [],
+  "can_stop": [],
+  "off": [],
+  "plans": [
+   {
+    "id": "d855e11e-57c1-4fab-8dff-bd43a54dd1e7",
+    "request": "الرفوف تكاد تفرغ",
+    "title": "إعادة الطلب",
+    "state": "given",
+    "state_label": "أُسندت",
+    "at": "2026-12-31T08:25:00+03:00"
+   }
+  ],
+  "plan_in": [
+   {
+    "id": "3553c9be-ec98-42b6-a6e0-998455518b33",
+    "name": "شركةُ ألِف"
+   }
+  ],
+  "not_working": null
+ },
+ "request_id": "ba34cb32-59a9-45a9-aa3e-558bcdaa694e"
+}

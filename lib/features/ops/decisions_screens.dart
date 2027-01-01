@@ -14,6 +14,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../modules/record_view.dart' show groupNum;
 import 'company_parts.dart';
+import 'workforce_screens.dart' show VoicesPanel;
 
 /// عدد لا مبلغ: كسر كله أصفار لا يُكتب.
 String _num(String raw) => ltr(groupNum(raw, trim: true));
@@ -81,6 +82,7 @@ class DecisionScreen extends StatelessWidget {
         builder: (context, d, _) => LynList(
           children: [
             _Head(d),
+            VoicesPanel('decisions', id),
             if (d.b('words_hidden')) NoticeBar(l.decHidden),
             if (d.l('options').isNotEmpty) ...[
               SectionHead(l.decOptions, count: d.l('options').length),

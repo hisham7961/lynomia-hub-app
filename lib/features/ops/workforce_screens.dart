@@ -21,6 +21,10 @@ import '../../design/widgets.dart';
 import '../modules/record_view.dart' show groupNum;
 import 'company_parts.dart';
 
+part 'workforce_day.dart';
+part 'workforce_plans.dart';
+part 'workforce_voices.dart';
+
 const kRobot = '🤖';
 
 /// كلفة بدقة الخادم بلا أصفار لا تقول شيئاً: `0.0010` هي 0.001.
@@ -274,6 +278,19 @@ class WorkforceScreen extends StatefulWidget {
 }
 
 class _WorkforceScreenState extends State<WorkforceScreen> with _ByReason {
+  /// طلب يُقسم: تُفتح خطته، ولا يبدأ منها شيء قبل أن تُسند.
+  Future<void> _plan(List<J> companies, Future<void> Function() reload) async {
+    final id = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _PlanSheet(companies),
+    );
+    if (id == null || !mounted) return;
+    // رد محفوظ بلا رقمها: تظهر في القائمة.
+    if (id.isNotEmpty) await context.push('/ops/workforce/plans/$id');
+    if (mounted) await reload();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -284,6 +301,7 @@ class _WorkforceScreenState extends State<WorkforceScreen> with _ByReason {
         emptyWhen: (d) =>
             d.l('employees').isEmpty &&
             d.l('waiting').isEmpty &&
+            d.l('plans').isEmpty &&
             d.l('holds').isEmpty,
         emptyMessage: l.wfEmpty,
         emptyHint: l.wfEmptyHint,
@@ -292,6 +310,9 @@ class _WorkforceScreenState extends State<WorkforceScreen> with _ByReason {
           final all = d.l('employees'), waiting = d.l('waiting');
           bool gone(J e) => e.str('state') == 'retired';
           final crew = [...all.where((e) => !gone(e))];
+          final plans = d.l('plans'), planIn = d.l('plan_in');
+          // خادم أقدم لا يذكرها: لا خطط عنده ولا يوم ولا مهارات.
+          final more = d.m.containsKey('plan_in');
           // ما يتغير في الصفحة التالية يُقرأ من جديد عند العودة.
           Future<void> open(String path) async {
             await context.push(path);
@@ -318,7 +339,7 @@ class _WorkforceScreenState extends State<WorkforceScreen> with _ByReason {
                     LynRow(
                       glyph: switch (w.str('kind')) {
                         'terms' => '📜',
-                        'review' => '📝',
+                        'review' || 'check' => '📝',
                         _ => '⏸',
                       },
                       tone: w.str('kind') == 'blocked' ? Tone.bad : Tone.warn,
@@ -340,6 +361,55 @@ class _WorkforceScreenState extends State<WorkforceScreen> with _ByReason {
                       ),
                     ),
                 ]),
+              ],
+              if (more) ...[
+                const SizedBox(height: Gap.m),
+                Panel.rows([
+                  LynRow(
+                    icon: LynIcons.calendarDays,
+                    title: l.wfDay,
+                    subtitle: l.wfDayAbout,
+                    onTap: () => open('/ops/workforce/day'),
+                  ),
+                  LynRow(
+                    icon: LynIcons.bookmark,
+                    title: l.wfLearning,
+                    subtitle: l.wfLearningAbout,
+                    onTap: () => open('/ops/workforce/learning'),
+                  ),
+                ]),
+              ],
+              if (plans.isNotEmpty || planIn.isNotEmpty) ...[
+                SectionHead(l.wfPlans, count: plans.length),
+                if (plans.isNotEmpty)
+                  Panel.rows([
+                    for (final p in plans)
+                      LynRow(
+                        icon: LynIcons.listChecks,
+                        tone: p.str('state') == 'proposed'
+                            ? Tone.warn
+                            : Tone.neutral,
+                        title: serverText(
+                          context,
+                          p.s('title') ?? p.s('request') ?? l.wfPlan,
+                        ),
+                        titleLines: 3,
+                        subtitle: [
+                          p.str('state_label'),
+                          context.ago(p.at('at')),
+                        ].where((s) => s.isNotEmpty).join(' · '),
+                        onTap: () =>
+                            open('/ops/workforce/plans/${p.str('id')}'),
+                      ),
+                  ]),
+                if (planIn.isNotEmpty) ...[
+                  const SizedBox(height: Gap.s),
+                  OutlinedButton.icon(
+                    onPressed: () => _plan(planIn, reload),
+                    icon: const Icon(LynIcons.plus, size: 18),
+                    label: Text(l.wfPlanAsk),
+                  ),
+                ],
               ],
               if (crew.isNotEmpty) ...[
                 SectionHead(l.wfCrew, count: crew.length),
@@ -644,6 +714,30 @@ class _WorkforceEmployeeScreenState extends State<WorkforceEmployeeScreen>
                   label: Text(l.wfGive),
                 ),
               ],
+              if (d.has('mandate')) ...[
+                SectionHead(l.wfMandate),
+                Panel(child: _Mandate(d.o('mandate'))),
+                // ما ليس قائماً لا يُسحب.
+                if (d.o('mandate').b('can_write') &&
+                    d.o('mandate').has('goal')) ...[
+                  const SizedBox(height: Gap.s),
+                  OutlinedButton.icon(
+                    onPressed: busy
+                        ? null
+                        : () => byReason(
+                            reload,
+                            title: l.wfMandateTakeTitle(e.str('name')),
+                            label: l.wfMandateWhy,
+                            action: l.wfMandateTakeDo,
+                            done: l.wfMandateTaken,
+                            send: (why) => context.hub.ops
+                                .withdrawWorkforceMandate(widget.id, why),
+                          ),
+                    icon: const Icon(LynIcons.ban, size: 18),
+                    label: Text(l.wfMandateTake),
+                  ),
+                ],
+              ],
               SectionHead(l.wfWork),
               if (runs.isEmpty)
                 Panel(child: Text(l.wfNoRuns, style: context.text.bodyMedium))
@@ -688,6 +782,43 @@ class _WorkforceEmployeeScreenState extends State<WorkforceEmployeeScreen>
           );
         },
       ),
+    );
+  }
+}
+
+/// تفويض المالك لدور لا يعمل بلا تفويض: فيمَ، وإلى متى، وكم جولة، أو لماذا لا
+/// يسري.
+class _Mandate extends StatelessWidget {
+  const _Mandate(this.m);
+
+  final J m;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (m.s('why_not') case final why?)
+          NoticeBar(serverText(context, why), tone: Tone.warn),
+        if (m.s('goal') case final goal?) ...[
+          Text(
+            serverText(context, goal),
+            style: context.text.bodyMedium!.copyWith(color: context.lyn.ink),
+          ),
+          Said(
+            listed(context, [
+              if (m.s('by') case final by?) l.wfMandateBy(by),
+              if (m.s('until') case final day?)
+                l.wfMandateUntil(dayText(context, day)),
+              if (m.has('used') && m.has('rounds'))
+                l.wfMandateRounds(m.str('used'), m.str('rounds')),
+            ]),
+            small: true,
+          ),
+        ] else if (m.b('can_write'))
+          Said(l.wfMandateWeb, small: true),
+      ],
     );
   }
 }
@@ -890,6 +1021,76 @@ class _WorkforceTaskScreenState extends State<WorkforceTaskScreen>
     ),
   );
 
+  /// مراجعة من لا يد له فيها: سليمة، أو فيها عيب يُسمّى نوعه ويُكتب أين هو.
+  Widget? _check(J round, Future<void> Function() reload) {
+    final l = context.l;
+    final id = round.str('id');
+    if (!round.o('review').b('can')) return null;
+    final ops = context.hub.ops;
+    return Wrap(
+      spacing: Gap.s,
+      runSpacing: Gap.s,
+      children: [
+        FilledButton.tonal(
+          onPressed: busy
+              ? null
+              : () async {
+                  final note = await lynPrompt(
+                    context,
+                    title: l.wfReviewOkAsk,
+                    label: l.wfReviewNote,
+                    action: l.wfReviewSend,
+                    maxLines: 3,
+                    maxLength: 1000,
+                    required: false,
+                  );
+                  if (note == null || !mounted) return;
+                  await once(
+                    reload,
+                    () => lynRun(
+                      context,
+                      () => ops.reviewWorkforceRun(
+                        id,
+                        note: note.isEmpty ? null : note,
+                      ),
+                      done: l.wfReviewed,
+                    ),
+                  );
+                },
+          child: Text(l.wfReviewOk),
+        ),
+        OutlinedButton(
+          onPressed: busy
+              ? null
+              : () async {
+                  final fault = await pickOption(context, l.wfReviewFault, [
+                    for (final (key, label) in [
+                      ('figure', l.wfFaultFigure),
+                      ('missing', l.wfFaultMissing),
+                      ('unclear', l.wfFaultUnclear),
+                      ('off_task', l.wfFaultOffTask),
+                      ('other', l.wfFaultOther),
+                    ])
+                      J({'key': key, 'label': label}),
+                  ]);
+                  if (fault == null || !mounted) return;
+                  await byReason(
+                    reload,
+                    title: l.wfReviewBad,
+                    label: l.wfReviewWhere,
+                    action: l.wfReviewSend,
+                    done: l.wfReviewed,
+                    max: 1000,
+                    send: (why) =>
+                        ops.reviewWorkforceRun(id, fault: fault, note: why),
+                  );
+                },
+          child: Text(l.wfReviewBad),
+        ),
+      ],
+    );
+  }
+
   /// المتابعة المقترحة: تُفتح مهمتها باسم من اعتمدها، ولا تحسم المسودة.
   Widget? _judge(J round, Future<void> Function() reload) {
     final l = context.l;
@@ -990,7 +1191,11 @@ class _WorkforceTaskScreenState extends State<WorkforceTaskScreen>
               else ...[
                 _RoundHead(rounds.first),
                 const SizedBox(height: Gap.m),
-                _Round(rounds.first, judge: _judge(rounds.first, reload)),
+                _Round(
+                  rounds.first,
+                  judge: _judge(rounds.first, reload),
+                  check: _check(rounds.first, reload),
+                ),
                 if (rounds.first.b('can_decide')) ...[
                   const SizedBox(height: Gap.l),
                   FilledButton.icon(
@@ -1102,12 +1307,15 @@ class _RoundHead extends StatelessWidget {
 
 /// متن الجولة: ما طُلب إصلاحه، والمسودة بمصادرها، والمتابعة المقترحة، والقرار.
 class _Round extends StatelessWidget {
-  const _Round(this.r, {this.folded = false, this.judge});
+  const _Round(this.r, {this.folded = false, this.judge, this.check});
 
   final J r;
 
   /// زرّا الحكم على المتابعة المقترحة لمن يملكه.
   final Widget? judge;
+
+  /// زرّا المراجعة المستقلة لمن يملكها.
+  final Widget? check;
 
   /// داخل لوح مطوي: خلفية هادئة بدل ورقة على ورقة.
   final bool folded;
@@ -1116,6 +1324,8 @@ class _Round extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final f = r.o('followup'), cost = r.o('cost');
+    final v = r.o('review');
+    final reviewed = v.has('verdict');
     Widget said(String s) => Padding(
       padding: const EdgeInsets.only(bottom: Gap.s),
       child: Text(s, style: context.text.bodyMedium),
@@ -1177,6 +1387,31 @@ class _Round extends StatelessWidget {
               ),
           ],
         ],
+        if (reviewed || v.has('waits') || check != null) ...[
+          SectionHead(l.wfReview),
+          Panel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (reviewed)
+                  Text(
+                    v.has('by')
+                        ? l.wfReviewOf(v.str('verdict_label'), v.str('by'))
+                        : v.str('verdict_label'),
+                    style: context.text.titleSmall,
+                  ),
+                Said(v.str('fault'), head: l.wfReviewFault),
+                Said(v.str('note')),
+                Said(v.str('waits')),
+                if (check case final buttons?) ...[
+                  Said(l.wfReviewMine, small: true),
+                  const SizedBox(height: Gap.m),
+                  buttons,
+                ],
+              ],
+            ),
+          ),
+        ],
         if (r.has('followup')) ...[
           SectionHead(l.wfProposed),
           Panel(
@@ -1224,6 +1459,7 @@ class _Round extends StatelessWidget {
           Text(l.wfDecided(by), style: context.text.titleSmall),
           if (r.s('decision_note') case final note? when r.has('draft'))
             Text(serverText(context, note), style: context.text.bodyMedium),
+          Said(r.str('fault'), head: l.wfReviewFault),
         ],
         if (r.has('cost')) ...[
           const SizedBox(height: Gap.m),

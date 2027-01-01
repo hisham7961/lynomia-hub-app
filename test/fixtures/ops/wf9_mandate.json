@@ -1,0 +1,98 @@
+{
+ "data": {
+  "employee": {
+   "id": "3e57a74d-b87b-4cd9-a196-68b914363f48",
+   "name": "فهد",
+   "role": "strategist",
+   "role_label": "مسؤول الاستراتيجية",
+   "about": "يراجع الخطة والسوق بتفويض من المالك له غاية ومدة، ويقترح.",
+   "company": {
+    "id": "bb70db9b-e518-4252-9c43-2152782263b9",
+    "name": "شركةُ ألِف"
+   },
+   "office": null,
+   "responsible": {
+    "id": "dee43ca2-baa2-4566-94be-250fa5d2026f",
+    "name": "مسؤول المخزون"
+   },
+   "state": "active",
+   "state_label": "يعمل",
+   "level": 1,
+   "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+   "hold": null,
+   "stopped_why": null,
+   "now": null,
+   "queued": 0,
+   "waiting": 0,
+   "draft_terms": null,
+   "cost": null,
+   "can": {
+    "give": true,
+    "hold": true,
+    "manage": true
+   }
+  },
+  "terms": {
+   "id": "3591e0c3-ad40-4d8b-8497-988f3097490b",
+   "number": 1,
+   "state": "approved",
+   "responsible": {
+    "id": "dee43ca2-baa2-4566-94be-250fa5d2026f",
+    "name": "مسؤول المخزون"
+   },
+   "skills": [
+    {
+     "key": "hub_stock_cover",
+     "label": "ما سينفد من المخزون ومتى"
+    }
+   ],
+   "level": 1,
+   "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+   "cadence": null,
+   "cadence_label": null,
+   "run_cap": "1.0000",
+   "month_cap": "5.0000",
+   "instructions": null,
+   "seal": null,
+   "written_by": "مدير الذكاء",
+   "decided_by": "مسؤول المخزون",
+   "decided_at": "2026-12-31T08:25:00+03:00",
+   "note": null
+  },
+  "draft": null,
+  "not_working": null,
+  "give": {
+   "needs_project": true,
+   "projects": [
+    {
+     "id": "94841a81-65e0-48a7-ad57-cadf2c438ef5",
+     "name": "مشروعُ ألِف 771234"
+    }
+   ]
+  },
+  "runs": [],
+  "quality": {
+   "days": 90,
+   "decided": 0,
+   "first": null,
+   "why": "أقل من 5 مسودات حُسمت من أول مرة، فلا نسبة بعد",
+   "accepted": 0,
+   "returned": 0,
+   "faults": [],
+   "reviewed": 0,
+   "reviewed_ok": 0
+  },
+  "trial": null,
+  "mandate": {
+   "goal": "راقب بعدنا عن خطة نمو المتجر واقترح ما يقرّبنا منها",
+   "until": "2027-01-30",
+   "rounds": 2,
+   "used": 0,
+   "by": "المالك",
+   "at": "2026-12-31T08:25:00+03:00",
+   "why_not": null,
+   "can_write": false
+  }
+ },
+ "request_id": "14e64e7d-e39f-41ae-ac70-3bd595fcbd49"
+}

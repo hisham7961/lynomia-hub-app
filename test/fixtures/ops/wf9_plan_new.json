@@ -1,0 +1,94 @@
+{
+ "data": {
+  "plan": {
+   "id": "d855e11e-57c1-4fab-8dff-bd43a54dd1e7",
+   "request": "الرفوف تكاد تفرغ",
+   "company": {
+    "id": "3553c9be-ec98-42b6-a6e0-998455518b33",
+    "name": "شركةُ ألِف"
+   },
+   "asked_by": "مسؤول المخزون",
+   "at": "2026-12-31T08:25:00+03:00",
+   "state": "proposed",
+   "state_label": "تنتظر أن تُسندها",
+   "playbook": null,
+   "among": [],
+   "never": [],
+   "steps": [],
+   "accepted": 0,
+   "taken": 0,
+   "seal": null,
+   "why_not": "اختر كتيّب العمل أولاً",
+   "can": {
+    "change": true,
+    "give": false,
+    "ask_model": true
+   }
+  },
+  "playbooks": [
+   {
+    "key": "month_of_finance",
+    "title": "المراجعة المالية الشهرية"
+   },
+   {
+    "key": "pressure_on_cash",
+    "title": "ضغط على السيولة"
+   },
+   {
+    "key": "collecting",
+    "title": "تحصيل المستحقات"
+   },
+   {
+    "key": "reorder",
+    "title": "إعادة الطلب"
+   },
+   {
+    "key": "dear_month",
+    "title": "شهر مرتفع المصاريف"
+   },
+   {
+    "key": "sales_moved",
+    "title": "مبيعات تغيّرت"
+   },
+   {
+    "key": "compliance_health",
+    "title": "وضع الالتزام"
+   },
+   {
+    "key": "move_of_a_rival",
+    "title": "تحرك منافس"
+   },
+   {
+    "key": "enter_a_market",
+    "title": "دخول سوق"
+   },
+   {
+    "key": "plan_of_a_quarter",
+    "title": "خطة ربع سنوية"
+   },
+   {
+    "key": "quality_of_data",
+    "title": "جودة البيانات"
+   },
+   {
+    "key": "missing_payout",
+    "title": "تحويل لم يصل"
+   },
+   {
+    "key": "source_ended",
+    "title": "مصدر توقف"
+   },
+   {
+    "key": "morning",
+    "title": "بداية اليوم"
+   },
+   {
+    "key": "online_presence",
+    "title": "حضورنا على الإنترنت"
+   }
+  ],
+  "needs_project": true,
+  "projects": []
+ },
+ "request_id": "2d8be517-03a7-46f2-aeb5-2cec9b3cb827"
+}

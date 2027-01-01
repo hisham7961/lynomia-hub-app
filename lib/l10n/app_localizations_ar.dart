@@ -7233,4 +7233,576 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get figuresTaskKept => 'المهمة محفوظة';
+
+  @override
+  String get wfDay => 'اليوم ونهايته';
+
+  @override
+  String get wfDayAbout => 'ما بيدهم وما ينتظر وما انتهى، والبحث في أعمالهم';
+
+  @override
+  String get wfDayNow => 'اليوم';
+
+  @override
+  String wfDayOf(String day) {
+    return 'يوم $day';
+  }
+
+  @override
+  String get wfDayBack => 'عد إلى اليوم';
+
+  @override
+  String get wfDayPast => 'ما كان مفتوحاً في يوم مضى لا يُحفظ، فلا يُعرض هنا.';
+
+  @override
+  String wfDayNone(String lists) {
+    return 'لا شيء في: $lists';
+  }
+
+  @override
+  String wfDayHidden(String list, String why) {
+    return '$list: $why';
+  }
+
+  @override
+  String get wfFind => 'ابحث فيهم وفي أعمالهم';
+
+  @override
+  String wfFound(String q) {
+    return 'نتائج «$q»';
+  }
+
+  @override
+  String get wfFoundNone => 'لا موظف رقمي ولا عمل تراه بهذا الاسم.';
+
+  @override
+  String get wfFoundOlder => 'بُحث في أحدث الأعمال وحدها.';
+
+  @override
+  String get wfLearning => 'المهارات والمعرفة';
+
+  @override
+  String get wfLearningAbout => 'ما يقرؤون به، وما اعتُمد لهم';
+
+  @override
+  String get wfLearningWeb =>
+      'قراءة فقط. تُوقف المهارة وتُعتمد المعرفة في Hub على الويب.';
+
+  @override
+  String get wfLearningNone => 'لا شركة تراها هنا';
+
+  @override
+  String get wfSkills => 'المهارات';
+
+  @override
+  String wfSkillReads(String what) {
+    return 'تقرأ: $what';
+  }
+
+  @override
+  String get wfSkillStopped => 'موقوفة';
+
+  @override
+  String wfSkillStoppedBy(String by, String day) {
+    return 'أوقفها $by في $day';
+  }
+
+  @override
+  String wfSkillBy(String who) {
+    return 'يعمل بها: $who';
+  }
+
+  @override
+  String get wfSkillByNone => 'لا يعمل بها أحد ممن تراهم.';
+
+  @override
+  String wfSkillUsed(String n) {
+    return 'مرات القراءة بها مؤخراً: $n';
+  }
+
+  @override
+  String wfSkillEmpty(String n) {
+    return 'منها بلا نتيجة: $n';
+  }
+
+  @override
+  String wfSkillLast(String day) {
+    return 'آخرها $day';
+  }
+
+  @override
+  String wfSkillsIdle(int n) {
+    return 'مهارات لا يعمل بها أحد ($n)';
+  }
+
+  @override
+  String get wfKnowledge => 'المعرفة المعتمدة';
+
+  @override
+  String get wfKnowledgeNone => 'لا معرفة معتمدة تراها في هذه الشركة.';
+
+  @override
+  String get wfKnowledgeOn => 'يقرؤونها';
+
+  @override
+  String get wfKnowledgeOff => 'لا يقرؤونها';
+
+  @override
+  String wfKnowledgeUntil(String day) {
+    return 'معتمدة حتى $day';
+  }
+
+  @override
+  String wfKnowledgeBy(String by) {
+    return 'اعتمدها $by';
+  }
+
+  @override
+  String wfKnowledgeOffice(String office) {
+    return 'لمكتب $office وحده';
+  }
+
+  @override
+  String get wfPlans => 'خطط العمل';
+
+  @override
+  String get wfPlan => 'خطة عمل';
+
+  @override
+  String get wfPlanAsk => 'اطلب عملاً يُقسم عليهم';
+
+  @override
+  String get wfPlanAskDo => 'اعرض خطته';
+
+  @override
+  String get wfPlanAskNote => 'لا يبدأ شيء قبل أن ترى الخطوات وتسندها.';
+
+  @override
+  String get wfPlanWhat => 'المطلوب';
+
+  @override
+  String wfPlanBy(String by) {
+    return 'طلبها $by';
+  }
+
+  @override
+  String get wfPlanHidden => 'نص الطلب محجوب عنك';
+
+  @override
+  String wfPlanNever(String what) {
+    return 'لن يفعل موظف رقمي: $what. ينجزه إنسان بعد القراءة.';
+  }
+
+  @override
+  String get wfPlanBook => 'كتيّب العمل';
+
+  @override
+  String get wfPlanBookNone =>
+      'لم يُعرف العمل من كلمات الطلب. اختر الأقرب إليه.';
+
+  @override
+  String get wfPlanBookAmong => 'يشبه الطلب أكثر من عمل. اختر واحداً.';
+
+  @override
+  String get wfPlanBookAll => 'كل الكتيّبات';
+
+  @override
+  String get wfPlanBookOther => 'اختر كتيّباً آخر';
+
+  @override
+  String get wfPlanBookSet => 'اختير الكتيّب';
+
+  @override
+  String get wfPlanModel => 'اسأل نموذجاً (بكلفة)';
+
+  @override
+  String get wfPlanModelAsk => 'سؤال نموذج عن الكتيّب؟';
+
+  @override
+  String get wfPlanModelBody =>
+      'يُسأل مرة واحدة عن هذا الطلب، وله كلفة. ويبقى لك أن تختار غيره.';
+
+  @override
+  String get wfPlanModelDo => 'اسأله';
+
+  @override
+  String get wfPlanModelDone => 'أجاب النموذج';
+
+  @override
+  String get wfPlanSteps => 'الخطوات';
+
+  @override
+  String wfPlanAccepted(int n, int all) {
+    return 'قُبل $n من $all';
+  }
+
+  @override
+  String get wfPlanNobody => 'بلا أحد';
+
+  @override
+  String get wfPlanWhoHidden => 'من بيده محجوب عنك';
+
+  @override
+  String get wfPlanSkips => 'تمضي الخطة بلاها';
+
+  @override
+  String get wfPlanCostHidden => 'الكلفة محجوبة عنك';
+
+  @override
+  String get wfPlanWorkHidden => 'مهمتها لا تظهر لك';
+
+  @override
+  String wfPlanWhyNot(String why) {
+    return 'لا تُسند كما هي: $why';
+  }
+
+  @override
+  String get wfPlanGive => 'أسند الخطوات';
+
+  @override
+  String get wfPlanGiveAsk => 'إسناد الخطوات؟';
+
+  @override
+  String get wfPlanGiveBody =>
+      'تصير كل خطوة مهمة باسمك عند من يأخذها، وتبدأ كلفتها ضمن سقفه.';
+
+  @override
+  String get wfPlanGiven => 'أُسندت الخطوات';
+
+  @override
+  String get wfPlanDrop => 'اترك هذه الخطة';
+
+  @override
+  String get wfPlanDropAsk => 'ترك هذه الخطة؟';
+
+  @override
+  String get wfPlanDropBody => 'لا تُسند منها خطوة بعد ذلك.';
+
+  @override
+  String get wfPlanDropped => 'تُركت الخطة';
+
+  @override
+  String get wfReview => 'المراجعة المستقلة';
+
+  @override
+  String wfReviewOf(String verdict, String by) {
+    return '$verdict، راجعها $by';
+  }
+
+  @override
+  String get wfReviewFault => 'نوع العيب';
+
+  @override
+  String get wfReviewMine => 'تراجعها لأنه لا يد لك فيها.';
+
+  @override
+  String get wfReviewOk => 'سليمة';
+
+  @override
+  String get wfReviewOkAsk => 'المسودة سليمة؟';
+
+  @override
+  String get wfReviewNote => 'ملاحظة، إن وُجدت';
+
+  @override
+  String get wfReviewBad => 'فيها عيب';
+
+  @override
+  String get wfReviewWhere => 'أين العيب؟';
+
+  @override
+  String get wfReviewSend => 'سجّل المراجعة';
+
+  @override
+  String get wfReviewed => 'سُجلت المراجعة';
+
+  @override
+  String get wfFaultFigure => 'رقم خاطئ';
+
+  @override
+  String get wfFaultMissing => 'ناقصة';
+
+  @override
+  String get wfFaultUnclear => 'غير واضحة';
+
+  @override
+  String get wfFaultOffTask => 'ليست المطلوب';
+
+  @override
+  String get wfFaultOther => 'غير ذلك';
+
+  @override
+  String get wfMandate => 'تفويض المالك';
+
+  @override
+  String wfMandateBy(String by) {
+    return 'كتبه $by';
+  }
+
+  @override
+  String wfMandateUntil(String day) {
+    return 'يسري حتى $day';
+  }
+
+  @override
+  String wfMandateRounds(String n, String all) {
+    return 'الجولات: $n من $all';
+  }
+
+  @override
+  String get wfMandateWeb => 'يُكتب التفويض في Hub على الويب.';
+
+  @override
+  String get wfMandateTake => 'اسحب التفويض';
+
+  @override
+  String wfMandateTakeTitle(String who) {
+    return 'سحب تفويض $who؟ يتوقف في الحال.';
+  }
+
+  @override
+  String get wfMandateWhy => 'سبب السحب';
+
+  @override
+  String get wfMandateTakeDo => 'اسحبه الآن';
+
+  @override
+  String get wfMandateTaken => 'سُحب التفويض';
+
+  @override
+  String get wfVoices => 'آراء الموظفين الرقميين';
+
+  @override
+  String get wfPapers => 'أوراق الموظفين الرقميين للاجتماع';
+
+  @override
+  String get wfVoicesNote =>
+      'آراء استشارية لا تغيّر القرار ولا خياراته. وكل قول بلا دليل موسوم.';
+
+  @override
+  String get wfPapersNote => 'ما يقترحونه لا يصير قراراً حتى يقرّه إنسان.';
+
+  @override
+  String get wfVoicesNone => 'لم يُسأل أحد بعد.';
+
+  @override
+  String wfVoicesN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n رأي',
+      many: '$n رأياً',
+      few: '$n آراء',
+      two: 'رأيان',
+      one: 'رأي واحد',
+      zero: 'لم يُسأل أحد بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wfPapersN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ورقة',
+      many: '$n ورقة',
+      few: '$n أوراق',
+      two: 'ورقتان',
+      one: 'ورقة واحدة',
+      zero: 'لم يُسأل أحد بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wfVoiceAsked(String q) {
+    return 'السؤال: $q';
+  }
+
+  @override
+  String get wfVoiceChanged => 'سُحب دليل بُني عليه هذا الرأي بعد كتابته.';
+
+  @override
+  String wfVoiceCase(int n) {
+    return 'في الجولة $n من القرار';
+  }
+
+  @override
+  String get wfVoiceLines => 'ما اقترحه';
+
+  @override
+  String wfVoiceLong(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'في الورقة $n سطر أطول من أن تُقرّ من هنا. اكتبها قراراً بنفسك.',
+      many: 'في الورقة $n سطراً أطول من أن تُقرّ من هنا. اكتبها قراراً بنفسك.',
+      few: 'في الورقة $n سطور أطول من أن تُقرّ من هنا. اكتبها قراراً بنفسك.',
+      two: 'في الورقة سطران أطول من أن يُقرّا من هنا. اكتبهما قراراً بنفسك.',
+      one: 'في الورقة سطر أطول من أن يُقرّ من هنا. اكتبه قراراً بنفسك.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wfVoiceWork => 'افتح عمله';
+
+  @override
+  String get wfAdopt => 'أقرّه قراراً';
+
+  @override
+  String get wfAdoptAsk => 'إقرار هذا قراراً باسمك؟';
+
+  @override
+  String get wfAdopted => 'أُقرّ';
+
+  @override
+  String get wfAdoptDone => 'كُتب في سجل القرارات باسمك';
+
+  @override
+  String get wfVoicesAsk => 'اسأل عن رأيهم';
+
+  @override
+  String get wfPapersAsk => 'اطلب ورقة للاجتماع';
+
+  @override
+  String wfVoicesWho(int n) {
+    return 'من تسأل؟ حتى $n';
+  }
+
+  @override
+  String get wfVoicesQuestion => 'سؤال محدد (اختياري)';
+
+  @override
+  String get wfVoicesCap => 'سقف كلفة الجلسة كلها بالدولار';
+
+  @override
+  String get wfVoicesCapNote => 'يُقسم عليهم بالتساوي.';
+
+  @override
+  String get wfVoicesDo => 'اسألهم';
+
+  @override
+  String get wfVoicesAsked => 'أُرسل السؤال';
+
+  @override
+  String get lawChanges => 'ما تغيّر في النصوص الرسمية';
+
+  @override
+  String lawChangesWait(int n) {
+    return 'ينتظر من ينظر فيه: $n';
+  }
+
+  @override
+  String get lawChangesNone => 'لا تغيّر ينتظر النظر.';
+
+  @override
+  String lawChangesShown(int n, int all) {
+    return 'المعروض أقدم $n من $all.';
+  }
+
+  @override
+  String get lawChangesWeb =>
+      'قراءة فقط. يُسجَّل النظر في التغيّر في Hub على الويب.';
+
+  @override
+  String lawChangeSeen(String day) {
+    return 'رُصد في $day';
+  }
+
+  @override
+  String lawChangeSince(String day) {
+    return 'آخر قراءة قبله في $day';
+  }
+
+  @override
+  String lawChangeGone(int n) {
+    return 'ما ذهب: $n';
+  }
+
+  @override
+  String lawChangeNew(int n) {
+    return 'ما جدّ: $n';
+  }
+
+  @override
+  String lawChangeLine(String n) {
+    return 'سطر $n';
+  }
+
+  @override
+  String lawChangeKept(int n, int all) {
+    return 'حُفظ منها $n من $all.';
+  }
+
+  @override
+  String get lawChangeRules => 'قواعد معتمدة تستند إليه';
+
+  @override
+  String get lawChangeNoRules => 'لم تستند إليه قاعدة معتمدة وقت رصده.';
+
+  @override
+  String get lawRuleWaits => 'تحتاج نظراً';
+
+  @override
+  String get lawRules => 'القواعد المعتمدة';
+
+  @override
+  String get lawRulesAbout => 'ما تقوله عن هذا الكيان';
+
+  @override
+  String lawRulesOn(String day) {
+    return 'في $day';
+  }
+
+  @override
+  String get lawRulesCovers => 'ما تغطّيه';
+
+  @override
+  String get lawRulesLacks => 'ما لا تغطّيه';
+
+  @override
+  String lawRulesCountry(String code) {
+    return 'الدولة: $code';
+  }
+
+  @override
+  String get lawRulesNone =>
+      'لا قاعدة معتمدة تسري في هذا اليوم. لا يعني هذا أن لا شيء يلزم.';
+
+  @override
+  String lawRuleVersion(String rule, int n) {
+    return '$rule، النسخة $n';
+  }
+
+  @override
+  String lawRuleReview(String why) {
+    return 'تحتاج نظراً: $why';
+  }
+
+  @override
+  String get lawRuleMissing => 'ينقصنا';
+
+  @override
+  String get lawRuleUnverified => 'بُني على ما لم يُتحقَّق منه.';
+
+  @override
+  String lawRuleFrom(String day) {
+    return 'تسري من $day';
+  }
+
+  @override
+  String lawRuleUntil(String day) {
+    return 'حتى $day';
+  }
+
+  @override
+  String get lawRuleSources => 'المصادر';
+
+  @override
+  String get lawRuleQuestions => 'ما ليس في الملف';
+
+  @override
+  String get lawRuleQuestionsWeb => 'تُجاب في Hub على الويب، ويُحسب بها هناك.';
 }

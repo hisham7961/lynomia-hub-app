@@ -1,0 +1,93 @@
+{
+ "data": {
+  "employees": [
+   {
+    "id": "06b6fecf-e642-43f7-8f55-cbbf52cdda96",
+    "name": "سعد",
+    "role": "stock_watcher",
+    "role_label": "مراقب مخزون",
+    "about": "يراقب ما يوشك على النفاد ومتى ينفد وما طُلب منه.",
+    "company": {
+     "id": "c78bae74-7ee9-4a22-859f-0a35feb135ee",
+     "name": "شركةُ ألِف"
+    },
+    "office": {
+     "id": "7ac6c1ad-fab2-49e7-8038-4a2d4eb8e4ec",
+     "name": "المخازن"
+    },
+    "responsible": {
+     "id": "d4d61bee-8f63-4646-8c51-289b864518d1",
+     "name": "مسؤول المخزون"
+    },
+    "state": "active",
+    "state_label": "يعمل",
+    "level": 1,
+    "level_label": "يقرأ ويكتب مسودة حين يُطلب منه",
+    "hold": null,
+    "stopped_why": null,
+    "now": null,
+    "queued": 0,
+    "waiting": 1,
+    "draft_terms": null,
+    "cost": null,
+    "can": {
+     "give": true,
+     "hold": true,
+     "manage": true
+    }
+   }
+  ],
+  "offices": [
+   {
+    "id": "7ac6c1ad-fab2-49e7-8038-4a2d4eb8e4ec",
+    "name": "المخازن",
+    "about": null,
+    "company": {
+     "id": "c78bae74-7ee9-4a22-859f-0a35feb135ee",
+     "name": "شركةُ ألِف"
+    },
+    "responsible": {
+     "id": "d4d61bee-8f63-4646-8c51-289b864518d1",
+     "name": "مسؤول المخزون"
+    },
+    "not_working": null,
+    "needs_review": true,
+    "employees": 1,
+    "can": {
+     "stop": true,
+     "manage": true
+    }
+   }
+  ],
+  "waiting": [
+   {
+    "kind": "check",
+    "label": "تنتظر مراجعة مستقلة منك",
+    "deployment_id": "06b6fecf-e642-43f7-8f55-cbbf52cdda96",
+    "name": "سعد",
+    "run_id": "1eee6133-89ab-490e-b562-9e8cdeed31ab",
+    "task_id": "33659724-3b21-44e6-8a63-8c40b392ef6a",
+    "title": "ماذا سينفد قريباً؟",
+    "why": null
+   }
+  ],
+  "holds": [],
+  "can_stop": [
+   {
+    "scope": "company",
+    "company_id": "c78bae74-7ee9-4a22-859f-0a35feb135ee",
+    "label": "كل الموظفين الرقميين في شركةُ ألِف"
+   }
+  ],
+  "off": [],
+  "plans": [],
+  "plan_in": [
+   {
+    "id": "c78bae74-7ee9-4a22-859f-0a35feb135ee",
+    "name": "شركةُ ألِف"
+   }
+  ],
+  "not_working": null
+ },
+ "request_id": "743d63a9-6dd7-438a-b59f-42b5db538b75"
+}

@@ -26,6 +26,7 @@ import '../../features/my_work/my_work_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/law/law_forms.dart';
 import '../../features/law/law_panels.dart';
+import '../../features/law/law_rules.dart';
 import '../../features/law/law_screens.dart';
 import '../../features/ops/books_audit_screens.dart';
 import '../../features/ops/books_screens.dart';
@@ -523,12 +524,23 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           routes: _lawFile('companies'),
         ),
         GoRoute(
+          path: 'changes',
+          builder: (context, state) => const LawChangesScreen(),
+        ),
+        GoRoute(
           path: 'entities/:id',
           builder: (context, state) => LawEntityScreen(
             id: state.pathParameters['id']!,
             on: state.uri.queryParameters['on'],
           ),
           routes: [
+            GoRoute(
+              path: 'rules',
+              builder: (context, state) => LawRulesScreen(
+                id: state.pathParameters['id']!,
+                on: state.uri.queryParameters['on'],
+              ),
+            ),
             GoRoute(
               path: 'edit',
               builder: (context, state) =>
@@ -601,6 +613,27 @@ GoRouter buildRouter(AppContainer c) => GoRouter(
           path: 'tasks/:task',
           builder: (context, state) =>
               WorkforceTaskScreen(task: state.pathParameters['task']!),
+        ),
+        GoRoute(
+          path: 'day',
+          builder: (context, state) =>
+              WorkforceDayScreen(day: state.uri.queryParameters['day'] ?? ''),
+        ),
+        GoRoute(
+          path: 'learning',
+          builder: (context, state) => const WorkforceLearningScreen(),
+        ),
+        GoRoute(
+          path: 'plans/:plan',
+          builder: (context, state) =>
+              WorkforcePlanScreen(id: state.pathParameters['plan']!),
+        ),
+        GoRoute(
+          path: 'voices/:module/:id',
+          builder: (context, state) => WorkforceVoicesScreen(
+            module: state.pathParameters['module']!,
+            id: state.pathParameters['id']!,
+          ),
         ),
         GoRoute(
           path: ':id',

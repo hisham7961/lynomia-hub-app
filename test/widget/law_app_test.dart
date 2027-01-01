@@ -13,7 +13,7 @@ import 'package:lynomia_hub_app/core/api/api_envelope.dart';
 import 'package:lynomia_hub_app/design/widgets.dart' show Panel;
 
 import '../fakes/fakes.dart';
-import '../fakes/ops_open.dart' show goBack, has, squeeze, tapOn;
+import '../fakes/ops_open.dart' show fx, goBack, has, squeeze, tapOn;
 import '../fakes/screen_sweep.dart';
 import 'screens_test.dart' show openAt;
 
@@ -91,6 +91,47 @@ Future<void> _why(WidgetTester tester, String text, String action) async {
 }
 
 void main() {
+  // القواعد وتغيّراتها لا يعلنها `overview.access`: الباب حين يجيب الخادم.
+  group('أبواب القواعد', () {
+    final path = _row('ops/law/entities/$_any').$1;
+
+    testWidgets('يجيب: بابها في الملف وفي الكيان', (tester) async {
+      await _open(
+        tester,
+        '/ops/law',
+        wire: (t) => t.on('GET ops/law/changes', (_) => fx('law_changes')),
+      );
+      expect(find.text('ينتظر من ينظر فيه: 1'), findsOneWidget);
+      await tapOn(tester, find.text('ما تغيّر في النصوص الرسمية'));
+      expect(find.text('ما ذهب: 2'), findsOneWidget);
+    });
+
+    testWidgets('يجيب عن الكيان: القواعد من ملفه', (tester) async {
+      await _open(
+        tester,
+        '/$path',
+        wire: (t) => t.on('GET $path/rules', (_) => fx('law_rules')),
+      );
+      await tapOn(tester, find.text('القواعد المعتمدة'));
+      expect(find.text('تنطبق'), findsWidgets);
+    });
+
+    testWidgets('يرفض: لا باب ولا خطأ', (tester) async {
+      for (final screen in ['/ops/law', '/$path']) {
+        await _open(
+          tester,
+          screen,
+          wire: (t) => t
+            ..on('GET ops/law/changes', (_) => fx('law_rules_403', 403))
+            ..on('GET $path/rules', (_) => fx('law_rules_403', 403)),
+        );
+        expect(find.text('ما تغيّر في النصوص الرسمية'), findsNothing);
+        expect(find.text('القواعد المعتمدة'), findsNothing);
+        expect(tester.takeException(), isNull);
+      }
+    });
+  });
+
   group('الكيان', () {
     final (path, entity) = _row(
       'ops/law/entities/$_any',

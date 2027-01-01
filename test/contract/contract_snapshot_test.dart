@@ -252,19 +252,6 @@ void main() {
       'GET ops/strategy/value',
       'GET ops/strategy/value/*',
       'POST ops/strategy/value/*/attest',
-      // جديدها في v2.659.0، ولا شاشة لها هنا بعد.
-      'GET ops/law/changes',
-      'GET ops/law/entities/*/rules',
-      'GET ops/workforce/day',
-      'GET ops/workforce/learning',
-      'POST ops/workforce/plans',
-      'GET ops/workforce/plans/*',
-      'POST ops/workforce/plans/*/*',
-      'POST ops/workforce/runs/*/review',
-      'GET ops/workforce/voices/*/*',
-      'POST ops/workforce/voices/*/*',
-      'POST ops/workforce/voices/*/adopt',
-      'POST ops/workforce/*/mandate/withdraw',
     };
     final source = [
       for (final f in Directory('lib').listSync(recursive: true))

@@ -7209,4 +7209,578 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get figuresTaskKept => 'The task is saved';
+
+  @override
+  String get wfDay => 'Today and past days';
+
+  @override
+  String get wfDayAbout => 'What they hold, what waits, what ended, and search';
+
+  @override
+  String get wfDayNow => 'Today';
+
+  @override
+  String wfDayOf(String day) {
+    return '$day';
+  }
+
+  @override
+  String get wfDayBack => 'Back to today';
+
+  @override
+  String get wfDayPast =>
+      'What was open on a past day is not kept, so it is not shown here.';
+
+  @override
+  String wfDayNone(String lists) {
+    return 'Nothing in: $lists';
+  }
+
+  @override
+  String wfDayHidden(String list, String why) {
+    return '$list: $why';
+  }
+
+  @override
+  String get wfFind => 'Search them and their work';
+
+  @override
+  String wfFound(String q) {
+    return 'Results for “$q”';
+  }
+
+  @override
+  String get wfFoundNone =>
+      'No digital employee or work you can see by this name.';
+
+  @override
+  String get wfFoundOlder => 'Only the most recent work was searched.';
+
+  @override
+  String get wfLearning => 'Skills and knowledge';
+
+  @override
+  String get wfLearningAbout =>
+      'What they read with, and what was approved for them';
+
+  @override
+  String get wfLearningWeb =>
+      'Read only. Skills are stopped and knowledge is approved in Hub on the web.';
+
+  @override
+  String get wfLearningNone => 'No company you can see here';
+
+  @override
+  String get wfSkills => 'Skills';
+
+  @override
+  String wfSkillReads(String what) {
+    return 'Reads: $what';
+  }
+
+  @override
+  String get wfSkillStopped => 'Stopped';
+
+  @override
+  String wfSkillStoppedBy(String by, String day) {
+    return 'Stopped by $by on $day';
+  }
+
+  @override
+  String wfSkillBy(String who) {
+    return 'Used by: $who';
+  }
+
+  @override
+  String get wfSkillByNone => 'No one you can see uses it.';
+
+  @override
+  String wfSkillUsed(String n) {
+    return 'Recent reads with it: $n';
+  }
+
+  @override
+  String wfSkillEmpty(String n) {
+    return 'Of these, without a result: $n';
+  }
+
+  @override
+  String wfSkillLast(String day) {
+    return 'Last on $day';
+  }
+
+  @override
+  String wfSkillsIdle(int n) {
+    return 'Skills no one uses ($n)';
+  }
+
+  @override
+  String get wfKnowledge => 'Approved knowledge';
+
+  @override
+  String get wfKnowledgeNone =>
+      'No approved knowledge you can see in this company.';
+
+  @override
+  String get wfKnowledgeOn => 'In use';
+
+  @override
+  String get wfKnowledgeOff => 'Not in use';
+
+  @override
+  String wfKnowledgeUntil(String day) {
+    return 'Approved until $day';
+  }
+
+  @override
+  String wfKnowledgeBy(String by) {
+    return 'Approved by $by';
+  }
+
+  @override
+  String wfKnowledgeOffice(String office) {
+    return 'For the $office office only';
+  }
+
+  @override
+  String get wfPlans => 'Work plans';
+
+  @override
+  String get wfPlan => 'Work plan';
+
+  @override
+  String get wfPlanAsk => 'Ask for work split among them';
+
+  @override
+  String get wfPlanAskDo => 'Show its plan';
+
+  @override
+  String get wfPlanAskNote =>
+      'Nothing starts until you see the steps and assign them.';
+
+  @override
+  String get wfPlanWhat => 'What you need';
+
+  @override
+  String wfPlanBy(String by) {
+    return 'Asked by $by';
+  }
+
+  @override
+  String get wfPlanHidden => 'The request text is hidden from you';
+
+  @override
+  String wfPlanNever(String what) {
+    return 'A digital employee will not do: $what. A person does it after reading.';
+  }
+
+  @override
+  String get wfPlanBook => 'Playbook';
+
+  @override
+  String get wfPlanBookNone =>
+      'The words did not match one playbook. Choose the closest.';
+
+  @override
+  String get wfPlanBookAmong =>
+      'The request matches more than one playbook. Choose one.';
+
+  @override
+  String get wfPlanBookAll => 'All playbooks';
+
+  @override
+  String get wfPlanBookOther => 'Choose another playbook';
+
+  @override
+  String get wfPlanBookSet => 'Playbook chosen';
+
+  @override
+  String get wfPlanModel => 'Ask a model (has a cost)';
+
+  @override
+  String get wfPlanModelAsk => 'Ask a model which playbook fits?';
+
+  @override
+  String get wfPlanModelBody =>
+      'It is asked once for this request, and it has a cost. You can still choose another.';
+
+  @override
+  String get wfPlanModelDo => 'Ask it';
+
+  @override
+  String get wfPlanModelDone => 'The model answered';
+
+  @override
+  String get wfPlanSteps => 'Steps';
+
+  @override
+  String wfPlanAccepted(int n, int all) {
+    return '$n of $all accepted';
+  }
+
+  @override
+  String get wfPlanNobody => 'No one';
+
+  @override
+  String get wfPlanWhoHidden => 'Who has it is hidden from you';
+
+  @override
+  String get wfPlanSkips => 'The plan goes on without it';
+
+  @override
+  String get wfPlanCostHidden => 'The cost is hidden from you';
+
+  @override
+  String get wfPlanWorkHidden => 'Its task is not visible to you';
+
+  @override
+  String wfPlanWhyNot(String why) {
+    return 'It cannot be assigned as it is: $why';
+  }
+
+  @override
+  String get wfPlanGive => 'Assign the steps';
+
+  @override
+  String get wfPlanGiveAsk => 'Assign the steps?';
+
+  @override
+  String get wfPlanGiveBody =>
+      'Each step becomes a task in your name with the one who takes it, and its cost starts within their cap.';
+
+  @override
+  String get wfPlanGiven => 'Steps assigned';
+
+  @override
+  String get wfPlanDrop => 'Drop this plan';
+
+  @override
+  String get wfPlanDropAsk => 'Drop this plan?';
+
+  @override
+  String get wfPlanDropBody => 'None of its steps can be assigned after that.';
+
+  @override
+  String get wfPlanDropped => 'Plan dropped';
+
+  @override
+  String get wfReview => 'Independent review';
+
+  @override
+  String wfReviewOf(String verdict, String by) {
+    return '$verdict, reviewed by $by';
+  }
+
+  @override
+  String get wfReviewFault => 'Type of fault';
+
+  @override
+  String get wfReviewMine => 'You review it because you had no part in it.';
+
+  @override
+  String get wfReviewOk => 'Sound';
+
+  @override
+  String get wfReviewOkAsk => 'Is the draft sound?';
+
+  @override
+  String get wfReviewNote => 'A note, if any';
+
+  @override
+  String get wfReviewBad => 'It has a fault';
+
+  @override
+  String get wfReviewWhere => 'Where is the fault?';
+
+  @override
+  String get wfReviewSend => 'Record the review';
+
+  @override
+  String get wfReviewed => 'Review recorded';
+
+  @override
+  String get wfFaultFigure => 'Wrong figure';
+
+  @override
+  String get wfFaultMissing => 'Incomplete';
+
+  @override
+  String get wfFaultUnclear => 'Unclear';
+
+  @override
+  String get wfFaultOffTask => 'Not what was asked';
+
+  @override
+  String get wfFaultOther => 'Something else';
+
+  @override
+  String get wfMandate => 'The owner’s mandate';
+
+  @override
+  String wfMandateBy(String by) {
+    return 'Written by $by';
+  }
+
+  @override
+  String wfMandateUntil(String day) {
+    return 'In force until $day';
+  }
+
+  @override
+  String wfMandateRounds(String n, String all) {
+    return 'Rounds: $n of $all';
+  }
+
+  @override
+  String get wfMandateWeb => 'A mandate is written in Hub on the web.';
+
+  @override
+  String get wfMandateTake => 'Withdraw the mandate';
+
+  @override
+  String wfMandateTakeTitle(String who) {
+    return 'Withdraw $who’s mandate? It stops at once.';
+  }
+
+  @override
+  String get wfMandateWhy => 'Why withdraw it';
+
+  @override
+  String get wfMandateTakeDo => 'Withdraw it now';
+
+  @override
+  String get wfMandateTaken => 'Mandate withdrawn';
+
+  @override
+  String get wfVoices => 'Digital employees’ views';
+
+  @override
+  String get wfPapers => 'Digital employees’ meeting papers';
+
+  @override
+  String get wfVoicesNote =>
+      'Advisory views that change neither the decision nor its options. Claims without evidence are marked.';
+
+  @override
+  String get wfPapersNote =>
+      'What they propose is not a decision until a person adopts it.';
+
+  @override
+  String get wfVoicesNone => 'No one has been asked yet.';
+
+  @override
+  String wfVoicesN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n views',
+      one: '1 view',
+      zero: 'No one asked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wfPapersN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n papers',
+      one: '1 paper',
+      zero: 'No one asked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wfVoiceAsked(String q) {
+    return 'The question: $q';
+  }
+
+  @override
+  String get wfVoiceChanged =>
+      'Evidence this view was built on was withdrawn after it was written.';
+
+  @override
+  String wfVoiceCase(int n) {
+    return 'In round $n of the decision';
+  }
+
+  @override
+  String get wfVoiceLines => 'What it proposed';
+
+  @override
+  String wfVoiceLong(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n lines are too long to adopt here. Write them as decisions yourself.',
+      one: '1 line is too long to adopt here. Write it as a decision yourself.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wfVoiceWork => 'Open its work';
+
+  @override
+  String get wfAdopt => 'Adopt as a decision';
+
+  @override
+  String get wfAdoptAsk => 'Adopt this as a decision in your name?';
+
+  @override
+  String get wfAdopted => 'Adopted';
+
+  @override
+  String get wfAdoptDone => 'Written to the decision log in your name';
+
+  @override
+  String get wfVoicesAsk => 'Ask for their views';
+
+  @override
+  String get wfPapersAsk => 'Ask for a meeting paper';
+
+  @override
+  String wfVoicesWho(int n) {
+    return 'Who do you ask? Up to $n';
+  }
+
+  @override
+  String get wfVoicesQuestion => 'A specific question (optional)';
+
+  @override
+  String get wfVoicesCap => 'Cost cap for the whole session, in US dollars';
+
+  @override
+  String get wfVoicesCapNote => 'Split equally among them.';
+
+  @override
+  String get wfVoicesDo => 'Ask them';
+
+  @override
+  String get wfVoicesAsked => 'Question sent';
+
+  @override
+  String get lawChanges => 'Changes in official texts';
+
+  @override
+  String lawChangesWait(int n) {
+    return 'Waiting for someone to look: $n';
+  }
+
+  @override
+  String get lawChangesNone => 'No change is waiting.';
+
+  @override
+  String lawChangesShown(int n, int all) {
+    return 'Showing the oldest $n of $all.';
+  }
+
+  @override
+  String get lawChangesWeb =>
+      'Read only. Looking into a change is recorded in Hub on the web.';
+
+  @override
+  String lawChangeSeen(String day) {
+    return 'Noticed on $day';
+  }
+
+  @override
+  String lawChangeSince(String day) {
+    return 'Last read before it on $day';
+  }
+
+  @override
+  String lawChangeGone(int n) {
+    return 'Removed: $n';
+  }
+
+  @override
+  String lawChangeNew(int n) {
+    return 'Added: $n';
+  }
+
+  @override
+  String lawChangeLine(String n) {
+    return 'Line $n';
+  }
+
+  @override
+  String lawChangeKept(int n, int all) {
+    return '$n of $all were kept.';
+  }
+
+  @override
+  String get lawChangeRules => 'Approved rules that rest on it';
+
+  @override
+  String get lawChangeNoRules =>
+      'No approved rule rested on it when it was noticed.';
+
+  @override
+  String get lawRuleWaits => 'Needs a look';
+
+  @override
+  String get lawRules => 'Approved rules';
+
+  @override
+  String get lawRulesAbout => 'What they say about this entity';
+
+  @override
+  String lawRulesOn(String day) {
+    return 'On $day';
+  }
+
+  @override
+  String get lawRulesCovers => 'What they cover';
+
+  @override
+  String get lawRulesLacks => 'What they do not cover';
+
+  @override
+  String lawRulesCountry(String code) {
+    return 'Country: $code';
+  }
+
+  @override
+  String get lawRulesNone =>
+      'No approved rule is in force on this day. That does not mean nothing is required.';
+
+  @override
+  String lawRuleVersion(String rule, int n) {
+    return '$rule, version $n';
+  }
+
+  @override
+  String lawRuleReview(String why) {
+    return 'Needs a look: $why';
+  }
+
+  @override
+  String get lawRuleMissing => 'What is missing';
+
+  @override
+  String get lawRuleUnverified => 'Built on facts that were not verified.';
+
+  @override
+  String lawRuleFrom(String day) {
+    return 'In force from $day';
+  }
+
+  @override
+  String lawRuleUntil(String day) {
+    return 'Until $day';
+  }
+
+  @override
+  String get lawRuleSources => 'Sources';
+
+  @override
+  String get lawRuleQuestions => 'What the file does not say';
+
+  @override
+  String get lawRuleQuestionsWeb =>
+      'Answered in Hub on the web, where they are counted.';
 }

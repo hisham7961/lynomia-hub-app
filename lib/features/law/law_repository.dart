@@ -93,6 +93,29 @@ final _act = [
 const _letter = [..._near, 'hidden', 'waits', 'near_hidden', 'answer', 'reply'];
 const _paper = ['privileged', 'with_document', 'may', 'note'];
 
+// بلا التنبيه ورقم النسخة لا يُعرض حكم.
+const _rules = [
+  'day',
+  'unknown',
+  'verdicts',
+  'verdicts.*.rule',
+  'verdicts.*.version',
+  'verdicts.*.answer_label',
+  'verdicts.*.missing',
+  'verdicts.*.unverified',
+  'verdicts.*.review',
+  'questions',
+  'disclaimer',
+];
+const _changes = [
+  'waiting',
+  'items',
+  'items.*.added_count',
+  'items.*.removed_count',
+  'items.*.rules',
+  'items.*.rules.*.waits',
+];
+
 class LawRepository extends FeatureApi {
   LawRepository(super.api);
 
@@ -103,6 +126,13 @@ class LawRepository extends FeatureApi {
       read('ops/law/entities/$id', {'on': on}, _entity);
   Future<J> company(String id, [String? on]) =>
       read('ops/law/companies/$id', {'on': on}, _company);
+
+  /// ما تقوله القواعد المعتمدة عن الكيان في يوم [on]. قراءة.
+  Future<J> rules(String id, [String? on]) =>
+      read('ops/law/entities/$id/rules', {'on': on}, _rules);
+
+  /// ما تغيّر من النصوص الرسمية وينتظر من ينظر فيه.
+  Future<J> changes() => read('ops/law/changes', const {}, _changes);
 
   Future<J> newEntity(String? company) =>
       read('ops/law/entities/new', {'company': company}, _form);

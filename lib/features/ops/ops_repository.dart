@@ -78,6 +78,9 @@ const _workforce = [
   'employees.*.cost.currency',
 ];
 const _employee = [
+  'mandate.goal',
+  'mandate.can_write',
+  'mandate.why_not',
   'draft.number',
   'draft.responsible',
   'draft.can_decide',
@@ -96,12 +99,48 @@ const _employee = [
 ];
 const _task = [
   'task',
+  'rounds.*.review.can',
+  'rounds.*.review.waits',
   'rounds',
   'rounds.*.round',
   'rounds.*.cost.spent',
   'rounds.*.cost.currency',
   'rounds.*.sources.*.n',
   'task.digital',
+];
+// `unknown` ناقص لا يعني أنها معروفة، و`can` ناقص لا يعني أنه ليس له.
+const _workPlan = [
+  'plan',
+  'plan.request',
+  'plan.state',
+  'plan.steps',
+  'plan.steps.*.name_hidden',
+  'plan.steps.*.round',
+  'plan.steps.*.round.cost',
+  'plan.never',
+  'plan.why_not',
+  'plan.can',
+  'needs_project',
+];
+const _day = ['day', 'today', 'lists', 'found'];
+const _learning = [
+  'skills',
+  'skills.*.stopped',
+  'skills.*.used',
+  'skills.*.used_by',
+  'knowledge',
+  'knowledge.*.state',
+  'knowledge.*.until',
+];
+const _voices = [
+  'voices',
+  'voices.*.round',
+  'voices.*.changed',
+  'voices.*.lines.*.key',
+  'voices.*.lines.*.bare',
+  'voices.*.lines.*.adopted',
+  'who',
+  'needs_project',
 ];
 const _kpis = [
   'items.*.shown',
@@ -570,6 +609,47 @@ class OpsRepository extends FeatureApi {
       write('POST', 'ops/workforce/runs/$run/followup/reject', {'reason': why});
   Future<J> returnWorkforceRun(String run, String why) =>
       write('POST', 'ops/workforce/runs/$run/return', {'why': why});
+
+  /// حكم من لا يد له في المسودة: `ok`، أو `faults` بنوع العيب وأين هو.
+  Future<J> reviewWorkforceRun(String run, {String? fault, String? note}) =>
+      write('POST', 'ops/workforce/runs/$run/review', {
+        'verdict': fault == null ? 'ok' : 'faults',
+        'fault': ?fault,
+        'note': ?note,
+      });
+  Future<J> withdrawWorkforceMandate(String deployment, String why) =>
+      write('POST', 'ops/workforce/$deployment/mandate/withdraw', {'why': why});
+
+  /// ما جرى في [day] (بلا قيمة: اليوم)، والبحث فيهم وفي أعمالهم.
+  Future<J> workforceDay(Map<String, String> q) =>
+      read('ops/workforce/day', q, _day);
+  Future<J> workforceLearning(Map<String, String> q) =>
+      read('ops/workforce/learning', q, _learning);
+
+  /// طلب يُقسم خطوات على عدة منهم. `do`: playbook · model · give · drop.
+  Future<J> workforcePlan(String id) =>
+      read('ops/workforce/plans/$id', const {}, _workPlan);
+  Future<J> askWorkforcePlan(String company, String request) => write(
+    'POST',
+    'ops/workforce/plans',
+    {'company': company, 'request': request},
+  );
+  Future<J> onWorkforcePlan(
+    String id,
+    String what, [
+    Map<String, String?> body = const {},
+  ]) => write('POST', 'ops/workforce/plans/$id/$what', body);
+
+  /// آراؤهم في قرار أو أوراقهم لاجتماع. [module]: decisions أو meetings.
+  Future<J> workforceVoices(String module, String id) =>
+      read('ops/workforce/voices/$module/$id', const {}, _voices);
+  Future<J> askWorkforceVoices(
+    String module,
+    String id,
+    Map<String, dynamic> body,
+  ) => write('POST', 'ops/workforce/voices/$module/$id', body);
+  Future<J> adoptWorkforceLine(String voice, String key) =>
+      write('POST', 'ops/workforce/voices/$voice/adopt', {'key': key});
 
   /// الخطة الاستراتيجية: أين نحن منها، ومراجعتها.
   Future<J> plans(String company) =>

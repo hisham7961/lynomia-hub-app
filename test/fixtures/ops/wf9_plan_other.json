@@ -1,0 +1,174 @@
+{
+ "data": {
+  "plan": {
+   "id": "d855e11e-57c1-4fab-8dff-bd43a54dd1e7",
+   "request": "الرفوف تكاد تفرغ",
+   "company": {
+    "id": "3553c9be-ec98-42b6-a6e0-998455518b33",
+    "name": "شركةُ ألِف"
+   },
+   "asked_by": "مسؤول المخزون",
+   "at": "2026-12-31T08:25:00+03:00",
+   "state": "given",
+   "state_label": "أُسندت",
+   "playbook": {
+    "key": "reorder",
+    "title": "إعادة الطلب",
+    "for": "ما سينفد ومتى وهل تسمح السيولة. لا يُطلب شيء",
+    "chosen_by": "اختاره إنسان"
+   },
+   "among": [],
+   "never": [],
+   "steps": [
+    {
+     "round": {
+      "sources": [
+       {
+        "n": 1,
+        "label": "ما سينفد من المخزون ومتى"
+       }
+      ],
+      "id": "3992a7e6-e424-43e9-930c-ef572196bf09",
+      "task_id": "feb0b3e4-bdfc-4588-b483-f6724543b5cb",
+      "task": "إعادة الطلب: ما سينفد ومتى",
+      "round": 1,
+      "state": "review",
+      "state_label": "مسودة تنتظر قرار إنسان",
+      "why": null,
+      "by_itself": false,
+      "at": "2026-12-31T08:25:00+03:00",
+      "review": {
+       "needed": false,
+       "verdict": null,
+       "verdict_label": null,
+       "fault": null,
+       "note": null,
+       "by": null,
+       "can": false,
+       "waits": null
+      },
+      "fault": null,
+      "deployment": {
+       "id": "2afe2e8b-6d94-4fed-a210-b792cff45f5c",
+       "name": "سعد",
+       "role_label": "مراقب مخزون"
+      },
+      "note": null,
+      "figures_until": "2026-12-31",
+      "followup": null,
+      "draft": "كريم الشمس يكفي 3 أيام، والمقترح طلب 88 وحدة [#1].",
+      "caveat": null,
+      "hidden": false,
+      "decided_by": null,
+      "decision_note": null,
+      "cost": null,
+      "can_decide": true,
+      "can_return": true,
+      "can_restart": false
+     },
+     "title": "ما سينفد ومتى",
+     "skill": "ما سينفد من المخزون ومتى",
+     "optional": false,
+     "name": "سعد",
+     "name_hidden": false,
+     "why": null,
+     "task_id": "feb0b3e4-bdfc-4588-b483-f6724543b5cb"
+    },
+    {
+     "round": null,
+     "title": "توقع المبيعات",
+     "skill": "توقّع المبيعات",
+     "optional": true,
+     "name": null,
+     "name_hidden": false,
+     "why": "لا موظف رقمي تُسند إليه وفي شروطه «توقّع المبيعات»",
+     "task_id": null
+    },
+    {
+     "round": null,
+     "title": "هل تسمح السيولة",
+     "skill": "توقّع السيولة",
+     "optional": true,
+     "name": null,
+     "name_hidden": false,
+     "why": "لا موظف رقمي تُسند إليه وفي شروطه «توقّع السيولة»",
+     "task_id": null
+    }
+   ],
+   "accepted": 0,
+   "taken": 1,
+   "seal": null,
+   "why_not": null,
+   "can": {
+    "change": false,
+    "give": false,
+    "ask_model": false
+   }
+  },
+  "playbooks": [
+   {
+    "key": "month_of_finance",
+    "title": "المراجعة المالية الشهرية"
+   },
+   {
+    "key": "pressure_on_cash",
+    "title": "ضغط على السيولة"
+   },
+   {
+    "key": "collecting",
+    "title": "تحصيل المستحقات"
+   },
+   {
+    "key": "reorder",
+    "title": "إعادة الطلب"
+   },
+   {
+    "key": "dear_month",
+    "title": "شهر مرتفع المصاريف"
+   },
+   {
+    "key": "sales_moved",
+    "title": "مبيعات تغيّرت"
+   },
+   {
+    "key": "compliance_health",
+    "title": "وضع الالتزام"
+   },
+   {
+    "key": "move_of_a_rival",
+    "title": "تحرك منافس"
+   },
+   {
+    "key": "enter_a_market",
+    "title": "دخول سوق"
+   },
+   {
+    "key": "plan_of_a_quarter",
+    "title": "خطة ربع سنوية"
+   },
+   {
+    "key": "quality_of_data",
+    "title": "جودة البيانات"
+   },
+   {
+    "key": "missing_payout",
+    "title": "تحويل لم يصل"
+   },
+   {
+    "key": "source_ended",
+    "title": "مصدر توقف"
+   },
+   {
+    "key": "morning",
+    "title": "بداية اليوم"
+   },
+   {
+    "key": "online_presence",
+    "title": "حضورنا على الإنترنت"
+   }
+  ],
+  "needs_project": true,
+  "projects": []
+ },
+ "request_id": "895de2a3-bb58-4cb4-9dd7-5407e413f562"
+}

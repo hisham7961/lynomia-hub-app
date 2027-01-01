@@ -1,0 +1,110 @@
+{
+ "data": {
+  "companies": [
+   {
+    "id": "e91a376a-399f-4291-b83f-75e3f9e332f2",
+    "name": "شركةُ ألِف"
+   }
+  ],
+  "company": "e91a376a-399f-4291-b83f-75e3f9e332f2",
+  "skills": [
+   {
+    "key": "hub_cash_ahead",
+    "label": "توقّع السيولة",
+    "reads": [
+     "المحاسبة والفواتير",
+     "قيود اليومية",
+     "دليل الحسابات",
+     "البنوك والصناديق"
+    ],
+    "stopped": {
+     "why": "أراجع مصادره",
+     "by": "مدير الذكاء",
+     "at": "2026-12-31T08:25:00+03:00"
+    },
+    "yours": false,
+    "lacks": "لا ترى: البنوك والصناديق",
+    "used_by": [],
+    "used": 0,
+    "empty": 0,
+    "last": null
+   },
+   {
+    "key": "hub_stock_cover",
+    "label": "ما سينفد من المخزون ومتى",
+    "reads": [
+     "المخزون",
+     "المحاسبة والفواتير",
+     "المشتريات"
+    ],
+    "stopped": null,
+    "yours": true,
+    "lacks": null,
+    "used_by": [
+     {
+      "id": "708d203c-41a8-432f-a6da-1d1a922276c3",
+      "name": "سعد"
+     }
+    ],
+    "used": 1,
+    "empty": 0,
+    "last": "2026-12-31"
+   },
+   {
+    "key": "hub_decision_case",
+    "label": "رأي في قرار يُعرض عليه",
+    "reads": [
+     "سجل القرارات"
+    ],
+    "stopped": null,
+    "yours": false,
+    "lacks": "لا ترى: سجل القرارات",
+    "used_by": [],
+    "used": 0,
+    "empty": 0,
+    "last": null
+   },
+   {
+    "key": "hub_sales_change",
+    "label": "مقارنة المبيعات بين فترتين",
+    "reads": [
+     "المحاسبة والفواتير"
+    ],
+    "stopped": null,
+    "yours": true,
+    "lacks": null,
+    "used_by": [],
+    "used": 0,
+    "empty": 0,
+    "last": null
+   }
+  ],
+  "knowledge": [
+   {
+    "id": "de2494ca-19d6-4d97-a013-39b6d88e4af8",
+    "article_id": "f67e1ca5-d65f-4dc5-bdb6-583782d67116",
+    "title": "دليل الموردين",
+    "office": null,
+    "until": "2027-06-30",
+    "by": "مدير الذكاء",
+    "state": "off",
+    "why": "تغيّر نص المقال بعد اعتماده",
+    "can": true,
+    "renew": true
+   },
+   {
+    "id": "915297d3-a349-40a2-b82a-7af92e5fa6a2",
+    "article_id": "515eebd3-c087-4ea2-b99e-ef62dcb62930",
+    "title": "سياسة المخزون",
+    "office": null,
+    "until": "2027-06-30",
+    "by": "مدير الذكاء",
+    "state": "on",
+    "why": null,
+    "can": true,
+    "renew": false
+   }
+  ]
+ },
+ "request_id": "c5e20d9c-3895-4f85-b93e-b28d25be2214"
+}

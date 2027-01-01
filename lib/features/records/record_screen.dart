@@ -550,6 +550,8 @@ class _FieldsTabState extends State<_FieldsTab>
           onChanged: widget.onChanged,
           free: v.unassigned,
         ),
+      if (VoicesPanel.modules.contains(v.module))
+        VoicesPanel(v.module, v.rec.id),
       if (JudgedPanel.modules.contains(v.module))
         JudgedPanel(v.module, v.rec.id),
       if (LawPanel.modules.contains(v.module))

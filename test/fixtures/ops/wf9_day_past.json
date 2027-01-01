@@ -1,0 +1,33 @@
+{
+ "data": {
+  "day": "2026-12-30",
+  "today": false,
+  "lists": {
+   "accepted": {
+    "label": "قُبلت",
+    "count": 0,
+    "why": null,
+    "rows": []
+   },
+   "returned": {
+    "label": "أُعيدت",
+    "count": 0,
+    "why": null,
+    "rows": []
+   },
+   "failed": {
+    "label": "تعذّرت وما زالت",
+    "count": 0,
+    "why": null,
+    "rows": []
+   }
+  },
+  "found": {
+   "q": "لا شيء كهذا",
+   "people": [],
+   "work": [],
+   "older": false
+  }
+ },
+ "request_id": "aed138b2-de7f-4692-b048-3488621b866b"
+}

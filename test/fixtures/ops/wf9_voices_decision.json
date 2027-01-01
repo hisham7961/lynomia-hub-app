@@ -1,0 +1,155 @@
+{
+ "data": {
+  "voices": [
+   {
+    "round": {
+     "sources": [
+      {
+       "n": 1,
+       "label": "رأي في قرار يُعرض عليه"
+      },
+      {
+       "n": 2,
+       "label": "ما سينفد من المخزون ومتى"
+      }
+     ],
+     "id": "942ccee7-5277-417e-aadb-87ebdc2e4e55",
+     "task_id": "cd755aab-abcd-4400-9bbf-4d376cf10e3e",
+     "task": "رأي في قرار معروض — 2026-12-31",
+     "round": 1,
+     "state": "review",
+     "state_label": "مسودة تنتظر قرار إنسان",
+     "why": null,
+     "by_itself": false,
+     "at": "2026-12-31T08:25:00+03:00",
+     "review": {
+      "needed": false,
+      "verdict": null,
+      "verdict_label": null,
+      "fault": null,
+      "note": null,
+      "by": null,
+      "can": false,
+      "waits": null
+     },
+     "fault": null,
+     "deployment": {
+      "id": "89ef6fea-a779-44ab-900a-87fb6c938cfb",
+      "name": "نورة",
+      "role_label": "مراقب مخزون"
+     },
+     "note": null,
+     "figures_until": "2026-12-31",
+     "followup": null,
+     "draft": "أرجّح فتح فرع المدينة [#1].\nيبقى أثر الموسم غير معروف. [بلا مصدر]",
+     "caveat": "فيها أقوال بلا مصدر، وكل منها موسوم في النص (1).",
+     "hidden": false,
+     "decided_by": null,
+     "decision_note": null,
+     "cost": {
+      "spent": "0.0005",
+      "unknown": 0,
+      "currency": "USD"
+     },
+     "can_decide": true,
+     "can_return": true,
+     "can_restart": false
+    },
+    "id": "02e8c941-6249-4d2a-a58a-763b93185042",
+    "name": "نورة",
+    "at": "2026-12-31T08:25:00+03:00",
+    "question": "هل نبدأ في مارس؟",
+    "changed": true,
+    "lines": [],
+    "long": 0,
+    "case_round": 1
+   },
+   {
+    "round": {
+     "sources": [
+      {
+       "n": 1,
+       "label": "رأي في قرار يُعرض عليه"
+      },
+      {
+       "n": 2,
+       "label": "ما سينفد من المخزون ومتى"
+      }
+     ],
+     "id": "6f1e5070-1e78-4bb1-98ad-670d03de4d83",
+     "task_id": "7b17fc1c-6486-4772-a354-8152def41397",
+     "task": "رأي في قرار معروض — 2026-12-31",
+     "round": 1,
+     "state": "review",
+     "state_label": "مسودة تنتظر قرار إنسان",
+     "why": null,
+     "by_itself": false,
+     "at": "2026-12-31T08:25:00+03:00",
+     "review": {
+      "needed": false,
+      "verdict": null,
+      "verdict_label": null,
+      "fault": null,
+      "note": null,
+      "by": null,
+      "can": false,
+      "waits": null
+     },
+     "fault": null,
+     "deployment": {
+      "id": "e1a50409-58da-418e-ae20-359277b84d8b",
+      "name": "سعد",
+      "role_label": "مراقب مخزون"
+     },
+     "note": null,
+     "figures_until": "2026-12-31",
+     "followup": null,
+     "draft": "أرجّح فتح فرع المدينة [#1].\nيبقى أثر الموسم غير معروف. [بلا مصدر]",
+     "caveat": "فيها أقوال بلا مصدر، وكل منها موسوم في النص (1).",
+     "hidden": false,
+     "decided_by": null,
+     "decision_note": null,
+     "cost": {
+      "spent": "0.0005",
+      "unknown": 0,
+      "currency": "USD"
+     },
+     "can_decide": true,
+     "can_return": true,
+     "can_restart": false
+    },
+    "id": "0227b73f-96c7-4b1c-8301-283231e2e12c",
+    "name": "سعد",
+    "at": "2026-12-31T08:25:00+03:00",
+    "question": "هل نبدأ في مارس؟",
+    "changed": true,
+    "lines": [],
+    "long": 0,
+    "case_round": 1
+   }
+  ],
+  "who": [
+   {
+    "id": "89ef6fea-a779-44ab-900a-87fb6c938cfb",
+    "name": "نورة، مراقب مخزون"
+   },
+   {
+    "id": "e1a50409-58da-418e-ae20-359277b84d8b",
+    "name": "سعد، مراقب مخزون"
+   }
+  ],
+  "projects": [
+   {
+    "id": "31e09af2-cd1b-491e-ba18-9e5fdc0df882",
+    "name": "تشغيل"
+   },
+   {
+    "id": "ab48b7dc-b96c-4e56-88e7-0b2f6ddc1e8a",
+    "name": "مشروعُ ألِف 771234"
+   }
+  ],
+  "needs_project": true,
+  "why": null
+ },
+ "request_id": "b675161e-b29d-47d0-bb9f-9a3b6c844797"
+}

@@ -1,0 +1,15 @@
+{
+ "data": {
+  "mandate": {
+   "goal": null,
+   "until": null,
+   "rounds": null,
+   "used": null,
+   "by": null,
+   "at": null,
+   "why_not": "سُحب تفويضه",
+   "can_write": true
+  }
+ },
+ "request_id": "ca7c59ee-a904-4996-b49f-f37a996864d4"
+}

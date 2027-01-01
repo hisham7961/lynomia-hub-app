@@ -1,0 +1,139 @@
+{
+ "data": {
+  "plan": {
+   "id": "d855e11e-57c1-4fab-8dff-bd43a54dd1e7",
+   "request": "الرفوف تكاد تفرغ",
+   "company": {
+    "id": "3553c9be-ec98-42b6-a6e0-998455518b33",
+    "name": "شركةُ ألِف"
+   },
+   "asked_by": "مسؤول المخزون",
+   "at": "2026-12-31T08:25:00+03:00",
+   "state": "proposed",
+   "state_label": "تنتظر أن تُسندها",
+   "playbook": {
+    "key": "reorder",
+    "title": "إعادة الطلب",
+    "for": "ما سينفد ومتى وهل تسمح السيولة. لا يُطلب شيء",
+    "chosen_by": "اختاره إنسان"
+   },
+   "among": [],
+   "never": [],
+   "steps": [
+    {
+     "round": null,
+     "title": "ما سينفد ومتى",
+     "skill": "ما سينفد من المخزون ومتى",
+     "optional": false,
+     "name": "سعد",
+     "name_hidden": false,
+     "why": null,
+     "task_id": null
+    },
+    {
+     "round": null,
+     "title": "توقع المبيعات",
+     "skill": "توقّع المبيعات",
+     "optional": true,
+     "name": null,
+     "name_hidden": false,
+     "why": "لا موظف رقمي تُسند إليه وفي شروطه «توقّع المبيعات»",
+     "task_id": null
+    },
+    {
+     "round": null,
+     "title": "هل تسمح السيولة",
+     "skill": "توقّع السيولة",
+     "optional": true,
+     "name": null,
+     "name_hidden": false,
+     "why": "لا موظف رقمي تُسند إليه وفي شروطه «توقّع السيولة»",
+     "task_id": null
+    }
+   ],
+   "accepted": 0,
+   "taken": 1,
+   "seal": "1ec08a7d782bdd04167452b348614e97e140ed46ed052643bf9188ccb6fe4ad9",
+   "why_not": null,
+   "can": {
+    "change": true,
+    "give": true,
+    "ask_model": false
+   }
+  },
+  "playbooks": [
+   {
+    "key": "month_of_finance",
+    "title": "المراجعة المالية الشهرية"
+   },
+   {
+    "key": "pressure_on_cash",
+    "title": "ضغط على السيولة"
+   },
+   {
+    "key": "collecting",
+    "title": "تحصيل المستحقات"
+   },
+   {
+    "key": "reorder",
+    "title": "إعادة الطلب"
+   },
+   {
+    "key": "dear_month",
+    "title": "شهر مرتفع المصاريف"
+   },
+   {
+    "key": "sales_moved",
+    "title": "مبيعات تغيّرت"
+   },
+   {
+    "key": "compliance_health",
+    "title": "وضع الالتزام"
+   },
+   {
+    "key": "move_of_a_rival",
+    "title": "تحرك منافس"
+   },
+   {
+    "key": "enter_a_market",
+    "title": "دخول سوق"
+   },
+   {
+    "key": "plan_of_a_quarter",
+    "title": "خطة ربع سنوية"
+   },
+   {
+    "key": "quality_of_data",
+    "title": "جودة البيانات"
+   },
+   {
+    "key": "missing_payout",
+    "title": "تحويل لم يصل"
+   },
+   {
+    "key": "source_ended",
+    "title": "مصدر توقف"
+   },
+   {
+    "key": "morning",
+    "title": "بداية اليوم"
+   },
+   {
+    "key": "online_presence",
+    "title": "حضورنا على الإنترنت"
+   }
+  ],
+  "needs_project": true,
+  "projects": [
+   {
+    "id": "8cc76a3a-e07d-47fc-b970-9437f3442da7",
+    "name": "تشغيل"
+   },
+   {
+    "id": "3b7154fa-1ec6-4150-8f4e-97ad6aceefe4",
+    "name": "مشروعُ ألِف 771234"
+   }
+  ]
+ },
+ "request_id": "d9c3b087-f4f2-47df-b04c-505e9083d18c"
+}

@@ -1,0 +1,181 @@
+{
+ "data": {
+  "id": "6a07dbf2-75a8-4c4b-bee1-9ff2b4ce2558",
+  "title": "فتح فرع في المدينة",
+  "words_hidden": false,
+  "state": "draft",
+  "state_label": "قيد الدراسة",
+  "round": 1,
+  "lacks": [
+   "اختر أحد الخيارات.",
+   "حدد المسؤول عن التنفيذ.",
+   "اكتب بمَ تُقاس النتيجة وكم تتوقع.",
+   "حدد يوم المراجعة."
+  ],
+  "currency": "KWD",
+  "currency_label": "د.ك",
+  "cash_available": null,
+  "says": "لا يتقدم خيار بعد: المعروف قليل عن «نفتحه في مارس».",
+  "because": [],
+  "sure": "unknown",
+  "ahead": null,
+  "chosen": null,
+  "chosen_why": null,
+  "options": [
+   {
+    "id": "f1e2caf8-7809-4ac4-997a-11ae626f3801",
+    "name": "ترك الأمور كما هي",
+    "nothing": true,
+    "gain": null,
+    "worst": null,
+    "cash_need": null,
+    "risk": null,
+    "score": "50.00",
+    "low": "50.00",
+    "high": "50.00",
+    "known_pct": "100.00",
+    "blockers": [],
+    "evidence": null,
+    "evidence_label": null,
+    "marks": [
+     {
+      "key": "money",
+      "label": "المال",
+      "weight": "25",
+      "value": "50",
+      "why": "يبقى كل شيء كما هو",
+      "blocks": false
+     },
+     {
+      "key": "cash",
+      "label": "النقد",
+      "weight": "15",
+      "value": "50",
+      "why": "يبقى كل شيء كما هو",
+      "blocks": false
+     },
+     {
+      "key": "law",
+      "label": "القانون",
+      "weight": "15",
+      "value": "50",
+      "why": "يبقى كل شيء كما هو",
+      "blocks": false
+     },
+     {
+      "key": "goals",
+      "label": "الأهداف",
+      "weight": "15",
+      "value": "50",
+      "why": "يبقى كل شيء كما هو",
+      "blocks": false
+     },
+     {
+      "key": "ability",
+      "label": "القدرة",
+      "weight": "10",
+      "value": "50",
+      "why": "يبقى كل شيء كما هو",
+      "blocks": false
+     },
+     {
+      "key": "reaction",
+      "label": "السوق",
+      "weight": "10",
+      "value": "50",
+      "why": "يبقى كل شيء كما هو",
+      "blocks": false
+     },
+     {
+      "key": "risk",
+      "label": "الخطر",
+      "weight": "10",
+      "value": "50",
+      "why": "يبقى كل شيء كما هو",
+      "blocks": false
+     }
+    ]
+   },
+   {
+    "id": "89a179d5-528a-4c81-ac2b-27cbcc164c4c",
+    "name": "نفتحه في مارس",
+    "nothing": false,
+    "gain": "12000.000",
+    "worst": "-3000.000",
+    "cash_need": "8000.000",
+    "risk": null,
+    "score": null,
+    "low": "25.00",
+    "high": "85.00",
+    "known_pct": "40.00",
+    "blockers": [],
+    "evidence": "unknown",
+    "evidence_label": "بلا دليل",
+    "marks": [
+     {
+      "key": "money",
+      "label": "المال",
+      "weight": "25",
+      "value": "70",
+      "why": "يربح في المرجّحة ويخسر في السيئة",
+      "blocks": false
+     },
+     {
+      "key": "cash",
+      "label": "النقد",
+      "weight": "15",
+      "value": null,
+      "why": "النقد المتوفر غير مكتوب",
+      "blocks": false
+     },
+     {
+      "key": "law",
+      "label": "القانون",
+      "weight": "15",
+      "value": "50",
+      "why": "لا يمنعه القانون",
+      "blocks": false
+     },
+     {
+      "key": "goals",
+      "label": "الأهداف",
+      "weight": "15",
+      "value": null,
+      "why": "لم يُذكر",
+      "blocks": false
+     },
+     {
+      "key": "ability",
+      "label": "القدرة",
+      "weight": "10",
+      "value": null,
+      "why": "لم يُذكر",
+      "blocks": false
+     },
+     {
+      "key": "reaction",
+      "label": "السوق",
+      "weight": "10",
+      "value": null,
+      "why": "لم يُذكر",
+      "blocks": false
+     },
+     {
+      "key": "risk",
+      "label": "الخطر",
+      "weight": "10",
+      "value": null,
+      "why": "لم يُكتب خطر، وهذا لا يعني أنه لا خطر",
+      "blocks": false
+     }
+    ]
+   }
+  ],
+  "expected": null,
+  "evidence": [],
+  "evidence_withheld": false,
+  "tasks": [],
+  "before": []
+ },
+ "request_id": "5c82415a-5fa0-417d-abb7-c21c2c8c4f2c"
+}

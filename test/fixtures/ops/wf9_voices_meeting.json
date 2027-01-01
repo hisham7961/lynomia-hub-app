@@ -1,0 +1,101 @@
+{
+ "data": {
+  "voices": [
+   {
+    "round": {
+     "sources": [
+      {
+       "n": 1,
+       "label": "ورقة لاجتماع يُدعى إليه"
+      },
+      {
+       "n": 2,
+       "label": "ما سينفد من المخزون ومتى"
+      }
+     ],
+     "id": "8462c409-91c4-46ed-a8db-aab850dd0a0f",
+     "task_id": "e826feca-f310-403a-a3d0-f63677a737a4",
+     "task": "ورقة لاجتماع — 2026-12-31",
+     "round": 1,
+     "state": "review",
+     "state_label": "مسودة تنتظر قرار إنسان",
+     "why": null,
+     "by_itself": false,
+     "at": "2026-12-31T08:25:00+03:00",
+     "review": {
+      "needed": false,
+      "verdict": null,
+      "verdict_label": null,
+      "fault": null,
+      "note": null,
+      "by": null,
+      "can": false,
+      "waits": null
+     },
+     "fault": null,
+     "deployment": {
+      "id": "b66a5b5b-94f2-4610-a2db-f326a5be3892",
+      "name": "سعد",
+      "role_label": "مراقب مخزون"
+     },
+     "note": null,
+     "figures_until": "2026-12-31",
+     "followup": null,
+     "draft": "أرجّح فتح فرع المدينة [#1].\nيبقى أثر الموسم غير معروف. [بلا مصدر]",
+     "caveat": "فيها أقوال بلا مصدر، وكل منها موسوم في النص (1).",
+     "hidden": false,
+     "decided_by": null,
+     "decision_note": null,
+     "cost": {
+      "spent": "0.0005",
+      "unknown": 0,
+      "currency": "USD"
+     },
+     "can_decide": true,
+     "can_return": true,
+     "can_restart": false
+    },
+    "id": "9e37178b-17fc-4374-9118-6edcc0b4a126",
+    "name": "سعد",
+    "at": "2026-12-31T08:25:00+03:00",
+    "question": null,
+    "changed": false,
+    "lines": [
+     {
+      "text": "أرجّح فتح فرع المدينة.",
+      "key": "e3d5148c48d07bc057a8b56b12d916c820dcf9e4f6a44118ae85d2ec23e69ef5",
+      "adopted": false,
+      "bare": false
+     },
+     {
+      "text": "يبقى أثر الموسم غير معروف.",
+      "key": "f0513e1290c6fade3adbb3d29e872c334b58de0c538cee7159140408f8cae36b",
+      "adopted": false,
+      "bare": true
+     }
+    ],
+    "long": 0,
+    "case_round": null
+   }
+  ],
+  "who": [
+   {
+    "id": "b66a5b5b-94f2-4610-a2db-f326a5be3892",
+    "name": "سعد، مراقب مخزون"
+   }
+  ],
+  "projects": [
+   {
+    "id": "a6b17231-db38-44db-a76f-226dcc68640e",
+    "name": "تشغيل"
+   },
+   {
+    "id": "63aa3fa3-28e7-4e65-a273-2762427765b4",
+    "name": "مشروعُ ألِف 771234"
+   }
+  ],
+  "needs_project": true,
+  "why": null
+ },
+ "request_id": "b49d2911-cb56-43e2-a3d5-8ecf5c8d2c1d"
+}

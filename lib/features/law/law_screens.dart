@@ -15,6 +15,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../ops/company_parts.dart';
 import 'law_parts.dart';
+import 'law_rules.dart';
 
 /// ما الكيان وأين: الشكل والمكان والدولة.
 String _what(BuildContext context, J e) => listed(context, [
@@ -73,6 +74,7 @@ class _LawScreenState extends State<LawScreen> {
                 Panel.rows([
                   for (final x in near) LawDateRow(x, onBack: reload),
                 ]),
+              const LawChangesDoor(),
               if (!d.b('reads'))
                 Said(l.lawDatesOnly, small: true)
               else ...[
@@ -331,6 +333,11 @@ class _LawEntityScreenState extends State<LawEntityScreen> with ActsOnce {
         },
       ),
       for (final w in d.l('waiting')) ..._proposal(context, w),
+      LawRulesDoor(
+        widget.id,
+        on: d.b('past') ? d.str('day') : '',
+        key: ValueKey(d.str('day')),
+      ),
       if (now) ...[
         SectionHead(l.lawNear, count: d.l('near').length),
         if (d.l('near').isEmpty)

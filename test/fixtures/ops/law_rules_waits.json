@@ -1,0 +1,43 @@
+{
+ "data": {
+  "id": "14a23cbc-be51-40ee-8e9d-65d25fdf8f35",
+  "name": "شركة الواحة للتجارة ذ.م.م",
+  "day": "2027-03-11",
+  "country": "KW",
+  "unknown": null,
+  "covers": "تغطّي أمثلةً.",
+  "lacks": "كلَّ ما سواها",
+  "verdicts": [
+   {
+    "rule": "KW-2",
+    "version_id": "9ade2547-a3f8-4f3a-9366-58f2c1a6d104",
+    "version": 1,
+    "title": "قاعدةٌ تجريبية",
+    "statement": "جملةٌ تجريبيةٌ تُقرأ.",
+    "answer": "unknown",
+    "answer_label": "لا نعرف",
+    "says": [],
+    "missing": [
+     {
+      "label": "عدد الموظفين",
+      "text": "ليس مكتوباً في الملف"
+     }
+    ],
+    "unverified": false,
+    "from": "2027-01-01",
+    "until": null,
+    "review": "نصُّ «نصٌّ تجريبيّ» تغيّر في 2027-03-11.",
+    "sources": [
+     {
+      "title": "نصٌّ تجريبيّ، ت/1",
+      "article": "بند 1",
+      "site": "law.example.test"
+     }
+    ]
+   }
+  ],
+  "questions": [],
+  "disclaimer": "حُسب من قاعدةٍ راجعها مؤهَّلٌ واعتمدها شخصٌ ثانٍ، وممّا هو مكتوبٌ في الملف. ليس رأياً قانونياً، ولا يقول إن الشركة أدّت ما يلزمها."
+ },
+ "request_id": "cb081948-03fc-4716-8376-684894b8fef6"
+}

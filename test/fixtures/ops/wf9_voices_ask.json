@@ -1,0 +1,28 @@
+{
+ "data": {
+  "voices": [],
+  "who": [
+   {
+    "id": "89ef6fea-a779-44ab-900a-87fb6c938cfb",
+    "name": "نورة، مراقب مخزون"
+   },
+   {
+    "id": "e1a50409-58da-418e-ae20-359277b84d8b",
+    "name": "سعد، مراقب مخزون"
+   }
+  ],
+  "projects": [
+   {
+    "id": "31e09af2-cd1b-491e-ba18-9e5fdc0df882",
+    "name": "تشغيل"
+   },
+   {
+    "id": "ab48b7dc-b96c-4e56-88e7-0b2f6ddc1e8a",
+    "name": "مشروعُ ألِف 771234"
+   }
+  ],
+  "needs_project": true,
+  "why": null
+ },
+ "request_id": "219c9885-d911-4d71-963e-21fe97e3005c"
+}

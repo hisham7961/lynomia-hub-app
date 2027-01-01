@@ -278,11 +278,16 @@ void main() {
       'ops/decisions': 'decisions',
       'ops/decisions/d1': 'decision',
     };
+    // ليس له أن يرى آراءهم: لا باب إليها في الملف.
+    void noVoices(ScriptedHttpClient t) => t.on(
+      'GET ops/workforce/voices/decisions/d1',
+      (_) => apiError('RESOURCE_NOT_FOUND', 404),
+    );
 
     testWidgets('القائمة ثم الملف: المجهول والممنوع والمحجوب يُقال كل باسمه', (
       tester,
     ) async {
-      await openOps(tester, '/ops/decisions', answers);
+      await openOps(tester, '/ops/decisions', answers, wire: noVoices);
       expect(has('قرار حان يوم مراجعته'), findsOneWidget);
       await tapOn(tester, find.text('فرع جديد'));
       expect(_at(tester), '/ops/decisions/d1');
@@ -309,7 +314,10 @@ void main() {
         tester,
         '/ops/decisions/d1',
         const {},
-        wire: (t) => t.on('GET ops/decisions/d1', (_) => okData(d)),
+        wire: (t) {
+          noVoices(t);
+          t.on('GET ops/decisions/d1', (_) => okData(d));
+        },
       );
       expect(find.text('لا تملك عرض المهام.'), findsOneWidget);
       expect(find.text('لا مهمة مرتبطة بهذا القرار.'), findsNothing);

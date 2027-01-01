@@ -1,0 +1,176 @@
+{
+ "data": {
+  "day": "2026-12-31",
+  "today": true,
+  "lists": {
+   "working": {
+    "label": "بيدهم الآن",
+    "count": 3,
+    "why": null,
+    "rows": [
+     {
+      "run_id": "0bb40f21-171e-4df6-8131-1fc23bc9c54d",
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": "381608dd-feaa-42cf-88c4-051713e4c44b",
+      "title": "ماذا سينفد قريباً؟",
+      "state": "queued",
+      "state_label": "ينتظر دوره",
+      "why": null,
+      "at": "2026-12-31T08:25:00+03:00"
+     },
+     {
+      "run_id": "0e796763-92d6-4db1-b2a3-e48554a62d7d",
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": "4369f731-f437-4514-8978-2c2362a1b3f9",
+      "title": "رفوف الفرع الشمالي",
+      "state": "queued",
+      "state_label": "ينتظر دوره",
+      "why": null,
+      "at": "2026-12-31T08:25:00+03:00"
+     },
+     {
+      "run_id": "cea8ed17-4742-43a5-8165-5136b432cf27",
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": "4b7cca5c-5cf7-43ea-b368-96daa4dd2e6f",
+      "title": "رفوف الفرع الجنوبي",
+      "state": "queued",
+      "state_label": "ينتظر دوره",
+      "why": null,
+      "at": "2026-12-31T08:25:00+03:00"
+     }
+    ]
+   },
+   "waits": {
+    "label": "تنتظر إنساناً",
+    "count": 1,
+    "why": null,
+    "rows": [
+     {
+      "run_id": "41417a90-e3c5-4456-8fe1-71f7350a408a",
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": "438ca51b-4731-4631-9838-01b0e405f50b",
+      "title": "ما الذي تعذّر؟",
+      "state": "blocked",
+      "state_label": "تعذّر ويحتاج إنساناً",
+      "why": "لا مصدر",
+      "at": "2026-12-31T08:25:00+03:00"
+     }
+    ]
+   },
+   "late": {
+    "label": "تأخرت عن موعدها",
+    "count": 1,
+    "why": null,
+    "rows": [
+     {
+      "run_id": "0e796763-92d6-4db1-b2a3-e48554a62d7d",
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": "4369f731-f437-4514-8978-2c2362a1b3f9",
+      "title": "رفوف الفرع الشمالي",
+      "state": "queued",
+      "state_label": "ينتظر دوره",
+      "why": null,
+      "at": "2026-12-31T08:25:00+03:00"
+     }
+    ]
+   },
+   "rounds": {
+    "label": "دورات تبدأ غداً",
+    "count": 1,
+    "why": null,
+    "rows": [
+     {
+      "run_id": null,
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": null,
+      "title": "مراجعة ما سينفد من المخزون",
+      "state": "round",
+      "state_label": "كل يوم",
+      "why": null,
+      "at": null
+     }
+    ]
+   },
+   "due": {
+    "label": "مهام تُستحق غداً",
+    "count": 1,
+    "why": null,
+    "rows": [
+     {
+      "run_id": "cea8ed17-4742-43a5-8165-5136b432cf27",
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": "4b7cca5c-5cf7-43ea-b368-96daa4dd2e6f",
+      "title": "رفوف الفرع الجنوبي",
+      "state": "queued",
+      "state_label": "ينتظر دوره",
+      "why": null,
+      "at": "2026-12-31T08:25:00+03:00"
+     }
+    ]
+   },
+   "accepted": {
+    "label": "قُبلت",
+    "count": 1,
+    "why": null,
+    "rows": [
+     {
+      "run_id": "70be8c05-c6e9-47ce-b2d2-3b5c97c65c59",
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": "c15c2da2-2c7e-4075-a30e-ea7d3441ac50",
+      "title": "ماذا سينفد قريباً؟",
+      "state": "accepted",
+      "state_label": "قُبلت",
+      "why": null,
+      "at": "2026-12-31T08:25:00+03:00"
+     }
+    ]
+   },
+   "returned": {
+    "label": "أُعيدت",
+    "count": 1,
+    "why": null,
+    "rows": [
+     {
+      "run_id": "033cb97f-6567-4fd8-bdde-88475d155980",
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": "381608dd-feaa-42cf-88c4-051713e4c44b",
+      "title": "ماذا سينفد قريباً؟",
+      "state": "returned",
+      "state_label": "أُعيدت",
+      "why": null,
+      "at": "2026-12-31T08:25:00+03:00"
+     }
+    ]
+   },
+   "failed": {
+    "label": "تعذّرت وما زالت",
+    "count": 1,
+    "why": null,
+    "rows": [
+     {
+      "run_id": "41417a90-e3c5-4456-8fe1-71f7350a408a",
+      "deployment_id": "a56cf0b4-1fd8-4b6e-9c45-d74640b32585",
+      "name": "سعد",
+      "task_id": "438ca51b-4731-4631-9838-01b0e405f50b",
+      "title": "ما الذي تعذّر؟",
+      "state": "blocked",
+      "state_label": "تعذّر ويحتاج إنساناً",
+      "why": "لا مصدر",
+      "at": "2026-12-31T08:25:00+03:00"
+     }
+    ]
+   }
+  },
+  "found": null
+ },
+ "request_id": "07a9c925-05e4-45cf-9e3c-a6eb20965e46"
+}

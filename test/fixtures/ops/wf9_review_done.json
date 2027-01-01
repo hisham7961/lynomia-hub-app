@@ -1,0 +1,60 @@
+{
+ "data": {
+  "task": {
+   "id": "33659724-3b21-44e6-8a63-8c40b392ef6a",
+   "title": "ماذا سينفد قريباً؟",
+   "status": "قيد التنفيذ",
+   "digital": true
+  },
+  "rounds": [
+   {
+    "sources": [
+     {
+      "n": 1,
+      "label": "ما سينفد من المخزون ومتى"
+     }
+    ],
+    "id": "1eee6133-89ab-490e-b562-9e8cdeed31ab",
+    "task_id": "33659724-3b21-44e6-8a63-8c40b392ef6a",
+    "task": "ماذا سينفد قريباً؟",
+    "round": 1,
+    "state": "review",
+    "state_label": "مسودة تنتظر قرار إنسان",
+    "why": null,
+    "by_itself": false,
+    "at": "2026-12-31T08:25:00+03:00",
+    "review": {
+     "needed": true,
+     "verdict": "ok",
+     "verdict_label": "سليمة",
+     "fault": null,
+     "note": null,
+     "by": "مراجع",
+     "can": false,
+     "waits": "راجعتها أنت، فيقبلها غيرك"
+    },
+    "fault": null,
+    "deployment": {
+     "id": "06b6fecf-e642-43f7-8f55-cbbf52cdda96",
+     "name": "سعد",
+     "role_label": "مراقب مخزون"
+    },
+    "note": null,
+    "figures_until": "2026-12-31",
+    "followup": null,
+    "draft": "كريم الشمس يكفي 3 أيام، والمقترح طلب 88 وحدة [#1].",
+    "caveat": null,
+    "hidden": false,
+    "decided_by": null,
+    "decision_note": null,
+    "cost": null,
+    "can_decide": false,
+    "can_return": true,
+    "can_restart": false
+   }
+  ],
+  "can_take": true,
+  "give_to": []
+ },
+ "request_id": "b4aa0eac-35a4-401e-90d6-490bf61d28ec"
+}

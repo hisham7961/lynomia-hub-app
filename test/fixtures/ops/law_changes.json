@@ -1,0 +1,40 @@
+{
+ "data": {
+  "waiting": 1,
+  "items": [
+   {
+    "id": "b295b81a-3b99-4658-b410-037ed13eae23",
+    "source_id": "c5174017-d959-41ce-9a4b-0f12b0385768",
+    "title": "نصٌّ تجريبيّ",
+    "country": "KW",
+    "site": "law.example.test",
+    "kind": "text",
+    "kind_label": "تغيّر نصُّها",
+    "seen_at": "2027-03-11T10:00:00+03:00",
+    "since": "2027-03-10T09:00:00+03:00",
+    "added": [],
+    "added_count": 0,
+    "removed": [
+     {
+      "line": 2,
+      "text": "بند 2: سطرٌ تجريبيٌّ ثانٍ لا يعني شيئاً"
+     },
+     {
+      "line": 3,
+      "text": "2027/01/01"
+     }
+    ],
+    "removed_count": 2,
+    "rules": [
+     {
+      "version_id": "9ade2547-a3f8-4f3a-9366-58f2c1a6d104",
+      "rule": "KW-2",
+      "title": "قاعدةٌ تجريبية",
+      "waits": true
+     }
+    ]
+   }
+  ]
+ },
+ "request_id": "5692afdb-90db-4ae4-9cbe-3f35c6717946"
+}

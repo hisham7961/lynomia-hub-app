@@ -1,0 +1,119 @@
+{
+ "data": {
+  "id": "beff8662-6d21-45fa-97af-af6d37a871e3",
+  "name": "شركة الواحة للتجارة ذ.م.م",
+  "day": "2027-03-10",
+  "country": "KW",
+  "unknown": null,
+  "covers": "تغطّي أمثلةً.",
+  "lacks": "كلَّ ما سواها",
+  "verdicts": [
+   {
+    "rule": "KW-2",
+    "version_id": "d74d48ed-c31b-4177-8f73-041234db9952",
+    "version": 1,
+    "title": "قاعدةٌ تجريبية",
+    "statement": "جملةٌ تجريبيةٌ تُقرأ.",
+    "answer": "yes",
+    "answer_label": "تنطبق",
+    "says": [
+     {
+      "label": "ما الذي يلزم",
+      "text": "فعلٌ تجريبيّ"
+     }
+    ],
+    "missing": [],
+    "unverified": true,
+    "from": "2027-01-01",
+    "until": null,
+    "review": null,
+    "sources": [
+     {
+      "title": "نصٌّ تجريبيّ، ت/1",
+      "article": "بند 1",
+      "site": "law.example.test"
+     }
+    ]
+   },
+   {
+    "rule": "KW-3",
+    "version_id": "ca4f1e68-ed94-4df1-9e38-238e43b9bcbf",
+    "version": 1,
+    "title": "قاعدةٌ تجريبية",
+    "statement": "جملةٌ تجريبيةٌ تُقرأ.",
+    "answer": "no",
+    "answer_label": "لا تنطبق",
+    "says": [],
+    "missing": [],
+    "unverified": true,
+    "from": "2027-01-01",
+    "until": null,
+    "review": null,
+    "sources": [
+     {
+      "title": "نصٌّ تجريبيّ، ت/1",
+      "article": "بند 1",
+      "site": "law.example.test"
+     }
+    ]
+   },
+   {
+    "rule": "KW-4",
+    "version_id": "d386d537-17ae-49c5-b21f-5d16aa8f4447",
+    "version": 1,
+    "title": "قاعدةٌ تجريبية",
+    "statement": "جملةٌ تجريبيةٌ تُقرأ.",
+    "answer": "unknown",
+    "answer_label": "لا نعرف",
+    "says": [],
+    "missing": [
+     {
+      "label": "رأس المال المصدَر",
+      "text": "في الملف أكثرُ من قيمةٍ له، والقاعدةُ تسأل عن واحدة"
+     }
+    ],
+    "unverified": false,
+    "from": "2027-01-01",
+    "until": null,
+    "review": null,
+    "sources": [
+     {
+      "title": "نصٌّ تجريبيّ، ت/1",
+      "article": "بند 1",
+      "site": "law.example.test"
+     }
+    ]
+   },
+   {
+    "rule": "KW-5",
+    "version_id": "e263a485-cfee-4712-9edc-672338dd3fe3",
+    "version": 1,
+    "title": "قاعدةٌ تجريبية",
+    "statement": "جملةٌ تجريبيةٌ تُقرأ.",
+    "answer": "yes",
+    "answer_label": "تنطبق",
+    "says": [
+     {
+      "label": "ما الذي يلزم",
+      "text": "فعلٌ تجريبيّ"
+     }
+    ],
+    "missing": [],
+    "unverified": true,
+    "from": "2027-01-01",
+    "until": null,
+    "review": null,
+    "sources": [
+     {
+      "title": "نصٌّ تجريبيّ، ت/1",
+      "article": "بند 1",
+      "site": "law.example.test"
+     }
+    ]
+   }
+  ],
+  "questions": [],
+  "disclaimer": "حُسب من قاعدةٍ راجعها مؤهَّلٌ واعتمدها شخصٌ ثانٍ، وممّا هو مكتوبٌ في الملف. ليس رأياً قانونياً، ولا يقول إن الشركة أدّت ما يلزمها."
+ },
+ "request_id": "01a3efbf-bd62-4d36-a2b1-216dcd5ce540"
+}

@@ -1,6 +1,6 @@
 # مصفوفة تغطية القدرات (§124)
 
-المصدر: `contracts/mobile-capabilities.json` (٢٧٧ نداءً على ٢٥١ مساراً · خلفية v2.652.0). الحالة:
+المصدر: `contracts/mobile-capabilities.json` (٢٩٣ نداءً على ٢٦٥ مساراً · خلفية v2.659.0). الحالة:
 `IMPLEMENTED` مبنية ومختبرة · `NOT_APPLICABLE` ليست شاشة جوال بطبيعتها ·
 `BLOCKED_EXTERNAL_CONFIG` تنتظر اعتماداً خارجياً فقط · `BACKEND_GAP` فجوة عقد.
 
@@ -53,12 +53,20 @@
 | ماذا سينفد ومتى (٤) | `ops/stock[/item·/followup·/followup/reject]` | `OpsRepository.stock*` | المجالات ← ماذا سينفد ومتى، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
 | عملاؤنا ومن نخسره (٤) | `ops/customers[/list·/followup·/followup/reject]` | `OpsRepository.customers*` | المجالات ← عملاؤنا ومن نخسره، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
 | الموظفون الرقميون (١٣) | `ops/workforce…` ومعها `terms`، `tasks`، `take`، `again`، `followup[/reject]` | `OpsRepository.workforce*` | المجالات ← الموظفون الرقميون، والإشعار، وسجل المهمة وقائمتها | ONLINE + تصعيد | `workforce_app_test`, `workforce_actions_test` | IMPLEMENTED (كتابة الشروط من الويب) |
+| يوم الموظفين الرقميين | `ops/workforce/day` | `OpsRepository.workforceDay` | `/ops/workforce/day` من الموظفين الرقميين | ONLINE | `workforce_v190_test` | IMPLEMENTED |
+| مهاراتهم والمعرفة | `ops/workforce/learning` | `OpsRepository.workforceLearning` | `/ops/workforce/learning` | ONLINE | `workforce_v190_test` | IMPLEMENTED (قراءة؛ الإيقاف والاعتماد من الويب) |
+| خطط العمل (٣) | `ops/workforce/plans`, `plans/{id}`, `plans/{id}/{do}` | `OpsRepository.workforcePlan*` | `/ops/workforce/plans/:plan`، والطلب من الموظفين الرقميين | ONLINE | `workforce_v190_test` | IMPLEMENTED |
+| المراجعة المستقلة | `ops/workforce/runs/{id}/review` | `OpsRepository.reviewWorkforceRun` | صفحة المهمة `/ops/workforce/tasks/:task` | ONLINE | `workforce_v190_test` | IMPLEMENTED |
+| آراؤهم وأوراقهم (٣) | `ops/workforce/voices/{module}/{id}`, `voices/{id}/adopt` | `OpsRepository.*WorkforceVoices` | `/ops/workforce/voices/:module/:id` من القرار ومن سجل الاجتماع | ONLINE | `workforce_v190_test` | IMPLEMENTED |
+| سحب التفويض | `ops/workforce/{id}/mandate/withdraw` | `OpsRepository.withdrawWorkforceMandate` | صفحة الموظف الرقمي `/ops/workforce/:id` | ONLINE | `workforce_v190_test` | IMPLEMENTED (كتابته من الويب) |
 | الخطط (٦) | `ops/plans[/{id}·/{id}/reviews·/{id}/reviews/{rid}·/{id}/versions/{number}·/{id}/difference]` | `OpsRepository.plan*` | المجالات ← الخطة الاستراتيجية، والإشعار | ONLINE | `plans_app_test`, `plan_versions_test` | IMPLEMENTED (قراءة ومراجعة؛ الكتابة والاعتماد من الويب) |
 | الامتثال والالتزامات (٨) | `ops/compliance[/{module}/{id}·/{module}/{id}/evidence[/link·/{evidence}/withdraw]·/risks]`, `ops/{what}/followup[/reject]` | `OpsRepository.compliance/duty/attachEvidence/dutiesFollowUp` | المجالات ← الامتثال والالتزامات، والإشعار، وأعلى سجل الالتزام والتزام العقد والخطر والسياسة | ONLINE (الدليل بمفتاح ثابت) | `duties_app_test`, `duties_gaps_test` | IMPLEMENTED |
 | خطط الاستمرارية (٣) | `ops/continuity[/{id}·/{id}/exercises]` | `OpsRepository.continuity*` | المجالات ← خطط الاستمرارية، والإشعار | ONLINE | `duties_app_test` | IMPLEMENTED (قراءة وتسجيل تمرين ومتابعة؛ الكتابة والاعتماد من الويب) |
 | إلى أين نتجه (٣) | `ops/outlook[/followup·/followup/reject]` | `OpsRepository.outlook*` | المجالات ← إلى أين نتجه، والإشعار، واسأل Hub | ONLINE (التجربة تُقرأ ولا تُكتب) | `outlook_app_test` | IMPLEMENTED (حد النقد والميزانية وحفظ التجربة من الويب) |
 | مركز التقارير (٣) | `ops/reports[/run/{key}·/saved]` | `OpsRepository.report*` | المجالات ← التقارير، والإشعار | ONLINE | `reports_center_test` | IMPLEMENTED (الحفظ والجدولة والتصدير من الويب) |
 | الملف القانوني (١٨) | `ops/law`, `ops/law/entities…`, `ops/law/companies/{id}`, `ops/law/{of}/{id}/fact·log`, `ops/law/cases/{id}[/cost]`, `ops/law/acts/{id}`, `ops/law/letters/{id}`, `ops/law/papers/{of}/{id}` | `LawRepository` | المجالات ← الملف القانوني، وأعلى سجل الشركة والقضية والمحضر والمراسلة والوثيقة، وتبويب المرفقات، والإشعار | ONLINE (لا يُحفظ) + تصعيد | `law_app_test`, `v2652_sweep_test` | IMPLEMENTED |
+| القواعد المعتمدة على الكيان | `ops/law/entities/{id}/rules` | `LawRepository.rules` | `/ops/law/entities/:id/rules` من ملف الكيان | ONLINE | `law_rules_test` | IMPLEMENTED (قراءة؛ الأسئلة من الويب) |
+| تغيّر النصوص الرسمية | `ops/law/changes` | `LawRepository.changes` | `/ops/law/changes` من الملف القانوني | ONLINE | `law_rules_test` | IMPLEMENTED (قراءة؛ بلا تنبيه ولا رقم نسخة في العقد) |
 | المصادر ومطابقتها (٢) | `ops/sources[/months]` | `OpsRepository.sources/sourceMonths` | المجالات ← المصادر ومطابقتها، والإشعار | ONLINE | `v2652_sweep_test` | IMPLEMENTED |
 | تدقيق الدفاتر (٣) | `ops/books/audit[/{id}·/{id}/decision]` | `OpsRepository.booksAudit/booksFinding/decideFinding` | المجالات ← تدقيق الدفاتر، والإشعار | ONLINE | `law_app_test`, `v2652_sweep_test` | IMPLEMENTED |
 | تصنيف الحسابات (٢) | `ops/books/kinds` | `OpsRepository.booksKinds/giveBooksKind` | المجالات ← تصنيف الحسابات | ONLINE | `v2652_sweep_test` | IMPLEMENTED |
@@ -87,13 +95,9 @@
 | مراجعة المصادر | `source_review` | `ops/source-review…` |
 | الموجز | — | `ops/brief` |
 
-**جديد في v2.659.0 ولا شاشة له هنا بعد:** تغيّر النصوص الرسمية وقواعد الكيان
-(`ops/law/changes`, `ops/law/entities/{id}/rules`)، ومن الموظفين الرقميين: يومهم وتعلمهم
-والطلب المقسوم وخططه والمراجعة المستقلة وآراؤهم وسحب التفويض (`ops/workforce/…`).
-
 ## الحصيلة
 
-- الخلفية v2.652.0: **277 نداءً على 251 مساراً**. اختبار
+- الخلفية v2.659.0: **293 نداءً على 265 مساراً**. اختبار
   `test/contract/` يقابل كل نداء حرفي في `lib/` بمساره في العقد، وكل نداء في
   العقد إما مستعمل وإما في قائمة المتروك عمداً بسببه.
 - **بلا واجهة عمداً:** إدارة الدفع للمالك، الحضور الآني و«يكتب الآن» —

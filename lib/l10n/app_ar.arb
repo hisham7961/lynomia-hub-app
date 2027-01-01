@@ -3292,5 +3292,6 @@
   "decAgreedOn": "اعتُمدت {day}",
   "@decAgreedOn": {"placeholders": {"day": {"type": "String"}}},
   "decProofOf": "عن «{name}»",
-  "@decProofOf": {"placeholders": {"name": {"type": "String"}}}
+  "@decProofOf": {"placeholders": {"name": {"type": "String"}}},
+  "figuresTaskKept": "المهمة محفوظة"
 }

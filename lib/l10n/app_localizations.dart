@@ -11989,6 +11989,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'عن «{name}»'**
   String decProofOf(String name);
+
+  /// No description provided for @figuresTaskKept.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهمة محفوظة'**
+  String get figuresTaskKept;
 }
 
 class _AppLocalizationsDelegate

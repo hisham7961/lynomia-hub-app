@@ -7230,4 +7230,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String decProofOf(String name) {
     return 'عن «$name»';
   }
+
+  @override
+  String get figuresTaskKept => 'المهمة محفوظة';
 }

@@ -166,6 +166,24 @@ void main() {
     expect(find.text('راجعها واعتمدها'), findsNothing);
   });
 
+  testWidgets('رد محفوظ بلا created: لا يُقال «موجودة» ولا «أُنشئت»', (
+    tester,
+  ) async {
+    await openAt(
+      tester,
+      '/ops/sales?company=c1&period=month',
+      wire: (t) => t
+        ..onData('GET ops/sales', _screen())
+        ..onData('POST ops/sales/followup', {'id': 't1'}),
+    );
+    await _tap(tester, find.text('راجعها واعتمدها'));
+    await tester.tap(find.text('أنشئ المهمة'));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text('المهمة محفوظة'), findsOneWidget);
+  });
+
   testWidgets('الرفض بسبب', (tester) async {
     Map<String, dynamic>? sent;
     await openAt(

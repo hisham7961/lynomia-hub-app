@@ -2591,5 +2591,6 @@
   "decSeen": "Seen {day}",
   "decOpenRecord": "Open the record",
   "decAgreedOn": "Approved {day}",
-  "decProofOf": "About “{name}”"
+  "decProofOf": "About “{name}”",
+  "figuresTaskKept": "The task is saved"
 }

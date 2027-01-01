@@ -802,7 +802,10 @@ class _FollowUpState extends State<FollowUp> with ActsOnce {
     if (ok && mounted) {
       lynToast(
         context,
-        r!.b('created')
+        // رد محفوظ بلا `created` لا يقول أجديدة هي: تُقال المهمة وحدها.
+        !r!.has('created')
+            ? l.figuresTaskKept
+            : r!.b('created')
             ? l.salesTaskCreated
             : about.exists ?? l.figuresTaskExists,
       );

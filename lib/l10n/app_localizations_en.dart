@@ -7206,4 +7206,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String decProofOf(String name) {
     return 'About “$name”';
   }
+
+  @override
+  String get figuresTaskKept => 'The task is saved';
 }

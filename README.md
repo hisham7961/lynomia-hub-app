@@ -1,4 +1,4 @@
-# Lynomia Hub — v1.8.3
+# Lynomia Hub — v1.8.4
 
 تطبيقُ الجوال الأصيل (iOS + Android) لمنصّة **Lynomia Business Hub** — عربيٌّ أولاً،
 RTL أولاً، مبنيٌّ بـFlutter فوق سطح `/api/mobile/v1` حصراً. الخادمُ مصدرُ الحقيقة

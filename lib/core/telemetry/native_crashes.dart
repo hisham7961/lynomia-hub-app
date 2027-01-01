@@ -191,7 +191,7 @@ class NativeCrashReporter {
       'reason': reason,
       for (final k in ['at', 'at_from', 'at_to'])
         k: ?_time(c, k)?.toIso8601String(),
-      'release': ?cut(c.s('release'), 40),
+      'release': ?cut(c.s('release'), 20),
       'os': ?cut(
         c.s('os') ??
             (info?.osVersion == null
@@ -199,7 +199,7 @@ class NativeCrashReporter {
                 : '${info!.platform} ${info.osVersion}'),
         40,
       ),
-      'device_model': ?cut(c.s('device_model') ?? info?.deviceModel, 80),
+      'device_model': ?cut(c.s('device_model') ?? info?.deviceModel, 40),
       'signal': ?signalName(c.m['signal'], ios: ios),
       for (final k in [
         'exception_type',
@@ -243,7 +243,7 @@ Map<String, String?> _frame(
 ) => {
   // اسم المكتبة وحده: المسار قد يحمل ما في الجهاز.
   'module': switch (module?.split(RegExp('[/!]')).last) {
-    final m? when m.isNotEmpty => m.length > 120 ? m.substring(0, 120) : m,
+    final m? when m.isNotEmpty => m.length > 80 ? m.substring(0, 80) : m,
     _ => null,
   },
   'build_id': build == null || !RegExp(r'^[0-9a-fA-F-]{8,64}$').hasMatch(build)
@@ -254,8 +254,8 @@ Map<String, String?> _frame(
       : '0x${offset.toUnsigned(64).toRadixString(16)}',
   'symbol': symbol == null || symbol.isEmpty
       ? null
-      : symbol.length > 200
-      ? symbol.substring(0, 200)
+      : symbol.length > 160
+      ? symbol.substring(0, 160)
       : symbol,
 };
 

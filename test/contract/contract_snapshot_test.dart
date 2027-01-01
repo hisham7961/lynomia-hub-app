@@ -96,7 +96,7 @@ void main() {
   });
 
   test('الملفات والماسح والتتبع والدفع', () {
-    expect(endpointsOf('files'), hasLength(8));
+    expect(endpointsOf('files'), hasLength(9));
     expect(
       endpointsOf('scanner'),
       contains('GET /api/mobile/v1/identity/resolve/{q}'),
@@ -189,18 +189,6 @@ void main() {
       r"\b(?:read|getData|getPage|sendData|sendOnce|write|send|ApiRequest)\(\s*"
       r"(?:'(GET|POST|PUT|PATCH|DELETE)',\s*)?'([^'?]*/[^'?]*)'",
     );
-    // روجع عقده على الخادم ولم يُنشر: بابه خلف قدرة يعلنها الخادم في
-    // `ops/overview.access`. تُحذف من هنا حين تُحدَّث اللقطة.
-    const ahead = {
-      'GET ops/companies',
-      'GET ops/decisions',
-      'GET ops/decisions/*',
-    };
-    expect(
-      known.intersection(ahead),
-      isEmpty,
-      reason: 'نُشر العقد: احذفها من ahead',
-    );
     var seen = 0;
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
@@ -213,7 +201,7 @@ void main() {
         );
         if (path.contains(r'${')) continue; // تعبير متداخل: له اختباره
         seen++;
-        expect({...known, ...ahead}, contains(key), reason: f.path);
+        expect(known, contains(key), reason: f.path);
       }
     }
     expect(seen, greaterThan(90), reason: 'النمط يجب أن يلتقط النداءات فعلاً');
@@ -264,6 +252,19 @@ void main() {
       'GET ops/strategy/value',
       'GET ops/strategy/value/*',
       'POST ops/strategy/value/*/attest',
+      // جديدها في v2.659.0، ولا شاشة لها هنا بعد.
+      'GET ops/law/changes',
+      'GET ops/law/entities/*/rules',
+      'GET ops/workforce/day',
+      'GET ops/workforce/learning',
+      'POST ops/workforce/plans',
+      'GET ops/workforce/plans/*',
+      'POST ops/workforce/plans/*/*',
+      'POST ops/workforce/runs/*/review',
+      'GET ops/workforce/voices/*/*',
+      'POST ops/workforce/voices/*/*',
+      'POST ops/workforce/voices/*/adopt',
+      'POST ops/workforce/*/mandate/withdraw',
     };
     final source = [
       for (final f in Directory('lib').listSync(recursive: true))

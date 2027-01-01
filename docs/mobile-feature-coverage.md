@@ -47,8 +47,8 @@
 | مراكز التشغيل (١٢) | `ops/…` | `OpsRepository` | المجالات ← مراكز التشغيل | ONLINE + تصعيد | `work_screens_test` (المسارات والأمن)، `live_and_ops_test` (النشاط والفريق والمؤشرات)، والباقي معاينة | IMPLEMENTED |
 | مبيعات الشركة (٤) | `ops/sales[/evidence·/followup·/followup/reject]` | `OpsRepository.sales*` | المجالات ← مبيعات الشركة، والإشعار، واسأل Hub | ONLINE | `sales_app_test` | IMPLEMENTED |
 | مبيعات الشركة، كل يوم | `ops/sales` ‏(`days` و`days_gap`) | `OpsRepository.sales` | داخل مبيعات الشركة، حين يرسلها الخادم | ONLINE | `v180_screens_test` |
-| مقارنة الشركات | `ops/companies` | `OpsRepository.companies` | المجالات ← مقارنة الشركات (`access.companies`) | ONLINE (بُني قبل نشر عقده) | `v180_screens_test` |
-| ملفات القرار (٢، قراءة) | `ops/decisions[/{id}]` | `OpsRepository.decision*` | المجالات ← ملفات القرار (`access.decisions`)، والكتابة على الويب | ONLINE (بُني قبل نشر عقده) | `v180_screens_test` |
+| مقارنة الشركات | `ops/companies` | `OpsRepository.companies` | المجالات ← مقارنة الشركات (`access.companies`) | ONLINE | `v180_screens_test` |
+| ملفات القرار (٢، قراءة) | `ops/decisions[/{id}]` | `OpsRepository.decision*` | المجالات ← ملفات القرار (`access.decisions`)، والكتابة على الويب | ONLINE | `v180_screens_test` |
 | دفاتر الشركة (٥) | `ops/books[/statement/{kind}·/aging·/lines·/receipts]` | `OpsRepository.books*` | المجالات ← دفاتر الشركة، والإشعار، واسأل Hub | ONLINE | `company_app_test`, `statement_charts_test` | IMPLEMENTED (الرسوم تحت القوائم من `ops/reports/run/{kind}`) |
 | ماذا سينفد ومتى (٤) | `ops/stock[/item·/followup·/followup/reject]` | `OpsRepository.stock*` | المجالات ← ماذا سينفد ومتى، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
 | عملاؤنا ومن نخسره (٤) | `ops/customers[/list·/followup·/followup/reject]` | `OpsRepository.customers*` | المجالات ← عملاؤنا ومن نخسره، والإشعار، واسأل Hub | ONLINE | `company_app_test` | IMPLEMENTED |
@@ -86,6 +86,10 @@
 | مبيعات المتاجر | `store_sales` | `ops/store-sales` |
 | مراجعة المصادر | `source_review` | `ops/source-review…` |
 | الموجز | — | `ops/brief` |
+
+**جديد في v2.659.0 ولا شاشة له هنا بعد:** تغيّر النصوص الرسمية وقواعد الكيان
+(`ops/law/changes`, `ops/law/entities/{id}/rules`)، ومن الموظفين الرقميين: يومهم وتعلمهم
+والطلب المقسوم وخططه والمراجعة المستقلة وآراؤهم وسحب التفويض (`ops/workforce/…`).
 
 ## الحصيلة
 

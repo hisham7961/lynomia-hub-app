@@ -2,8 +2,11 @@
 /// تفويضهم. ردود خادم فعلية من v2.659.0، والمشتق منها يُقال في موضعه.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 
 import '../fakes/fakes.dart';
 import '../fakes/ops_open.dart';
@@ -631,5 +634,171 @@ void main() {
       expect(find.text('آراء الموظفين الرقميين'), findsNothing);
       expect(tester.takeException(), isNull);
     });
+  });
+
+  // رد ضاع بعد أن أُرسل: لا يُعرف أنُفذ أم لا.
+  group('رد ضائع', () {
+    final ask = 'POST $_home/voices/decisions/x1';
+
+    Future<void> fill(WidgetTester tester, int who) async {
+      await tapOn(tester, find.text('اسأل عن رأيهم'));
+      await tapOn(tester, find.byType(CheckboxListTile).at(who));
+      await tester.enterText(find.byType(TextField).last, '2');
+      await tester.pumpAndSettle();
+      await tapOn(tester, find.widgetWithText(FilledButton, 'اسألهم'));
+    }
+
+    Future<void> close(WidgetTester tester) async {
+      await tester.tapAt(const Offset(200, 5));
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+    }
+
+    testWidgets(
+      'السؤال: تُقرأ الصفحة، والثاني بالمفتاح نفسه ولو تغير من يُسأل',
+      (tester) async {
+        var lost = true;
+        final h = await _voices(
+          tester,
+          'decisions',
+          {...fxData('wf9_voices_ask'), 'needs_project': false},
+          wire: (t) => t.on(ask, (r) {
+            if (lost) throw http.ClientException('ضاع الرد', r.url);
+            return apiError('IDEMPOTENCY_KEY_REUSED', 422);
+          }),
+        );
+        await fill(tester, 0);
+        final sent = h.transport.sent(ask).length;
+        final key = h.transport.sent(ask).first.headers['Idempotency-Key'];
+        expect(key, isNotNull);
+        final read = _seen(h, 'GET $_home/voices/decisions/x1');
+        await close(tester);
+        expect(_seen(h, 'GET $_home/voices/decisions/x1'), read + 1);
+        lost = false;
+
+        await tapOn(tester, find.text('اسأل عن رأيهم'));
+        await tapOn(tester, find.byType(CheckboxListTile).at(1));
+        await tester.enterText(find.byType(TextField).last, '2');
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'اسألهم'));
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        // الأول كان قد وصل: يُقال، ولا «أُرسل».
+        expect(has('سؤالك السابق كان قد وصل'), findsOneWidget);
+        expect(find.text('أُرسل السؤال'), findsNothing);
+        await tester.pumpAndSettle(const Duration(seconds: 5));
+        final all = h.transport.sent(ask);
+        expect(all.length, greaterThan(sent));
+        expect(all.last.jsonBody, isNot(all.first.jsonBody));
+        expect({for (final r in all) r.headers['Idempotency-Key']}, {key});
+
+        // عُرف المصير: سؤال بعده فعل جديد.
+        await fill(tester, 1);
+        expect(
+          h.transport.sent(ask).last.headers['Idempotency-Key'],
+          isNot(key),
+        );
+      },
+    );
+
+    testWidgets('أُغلقت الورقة قبل الرد: لا سؤال حتى يعود وتُقرأ الصفحة', (
+      tester,
+    ) async {
+      final reply = Completer<List<int>>();
+      final h = await _voices(tester, 'decisions', {
+        ...fxData('wf9_voices_ask'),
+        'needs_project': false,
+      }, wire: (t) => t.onStream(ask, () => Stream.fromFuture(reply.future)));
+      await tapOn(tester, find.text('اسأل عن رأيهم'));
+      await tapOn(tester, find.byType(CheckboxListTile).first);
+      await tester.enterText(find.byType(TextField).last, '2');
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'اسألهم'));
+      await tester.pump();
+      await tester.tapAt(const Offset(200, 5));
+      await tester.pumpAndSettle();
+      final button = find.ancestor(
+        of: find.text('اسأل عن رأيهم'),
+        matching: find.byWidgetPredicate((w) => w is FilledButton),
+      );
+      expect(tester.widget<FilledButton>(button).onPressed, isNull);
+      final read = _seen(h, 'GET $_home/voices/decisions/x1');
+      reply.complete(fx('wf9_voices_ask').bodyBytes);
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      expect(_seen(h, 'GET $_home/voices/decisions/x1'), read + 1);
+      expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
+    });
+
+    testWidgets('طلب الخطة: تُقرأ القائمة قبل طلب آخر', (tester) async {
+      final h = await openOps(
+        tester,
+        '/ops/workforce',
+        {_home: 'wf9_plan_home'},
+        wire: (t) => t.on(
+          'POST $_home/plans',
+          (r) => throw http.ClientException('ضاع الرد', r.url),
+        ),
+      );
+      await tapOn(tester, find.text('اطلب عملاً يُقسم عليهم'));
+      await tester.enterText(find.byType(TextField).last, 'الرفوف تكاد تفرغ');
+      await tester.pumpAndSettle();
+      await tapOn(tester, find.widgetWithText(FilledButton, 'اعرض خطته'));
+      final read = _seen(h, 'GET $_home');
+      await close(tester);
+      expect(_seen(h, 'GET $_home'), read + 1);
+    });
+  });
+
+  group('سُحبت الصلاحية والشاشة مفتوحة', () {
+    for (final (path, fixture, text) in [
+      ('day', 'wf9_day', 'بيدهم الآن'),
+      ('learning', 'wf9_learning', 'سياسة المخزون'),
+    ]) {
+      testWidgets('$path: التحديث المرفوض يمحو المعروض', (tester) async {
+        var ok = true;
+        await openOps(
+          tester,
+          '/ops/workforce/$path',
+          const {},
+          wire: (t) => t.on(
+            'GET $_home/$path',
+            (_) => ok ? fx(fixture) : fx('wf9_mandate_403', 403),
+          ),
+        );
+        expect(find.text(text), findsOneWidget);
+        ok = false;
+        await pullToRefresh(tester);
+        expect(find.text(text), findsNothing);
+      });
+    }
+  });
+
+  testWidgets('باب الآراء: انقطاع ليس رفضاً، ويُسأل مع كل تحديث', (
+    tester,
+  ) async {
+    http.Response Function()? answer;
+    await openOps(
+      tester,
+      '/ops/decisions/d1',
+      {'ops/decisions/d1': 'decision'},
+      wire: (t) => t.on(
+        'GET $_home/voices/decisions/d1',
+        (r) => switch (answer) {
+          null => throw http.ClientException('انقطع', r.url),
+          final say => say(),
+        },
+      ),
+    );
+    final door = find.text('آراء الموظفين الرقميين');
+    expect(door, findsNothing);
+    answer = () => fx('wf9_voices_decision');
+    await pullToRefresh(tester);
+    expect(door, findsOneWidget);
+    answer = null;
+    await pullToRefresh(tester);
+    expect(door, findsOneWidget);
+    answer = () => fx('wf9_mandate_403', 403);
+    await pullToRefresh(tester);
+    expect(door, findsNothing);
   });
 }

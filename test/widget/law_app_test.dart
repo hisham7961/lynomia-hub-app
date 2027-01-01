@@ -13,7 +13,8 @@ import 'package:lynomia_hub_app/core/api/api_envelope.dart';
 import 'package:lynomia_hub_app/design/widgets.dart' show Panel;
 
 import '../fakes/fakes.dart';
-import '../fakes/ops_open.dart' show fx, goBack, has, squeeze, tapOn;
+import '../fakes/ops_open.dart'
+    show fx, goBack, has, pullToRefresh, squeeze, tapOn;
 import '../fakes/screen_sweep.dart';
 import 'screens_test.dart' show openAt;
 
@@ -114,6 +115,25 @@ void main() {
       );
       await tapOn(tester, find.text('القواعد المعتمدة'));
       expect(find.text('تنطبق'), findsWidgets);
+    });
+
+    testWidgets('انقطع سؤاله: يُسأل مع التحديث فيظهر', (tester) async {
+      var down = true;
+      await _open(
+        tester,
+        '/ops/law',
+        wire: (t) => t.on(
+          'GET ops/law/changes',
+          (r) => down
+              ? throw http.ClientException('انقطع', r.url)
+              : fx('law_changes'),
+        ),
+      );
+      final door = find.text('ما تغيّر في النصوص الرسمية');
+      expect(door, findsNothing);
+      down = false;
+      await pullToRefresh(tester);
+      expect(door, findsOneWidget);
     });
 
     testWidgets('يرفض: لا باب ولا خطأ', (tester) async {

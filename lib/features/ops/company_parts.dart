@@ -4,6 +4,7 @@
 library;
 
 import 'package:decimal/decimal.dart';
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -1149,6 +1150,48 @@ class Said extends StatelessWidget {
         );
 }
 
+/// باب في شاشة لا يقول ردها أهو له: يُسأل الخادم عنه، ويظهر حين يجيب. ويُسأل
+/// من جديد كلما قُرئت الشاشة. والمنع وحده «لا»، أما الانقطاع فيبقى ما كان.
+mixin QuietDoor<W extends StatefulWidget> on State<W> {
+  J? answer;
+  late Object _of = of;
+  int _gen = 0;
+
+  /// المقروء الذي يقف الباب فيه.
+  Object get of;
+
+  Future<J> ask();
+
+  @override
+  void initState() {
+    super.initState();
+    _of = of;
+    load();
+  }
+
+  @override
+  void didUpdateWidget(W oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (identical(_of, of)) return;
+    _of = of;
+    load();
+  }
+
+  Future<void> load() async {
+    final gen = ++_gen;
+    try {
+      final d = await ask();
+      if (mounted && gen == _gen) setState(() => answer = d);
+    } on ApiException catch (e) {
+      if (mounted && gen == _gen && isWithdrawn(e)) {
+        setState(() => answer = null);
+      }
+    } on NetworkException {
+      // لا جواب: يُسأل مع القراءة التالية.
+    }
+  }
+}
+
 /// اختيارات الشاشة: ما طُلب، وما بُني عليه المعروض. فاختيار رُدّ أو انقطع لا
 /// يصف ما على الشاشة، ولا يعلق بما يُختار بعده.
 class Picks {
@@ -1165,7 +1208,31 @@ class Picks {
     _failed = false;
   }
 
+  Future<J> Function(Map<String, String> q)? _op;
+
+  /// رُفض ما طُلب: أيبقى المعروض؟ المعروض نفسه إن رُفض لا يبقى. وإن رُفض غيره
+  /// سُئل الخادم عن المعروض الآن، وعاد هو المطلوب في القراءة التالية.
+  Future<bool> stands() async {
+    Map<String, String> said(Map<String, String> q) => {
+      for (final e in q.entries)
+        if (e.value.isNotEmpty) e.key: e.value,
+    };
+    final gen = _gen;
+    if (mapEquals(said(_asked), said(shown))) return false;
+    try {
+      await _op!(shown);
+    } on Object catch (e) {
+      if (isWithdrawn(e)) return false;
+    }
+    if (gen == _gen) {
+      _asked = shown;
+      _failed = false;
+    }
+    return true;
+  }
+
   Future<J> load(Future<J> Function(Map<String, String> q) op) async {
+    _op = op;
     final q = _asked, gen = ++_gen;
     _failed = false;
     try {

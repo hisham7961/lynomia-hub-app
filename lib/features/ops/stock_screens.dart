@@ -108,7 +108,7 @@ class _StockScreenState extends State<StockScreen> with PagedItems {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.stockTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: picks.stands,
         key: _view,
         load: loadFirst,
         builder: (context, d, reload) {

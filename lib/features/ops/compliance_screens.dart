@@ -151,7 +151,7 @@ class _ComplianceScreenState extends State<ComplianceScreen> with PagedItems {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.dutiesTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: picks.stands,
         key: _view,
         load: loadFirst,
         onShown: (_) {

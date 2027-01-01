@@ -2742,5 +2742,6 @@
   "lawRuleUntil": "Until {day}",
   "lawRuleSources": "Sources",
   "lawRuleQuestions": "What the file does not say",
-  "lawRuleQuestionsWeb": "Answered in Hub on the web, where they are counted."
+  "lawRuleQuestionsWeb": "Answered in Hub on the web, where they are counted.",
+  "wfVoicesEarlier": "Your earlier question had arrived, so this one was not sent."
 }

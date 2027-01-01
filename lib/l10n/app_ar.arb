@@ -3486,5 +3486,6 @@
   "@lawRuleUntil": {"placeholders": {"day": {"type": "String"}}},
   "lawRuleSources": "المصادر",
   "lawRuleQuestions": "ما ليس في الملف",
-  "lawRuleQuestionsWeb": "تُجاب في Hub على الويب، ويُحسب بها هناك."
+  "lawRuleQuestionsWeb": "تُجاب في Hub على الويب، ويُحسب بها هناك.",
+  "wfVoicesEarlier": "سؤالك السابق كان قد وصل، فلم يُرسل هذا."
 }

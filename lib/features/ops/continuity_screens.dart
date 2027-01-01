@@ -67,7 +67,7 @@ class ContinuityScreen extends StatefulWidget {
 
 class _ContinuityScreenState extends State<ContinuityScreen> {
   final _view = GlobalKey<LoadViewState<J>>();
-  late String _company = widget.initial['company'] ?? '';
+  late final _picks = Picks(widget.initial);
 
   @override
   Widget build(BuildContext context) {
@@ -75,9 +75,10 @@ class _ContinuityScreenState extends State<ContinuityScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.contTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
-        load: () => context.hub.ops.continuity(_company),
+        load: () =>
+            _picks.load((q) => context.hub.ops.continuity(q['company'] ?? '')),
         builder: (context, d, reload) {
           final items = d.l('items');
           final company = d.str('company');
@@ -86,7 +87,7 @@ class _ContinuityScreenState extends State<ContinuityScreen> {
               CompanyChip(
                 d,
                 onPick: (v) {
-                  setState(() => _company = v);
+                  _picks.set({'company': v});
                   unawaited(_view.currentState?.reload());
                 },
               ),

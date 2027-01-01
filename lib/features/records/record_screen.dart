@@ -551,7 +551,7 @@ class _FieldsTabState extends State<_FieldsTab>
           free: v.unassigned,
         ),
       if (VoicesPanel.modules.contains(v.module))
-        VoicesPanel(v.module, v.rec.id),
+        VoicesPanel(v.module, v.rec.id, of: v.rec),
       if (JudgedPanel.modules.contains(v.module))
         JudgedPanel(v.module, v.rec.id),
       if (LawPanel.modules.contains(v.module))

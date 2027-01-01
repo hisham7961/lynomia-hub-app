@@ -520,11 +520,15 @@ class ApiClient {
 
   /// كتابة بمفتاح idempotency يخص **الفعل** لا المحاولة (§58): ضغط الزر ثانية
   /// بعد مهلة لا يدفع مرتين ولا يرسل الرسالة مرتين. ومتى عُرف المصير سقط المفتاح.
+  ///
+  /// [oneByOne] لما له كلفة: ما دام مصير كتابة مجهولاً تحمل كل كتابة إلى [path]
+  /// مفتاحها ولو تغير محتواها، فإن كانت قد نُفذت رُدت الثانية ولم تُدفع مرتين.
   Future<Map<String, dynamic>> sendOnce(
     String method,
     String path, {
     Map<String, dynamic>? body,
     String? idempotencyKey,
+    bool oneByOne = false,
   }) async {
     if (idempotencyKey != null) {
       return sendData(method, path, body: body, idempotencyKey: idempotencyKey);
@@ -532,7 +536,7 @@ class ApiClient {
     final now = DateTime.now();
     _unsettled.removeWhere((_, v) => now.difference(v.at) > _unsettledFor);
     final where = '${session.epoch} ${viewContext.cacheKey} $method $path ';
-    final what = '$where${jsonEncode(body)}';
+    final what = oneByOne ? '$where*' : '$where${jsonEncode(body)}';
     final key = _unsettled[what]?.key ?? const Uuid().v4();
     _unsettled[what] = (key: key, at: now);
     try {
@@ -550,7 +554,10 @@ class ApiClient {
       }
       return data;
     } on ApiException catch (e) {
-      if (e.settled) _unsettled.remove(what);
+      // والمفتاح المعاد بمحتوى آخر: الأولى وصلت وهذه رُدّت، فعُرف المصيران.
+      if (e.settled || e.code == ApiErrorCode.idempotencyKeyReused) {
+        _unsettled.remove(what);
+      }
       rethrow;
     }
   }

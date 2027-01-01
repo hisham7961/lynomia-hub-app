@@ -125,7 +125,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.customersTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () => _picks.load(context.hub.ops.customers),
         builder: (context, d, reload) {

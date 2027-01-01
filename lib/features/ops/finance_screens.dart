@@ -44,7 +44,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.srcTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () =>
             _picks.load((q) => context.hub.ops.sources(q['company'] ?? '')),
@@ -172,7 +172,7 @@ class _SourceMonthsScreenState extends State<SourceMonthsScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.srcMonths)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () => _picks.load(context.hub.ops.sourceMonths),
         builder: (context, d, _) => LynList(
@@ -285,7 +285,7 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.rateTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () =>
             _picks.load((q) => context.hub.ops.exchangeRates(q['day'] ?? '')),
@@ -426,7 +426,7 @@ class _ClosingScreenState extends State<ClosingScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.closeTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () =>
             _picks.load((q) => context.hub.ops.closing(q['company'] ?? '')),
@@ -705,7 +705,7 @@ class _BooksKindsScreenState extends State<BooksKindsScreen> with ActsOnce {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.kindTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () => _picks.load(context.hub.ops.booksKinds),
         builder: (context, d, _) {

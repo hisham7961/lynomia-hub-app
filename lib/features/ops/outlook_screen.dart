@@ -59,7 +59,7 @@ class _OutlookScreenState extends State<OutlookScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.outTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () => _picks.load(context.hub.ops.outlook),
         builder: (context, d, reload) {

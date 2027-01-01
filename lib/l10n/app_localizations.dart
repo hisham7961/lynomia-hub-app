@@ -12895,6 +12895,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تُجاب في Hub على الويب، ويُحسب بها هناك.'**
   String get lawRuleQuestionsWeb;
+
+  /// No description provided for @wfVoicesEarlier.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤالك السابق كان قد وصل، فلم يُرسل هذا.'**
+  String get wfVoicesEarlier;
 }
 
 class _AppLocalizationsDelegate

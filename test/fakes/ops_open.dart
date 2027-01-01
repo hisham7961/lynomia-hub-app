@@ -1,6 +1,7 @@
 /// فتح شاشات المراكز على ردود خادم فعلية من `test/fixtures/ops`.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -40,6 +41,16 @@ Future<void> tapOn(WidgetTester tester, Finder f) async {
   await tester.pumpAndSettle();
   await tester.tap(f);
   await tester.pumpAndSettle(const Duration(seconds: 5));
+}
+
+/// سحب القائمة للتحديث، كما يفعله صاحب الهاتف.
+Future<void> pullToRefresh(WidgetTester tester) async {
+  unawaited(
+    tester
+        .state<RefreshIndicatorState>(find.byType(RefreshIndicator).last)
+        .show(),
+  );
+  await tester.pumpAndSettle(const Duration(seconds: 1));
 }
 
 void goBack(WidgetTester tester) =>

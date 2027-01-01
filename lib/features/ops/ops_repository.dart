@@ -647,7 +647,7 @@ class OpsRepository extends FeatureApi {
     String module,
     String id,
     Map<String, dynamic> body,
-  ) => write('POST', 'ops/workforce/voices/$module/$id', body);
+  ) => write('POST', 'ops/workforce/voices/$module/$id', body, true);
   Future<J> adoptWorkforceLine(String voice, String key) =>
       write('POST', 'ops/workforce/voices/$voice/adopt', {'key': key});
 

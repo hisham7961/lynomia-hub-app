@@ -55,7 +55,7 @@ class _SalesScreenState extends State<SalesScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.salesTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () => _picks.load(context.hub.ops.sales),
         builder: (context, d, reload) {

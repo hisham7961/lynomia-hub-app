@@ -74,6 +74,22 @@ Tone _runTone(String state) => switch (state) {
   return (label: l.wfNoWork, tone: Tone.ok, about: null);
 }
 
+/// ما أُرسل من ورقة: قد تُغلق قبل أن يعود رده.
+class _Sent {
+  Future<void>? _last;
+
+  Future<T> call<T>(Future<T> op) {
+    _last = op.then((_) {}, onError: (_) {});
+    return op;
+  }
+
+  /// يُنتظر رد آخر ما أُرسل. و`false` حين لم يُرسل شيء.
+  Future<bool> over() async {
+    await _last;
+    return _last != null;
+  }
+}
+
 /// فعل بسبب مكتوب: ورقته، ثم الكتابة مرة واحدة، ثم قراءة الحال من جديد. وما كُتب
 /// يبقى للمحاولة التالية من الفعل نفسه إن فشل الإرسال.
 mixin _ByReason<W extends StatefulWidget> on State<W> {
@@ -89,6 +105,29 @@ mixin _ByReason<W extends StatefulWidget> on State<W> {
     try {
       await op();
       await reload();
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  /// ورقة تُرسل بنفسها وتُغلق بمعرّف ما أنشأته. وما أُرسل منها ولم يُعرف مصيره
+  /// يُنتظر ثم يُقرأ الحال قبل أن يُرسل غيره، ولو أُغلقت قبل رده.
+  Future<void> fromSheet(
+    Future<void> Function({bool acted}) reload,
+    Widget Function(_Sent sent) sheet,
+    Future<void> Function(String id) then,
+  ) async {
+    if (busy) return;
+    setState(() => busy = true);
+    final sent = _Sent();
+    try {
+      final id = await showModalBottomSheet<String>(
+        context: context,
+        isScrollControlled: true,
+        builder: (_) => sheet(sent),
+      );
+      if (id != null && mounted) await then(id);
+      if (await sent.over() && mounted) await reload(acted: true);
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -279,17 +318,13 @@ class WorkforceScreen extends StatefulWidget {
 
 class _WorkforceScreenState extends State<WorkforceScreen> with _ByReason {
   /// طلب يُقسم: تُفتح خطته، ولا يبدأ منها شيء قبل أن تُسند.
-  Future<void> _plan(List<J> companies, Future<void> Function() reload) async {
-    final id = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => _PlanSheet(companies),
-    );
-    if (id == null || !mounted) return;
+  Future<void> _plan(
+    List<J> companies,
+    Future<void> Function({bool acted}) reload,
+  ) => fromSheet(reload, (sent) => _PlanSheet(companies, sent), (id) async {
     // رد محفوظ بلا رقمها: تظهر في القائمة.
     if (id.isNotEmpty) await context.push('/ops/workforce/plans/$id');
-    if (mounted) await reload();
-  }
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -405,7 +440,7 @@ class _WorkforceScreenState extends State<WorkforceScreen> with _ByReason {
                 if (planIn.isNotEmpty) ...[
                   const SizedBox(height: Gap.s),
                   OutlinedButton.icon(
-                    onPressed: () => _plan(planIn, reload),
+                    onPressed: busy ? null : () => _plan(planIn, reload),
                     icon: const Icon(LynIcons.plus, size: 18),
                     label: Text(l.wfPlanAsk),
                   ),
@@ -594,19 +629,14 @@ class _WorkforceEmployeeScreenState extends State<WorkforceEmployeeScreen>
     );
   }
 
-  Future<void> _give(J give, Future<void> Function() reload) async {
-    if (busy) return;
-    final task = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => _GiveSheet(widget.id, give),
-    );
-    if (task == null || !mounted) return;
-    lynToast(context, context.l.wfGiven);
-    // رد محفوظ بلا رقمها: تظهر في القائمة.
-    if (task.isNotEmpty) await context.push('/ops/workforce/tasks/$task');
-    if (mounted) await reload();
-  }
+  Future<void> _give(J give, Future<void> Function({bool acted}) reload) =>
+      fromSheet(reload, (sent) => _GiveSheet(widget.id, give, sent), (
+        task,
+      ) async {
+        lynToast(context, context.l.wfGiven);
+        // رد محفوظ بلا رقمها: تظهر في القائمة.
+        if (task.isNotEmpty) await context.push('/ops/workforce/tasks/$task');
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -1680,10 +1710,11 @@ class _DigitalWorkPanelState extends State<DigitalWorkPanel> {
 /// عمل جديد له: ما المطلوب، وتفصيله، وموعده، ومشروعه حين يلزم. تُغلق بمعرّف
 /// المهمة، ورفض الخادم يبقى فيها بحقله.
 class _GiveSheet extends StatefulWidget {
-  const _GiveSheet(this.deployment, this.give);
+  const _GiveSheet(this.deployment, this.give, this.sent);
 
   final String deployment;
   final J give;
+  final _Sent sent;
 
   @override
   State<_GiveSheet> createState() => _GiveSheetState();
@@ -1720,13 +1751,14 @@ class _GiveSheetState extends State<_GiveSheet> {
       J? d;
       await runWithStepUp(
         context,
-        () async =>
-            d = await context.hub.ops.giveWorkforceTask(widget.deployment, {
-              'title': _title.text.trim(),
-              if (_what.text.trim().isNotEmpty) 'what': _what.text.trim(),
-              if (_due case final at?) 'due': isoDay(at),
-              'project': ?_project,
-            }),
+        () async => d = await widget.sent(
+          context.hub.ops.giveWorkforceTask(widget.deployment, {
+            'title': _title.text.trim(),
+            if (_what.text.trim().isNotEmpty) 'what': _what.text.trim(),
+            if (_due case final at?) 'due': isoDay(at),
+            'project': ?_project,
+          }),
+        ),
       );
       if (mounted) Navigator.pop(context, d!.o('task').str('id'));
     } on ApiException catch (e) {

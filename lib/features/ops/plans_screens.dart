@@ -59,7 +59,7 @@ class PlansScreen extends StatefulWidget {
 
 class _PlansScreenState extends State<PlansScreen> {
   final _view = GlobalKey<LoadViewState<J>>();
-  late String _company = widget.initial['company'] ?? '';
+  late final _picks = Picks(widget.initial);
 
   Future<void> _pick(List<J> companies) async {
     final v = await pickOption(context, context.l.salesCompany, [
@@ -67,7 +67,7 @@ class _PlansScreenState extends State<PlansScreen> {
       ...companies,
     ]);
     if (v == null || !mounted) return;
-    setState(() => _company = v);
+    _picks.set({'company': v});
     await _view.currentState?.reload();
   }
 
@@ -82,11 +82,13 @@ class _PlansScreenState extends State<PlansScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.planTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
-        load: () => context.hub.ops.plans(_company),
+        load: () =>
+            _picks.load((q) => context.hub.ops.plans(q['company'] ?? '')),
         builder: (context, d, reload) {
           final companies = d.l('companies');
+          final company = _picks.shown['company'] ?? '';
           final many = companies.length > 1;
           bool live(J p) => p.str('state') == 'in_force';
           final rest = [
@@ -99,9 +101,9 @@ class _PlansScreenState extends State<PlansScreen> {
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: LinkChip(
-                    _company.isEmpty
+                    company.isEmpty
                         ? l.planAllCompanies
-                        : labelOf(companies, _company),
+                        : labelOf(companies, company),
                     icon: LynIcons.building2,
                     onTap: () => _pick(companies),
                   ),

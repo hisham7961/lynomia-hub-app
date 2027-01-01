@@ -43,7 +43,7 @@ class _ChangesScreenState extends State<ChangesScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.chgTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () =>
             _picks.load((q) => context.hub.ops.changes(q['company'] ?? '')),

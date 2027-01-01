@@ -61,7 +61,7 @@ class _BooksAuditScreenState extends State<BooksAuditScreen> with PagedItems {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.auditTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: picks.stands,
         key: _view,
         load: loadFirst,
         onShown: (_) => setState(() {}),

@@ -78,7 +78,6 @@ class _ReportsScreenState extends State<ReportsScreen> {
           ),
           Expanded(
             child: LoadView<J>(
-              keepRefused: true,
               key: _view,
               load: () => context.hub.work.reports(
                 date: WorkRepository.ymd(_day),

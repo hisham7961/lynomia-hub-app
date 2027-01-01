@@ -145,4 +145,65 @@ void main() {
     await tapOn(tester, find.text('ما ذهب: 9'));
     expect(find.text('حُفظ منها 2 من 9.'), findsOneWidget);
   });
+
+  group('سُحبت الصلاحية والقواعد مفتوحة', () {
+    const key = 'GET ops/law/entities/e1/rules';
+    final gone = find.text('تنطبق');
+
+    Future<TestHarness> open(
+      WidgetTester tester,
+      bool Function(String? on) allowed,
+    ) => openOps(
+      tester,
+      '/ops/law/entities/e1/rules?on=2020-01-01',
+      const {},
+      wire: (t) => t.on(
+        key,
+        (r) => allowed(r.url.queryParameters['on'])
+            ? fx('law_rules')
+            : fx('law_rules_403', 403),
+      ),
+    );
+
+    Future<void> pick(WidgetTester tester) async {
+      await tapOn(tester, has('في 10 مارس'));
+      await tapOn(tester, find.byType(TextButton).last);
+    }
+
+    testWidgets('التحديث المرفوض يمحو الأحكام', (tester) async {
+      var ok = true;
+      await open(tester, (_) => ok);
+      expect(gone, findsWidgets);
+      ok = false;
+      await pullToRefresh(tester);
+      expect(gone, findsNothing);
+      expect(find.text(disclaimer), findsNothing);
+    });
+
+    testWidgets('رُفض يوم آخر والمعروض ما زال له: يبقى، ويُقرأ هو بعدها', (
+      tester,
+    ) async {
+      final h = await open(tester, (on) => on == '2020-01-01');
+      await pick(tester);
+      expect({
+        for (final r in h.transport.sent(key)) r.url.queryParameters['on'],
+      }, hasLength(2));
+      expect(gone, findsWidgets);
+      await pullToRefresh(tester);
+      expect(
+        h.transport.sent(key).last.url.queryParameters['on'],
+        '2020-01-01',
+      );
+    });
+
+    testWidgets('رُفض يوم آخر لأن الصلاحية سُحبت كلها: لا يبقى شيء', (
+      tester,
+    ) async {
+      var ok = true;
+      await open(tester, (_) => ok);
+      ok = false;
+      await pick(tester);
+      expect(gone, findsNothing);
+    });
+  });
 }

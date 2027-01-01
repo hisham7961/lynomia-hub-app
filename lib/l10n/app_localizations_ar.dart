@@ -7805,4 +7805,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lawRuleQuestionsWeb => 'تُجاب في Hub على الويب، ويُحسب بها هناك.';
+
+  @override
+  String get wfVoicesEarlier => 'سؤالك السابق كان قد وصل، فلم يُرسل هذا.';
 }

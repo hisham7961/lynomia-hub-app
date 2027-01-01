@@ -59,10 +59,12 @@ abstract class FeatureApi {
     String method,
     String path, [
     Map<String, dynamic> body = const {},
+    bool oneByOne = false,
   ]) async => J(
     await api.sendOnce(
       method,
       path,
+      oneByOne: oneByOne,
       body: {
         for (final e in body.entries)
           if (e.value != null) e.key: e.value,

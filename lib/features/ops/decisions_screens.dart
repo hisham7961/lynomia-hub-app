@@ -82,7 +82,7 @@ class DecisionScreen extends StatelessWidget {
         builder: (context, d, _) => LynList(
           children: [
             _Head(d),
-            VoicesPanel('decisions', id),
+            VoicesPanel('decisions', id, of: d.m),
             if (d.b('words_hidden')) NoticeBar(l.decHidden),
             if (d.l('options').isNotEmpty) ...[
               SectionHead(l.decOptions, count: d.l('options').length),

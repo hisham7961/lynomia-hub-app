@@ -260,7 +260,7 @@ class _ReportRunScreenState extends State<ReportRunScreen> with PagedItems {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.repOne)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: picks.stands,
         key: _view,
         load: loadFirst,
         builder: (context, d, _) {

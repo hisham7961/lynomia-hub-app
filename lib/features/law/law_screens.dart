@@ -74,7 +74,7 @@ class _LawScreenState extends State<LawScreen> {
                 Panel.rows([
                   for (final x in near) LawDateRow(x, onBack: reload),
                 ]),
-              const LawChangesDoor(),
+              LawChangesDoor(of: d.m),
               if (!d.b('reads'))
                 Said(l.lawDatesOnly, small: true)
               else ...[
@@ -335,6 +335,7 @@ class _LawEntityScreenState extends State<LawEntityScreen> with ActsOnce {
       for (final w in d.l('waiting')) ..._proposal(context, w),
       LawRulesDoor(
         widget.id,
+        of: d.m,
         on: d.b('past') ? d.str('day') : '',
         key: ValueKey(d.str('day')),
       ),

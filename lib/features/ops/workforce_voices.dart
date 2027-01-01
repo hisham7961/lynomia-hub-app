@@ -3,41 +3,30 @@ part of 'workforce_screens.dart';
 /// في صفحة القرار أو الاجتماع: الباب إلى آرائهم. يظهر حين يقول الخادم إن فيها
 /// شيئاً أو إن للقارئ أن يسأل، وإلا لا باب.
 class VoicesPanel extends StatefulWidget {
-  const VoicesPanel(this.module, this.id, {super.key});
+  const VoicesPanel(this.module, this.id, {super.key, required this.of});
 
   static const modules = {'decisions', 'meetings'};
 
   final String module, id;
 
+  /// ما قُرئ من السجل: قراءة جديدة له تسأل عن الباب من جديد.
+  final Object of;
+
   @override
   State<VoicesPanel> createState() => _VoicesPanelState();
 }
 
-class _VoicesPanelState extends State<VoicesPanel> {
-  J? _d;
+class _VoicesPanelState extends State<VoicesPanel> with QuietDoor {
+  @override
+  Object get of => widget.of;
 
   @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    try {
-      final d = await context.hub.ops.workforceVoices(widget.module, widget.id);
-      if (mounted) setState(() => _d = d);
-    } on ApiException {
-      // ليس له أو خادم أقدم: لا باب.
-      if (mounted) setState(() => _d = null);
-    } on NetworkException {
-      // الباب كما كان، والصفحة نفسها تقول السبب.
-    }
-  }
+  Future<J> ask() => context.hub.ops.workforceVoices(widget.module, widget.id);
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final d = _d;
+    final d = answer;
     if (d == null ||
         (d.l('voices').isEmpty && d.l('who').isEmpty && !d.has('why'))) {
       return const SizedBox.shrink();
@@ -58,7 +47,7 @@ class _VoicesPanelState extends State<VoicesPanel> {
             await context.push(
               '/ops/workforce/voices/${widget.module}/${widget.id}',
             );
-            if (mounted) await _load();
+            if (mounted) await load();
           },
         ),
       ),
@@ -91,15 +80,15 @@ class _WorkforceVoicesScreenState extends State<WorkforceVoicesScreen>
   Future<void> reread() => shown(_view.currentState);
 
   Future<void> _ask(J d) => once(() async {
-    final sent = await showModalBottomSheet<bool>(
+    final sent = _Sent();
+    final said = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _VoicesSheet(widget.module, widget.id, d),
+      builder: (_) => _VoicesSheet(widget.module, widget.id, d, sent),
     );
-    if (sent != true || !mounted) return false;
-    acted = true;
-    lynToast(context, context.l.wfVoicesAsked);
-    return true;
+    if (said != null && mounted) lynToast(context, said);
+    // أُغلقت بلا رد: لا يُسأل ثانية قبل أن يُقرأ ما جرى للأول.
+    return acted = await sent.over();
   });
 
   Future<void> _adopt(String voice, J line) => once(() async {
@@ -226,10 +215,11 @@ class _WorkforceVoicesScreenState extends State<WorkforceVoicesScreen>
 
 /// من يُسأل، وعمَّ، وبأي سقف. السقف يكتبه السائل، والرفض يبقى في الورقة.
 class _VoicesSheet extends StatefulWidget {
-  const _VoicesSheet(this.module, this.id, this.d);
+  const _VoicesSheet(this.module, this.id, this.d, this.sent);
 
   final String module, id;
   final J d;
+  final _Sent sent;
 
   @override
   State<_VoicesSheet> createState() => _VoicesSheetState();
@@ -265,15 +255,21 @@ class _VoicesSheetState extends State<_VoicesSheet> {
     try {
       await runWithStepUp(
         context,
-        () => context.hub.ops.askWorkforceVoices(widget.module, widget.id, {
-          'employees': [..._who],
-          'cap': _cap.text.trim(),
-          if (question.isNotEmpty) 'question': question,
-          'project': ?_project,
-        }),
+        () => widget.sent(
+          context.hub.ops.askWorkforceVoices(widget.module, widget.id, {
+            'employees': [..._who],
+            'cap': _cap.text.trim(),
+            if (question.isNotEmpty) 'question': question,
+            'project': ?_project,
+          }),
+        ),
       );
-      if (mounted) Navigator.pop(context, true);
+      if (mounted) Navigator.pop(context, context.l.wfVoicesAsked);
     } on ApiException catch (e) {
+      // سؤال سبق ضاع رده كان قد وصل: يُعرض هو، ولم يُدفع لهذا.
+      if (mounted && e.code == ApiErrorCode.idempotencyKeyReused) {
+        return Navigator.pop(context, context.l.wfVoicesEarlier);
+      }
       if (mounted) setState(() => _refused = _refusal(context, e));
     } on NetworkException catch (e) {
       if (mounted) setState(() => _refused = describeError(context, e));

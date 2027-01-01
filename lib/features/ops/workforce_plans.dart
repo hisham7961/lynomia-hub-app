@@ -3,9 +3,10 @@ part of 'workforce_screens.dart';
 /// طلب عمل كامل: الشركة حين تتعدد، والمطلوب. تُغلق بمعرّف الخطة، ولا يبدأ شيء
 /// قبل أن تُرى خطواتها.
 class _PlanSheet extends StatefulWidget {
-  const _PlanSheet(this.companies);
+  const _PlanSheet(this.companies, this.sent);
 
   final List<J> companies;
+  final _Sent sent;
 
   @override
   State<_PlanSheet> createState() => _PlanSheetState();
@@ -30,9 +31,8 @@ class _PlanSheetState extends State<_PlanSheet> {
       _refused = null;
     });
     try {
-      final d = await context.hub.ops.askWorkforcePlan(
-        _company,
-        _what.text.trim(),
+      final d = await widget.sent(
+        context.hub.ops.askWorkforcePlan(_company, _what.text.trim()),
       );
       if (mounted) Navigator.pop(context, d.o('plan').str('id'));
     } on ApiException catch (e) {

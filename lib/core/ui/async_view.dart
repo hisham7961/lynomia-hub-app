@@ -197,7 +197,7 @@ class LoadView<T> extends StatefulWidget {
   const LoadView({
     super.key,
     required this.load,
-    this.keepRefused = false,
+    this.stands,
     required this.builder,
     this.onShown,
     this.emptyWhen,
@@ -209,8 +209,8 @@ class LoadView<T> extends StatefulWidget {
   final Future<T> Function() load;
 
   /// ما رفضه الخادم أو غاب لا يبقى معروضاً. إلا شاشة يُختار فيها ما يُقرأ (شركة،
-  /// فترة): رفض المختار لا يمحو الذي قبله.
-  final bool keepRefused;
+  /// فترة): رفض المختار لا يمحو الذي قبله، متى قال الخادم الآن إنه ما زال له.
+  final Future<bool> Function()? stands;
 
   /// يتبع المعروض: حين يصير الرد هو المعروض، لا حين يصل، و null حين يُسقَط.
   final void Function(T? now)? onShown;
@@ -280,9 +280,15 @@ class LoadViewState<T> extends State<LoadView<T>> {
     } on Object catch (e) {
       if (!mounted) return;
       if (gen != _gen) return await _last;
+      var gone = _acted || isWithdrawn(e);
+      if (gone && !_acted && _has && widget.stands != null) {
+        gone = !await widget.stands!();
+        if (!mounted) return;
+        if (gen != _gen) return await _last;
+      }
       setState(() {
         _error = e;
-        if (_acted || (!widget.keepRefused && isWithdrawn(e))) {
+        if (gone || _acted) {
           _has = false;
           _value = null;
           widget.onShown?.call(null);

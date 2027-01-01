@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/json.dart';
-import '../../core/errors/api_exception.dart';
 import '../../core/ui/async_view.dart';
 import '../../core/ui/context_x.dart';
 import '../../design/icons.dart';
@@ -17,30 +16,8 @@ import '../../design/widgets.dart';
 import '../ops/company_parts.dart';
 import 'law_parts.dart';
 
-/// باب لا يعلنه `overview.access`: يُسأل الخادم عنه، ويظهر حين يجيب.
-mixin _Door<W extends StatefulWidget> on State<W> {
-  J? answer;
-
-  Future<J> ask();
-
-  @override
-  void initState() {
-    super.initState();
-    load();
-  }
-
-  Future<void> load() async {
-    try {
-      final d = await ask();
-      if (mounted) setState(() => answer = d);
-    } on ApiException {
-      // ليست له أو ليست مفعّلة أو خادم أقدم: لا باب.
-      if (mounted) setState(() => answer = null);
-    } on NetworkException {
-      // يبقى كما كان، وتُقرأ الصفحة نفسها من جديد بالسحب.
-    }
-  }
-
+/// صف الباب إلى [path]، ويُسأل عنه من جديد بعد العودة.
+mixin _Door<W extends StatefulWidget> on QuietDoor<W> {
   Widget row(String title, String about, IconData icon, String path) => Padding(
     padding: const EdgeInsets.only(top: Gap.m),
     child: Panel(
@@ -60,13 +37,18 @@ mixin _Door<W extends StatefulWidget> on State<W> {
 }
 
 class LawChangesDoor extends StatefulWidget {
-  const LawChangesDoor({super.key});
+  const LawChangesDoor({super.key, required this.of});
+
+  final Object of;
 
   @override
   State<LawChangesDoor> createState() => _LawChangesDoorState();
 }
 
-class _LawChangesDoorState extends State<LawChangesDoor> with _Door {
+class _LawChangesDoorState extends State<LawChangesDoor> with QuietDoor, _Door {
+  @override
+  Object get of => widget.of;
+
   @override
   Future<J> ask() => context.hub.law.changes();
 
@@ -88,7 +70,9 @@ class _LawChangesDoorState extends State<LawChangesDoor> with _Door {
 }
 
 class LawRulesDoor extends StatefulWidget {
-  const LawRulesDoor(this.id, {super.key, this.on = ''});
+  const LawRulesDoor(this.id, {super.key, this.on = '', required this.of});
+
+  final Object of;
 
   final String id, on;
 
@@ -96,7 +80,10 @@ class LawRulesDoor extends StatefulWidget {
   State<LawRulesDoor> createState() => _LawRulesDoorState();
 }
 
-class _LawRulesDoorState extends State<LawRulesDoor> with _Door {
+class _LawRulesDoorState extends State<LawRulesDoor> with QuietDoor, _Door {
+  @override
+  Object get of => widget.of;
+
   @override
   Future<J> ask() => context.hub.law.rules(widget.id, widget.on);
 
@@ -132,7 +119,7 @@ class _LawRulesScreenState extends State<LawRulesScreen> {
       appBar: AppBar(title: BarTitle(l.lawRules)),
       body: LoadView<J>(
         key: _view,
-        keepRefused: true,
+        stands: _picks.stands,
         load: () =>
             _picks.load((q) => context.hub.law.rules(widget.id, q['on'])),
         builder: (context, d, _) => Column(

@@ -53,7 +53,7 @@ class _BooksScreenState extends State<BooksScreen> {
     return Scaffold(
       appBar: AppBar(title: BarTitle(l.booksTitle)),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () => _picks.load(context.hub.ops.books),
         builder: (context, d, _) {
@@ -841,7 +841,7 @@ class _BooksStatementScreenState extends State<BooksStatementScreen> {
         ),
       ),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: _picks.stands,
         key: _view,
         load: () => _picks.load(
           (q) => context.hub.ops.booksStatement(
@@ -1097,7 +1097,7 @@ class _BooksAgingScreenState extends State<BooksAgingScreen> with PagedItems {
         title: BarTitle(side == 'payable' ? l.booksPayable : l.booksReceivable),
       ),
       body: LoadView<J>(
-        keepRefused: true,
+        stands: picks.stands,
         key: _view,
         load: loadFirst,
         // العنوان والجانب خارج القائمة، ويتبعان المعروض.

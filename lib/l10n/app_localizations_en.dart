@@ -7783,4 +7783,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lawRuleQuestionsWeb =>
       'Answered in Hub on the web, where they are counted.';
+
+  @override
+  String get wfVoicesEarlier =>
+      'Your earlier question had arrived, so this one was not sent.';
 }

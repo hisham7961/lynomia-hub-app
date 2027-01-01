@@ -61,7 +61,7 @@ class _WorkforceDayScreenState extends State<WorkforceDayScreen> {
       appBar: AppBar(title: BarTitle(l.wfDay)),
       body: LoadView<J>(
         key: _view,
-        keepRefused: true,
+        stands: _picks.stands,
         load: () => _picks.load(context.hub.ops.workforceDay),
         builder: (context, d, _) {
           final now = d.b('today');
@@ -191,7 +191,7 @@ class _WorkforceLearningScreenState extends State<WorkforceLearningScreen> {
       appBar: AppBar(title: BarTitle(l.wfLearning)),
       body: LoadView<J>(
         key: _view,
-        keepRefused: true,
+        stands: _picks.stands,
         load: () => _picks.load(context.hub.ops.workforceLearning),
         emptyWhen: (d) => !d.has('company'),
         emptyMessage: l.wfLearningNone,

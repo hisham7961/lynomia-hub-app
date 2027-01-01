@@ -61,7 +61,9 @@ class TicketsScreen extends StatelessWidget {
                     isScrollControlled: true,
                     builder: (_) => _NewTicket(d),
                   );
-                  if (id != null && context.mounted) await open(id);
+                  if (id == null || !context.mounted) return;
+                  // رد محفوظ بلا رقمها: تظهر في القائمة.
+                  await (id.isEmpty ? reload() : open(id));
                 },
                 icon: const Icon(LynIcons.plus, size: 18),
                 label: Text(l.ticketsNew),

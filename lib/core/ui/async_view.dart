@@ -40,8 +40,8 @@ String describeError(BuildContext context, Object error) {
     ApiErrorCode.businessRuleViolation ||
     ApiErrorCode.conflict ||
     ApiErrorCode.versionConflict ||
-    ApiErrorCode.approvalRequired ||
     ApiErrorCode.locked => serverMsg ?? l.stateError,
+    ApiErrorCode.approvalRequired => serverMsg ?? l.approvalQueued,
     _ => serverMsg ?? l.errServer,
   };
 }

@@ -148,7 +148,7 @@ class _InventorySessionState extends State<InventorySessionScreen> {
     if (code == null || code.trim().isEmpty || !mounted) return;
     if (await lynRun(context, () async {
       final r = await context.hub.inventory.scan(widget.id, code.trim());
-      if (mounted) setState(() => _last = r);
+      if (mounted) setState(() => _last = r.has('result_key') ? r : null);
     })) {
       await _view.currentState?.reload();
     }

@@ -289,9 +289,12 @@ class ApiClient {
         _lost.remove(key);
         // غلاف خطأ على 2xx (مثل APPROVAL_REQUIRED على 202: «صُفَّ طلبك») —
         // يُرمى مكتوباً كي يتفرع المستدعي على `code` لا على شكل الحمولة (§31).
+        // والرد المحفوظ بعد تغير الحساب يحمل `code` بلا `error`: لم يُنفذ كذلك.
         if (json is Map &&
-            json.containsKey('error') &&
-            json.containsKey('code')) {
+            json.containsKey('code') &&
+            (json.containsKey('error') ||
+                ApiErrorCode.parse('${json['code']}') ==
+                    ApiErrorCode.approvalRequired)) {
           throw _asException(resp);
         }
         return ApiRawResponse(

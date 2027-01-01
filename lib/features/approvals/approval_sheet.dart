@@ -105,7 +105,8 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
     if (r == null || !mounted) return;
     setState(() {
       _stepTaken = r.stepOnly;
-      _decided = r.stepOnly ? null : true;
+      // رد محفوظ بلا رمز لا يقول أاعتُمد أم سُجلت خطوة: تقوله القراءة.
+      _decided = r.stepOnly || r.code.isEmpty ? null : true;
     });
     // ما كُتب وما لم يُكتب بجملة الخادم: «معتمد» وحدها لا تقوله.
     if (!r.stepOnly && r.message.isNotEmpty) {

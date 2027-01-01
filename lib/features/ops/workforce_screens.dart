@@ -533,7 +533,8 @@ class _WorkforceEmployeeScreenState extends State<WorkforceEmployeeScreen>
     );
     if (task == null || !mounted) return;
     lynToast(context, context.l.wfGiven);
-    await context.push('/ops/workforce/tasks/$task');
+    // رد محفوظ بلا رقمها: تظهر في القائمة.
+    if (task.isNotEmpty) await context.push('/ops/workforce/tasks/$task');
     if (mounted) await reload();
   }
 

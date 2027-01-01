@@ -681,7 +681,6 @@ class _Cash extends StatelessWidget {
             a.str('total'),
             currency,
             style: context.text.headlineSmall,
-            opens: true,
           ),
           if (weeks.length > 1) ...[
             const SizedBox(height: Gap.m),

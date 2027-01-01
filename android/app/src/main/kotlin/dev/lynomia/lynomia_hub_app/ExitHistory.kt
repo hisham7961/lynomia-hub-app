@@ -47,6 +47,7 @@ object ExitHistory {
     fun trace(context: Context, id: String): ByteArray? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         val e = exits(context).firstOrNull { idOf(it) == id } ?: return null
+        if (e.reason == ApplicationExitInfo.REASON_ANR) return e.traceInputStream?.use(::mainThread)
         return e.traceInputStream?.use { input ->
             val out = java.io.ByteArrayOutputStream()
             val part = ByteArray(64 * 1024)
@@ -59,6 +60,18 @@ object ExitHistory {
             }
             out.toByteArray()
         }
+    }
+
+    /** خيط الواجهة وحده من نص قد يبلغ ميغابايت: يُقرأ سطراً سطراً ويُترك الباقي. */
+    private fun mainThread(input: java.io.InputStream): ByteArray {
+        val out = StringBuilder()
+        input.bufferedReader().useLines { lines ->
+            lines.dropWhile { !it.startsWith("\"main\" ") }
+                .takeWhile { it.isNotBlank() }
+                .take(200)
+                .forEach { out.append(it.take(1000)).append('\n') }
+        }
+        return out.toString().toByteArray()
     }
 
     private fun manager(context: Context) =

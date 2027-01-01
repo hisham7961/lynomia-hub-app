@@ -8,6 +8,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:uuid/uuid.dart';
@@ -108,7 +109,14 @@ class NativeCrashReporter {
         continue;
       }
       if (sent++ >= most || api.session.epoch != epoch) return;
-      final body = await _body(c);
+      final Map<String, dynamic> body;
+      try {
+        body = await _body(c);
+      } on Object {
+        // ما لا يُقرأ اليوم لا يُقرأ غداً: يُترك ولا يحجب ما بعده.
+        await _finish(done, id);
+        continue;
+      }
       if (api.session.epoch != epoch) return;
       try {
         final d = await api.sendData(
@@ -159,21 +167,23 @@ class NativeCrashReporter {
     final info = api.appInfo;
     final reason = c.str('reason');
     final ios = info?.platform == 'ios';
-    Uint8List? raw;
-    try {
-      raw = await source.trace(c.str('id'));
-    } on PlatformException {
-      // بلا أثر: يُرسل ما عُرف.
+    var frames = const <Map<String, String?>>[];
+    final read = ios
+        ? appleFrames
+        : switch (reason) {
+            'crash_native' => tombstoneFrames,
+            'anr' => anrFrames,
+            _ => null,
+          };
+    if (read != null) {
+      try {
+        final raw = await source.trace(c.str('id'));
+        // أثر بالميغابايت: خارج خيط الواجهة.
+        if (raw != null) frames = await _apart(read, raw);
+      } on Object {
+        // أثر لم يُقرأ: يُرسل ما عُرف من العطل.
+      }
     }
-    final frames = raw == null
-        ? const <Map<String, String?>>[]
-        : ios
-        ? appleFrames(raw)
-        : reason == 'crash_native'
-        ? tombstoneFrames(raw)
-        : reason == 'anr'
-        ? anrFrames(raw)
-        : const <Map<String, String?>>[];
     String? cut(String? s, int most) =>
         s == null || s.length <= most ? s : s.substring(0, most);
     // المجهول يغيب ولا يُقدَّر.
@@ -203,6 +213,12 @@ class NativeCrashReporter {
     };
   }
 }
+
+/// مستقلة كي لا يحمل الخيط الآخر معه إلا [raw].
+Future<List<Map<String, String?>>> _apart(
+  List<Map<String, String?>> Function(Uint8List raw) read,
+  Uint8List raw,
+) => Isolate.run(() => read(raw));
 
 /// اسم الإشارة من رقمها، وأرقام النظامين تختلف. وما لا يُعرف يغيب.
 String? signalName(Object? n, {required bool ios}) => switch (n) {

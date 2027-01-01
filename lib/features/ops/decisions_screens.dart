@@ -347,7 +347,8 @@ class _Expected extends StatelessWidget {
           ),
           Text(
             listed(context, [
-              x.b('higher_is_better') ? l.decHigher : l.decLower,
+              if (x.has('higher_is_better'))
+                x.b('higher_is_better') ? l.decHigher : l.decLower,
               if (x.has('tolerance_pct'))
                 l.decTolerance(_num(x.str('tolerance_pct'))),
             ]),

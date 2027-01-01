@@ -1,6 +1,7 @@
 /// محاولة التدوير وسرها: يُكتب قبل الإرسال، ويعود به ما ضاع رده، ويزول بالنجاح.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -106,6 +107,33 @@ void main() {
     await m.refreshNow();
     expect(seen.toSet(), hasLength(1));
     expect(m.accessToken, 'acc_2');
+  });
+
+  testWidgets('تدوير انقضت مهلته: يُقطع قبل إعادته', (tester) async {
+    final h = TestHarness.create();
+    addTearDown(h.dispose);
+    await h.container.session.adopt(_pair('1'));
+    h.transport.onStream(
+      _post,
+      () => StreamController<List<int>>().stream, // رد لا يكتمل
+    );
+    final turn = expectLater(
+      h.container.session.refreshNow(),
+      throwsA(isA<NetworkException>()),
+    );
+    await tester.pump(const Duration(seconds: 10));
+    expect(h.transport.sent(_post), hasLength(1));
+    expect(h.transport.aborted, isEmpty);
+    h.transport.streams.clear();
+    h.transport.on(_post, (_) {
+      expect(h.transport.aborted, [_post], reason: 'الأولى مقطوعة قبلها');
+      return okData(sessionPayload(access: 'acc_2', refresh: 'ref_2'));
+    });
+    await tester.pump(const Duration(seconds: 21));
+    await turn;
+    await h.container.session.refreshNow();
+    expect(h.container.session.accessToken, 'acc_2');
+    expect(h.transport.sent(_post), hasLength(2));
   });
 
   test('السر لا يبلغ السجل', () {

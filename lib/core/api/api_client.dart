@@ -235,11 +235,13 @@ class ApiClient {
       final http.Response resp;
       String? used; // رمز المحاولة، و`null` ما لم تخرج
       var over = false;
+      final stop = Completer<void>();
       try {
         final run = _execute(
           r,
           bearer: bearer,
           view: view,
+          stop: stop.future,
           leave: (token) {
             if (orphan()) throw ApiException.sessionGone();
             if (over) throw TimeoutException('انقضت مهلة المحاولة');
@@ -263,6 +265,8 @@ class ApiClient {
         throw lost ? e.afterLost() : e;
       } on TimeoutException catch (e) {
         over = true;
+        // يُقطع اتصالها: لا تصل نسختها المتأخرة بعد إعادتها.
+        stop.complete();
         if (orphan()) throw ApiException.sessionGone();
         if (used != null) lose();
         if (r.retriable && attempt < _maxAttempts) {
@@ -356,6 +360,7 @@ class ApiClient {
     ApiRequest r, {
     required _Bearer bearer,
     required _View view,
+    required Future<void> stop,
     required void Function(String? token) leave,
     ApiEventSink? onEvent,
   }) async {
@@ -363,7 +368,8 @@ class ApiClient {
     leave(headers['Authorization']);
     final uri = _uri(r);
     _log.info('${r.method} ${uri.path}');
-    final req = http.Request(r.method, uri)..headers.addAll(headers);
+    final req = http.AbortableRequest(r.method, uri, abortTrigger: stop)
+      ..headers.addAll(headers);
     if (r.jsonBody != null) req.body = jsonEncode(r.jsonBody);
     if (r.bodyBytes != null) req.bodyBytes = r.bodyBytes!;
     if (onEvent == null) {

@@ -21,7 +21,15 @@ class _Source implements NativeCrashSource {
   @override
   Future<List<J>> list() async => [for (final x in items) J(x)];
   @override
-  Future<Uint8List?> trace(String id) async => traces[id];
+  Future<Uint8List?> trace(String id) async =>
+      broken == id ? throw StateError('قراءة') : traces[id];
+  String? broken;
+}
+
+/// قيمة يرمي تحويلها.
+class _Bad {
+  @override
+  String toString() => throw StateError('قيمة');
 }
 
 /// كاتب protobuf بقدر ما يلزم.
@@ -171,6 +179,24 @@ void main() {
     await make().run();
     expect(h.transport.sent(_post), hasLength(2));
   });
+
+  test(
+    'أثر لم يُقرأ يُرسل بلا إطارات، وعطل لا يُفهم لا يحجب ما بعده',
+    () async {
+      source
+        ..items = [
+          crash('a', over: {'at_from': double.nan, 'os': _Bad()}),
+          crash('b'),
+          crash('c'),
+        ]
+        ..broken = 'b'
+        ..traces = {'c': _tombstone()};
+      await make().run();
+      await make().run();
+      final sent = h.transport.sent(_post).map(native).toList();
+      expect(sent.map((n) => n.containsKey('frames')), [false, true]);
+    },
+  );
 
   test('حد اليوم: الباقي ينتظر الغد', () async {
     h.transport.onData(_post, {'kept': true, 'stop': true});

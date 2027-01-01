@@ -35,15 +35,22 @@ import UserNotifications
       name: "lynomia/crashes",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
     ).setMethodCallHandler { call, result in
-      switch call.method {
-      case "list":
-        result(CrashHistory.list().map { $0.fields })
-      case "trace":
-        let id = call.arguments as? String
-        let stack = CrashHistory.list().first { $0.id == id }?.stack
-        result(stack.map { FlutterStandardTypedData(bytes: $0) })
-      default:
+      guard call.method == "list" || call.method == "trace" else {
         result(FlutterMethodNotImplemented)
+        return
+      }
+      // الأثر قد يكبر: خارج خيط الواجهة، والرد عليه.
+      let id = call.arguments as? String
+      let wantsList = call.method == "list"
+      DispatchQueue.global(qos: .utility).async {
+        let all = CrashHistory.list()
+        let reply: Any?
+        if wantsList {
+          reply = all.map { $0.fields }
+        } else {
+          reply = all.first { $0.id == id }.map { FlutterStandardTypedData(bytes: $0.stack()) }
+        }
+        DispatchQueue.main.async { result(reply) }
       }
     }
   }
@@ -56,7 +63,8 @@ final class CrashHistory: NSObject, MXMetricManagerSubscriber {
   struct Entry {
     let id: String
     let fields: [String: Any]
-    let stack: Data
+    /// يُكتب عند طلبه وحده.
+    let stack: () -> Data
   }
 
   func didReceive(_ payloads: [MXMetricPayload]) {}
@@ -76,7 +84,7 @@ final class CrashHistory: NSObject, MXMetricManagerSubscriber {
           "device_model": of.metaData.deviceType,
         ]
         fields.merge(more) { _, new in new }
-        return Entry(id: id, fields: fields, stack: stack.jsonRepresentation())
+        return Entry(id: id, fields: fields, stack: { stack.jsonRepresentation() })
       }
       let crashes = (payload.crashDiagnostics ?? []).enumerated().map { index, one -> Entry in
         var more: [String: Any] = [:]

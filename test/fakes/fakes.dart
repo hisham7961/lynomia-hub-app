@@ -88,6 +88,9 @@ class ScriptedHttpClient extends http.BaseClient {
   /// أعطال شبكة مبرمجة: المفتاح يستهلك مرة ثم يمر الطلب.
   final Set<String> failOnce = {};
 
+  /// ما قُطع اتصاله بعد خروجه.
+  final List<String> aborted = [];
+
   /// ردود بث (SSE): الاختبار يملك التيار فيدفع أحداثه متى شاء.
   final Map<String, Stream<List<int>> Function()> streams = {};
 
@@ -114,6 +117,9 @@ class ScriptedHttpClient extends http.BaseClient {
       bytes,
     );
     requests.add(rec);
+    if (request case http.Abortable(:final abortTrigger?)) {
+      unawaited(abortTrigger.then((_) => aborted.add(rec.key)));
+    }
     if (failOnce.remove(rec.key)) {
       throw http.ClientException('فشل شبكة مبرمج', request.url);
     }
